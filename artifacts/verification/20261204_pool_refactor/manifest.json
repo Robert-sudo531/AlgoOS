@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-04",
+  "scope": "local refactor, packaging and offline deployment-tool validation",
+  "environment": {
+    "python": "3.14.10",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "uv": "uv 0.13.7 (316c827e0 2026-11-03 x86_64-unknown-linux-gnu)"
+  },
+  "checks": {
+    "python_unit": {
+      "passed": 43,
+      "skipped": 1,
+      "integration_deselected": 10
+    },
+    "python_integration": {
+      "passed": 10,
+      "seconds": 159.18,
+      "storage": "real MinIO",
+      "native_build": "RelWithDebInfo"
+    },
+    "cpp_asan_ubsan": {
+      "passed": 3,
+      "native_language_profiles": 24
+    },
+    "cf991_official_test_pairs_verified": 561,
+    "cf991f_checker_official_answers": 222,
+    "wheel_installed_outside_checkout": true,
+    "offline_seed_iso_and_manifest": true,
+    "clone_tool": "dry-run only",
+    "source_archive_rebuild": "deterministic"
+  },
+  "corpus_counts": {
+    "codeforces143": {
+      "shared_division": 634,
+      "same_contest": 1955,
+      "same_contest_in_time_window": 1629
+    },
+    "codeforces478": {
+      "same_contest": 5529,
+      "same_contest_in_time_window": 4051
+    },
+    "codeforces94": {
+      "shared_division": 386,
+      "same_contest": 1297,
+      "same_contest_in_time_window": 1063
+    },
+    "codeforces98": {
+      "same_contest": 318,
+      "same_contest_in_time_window": 183
+    },
+    "codeforces991": {
+      "same_contest": 10583,
+      "same_contest_in_time_window": 10582
+    }
+  },
+  "source_archive_sha256": {
+    "codeforces143": "87ce410287a35ba6eee8d9e2f6a68c2686e0d6f98403a24d70459d4d39579f72",
+    "codeforces478": "81486c00c2987052f7937ad2557ad9dc604e90455a9952e593a2bb58d8d346ef",
+    "codeforces94": "770eafd893d5c9fdb534bac01763ac7a4d22d03ed1336ff12d5359c28f89203f",
+    "codeforces98": "fc009f017b2734bf05278d55163614cd566f54ce09179f5205a8757d4ea8dfbc",
+    "codeforces991": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a"
+  },
+  "commands": [
+    "uv run --no-sync pytest -q",
+    "uv run --no-sync pytest -v -m integration python/tests/integration/test_judge_flow.py python/tests/integration/test_verification_flows.py",
+    "cmake -S . -B /tmp/algoos-full-asan -G Ninja -DALGOOS_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG=-ggdb3",
+    "ctest --test-dir /tmp/algoos-full-asan --output-on-failure"
+  ],
+  "limits": [
+    "The Debian VM deployment and full offline dependency closure have not been exercised.",
+    "Compiler versions and ABI differ from historical Codeforces environments; legacy labels use explicit experiment mappings.",
+    "Plan-based task routing is implemented for eval; compile and special consume shared queues.",
+    "The cost model serializes downloads per node and assumes separately calibrated rates, without a shared-data-server contention model.",
+    "ASan instrumentation affected RSS-based verdicts in a trial integration run. Resource-verdict integration used release native Workers; sanitizer tests ran separately."
+  ]
+}

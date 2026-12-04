@@ -1,0 +1,9 @@
+{
+  "node_id": "compile-01",
+  "role": "compile",
+  "native_socket": "/run/algoos/compile-01.sock",
+  "work_root": "/var/lib/algoos/compile/compile-01",
+  "cache_root": "/var/cache/algoos/compile-01",
+  "max_parallel": 2,
+  "cache_max_bytes": 4294967296
+}

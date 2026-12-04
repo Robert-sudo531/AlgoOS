@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-04",
+  "moves": {
+    "sample/": "assets/contests/",
+    "Debian/": "assets/os/",
+    "examples/": "tests/fixtures/submissions/",
+    "problems/": "tests/fixtures/problems/",
+    "scripts/": "tests/scenarios/",
+    "python/tests/": "tests/python/",
+    "cpp/tests/": "tests/native/"
+  },
+  "documentation_relocations": {
+    "deploy/kvm/README.md": "docs/archive/deployment/ubuntu_kvm.md",
+    "deploy/cloud-init/README.md": "docs/archive/deployment/ubuntu_cloud_init.md"
+  },
+  "removed_obsolete_code": [
+    "deploy/kvm/provision.sh",
+    "deploy/kvm/network.xml",
+    "deploy/cloud-init/user-data.yaml",
+    "deploy/cloud-init/meta-data.yaml",
+    "python/algoos_nodes/compile_agent.py",
+    "python/algoos_nodes/eval_agent.py",
+    "python/algoos_nodes/special_agent.py"
+  ],
+  "verified_expanded_data_files_removed": 5085,
+  "removed_generated_artifacts": [
+    {
+      "path": "build",
+      "files": 228,
+      "bytes": 158586737
+    },
+    {
+      "path": "work",
+      "files": 29,
+      "bytes": 490206374
+    },
+    {
+      "path": ".pytest_cache",
+      "files": 5,
+      "bytes": 9210
+    },
+    {
+      "path": ".ruff_cache",
+      "files": 15,
+      "bytes": 2914
+    },
+    {
+      "path": "experiments/__pycache__",
+      "files": 1,
+      "bytes": 135
+    },
+    {
+      "path": "experiments/runner/__pycache__",
+      "files": 4,
+      "bytes": 31060
+    },
+    {
+      "path": "pools/special/agent/algoos_special/__pycache__",
+      "files": 2,
+      "bytes": 7200
+    },
+    {
+      "path": "pools/compile/agent/algoos_compile/__pycache__",
+      "files": 2,
+      "bytes": 7787
+    },
+    {
+      "path": "pools/eval/agent/algoos_eval/__pycache__",
+      "files": 2,
+      "bytes": 18642
+    },
+    {
+      "path": "tests/python/__pycache__",
+      "files": 5,
+      "bytes": 61153
+    },
+    {
+      "path": "tests/python/integration/__pycache__",
+      "files": 3,
+      "bytes": 18843
+    },
+    {
+      "path": "python/algoos_web/__pycache__",
+      "files": 1,
+      "bytes": 196
+    },
+    {
+      "path": "python/algoos_protocol/__pycache__",
+      "files": 3,
+      "bytes": 41978
+    },
+    {
+      "path": "python/algoos_control/__pycache__",
+      "files": 17,
+      "bytes": 126502
+    },
+    {
+      "path": "python/algoos_api/__pycache__",
+      "files": 2,
+      "bytes": 24274
+    },
+    {
+      "path": "python/algoos_algorithms/__pycache__",
+      "files": 6,
+      "bytes": 43696
+    },
+    {
+      "path": "python/algoos_testing/__pycache__",
+      "files": 2,
+      "bytes": 51804
+    },
+    {
+      "path": "python/algoos_cli/__pycache__",
+      "files": 2,
+      "bytes": 20195
+    },
+    {
+      "path": "python/algoos_nodes/__pycache__",
+      "files": 5,
+      "bytes": 39856
+    }
+  ],
+  "archives": {
+    "assets/contests/codeforces143/problems.zip": "603f5baa4ed30868ad59701b74b90f40f23f79b9d4c6fcf3656bb01d081d03e8",
+    "assets/contests/codeforces143/sources.zip": "87ce410287a35ba6eee8d9e2f6a68c2686e0d6f98403a24d70459d4d39579f72",
+    "assets/contests/codeforces2055/problems.zip": "8a57f27f4068b65e36bf2bf0877827f25b4bc9418b31b3c93adf2abfa178f779",
+    "assets/contests/codeforces2055/reference_sources.zip": "e4adb93de4386ae983503a91b0eb7520c970eb05673cd2e82ea028d6c2cef2d2",
+    "assets/contests/codeforces478/problems.zip": "c4c6b30c4bac46c78cc3023f246ff1130a0ea72d41b15abfad296fdf17b29c4d",
+    "assets/contests/codeforces478/sources.zip": "81486c00c2987052f7937ad2557ad9dc604e90455a9952e593a2bb58d8d346ef",
+    "assets/contests/codeforces94/problems.zip": "6b1cd0f8a2221da8a504658dcafe6115e4241dde8856e10da5f83c9a3b753b25",
+    "assets/contests/codeforces94/sources.zip": "770eafd893d5c9fdb534bac01763ac7a4d22d03ed1336ff12d5359c28f89203f",
+    "assets/contests/codeforces98/problems.zip": "b1f91a07b079b2cdbec4ab0d902551ac6bc1e85bfdf8283832050911a0c9c374",
+    "assets/contests/codeforces98/sources.zip": "fc009f017b2734bf05278d55163614cd566f54ce09179f5205a8757d4ea8dfbc",
+    "assets/contests/codeforces991/problems.zip": "11a87e01f33eea9bf6c5a4f3e82d8f9fffcd1f72d8e1f75fc52f867930fdc82c",
+    "assets/contests/codeforces991/sources.zip": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a"
+  },
+  "checks": {
+    "python_unit_passed": 44,
+    "python_unit_skipped": 1,
+    "integration_passed": 10,
+    "integration_seconds": 155.69,
+    "asan_ubsan_ctest_passed": 3,
+    "fresh_release_and_sanitized_builds": true,
+    "installed_wheel_resources": true,
+    "active_documentation_broken_links": 0
+  },
+  "retained": [
+    "authored Markdown",
+    "docs and report files",
+    "source/build/dependency declarations",
+    "C/C++ regression fixtures and experiment profiles",
+    "passed research evidence",
+    "Debian installation ISO",
+    "compact contest archives and source metadata",
+    "uv development environment"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": 143,
+  "name": "Codeforces Round 102 (Div. 2)",
+  "start": "2012-01-12T23:05+08:00",
+  "dataset": "https://huggingface.co/datasets/open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "problems": [
+    {
+      "index": "A",
+      "title": "Help Vasilisa the Wise 2",
+      "url": "https://codeforces.com/contest/143/problem/A",
+      "open_r1_problem_id": "143/A",
+      "sample_pairs": 4,
+      "official_test_pairs": 52,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "B",
+      "title": "Help Kingdom of Far Far Away 2",
+      "url": "https://codeforces.com/contest/143/problem/B",
+      "open_r1_problem_id": "143/B",
+      "sample_pairs": 4,
+      "official_test_pairs": 100,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "C",
+      "title": "Help Farmer",
+      "url": "https://codeforces.com/contest/143/problem/C",
+      "open_r1_problem_id": "142/A",
+      "sample_pairs": 3,
+      "official_test_pairs": 100,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "D",
+      "title": "Help General",
+      "url": "https://codeforces.com/contest/143/problem/D",
+      "open_r1_problem_id": "142/B",
+      "sample_pairs": 2,
+      "official_test_pairs": 103,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "E",
+      "title": "Help Caretaker",
+      "url": "https://codeforces.com/contest/143/problem/E",
+      "open_r1_problem_id": "142/C",
+      "sample_pairs": 3,
+      "official_test_pairs": 81,
+      "open_r1_generated_checker": true
+    }
+  ],
+  "source_parquet_files": [
+    "data/train-00000-of-00011.parquet",
+    "data/train-00004-of-00011.parquet"
+  ]
+}

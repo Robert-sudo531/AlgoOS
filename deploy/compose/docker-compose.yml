@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-algoos}
       POSTGRES_DB: ${POSTGRES_DB:-algoos}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "${ALGOOS_DATA_BIND:-127.0.0.1}:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -21,7 +21,7 @@ services:
     image: ${REDIS_IMAGE:-redis:7.4-alpine}
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports:
-      - "127.0.0.1:6379:6379"
+      - "${ALGOOS_DATA_BIND:-127.0.0.1}:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 3s
@@ -37,7 +37,7 @@ services:
       MINIO_BROWSER: "off"
       MINIO_UPDATE: "off"
     ports:
-      - "127.0.0.1:9000:9000"
+      - "${ALGOOS_DATA_BIND:-127.0.0.1}:9000:9000"
       - "127.0.0.1:9001:9001"
     volumes:
       - miniodata:/data
@@ -46,7 +46,7 @@ services:
     image: ${NATS_IMAGE:-nats:2.11-alpine}
     command: ["-js", "-sd", "/data", "-m", "4096"]
     ports:
-      - "127.0.0.1:4222:4222"
+      - "${ALGOOS_DATA_BIND:-127.0.0.1}:4222:4222"
     volumes:
       - natsdata:/data
 

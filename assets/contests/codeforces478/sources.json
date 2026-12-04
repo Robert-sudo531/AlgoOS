@@ -1,0 +1,55 @@
+{
+  "dataset": "open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "contest": {
+    "id": 478,
+    "name": "Codeforces Round 273 (Div. 2)",
+    "type": "CF",
+    "phase": "FINISHED",
+    "frozen": false,
+    "durationSeconds": 7200,
+    "startTimeSeconds": 1413474000,
+    "relativeTimeSeconds": 382816077
+  },
+  "default_shards_checked": 36,
+  "counts": {
+    "same_contest": 5529,
+    "same_contest_in_time_window": 4051
+  },
+  "languages": {
+    "GNU C++": 3735,
+    "GNU C++0x": 368,
+    "MS C++": 347,
+    "GNU C": 183,
+    "C++14 (GCC 6-32)": 138,
+    "GNU C++11": 741,
+    "GNU C11": 17
+  },
+  "verdicts": {
+    "OK": 5529
+  },
+  "by_problem": {
+    "A": {
+      "same_contest": 2462
+    },
+    "B": {
+      "same_contest": 2052
+    },
+    "C": {
+      "same_contest": 731
+    },
+    "D": {
+      "same_contest": 234
+    },
+    "E": {
+      "same_contest": 50
+    }
+  },
+  "source_filter": {
+    "families": [
+      "c",
+      "cpp"
+    ],
+    "unknown_standard": null
+  }
+}

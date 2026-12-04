@@ -1,19 +1,19 @@
 # AlgoOS 部署与自测指南
 
-本文按“先本机、再多机、最后 VM”的顺序给出可执行步骤。第一次测试建议先完成
-[本机单机多进程](#1-本机单机多进程推荐先做)；它不需要改主机名、systemd 或防火墙。
+正式集群部署采用[Debian 离线 KVM 流程](#3-debian-离线-kvm-集群)。开发期间可按[本机单机多进程](#1-本机单机多进程推荐先做)验证消息与判定链路。
 
 > **验证边界**：本机模式会启动真实 PostgreSQL、Redis、NATS、MinIO 容器和原生 C++
-> Worker，但默认关闭 cgroup/namespace/seccomp。它不是生产隔离验证。KVM 参考多节点与
-> 跨机实验目前只有部署资产，未在本仓库环境中执行。
+> Worker，但默认关闭 cgroup/namespace/seccomp。它不是生产隔离验证。2026-11-25 已在
+> 四台 KVM 虚拟机（control / compile / eval / special 各一台，共四个节点）上完成
+> systemd 部署、跨机 AC/CE/WA/特判链路验证；生产隔离和正式性能实验仍未完成。
 
 ## 0. 选择部署方式
 
 | 方式 | 适用场景 | 是否需要 Docker | 当前验证状态 |
 |---|---|---|---|
 | 本机多进程 | 开发、演示、集成测试 | 是 | 已实测 |
-| systemd 多机 | 真实多节点试部署 | 控制面/基础设施可用 Docker，Worker 节点不需要 | 资产已备，未在本机执行多机 |
-| KVM 参考多节点 | 课程/生产拓扑演练 | 取决于基础设施 | 未执行；见 [deploy/kvm/README.md](deploy/kvm/README.md) |
+| systemd 多机 | 真实多节点试部署 | 控制面/基础设施可用 Docker，Worker 节点不需要 | 四机 systemd 已实测 |
+| Debian 离线 KVM 六节点 | 正式分布式实验 | data 来宾内承载容器 | 工具已验证，实际装机待验收；见[离线部署入口](deploy/offline/README.md) |
 
 ---
 
@@ -42,7 +42,7 @@ sudo usermod -aG docker "$USER"
 
 ```bash
 # Arch 示例；其他发行版用对应包管理器
-sudo pacman -S --needed base-devel cmake ninja python uv docker
+sudo pacman -S --needed base-devel cmake ninja nodes/control/python uv docker
 ```
 
 ### 1.2 准备配置
@@ -82,7 +82,7 @@ export ALGOOS_S3_MODE=moto   # 只做 S3 兼容测试，不能写成 MinIO 验�
 uv sync
 export PATH="$PWD/.venv/bin:$PATH"
 
-cmake -S cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake -S nodes/workers/public/cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build/cpp --parallel "$(nproc --ignore=4)"
 
 ./build/cpp/algoos-core-tests
@@ -102,8 +102,8 @@ deploy/scripts/local_cluster.sh start
 4. 启动控制面和 API；
 5. 在 `http://127.0.0.1:8080/` 提供 Web 页面。
 
-默认每种 Worker 启动 2 个节点（`compile-01/02`、`eval-01/02`、`special-01/02`）。
-数量可调，不是固定拓扑：
+默认每种 Worker 启动 1 个节点（`compile-01`、`eval-01`、`special-01`），加上
+API/Control 共四个节点。数量可调，不是固定拓扑：
 
 ```bash
 ALGOOS_COMPILE_NODES=3 ALGOOS_EVAL_NODES=4 ALGOOS_SPECIAL_NODES=2 \
@@ -128,7 +128,7 @@ uv run algoos nodes
 预期：
 
 - `doctor` 四项全部通过：PostgreSQL、object-store、NATS、Redis；
-- `nodes` 至少看到默认的 2 个 compile、2 个 eval、2 个 special，状态 `ALIVE`；节点数量按上面的环境变量变化；
+- `nodes` 看到 `control-01`、`compile-01`、`eval-01`、`special-01` 四个节点，状态 `ALIVE`；节点数量按上面的环境变量变化；
 - API `http://127.0.0.1:8080/healthz` 返回 200。
 
 ### 1.6 导入题目并提交
@@ -143,7 +143,7 @@ uv run algoos problems
 ```bash
 uv run algoos submit \
   --problem a_plus_b \
-  --file examples/a_plus_b.cpp
+  --file tests/fixtures/submissions/a_plus_b.cpp
 ```
 
 输出中有 `file_id`。查询直到终态：
@@ -158,7 +158,7 @@ done
 echo "$out"
 ```
 
-预期 `status=FINAL`、`verdict=AC`，测试点由存活的 eval 节点处理（默认两台时通常落在 `eval-01`/`eval-02`）。
+预期 `status=FINAL`、`verdict=AC`，测试点由存活的 eval 节点处理（默认单评测节点时为 `eval-01`）。
 
 ### 1.7 自测主要判定
 
@@ -166,24 +166,24 @@ echo "$out"
 
 | 样例 | 预期 |
 |---|---|
-| `examples/a_plus_b.cpp` | `FINAL AC` |
-| `examples/wrong_answer.cpp` | `FINAL WA` |
-| `examples/compile_error.cpp` | `CE` |
-| `examples/runtime_error.cpp` | `FINAL RE` |
-| `examples/time_limit.cpp` | `FINAL TLE` |
-| `examples/crash_signal.cpp` | `FINAL RE`（崩溃信号） |
-| `examples/output_limit.cpp` | `WR`（输出超限） |
-| `examples/memory_limit.cpp` | `MLE` 或 `RE`（取决于本机是否启用 cgroup） |
-| `examples/special_checker_timeout.cpp` | `SE`（配合 `special_pair`，checker 超时） |
+| `tests/fixtures/submissions/a_plus_b.cpp` | `FINAL AC` |
+| `tests/fixtures/submissions/wrong_answer.cpp` | `FINAL WA` |
+| `tests/fixtures/submissions/compile_error.cpp` | `CE` |
+| `tests/fixtures/submissions/runtime_error.cpp` | `FINAL RE` |
+| `tests/fixtures/submissions/time_limit.cpp` | `FINAL TLE` |
+| `tests/fixtures/submissions/crash_signal.cpp` | `FINAL RE`（崩溃信号） |
+| `tests/fixtures/submissions/output_limit.cpp` | `WA`（输出超限） |
+| `tests/fixtures/submissions/memory_limit.cpp` | `MLE` 或 `RE`（取决于本机是否启用 cgroup） |
+| `tests/fixtures/submissions/special_checker_timeout.cpp` | `SE`（配合 `special_pair`，checker 超时） |
 
-`WR` 表示输出超限（`reason=OUTPUT_LIMIT`），`WA` 表示内容不匹配（`ANSWER_MISMATCH`）；两者不再合并。
+`WA` 是统一的答案错误 verdict；`reason=OUTPUT_LIMIT` 表示输出超限，`reason=ANSWER_MISMATCH` 表示内容不匹配。
 
 批量自测：
 
 ```bash
 for f in a_plus_b wrong_answer compile_error runtime_error time_limit; do
   echo "=== $f"
-  uv run algoos submit --problem a_plus_b --file "examples/$f.cpp" \
+  uv run algoos submit --problem a_plus_b --file "tests/fixtures/submissions/$f.cpp" \
     | tee "/tmp/algoos-$f.json"
 done
 ```
@@ -193,9 +193,9 @@ done
 特判题：
 
 ```bash
-uv run algoos submit --problem special_pair --file examples/special_correct.cpp  # AC
-uv run algoos submit --problem special_pair --file examples/special_wrong.cpp    # WA
-uv run algoos submit --problem special_pair --file examples/special_checker_error.cpp  # SE
+uv run algoos submit --problem special_pair --file tests/fixtures/submissions/special_correct.cpp  # AC
+uv run algoos submit --problem special_pair --file tests/fixtures/submissions/special_wrong.cpp    # WA
+uv run algoos submit --problem special_pair --file tests/fixtures/submissions/special_checker_error.cpp  # SE
 ```
 
 特判链路是：评测机上传 `.out` → 特判机下载 `.out`/answer/checker → 在沙箱中运行出题者
@@ -204,7 +204,7 @@ checker → 按 exit 0/1/其他返回 AC/WA/SE。
 用户取消：
 
 ```bash
-FID=$(uv run algoos submit --problem a_plus_b --file examples/sleepy.cpp \
+FID=$(uv run algoos submit --problem a_plus_b --file tests/fixtures/submissions/sleepy.cpp \
   | uv run python -c 'import json,sys; print(json.load(sys.stdin)["file_id"])')
 uv run algoos cancel "$FID"
 ```
@@ -240,22 +240,77 @@ deploy/scripts/reset_local_cluster.sh
 
 ## 2. systemd 多机部署（进阶）
 
-本节是给真实多机试部署的步骤，不是已经完成的多机验收。多台机器建议：
+2026-11-25 已按下面的四节点拓扑完成 systemd 部署，控制节点计入总数：
 
 | 主机名 | 角色 | 进程 |
 |---|---|---|
-| `algoos-control` | 控制/API | `algoos-api`、`algoos-control` |
-| `algoos-compile-01` | 编译池 | `algoos-compile-worker@compile-01` + agent |
-| `algoos-compile-02` | 编译池 | `algoos-compile-worker@compile-02` + agent |
-| `algoos-eval-01` | 评测池 | `algoos-eval-worker@eval-01` + agent |
-| `algoos-eval-02` | 评测池 | `algoos-eval-worker@eval-02` + agent |
-| `algoos-special-01` | 特判池 | `algoos-special-worker@special-01` + agent |
-| `algoos-special-02` | 特判池 | `algoos-special-worker@special-02` + agent |
+| `control` | 控制/API | `algoos-api`、`algoos-control` |
+| `compile` | 编译节点 | `algoos-compile-worker@compile-01` + agent |
+| `eval` | 评测节点 | `algoos-eval-worker@eval-01` + agent |
+| `special` | 特判节点 | `algoos-special-worker@special-01` + agent |
 
-三种角色都可以继续加节点；这个 7 节点表只是参考拓扑，不是上限。评测调度按心跳表
-发现 `eval-NN`，编译/特判通过共享 durable 在池内分配任务。
+`compile`、`eval`、`special` 也可以使用 `algoos-*` 前缀主机名；`install_node.sh`
+会识别主机名并生成对应的 `compile-01` / `eval-01` / `special-01` 节点配置。
+需要扩容时再增加 `compile-02`、`eval-02` 或 `special-02`，那是可选扩展，不是当前部署。
+评测调度按心跳表发现 `eval-NN`，编译/特判通过共享 durable 在池内分配任务。
 
-### 2.1 基础设施
+### 2.1 模块拆分与跨机边界
+
+逐模块文件清单和放置位置见 [module_file_manifest.md](docs/operations/module_file_manifest.md)。
+
+项目代码是一个仓库，但运行时可拆成独立模块。不要把它当成必须整体复制到一台机器：
+
+| 模块 | 进程/服务 | 运行时依赖 | 跨机注意事项 |
+|---|---|---|---|
+| 基础设施 | PostgreSQL、Redis、NATS JetStream、MinIO | - | 独立主机或控制机；对集群内网开放端口 |
+| API 网关 | `algoos-api` | PostgreSQL、MinIO；读取本地 policy/problems | 可独立主机；当前限流是进程内，多 API 实例不是全局限流 |
+| 控制面 | `algoos-control` | PostgreSQL、NATS、MinIO | 建议一个活跃实例；启动时迁移/导入题目 |
+| 编译节点 | `algoos-compile` + `compile-agent` | NATS、MinIO、Redis；本地 work/cache | Native Worker 只跑本机进程，不直接连网络 |
+| 评测节点 | `algoos-eval` + `eval-agent` | NATS、MinIO、Redis；本地 work/cache | 评测 Agent/Native Worker 需要 root/cgroup |
+| 特判节点 | `algoos-special` + `special-agent` | NATS、MinIO、Redis；本地 work/cache | 运行出题者 checker，仍按不可信代码沙箱执行 |
+
+关键点：
+
+- **API 和 Control 可以分开**：`algoos-api` 与 `algoos-control` 是两个独立 unit；
+  `install_node.sh` 只是方便地把它们一起启用。拆分时在 API 机只启用 API，在
+  控制机只启用 Control，并使用同一份 `/etc/algoos/algoos.env`。
+- **Worker 节点不需要 PostgreSQL**：编译/评测/特判 Agent 只访问 NATS、MinIO、Redis；
+  Native Worker 只通过本机 Unix Socket 接收任务。
+- **不需要共享文件系统**：源码、binary、题包、checker、`.out` 都存在 MinIO；
+  各节点有本地 work/cache，缓存丢失只会回源。
+- **评测节点按心跳发现**：`eval_nodes` 里有几条 ALIVE，就派发到几个 `eval.task.<node>`；
+  编译/特判使用共享 durable，增加进程即可扩容。
+- **控制面默认单活跃**：当前没有多控制面 leader 选举；不要部署多个同时跑调度循环。
+- 手动拆分 API/Control 时，在 API 节点执行 `systemctl enable --now algoos-api`，
+  在控制节点执行 `systemctl enable --now algoos-control`；不要在两台都启动 Control。
+
+#### 每台 VM 的最小运行文件
+
+四台 VM 不需要完整仓库。当前部署保留的运行时文件如下，`.venv` 在部署时生成：
+
+| 节点 | `/opt/algoos` 下保留 |
+|---|---|
+| `control` | `pyproject.toml`、`uv.lock`、`.venv/`、`protocol/policy_v1.json`、`nodes/data/migrations/`、`problems/`、`nodes/workers/public/python/algoos_protocol`、`algoos_control`、`algoos_algorithms`、`algoos_api`、`algoos_web`、`algoos_cli` |
+| `compile` | `pyproject.toml`、`uv.lock`、`.venv/`、`protocol/policy_v1.json`、`nodes/workers/public/python/algoos_protocol`、`algoos_control`、`algoos_nodes`（仅 compile Agent）、`algoos_cli`、`build/cpp/algoos-compile` |
+| `eval` | 同上，但使用 `algoos_nodes/eval_agent.py` 和 `build/cpp/algoos-eval` |
+| `special` | 同上，但使用 `algoos_nodes/special_agent.py` 和 `build/cpp/algoos-special` |
+
+C++ 源码、`docs/`、`tests/fixtures/submissions/`、`experiments/`、`scripts/`、测试目录、`deploy/`
+（systemd 单元已安装到 `/etc/systemd/system`）和 `problems/` 不放在 Worker 节点；
+Worker 只保留自己角色的二进制。完整裁剪矩阵见
+[模块文件清单](docs/operations/module_file_manifest.md)。
+
+推荐启动顺序：
+
+```text
+PostgreSQL/Redis/NATS/MinIO
+→ control（执行迁移、导入题目）
+→ compile/eval/special worker + agent
+→ api
+→ 提交测试
+```
+
+### 2.2 基础设施
 
 PostgreSQL、Redis、NATS、MinIO 可以放在控制节点，也可以用外部服务。若用本仓库
 Compose，注意它默认只监听 `127.0.0.1`：
@@ -274,9 +329,11 @@ ports:
 
 MinIO 仍使用本文 1.2 的固定镜像/凭据，或在外部对象存储中创建同名 bucket 和凭据。
 
-### 2.2 每台节点准备
+### 2.3 每台节点准备
 
-所有节点安装 Docker（仅控制/基础设施需要）、g++、CMake/Ninja、Python、`uv`，然后：
+Docker 只需要在承载 PostgreSQL/Redis/NATS/MinIO 的主机；所有节点需要 Python 3.13+。
+`control` 需要 g++（导入特判题时构建 checker），`compile` 需要 g++ 运行编译任务；
+`eval`/`special` 只需要运行时库。CMake/Ninja/`uv` 只在部署和构建阶段需要。然后：
 
 ```bash
 sudo useradd --system --home /opt/algoos --shell /usr/sbin/nologin algoos || true
@@ -288,10 +345,14 @@ cd /opt/algoos
 sudo chown -R algoos:algoos /opt/algoos
 sudo -u algoos uv sync
 sudo -u algoos env PATH="/opt/algoos/.venv/bin:$PATH" \
-  cmake -S cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+  cmake -S nodes/workers/public/cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 sudo -u algoos env PATH="/opt/algoos/.venv/bin:$PATH" \
   cmake --build build/cpp --parallel 4
 ```
+
+当前四机部署是在临时完整仓库上完成 `uv sync` 和 C++ 构建，然后按角色删除源码、文档、
+测试和无关二进制，只保留 `build/cpp/algoos-<role>`；也可以在一台构建机生成二进制后
+直接复制到目标 Worker。运行时不再需要 `uv`。
 
 如果评测/特判节点要启用完整 cgroup/namespace/seccomp，需要 root 权限和 cgroup v2；
 `algoos-eval-worker@.service` 已按 root 运行。
@@ -300,7 +361,7 @@ sudo -u algoos env PATH="/opt/algoos/.venv/bin:$PATH" \
 创建的 Unix Socket 权限是 `0600`，Agent 必须和 Worker 同 UID 才能连接。不要把这两个
 Agent 改成非 root，除非同时修改 Native Worker 的 socket 权限模型。
 
-### 2.3 配置环境变量
+### 2.4 配置环境变量
 
 在控制节点生成 `/etc/algoos/algoos.env`：
 
@@ -337,16 +398,19 @@ sudo -u algoos bash -c '
 
 不要把密码写进仓库；环境文件权限保持 `0640 root:algoos`。
 
-### 2.4 安装并启动节点
+### 2.5 安装并启动节点
 
-`deploy/scripts/install_node.sh` 按主机名识别角色，支持编号节点：
+`deploy/scripts/install_node.sh` 按主机名识别角色。当前四台 VM 使用简单主机名：
 
 ```text
-algoos-control
-algoos-compile-01   algoos-compile-02   ...
-algoos-eval-01      algoos-eval-02      ...
-algoos-special-01   algoos-special-02   ...
+control
+compile
+eval
+special
 ```
+
+也支持 `algoos-control`、`algoos-compile-01` 等带前缀或编号的主机名。编号节点
+（例如 `compile-02`）是可选扩容，不是当前四节点部署的一部分。
 
 在每台节点以 root 执行：
 
@@ -356,7 +420,7 @@ sudo ALGOOS_ROOT=/opt/algoos bash deploy/scripts/install_node.sh
 
 它会：
 
-- 安装 `deploy/systemd/*.service`；
+- 安装 `nodes/control/systemd/*.service`；
 - 生成 `/etc/algoos/nodes/<node>.json`；
 - `systemctl enable --now` 对应 Worker/Agent（控制节点启用 API/Control）。
 
@@ -367,7 +431,7 @@ systemctl --type=service --state=running | grep algoos
 sudo journalctl -u 'algoos-*' -n 100 --no-pager
 ```
 
-### 2.5 多机验收
+### 2.6 多机验收
 
 在控制节点：
 
@@ -381,7 +445,7 @@ uv run algoos nodes
 ```bash
 export ALGOOS_API_URL=http://<控制节点IP>:8080
 export ALGOOS_API_TOKEN=<与 env 一致>
-uv run algoos submit --problem a_plus_b --file examples/a_plus_b.cpp
+uv run algoos submit --problem a_plus_b --file tests/fixtures/submissions/a_plus_b.cpp
 ```
 
 如果节点显示 `ALIVE` 但提交一直排队，依次检查：
@@ -395,33 +459,16 @@ uv run algoos submit --problem a_plus_b --file examples/a_plus_b.cpp
 
 ---
 
-## 3. KVM / cloud-init 多节点参考
+## 3. Debian 离线 KVM 集群
 
-相关资产：
+当前正式部署采用 control、data、compile-01、eval-01、eval-02、special-01 六台 VM，静态私网使用独立二层桥。安装介质位于 `assets/os/`，比赛归档位于 `assets/contests/`。依赖盘、角色母盘和每台实例配置盘由准备环境制作，宿主运行虚拟化与克隆工具。
 
-- [deploy/kvm/README.md](deploy/kvm/README.md)
-- [deploy/kvm/provision.sh](deploy/kvm/provision.sh)
-- [deploy/cloud-init/user-data.yaml](deploy/cloud-init/user-data.yaml)
-- [deploy/inventory/nodes.example.yaml](deploy/inventory/nodes.example.yaml)
+1. 按[离线部署入口](deploy/offline/README.md)准备 APT 闭包、Python wheelhouse、原生程序、角色 release 和 data 镜像。
+2. 按[六台节点清单](deploy/inventory/nodes.example.yaml)配置来宾地址和角色，定义[隔离网桥](deploy/offline/network.xml)。
+3. 为 Worker 生成 seed，执行 `deploy/offline/clone-workers.sh eval 2 full` 核对预演清单；实际创建时添加 `--apply`。
+4. 从 control 运行题包转换与远程 HTTP 回放，核对所有服务端点位于 VM 私网，并保存实验 manifest。
 
-简要流程：
-
-```bash
-export ALGOOS_REPO_URL=...
-export ALGOOS_SSH_PUBLIC_KEY=...
-export ALGOOS_DB_DSN=...
-export ALGOOS_NATS_URL=...
-export ALGOOS_S3_ENDPOINT=...
-export ALGOOS_REDIS_URL=...
-export ALGOOS_API_TOKEN=...
-bash deploy/kvm/provision.sh
-```
-
-要求宿主机已安装并启用 libvirt/KVM、能访问 Ubuntu cloud image。示例拓扑包含
-1 个 control、2 个 compile、2 个 eval、2 个 special；节点数量不是协议上限，可按
-`deploy/kvm/provision.sh` 的 hosts/macs 数组和 network.xml 扩展。**本仓库没有在真实
-KVM 上执行过该脚本**；请把它当作部署模板，并按 [集群部署](docs/operations/cluster_deployment.md)
-核对每个节点。
+2026-11-25 的 Ubuntu 四机经历保留在[历史 KVM 记录](docs/archive/deployment/ubuntu_kvm.md)与[历史 cloud-init 记录](docs/archive/deployment/ubuntu_cloud_init.md)。Debian 离线装机、模板首启与批量克隆仍按新流程验收。
 
 ---
 
@@ -458,13 +505,14 @@ find work artifacts -name '*.zip' -delete   # 只清理运行/证据目录中的
 
 ## 5. 当前验收口径
 
-本机部署完成后的准确表述是：
+当前的准确表述是：
 
-> PostgreSQL、Redis、NATS、真实 MinIO 单容器与原生 C++ Worker 已在本机多进程模式跑通；
-> 提交、编译、评测、特判、取消、有序短路、缓存、重派和结果聚合均有本机证据。
+> PostgreSQL、Redis、NATS、MinIO 单容器与原生 C++ Worker 已在本机多进程模式跑通；
+> 四台 KVM 虚拟机（control / compile / eval / special 各一台）已完成 systemd 部署，
+> 跨机 AC、CE、WA（含输出超限）和特判 AC 链路已验证。
 
 不能写成：
 
-> 已通过生产沙箱、KVM 参考多节点、跨机网络/时钟或生产 MinIO 集群验收。
+> 已通过生产沙箱、生产 MinIO 集群、完整跨机性能实验或故障注入验收。
 
 当前证据和未完成项见 [实现状态](docs/status/implementation_status.md)。

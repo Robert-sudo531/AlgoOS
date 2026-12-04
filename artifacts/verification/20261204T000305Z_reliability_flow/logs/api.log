@@ -1,0 +1,64 @@
+INFO:     Started server process [42756]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:45201 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45606 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/e50d5c4a-add1-436b-b6a7-adb2a5b7c08f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/e50d5c4a-add1-436b-b6a7-adb2a5b7c08f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/e50d5c4a-add1-436b-b6a7-adb2a5b7c08f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/e50d5c4a-add1-436b-b6a7-adb2a5b7c08f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/e50d5c4a-add1-436b-b6a7-adb2a5b7c08f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/e50d5c4a-add1-436b-b6a7-adb2a5b7c08f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/83ce9064-62a2-446f-8fa7-5a971dbf674c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/44a5ccd9-618f-405a-996b-fe8522d7f9b8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46352 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46352 - "GET /api/v1/submissions/c86bbf6f-4d39-4bc9-8475-742cc18efdfc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46352 - "GET /api/v1/submissions/e62b501f-69f3-45c9-82c6-467330c1a44d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46352 - "GET /api/v1/submissions/e62b501f-69f3-45c9-82c6-467330c1a44d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46352 - "GET /api/v1/submissions/e62b501f-69f3-45c9-82c6-467330c1a44d HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [42756]

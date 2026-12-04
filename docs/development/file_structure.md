@@ -7,74 +7,32 @@
 
 ```text
 AlgoOS/
-├── README.md                       项目总览、快速开始、结构索引
-├── deployment.md                   部署与自测指南
-├── pyproject.toml                  Python 依赖、脚本入口、ruff/pytest 配置
-├── uv.lock                         锁文件
-├── cpp/                            C++23 执行内核与 Worker
-│   ├── CMakeLists.txt
-│   ├── apps/
-│   │   ├── compile_main.cpp        编译 Worker 入口（产物 algoos-compile）
-│   │   ├── eval_main.cpp           评测 Worker 入口（产物 algoos-eval）
-│   │   └── special_main.cpp        特判 Worker 入口（产物 algoos-special）
-│   ├── include/algoos/             公共头文件
-│   │   ├── protocol/               JSON、消息、摘要
-│   │   ├── runner/                 比较器
-│   │   ├── sandbox/                沙箱与判定
-│   │   └── worker/                 服务、取消、编译/评测/特判
-│   ├── src/                        实现，目录与 include 对齐
-│   └── tests/core_tests.cpp        核心测试（产物 algoos-core-tests）
-├── python/                         Python 主线
-│   ├── algoos_protocol/            协议模型、编码、Schema 导出
-│   ├── algoos_control/             控制面、调度、聚合、状态机、存储、迁移
-│   ├── algoos_nodes/               compile/eval/special Agent、缓存、原生 IPC
-│   ├── algoos_api/                 FastAPI 网关
-│   ├── algoos_cli/                 `algoos` CLI
-│   ├── algoos_web/static/          Web 静态页面
-│   ├── algoos_algorithms/          调度策略、模拟器、指标、SA 放置
-│   ├── algoos_testing/             真实本机集群测试夹具
-│   └── tests/
-│       ├── test_*.py               单元测试
-│       └── integration/            真实服务集成测试
-├── protocol/
-│   ├── policy_v1.json              协议/主题/判定/调度策略唯一来源
-│   ├── schemas/                    Pydantic 导出的 JSON Schema
-│   ├── golden/                     合法 golden 消息
-│   ├── fixtures/                   非法消息 fixture
-│   └── generate_golden.py          golden/fixture 生成器
-├── migrations/                     PostgreSQL 迁移，按 `NNN_description.sql` 排序
-├── deploy/
-│   ├── compose/                    PostgreSQL/Redis/NATS/MinIO
-│   ├── systemd/                    API/控制面/Worker/Agent 单元
-│   ├── cloud-init/                 VM cloud-init
-│   ├── inventory/                  多角色节点清单
-│   ├── kvm/                        多节点 VM 定义与 provision
-│   └── scripts/                    集群启停、健康检查、节点安装
-├── experiments/
-│   ├── runner/                     真实本机集群固定轨迹实验
-│   ├── simulator/                  离散事件模拟
-│   ├── placement/                  模拟退火副本放置
-│   ├── analysis/                   Markdown 报告
-│   ├── profiles/                   固定策略/负载/SA 参数
-│   └── workloads/                  固定提交轨迹
-├── problems/                       题目包，`<problem_id>/problem.json + tests/NN.in|out`
-├── examples/                       验证程序，`snake_case.cpp`
-├── scripts/                        verification 脚本
-│   ├── verify_special_flow.py      特判/取消/有序短路
-│   └── verify_reliability_flow.py  缓存/重复/重启/重派/fallback
-├── artifacts/
-│   ├── verification/               本机验收证据
-│   └── experiments/                实验输出
-└── docs/
-    ├── README.md                   文档分区索引
-    ├── requirements/               目标与需求（总案、next_step）
-    ├── design/                     当前架构设计
-    ├── operations/                 当前部署与运维
-    ├── status/                     当前实现状态与交接
-    ├── development/                结构规范
-    ├── records/                    开发记录与历史笔记
-    ├── reports/                    课程报告、PPT、模板
-    └── archive/                    冻结的历史文档（旧单机、课程过程）
+├── nodes/
+│   ├── control/
+│   │   ├── python/                algoos_api、algoos_cli、algoos_control、algoos_algorithms、algoos_web
+│   │   └── systemd/               API 与控制服务单元
+│   ├── data/
+│   │   ├── python/algoos_data/    Database、ObjectStore、Broker
+│   │   ├── migrations/            SQL 表结构与迁移
+│   │   └── deploy/                data VM 的 Compose 与配置样例
+│   └── workers/
+│       ├── public/
+│       │   ├── cpp/               共用沙箱、协议、比较器与 socket
+│       │   └── python/            algoos_nodes、algoos_config、algoos_protocol
+│       ├── compile/               cpp/、agent/、config/、systemd/
+│       ├── eval/                  cpp/、agent/、config/、systemd/
+│       └── special/               cpp/、agent/、config/、systemd/
+├── planning/                      模型、贪心、退火、独立 CMake、测试和示例
+├── tests/                         python/、native/、support/、fixtures/、scenarios/
+├── assets/                        os/ 安装介质与 contests/ 比赛归档
+├── protocol/                      跨语言契约、编译 profile、Schema、fixture
+├── deploy/                        离线 KVM、inventory 和开发工具
+├── experiments/                   回放、模拟、放置对照和分析
+├── artifacts/                     验证与实验记录
+├── docs/                          设计、运维、状态、报告与历史文档
+├── CMakeLists.txt                 统一构建入口，Worker 输出 build/cpp
+├── pyproject.toml / uv.lock        统一 Python 多包构建与锁文件
+└── README.md / deployment.md / report.md
 ```
 
 ## 2. 命名规范
@@ -89,7 +47,7 @@ AlgoOS/
 ### 2.2 Python
 
 - 包：`algoos_<domain>`；模块：`snake_case`，名字必须说明职责。
-- 禁止 `common.py`、`utils.py`、`misc.py`、`helpers.py`、`text.py`、`service.py`、
+- 每池的 `agent.py` 由包名表达角色，其他模块禁止 `common.py`、`utils.py`、`misc.py`、`helpers.py`、`text.py`、`service.py`、
   `state.py`、`ipc.py` 这类泛名。已有文件按职责重命名：
   - `agent_base.py`：Agent 公共基类；
   - `native_client.py`：原生 Worker Unix Socket 客户端；
@@ -97,16 +55,15 @@ AlgoOS/
   - `control_service.py`：控制面常驻循环；
   - `submission_state.py`：提交状态机；
   - `local_cluster.py`：真实本机集群测试夹具。
-- 测试：`test_<subject>.py`；集成测试放 `python/tests/integration/`。
-- 验证脚本：`scripts/verify_<flow>.py`，文件名描述被验证的流程，不使用 `step4/step5`。
+- 测试：`test_<subject>.py`；单元测试放 `tests/python/`，集成测试放 `tests/python/integration/`。
+- 验证脚本：`tests/scenarios/verify_<flow>.py`，文件名描述被验证的流程，不使用 `step4/step5`。
 
 ### 2.3 C++
 
 - 源文件/头文件：`snake_case.cpp`、`snake_case.hpp`；类名 `PascalCase`。
 - 可执行文件：`algoos-<role>`（kebab-case），例如 `algoos-compile`、`algoos-eval`、
   `algoos-special`；核心测试可执行文件 `algoos-core-tests`。
-- 入口源文件：`compile_main.cpp`、`eval_main.cpp`、`special_main.cpp`；CMake 负责
-  映射到最终可执行文件名。
+- 角色入口源文件放在各池的 `cpp/main.cpp`，角色 CMake 映射到对应可执行文件名。
 - 命名避免：`server.cpp`、`utils.cpp`、`misc.cpp`。当前 Unix Socket 服务端为
   `socket_server.cpp`。
 
@@ -117,7 +74,7 @@ AlgoOS/
 - systemd 模板：`algoos-compile-worker@<node>.service`、`algoos-eval-worker@<node>.service`、
   `algoos-special-worker@<node>.service`，Agent 单元同理。
 - 本机 `local_cluster.sh` 用 `ALGOOS_COMPILE_NODES`、`ALGOOS_EVAL_NODES`、
-  `ALGOOS_SPECIAL_NODES` 控制数量；默认 2/2/2。
+  `ALGOOS_SPECIAL_NODES` 控制数量；默认 1/1/1，加上控制面共四个节点。
 - 评测节点必须能被调度器通过心跳发现；编译/特判节点通过共享 durable 消费任务。
 
 ### 2.5 Shell
@@ -125,7 +82,7 @@ AlgoOS/
 - 动作脚本：`verb_object.sh`，例如 `check_health.sh`、`install_node.sh`、
   `reset_local_cluster.sh`。
 - `deploy/scripts/local_cluster.sh` 是集群启停的唯一操作入口（`start|stop|status|logs|clean`），
-  作为多动作入口保留名词命名，属于本规范唯一例外。
+  作为开发集群多动作入口保留名词命名。离线 KVM 的入口为 `deploy/offline/`。
 
 ### 2.6 文档
 
@@ -152,18 +109,18 @@ AlgoOS/
   `refactor_step4_<hash>` 直接留在 `artifacts/system/`。
 - 当前保留的证据：
   - `artifacts/verification/20261116T082019Z_baseline_smoke/`
-  - `artifacts/verification/20261116T135655Z_special_flow/`
-  - `artifacts/verification/20261116T135725Z_reliability_flow/`
-  - `artifacts/verification/20261116T135504Z_minio_integration/`
-  - `artifacts/experiments/20261116T140131Z_placement_sa/`
-  - `artifacts/experiments/20261116T140131Z_simulation_mixed/`
-  - `artifacts/experiments/20261116T140112Z_cluster_cache_aware/`
+  - `artifacts/verification/20261124T124232Z_special_flow/`
+  - `artifacts/verification/20261124T124259Z_reliability_flow/`
+  - `artifacts/verification/20261124T124057Z_minio_integration/`
+  - `artifacts/experiments/20261124T124432Z_placement_sa/`
+  - `artifacts/experiments/20261124T124432Z_simulation_mixed/`
+  - `artifacts/experiments/20261124T124416Z_cluster_cache_aware/`
 
 ### 2.8 题目与样例
 
-- 题目目录：`problems/<problem_id>/`，`problem_id` 小写 `snake_case`。
+- 题目目录：`tests/fixtures/problems/<problem_id>/`，`problem_id` 小写 `snake_case`。
 - 测试点：`tests/NN.in`、`tests/NN.out`，编号从 01 开始；不再混用 `1.in` 与 `01.in`。
-- 样例源码：`examples/<name>.cpp`，名字表达用例目的（`compile_error.cpp`、
+- 样例源码：`tests/fixtures/submissions/<name>.cpp`，名字表达用例目的（`compile_error.cpp`、
   `time_limit.cpp`），不使用 `a.cpp`、`test2.cpp`。
 
 ## 3. 删除与清理规则
@@ -177,9 +134,11 @@ AlgoOS/
 
 ## 4. 新增文件的放置决策
 
-1. 是运行时代码？放 `python/algoos_*` 或 `cpp/src|apps`。
+1. 是运行时代码？放 `nodes/control/`、`nodes/data/` 或 `nodes/workers/<role>/` 对应的语言目录。
 2. 是构建/部署资产？放 `deploy/` 对应子目录。
-3. 是验证场景？放 `scripts/verify_<flow>.py`；可重复测试放 `python/tests/`。
+3. 是验证场景？放 `tests/scenarios/verify_<flow>.py`；可重复测试放 `tests/python/`。
 4. 是实验？放 `experiments/<kind>/`，输出放 `artifacts/experiments/`。
 5. 是文档？按第 2.6 节分区；历史内容进 `docs/archive/`。
 6. 是证据？放 `artifacts/verification/` 或 `artifacts/experiments/`，必须带 manifest。
+
+2026-12-04 清理约定：运行生成物使用 `build/`、`work/` 或临时目录，验收后清理。比赛数据以 `assets/contests/` 中的压缩包为主，避免将数千个展开测试点留在源码树。旧联网 Ubuntu 部署脚本和内部 Agent 转发模块已移除。

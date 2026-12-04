@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # AlgoOS local multi-role cluster: Postgres/Redis/NATS + MinIO + native workers + agents.
-# Role counts default to two each and are configurable:
+# Role counts default to one each (control + compile + eval + special = four nodes):
 #   ALGOOS_COMPILE_NODES=2 ALGOOS_EVAL_NODES=3 ALGOOS_SPECIAL_NODES=2 ...
 # ALGOOS_S3_MODE=minio (default) uses the pinned MinIO image; moto is a fallback
 # for environments where that image cannot be pulled.
@@ -33,9 +33,9 @@ fi
 
 log() { printf '[local_cluster] %s\n' "$*"; }
 
-COMPILE_COUNT=${ALGOOS_COMPILE_NODES:-2}
-EVAL_COUNT=${ALGOOS_EVAL_NODES:-2}
-SPECIAL_COUNT=${ALGOOS_SPECIAL_NODES:-2}
+COMPILE_COUNT=${ALGOOS_COMPILE_NODES:-1}
+EVAL_COUNT=${ALGOOS_EVAL_NODES:-1}
+SPECIAL_COUNT=${ALGOOS_SPECIAL_NODES:-1}
 for count in "$COMPILE_COUNT" "$EVAL_COUNT" "$SPECIAL_COUNT"; do
   if ! [[ $count =~ ^[1-9][0-9]*$ ]]; then
     log "node counts must be positive integers"; exit 2
@@ -109,7 +109,7 @@ PY
 check_binary() {
   [[ -x $BIN/algoos-eval && -x $BIN/algoos-compile && -x $BIN/algoos-special ]] || {
     log "building C++ workers"
-    cmake -S "$ROOT/cpp" -B "$ROOT/build/cpp" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo >/dev/null
+    cmake -S "$ROOT/nodes/workers/public/cpp" -B "$ROOT/build/cpp" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo >/dev/null
     cmake --build "$ROOT/build/cpp" --parallel 8
   }
 }

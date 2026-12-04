@@ -39,7 +39,7 @@
     {
       "problem_id": "a_plus_b",
       "file": "output_limit.cpp",
-      "expected": "WR"
+      "expected": "WA"
     },
     {
       "problem_id": "lazy_gold",

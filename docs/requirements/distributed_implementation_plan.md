@@ -1,11 +1,6 @@
 # AlgoOS 分布式集群算法评测平台：完整实施总案
 
-> 版本：v1.0（实施设计稿）
-> 依据：[中期报告](../reports/midterm_report.md)、完整 UML 与接口规范及当前单机评测内核。
-> 定位：本文件是下一阶段的**代码分案、重构边界、部署方案和实验方案**。`next_step.md` 是目标 UML/接口的权威定义；本文件将其拆解为可实现、可验收的工程工作包。
->
-> 2026-11-16 结构说明：本文目录树中的 `legacy/` 方案在后续清理中改为直接删除旧单机代码；
-> 当前实际结构、命名和证据目录以 [文件结构与命名规范](../development/file_structure.md) 为准。
+> 2026-12-03 修订稿，待团队定稿后实施。目标接口见 [next_step.md](next_step.md)，现有目录见[文件结构与命名规范](../development/file_structure.md)。本次修订的目标目录、离线物料、克隆流程及真实比赛回放见[分池重构与 Debian 离线集群实验方案](../design/debian_offline_worker_pools.md)。
 
 ---
 
@@ -42,7 +37,7 @@
 ### 0.4 不应夸大的结论
 
 - 多台 KVM 虚拟机仍位于一台物理服务器，验证的是**逻辑分布式架构、调度和故障协议**，不是跨物理机高可用能力。
-- 控制节点上的单实例 PostgreSQL、MinIO、NATS 在首版是单点；主从、跨机复制只作为后续扩展，不可声称已实现高可用。
+- 独立 data VM 上的 PostgreSQL、MinIO、NATS 和 Redis 各为单实例，data VM 是共同故障点；主从、跨机复制只作为后续扩展，不可声称已实现高可用。
 - cgroup、namespace、seccomp 的隔离效果必须在实际评测 VM 上逐项验证；未验证前只能写“已接入/待验证”，不能写“完全安全”。
 - DOMjudge 是成熟基线，不是需要被“全面超越”的对象；比较结论只对已控制变量的版本、题包和工作负载成立。
 
@@ -56,14 +51,14 @@
 浏览器 / 压测客户端
         │ HTTPS / HTTP
         ▼
-Python API Gateway ── PostgreSQL（提交、状态、结果、实验记录）
+control VM 中的 Python API Gateway ── data VM 上的 PostgreSQL（提交、状态、结果、实验记录）
         │         └── Redis（心跳、取消集、会话、短期限流）
         ├── MinIO（source/bin/tests/out/log，内容寻址）
         └── NATS JetStream（持久消息与消费者确认）
                 │
     ┌───────────┼─────────────────────────────────────────────┐
     ▼           ▼                    ▼                         ▼
-C++ Compile  C++ Eval Worker × N  C++ Special Worker × N  Python/C++ Aggregator
+编译 VM       评测 VM × N           特判 VM × N            control VM 聚合器
     │           │                    │                         │
   bin 上传    sandbox/classify      checker/relay             最终收敛
 ```
@@ -73,7 +68,7 @@ C++ Compile  C++ Eval Worker × N  C++ Special Worker × N  Python/C++ Aggregato
 | 层 | 技术与职责 | 不负责的事 |
 |---|---|---|
 | Python 控制面 | FastAPI、认证、提交、查询、DB 事务、对象元数据、实验启动 | 不 fork 用户程序，不做资源类 verdict |
-| C++ 数据面 | 编译、缓存、沙箱、运行、`classify()`、特判执行、高频消息消费 | 不直接提供用户 HTTP 页面，不保存业务真相 |
+| C++ 数据面 | 本机编译、沙箱、运行、`classify()`、特判执行。每个执行 VM 上的 Python Agent 负责消息与对象传输 | 不直接提供用户 HTTP 页面，不保存业务真相 |
 | PostgreSQL | 提交状态、测试点结果、实验配置、幂等记录 | 不保存源码、可执行文件、大输出 |
 | MinIO | 源码、二进制、测试包、输出、编译日志 | 不承担查询索引或队列 |
 | Redis | 节点心跳、取消集合、短期 session | 不作为最终 verdict 的唯一事实来源 |
@@ -81,17 +76,18 @@ C++ Compile  C++ Eval Worker × N  C++ Special Worker × N  Python/C++ Aggregato
 
 ### 1.2 最终消息流
 
-`next_step.md` 中“topic”是语义名；实现采用以下 NATS subject。NATS 负载本身就是一条 JSON 消息，**不添加 4 字节 TCP 长度前缀**；该长度前缀只保留给旧本地 `eval_server` 的迁移适配层。
+`next_step.md` 中“topic”是语义名；实现采用以下 NATS subject。NATS 负载本身就是一条 JSON 消息，**不添加 4 字节 TCP 长度前缀**；该长度前缀用于同一 VM 的 Python Agent 与 C++ Worker 之间的 Unix socket。线上主题与字段以 [policy_v1.json](../../protocol/policy_v1.json) 为准。
 
 | 语义 topic | NATS subject | 生产者 | 消费者 |
 |---|---|---|---|
 | compile-topic | `algoos.compile.task` | Gateway / CompileScheduler | Compile Worker |
-| eval-topic 任务 | `algoos.eval.task` | Compile Worker / EvalScheduler | Eval Worker |
+| 编译结果 | `algoos.compile.result` | 编译 Agent | control |
+| eval-topic 任务 | `algoos.eval.task.<node_id>` | control 上的 EvalScheduler | 目标 eval 的 Agent |
 | eval-topic 结果 | `algoos.eval.result` | Eval Worker、Relay、Fallback | ResultAggregator |
 | special-topic | `algoos.special.task` | Eval Worker | Special Worker |
 | special-result-topic | `algoos.special.result.<node_id>` | SpecialReplyRouter | 对应 Eval Worker Relay |
 | cancel-topic | `algoos.cancel` | Eval Worker、Relay、Gateway | 所有 Eval Worker、Scheduler |
-| fallback-topic | `algoos.special.fallback` | SpecialReplyRouter | FallbackConsumer |
+| fallback-topic | `algoos.fallback` | SpecialReplyRouter | FallbackConsumer |
 
 `special.result.<node_id>` 同时保留载荷中的 `target_eval_node`，因此满足 UML 的“目标过滤”语义，且避免每台评测机消费并丢弃所有其他节点的特判结果。
 
@@ -106,89 +102,20 @@ C++ Compile  C++ Eval Worker × N  C++ Special Worker × N  Python/C++ Aggregato
 
 ---
 
-## 2. 破坏性重构后的目标目录
+## 2. 按执行池组织的目标目录
 
-完成迁移后，根目录只保留一个分布式主线；旧单机链路已删除，需要追溯时使用 Git 历史，不保留可执行副本。
-
-```text
-AlgoOS/
-├── CMakeLists.txt
-├── CMakePresets.json
-├── pyproject.toml
-├── uv.lock
-├── README.md
-├── midterm_report.md
-├── next_step.md
-├── cpp/
-│   ├── include/algoos/
-│   │   ├── protocol/       # 版本化 DTO、Verdict、Reason、序列化
-│   │   ├── runner/         # Evidence、classify、compare、process runner
-│   │   ├── sandbox/        # SandboxManager 与 rlimit/isolate/cgroup 适配器
-│   │   ├── cache/          # bin/tests 的哈希缓存与 LRU 元数据
-│   │   ├── broker/         # NATS JetStream 消费、确认、重投、幂等
-│   │   ├── worker/         # Compile/Eval/Special/Relay/Fallback
-│   │   └── scheduler/      # 在线堆调度与离线预放置/退火
-│   ├── src/
-│   ├── apps/
-│   │   ├── compile_worker_main.cpp
-│   │   ├── eval_worker_main.cpp
-│   │   ├── special_worker_main.cpp
-│   │   ├── scheduler_main.cpp
-│   │   └── benchmark_replay_main.cpp
-│   └── tests/
-├── python/
-│   ├── algoos_api/         # FastAPI 路由、认证、请求响应模型
-│   ├── algoos_control/     # DB 仓储、NATS 发布、MinIO、聚合器、心跳
-│   ├── algoos_cli/         # 初始化、提交回放、故障注入、结果导出
-│   ├── algoos_web/         # 简单前端静态资源或模板
-│   └── tests/
-├── protocol/
-│   ├── schemas/            # 每一类 JSON 的 JSON Schema
-│   ├── fixtures/           # 正常、重复、取消、乱序、过期消息
-│   └── golden/             # Python/C++ 序列化一致性样例
-├── problems/               # 题目源包；发布时打为 test bundle
-├── migrations/             # Alembic SQL 迁移
-├── deploy/
-│   ├── compose/            # control VM 的 NATS/Postgres/MinIO/Redis
-│   ├── systemd/            # Worker 服务、cgroup Delegation
-│   ├── cloud-init/         # VM 账号、依赖、目录、时间同步
-│   ├── inventory/          # 脱敏的节点角色和实验配置
-│   ├── scripts/            # 发布、健康检查、清队列、快照前检查
-│   └── env.example
-├── experiments/
-│   ├── workloads/          # JSONL 到达 trace 与原始来源说明
-│   ├── profiles/           # 算法、资源、缓存、随机种子配置
-│   ├── simulator/          # 离散事件模拟器
-│   ├── runners/            # AlgoOS/DOMjudge 回放适配器
-│   ├── analysis/           # 指标、置信区间、绘图
-│   └── reports/            # 自动生成的表和图，不提交原始大输出
-├── artifacts/
-│   ├── verification/       # 当前本机验收证据
-│   └── experiments/        # 每次实验的原始 CSV、环境清单、摘要
-└── docs/
-    ├── requirements/
-    ├── design/
-    ├── operations/
-    ├── status/
-    ├── development/
-    ├── records/
-    ├── reports/
-    └── archive/
-    └── tasks/
-```
-
-### 2.1 现有目录的迁移与删除规则
-
-| 当前资产 | 目标位置/处理 | 删除前验收 |
+| 目标目录 | 内容 | 部署位置 |
 |---|---|---|
-| `judge/native/eval_server.cpp` | 逻辑拆入 `cpp/src/runner/`；旧实现直接删除，Git 历史保留 | 新 Runner 在相同题包的 verdict 全一致 |
-| `judge/pipeline.py` | 拆为 Gateway、Compile Worker、Aggregator 的职责 | API→队列→Worker→DB 集成通过 |
-| `judge/problem.py` | Python 题目包校验器；发布时生成 bundle manifest | 问题包 schema 和打包测试通过 |
-| `test_pipeline.py` | 迁移期只读基线，完成后删除 | 新 CLI/集成测试覆盖其功能 |
-| `submissions/`、`result/` | 删除运行时语义，改用 MinIO + PostgreSQL；只保留 `.gitkeep` 前不应作为证据 | 端到端对象上传、查询和清理通过 |
-| 旧 Makefile | 已删除；主线统一 CMake | CMake Debug/Release/ASan 三套构建通过 |
+| `nodes/workers/compile/` | 编译 Agent、C++ 服务、配置、单元和角色测试 | 每台 compile VM |
+| `nodes/workers/eval/` | 评测 Agent、C++ 执行服务、回传、配置、单元和角色测试 | 每台 eval VM |
+| `nodes/workers/special/` | 特判 Agent、C++ checker 服务、配置、单元和角色测试 | 每台 special VM |
+| `shared/native/`、`shared/agent/` | 协议、socket、沙箱、心跳、缓存等跨池共用实现 | 随依赖它的角色发布 |
+| `planning/` | 可单独构建的 C++ 输入模型、成本函数、贪心、模拟退火及测试 | control VM 离线运行 |
+| `nodes/control/python/algoos_control/` 等控制面包 | API、在线调度、结果聚合、数据库事务、CLI | control VM |
+| `nodes/data/deploy/`、`nodes/data/migrations/` | 数据服务发布配置与数据库表结构 | 数据服务与持久卷在 data VM，由 control 执行迁移 |
+| `deploy/kvm/`、`deploy/offline/`、`deploy/inventory/` | 域模板、离线发布物料、节点配置 | 准备环境制盘，宿主仅运行虚拟化工具 |
 
-不要在迁移中复制两套业务判定逻辑。`classify(Evidence)`、题包解析规则和 `common` 比对规则必须各只有一个生产实现。
+迁移顺序为公共依赖、一个完整的 eval 节点、其余两个池、离线规划接入。每一步都通过同一套 CLI、消息契约及跨机回放验收，再清理旧路径。当前源码位置与未来目录逐项对照见[目标源码目录与迁移顺序](../design/debian_offline_worker_pools.md#2-目标源码目录与迁移顺序)。
 
 ---
 
@@ -202,11 +129,11 @@ AlgoOS/
 | `runner` | `ProcessRunner`、`MemcmpComparator`、`Evidence`、`classify()` | EvalTask → Evidence/Result | 系统负责人 |
 | `sandbox` | `SandboxManager`、`RlimitSandbox`、`IsolateSandbox` | executable + limits → pid/result | 系统负责人 |
 | `cache` | `LocalCache`、`BundleExtractor`、`CacheIndex` | hash → 只读本地路径 | 系统负责人 |
-| `broker` | `JetStreamConsumer`、`ResultEmitter`、`IdempotencyGuard` | 消息确认、重试、去重 | 系统负责人 |
+| 跨进程协议 | C++ socket 服务端、Python Agent 的 IPC 客户端 | 转交本地执行请求与结果，NATS 的确认与重投由 Agent 处理 | 系统负责人 |
 | `compile-worker` | `CompilePool`、`CompileLimiter`、`ArtifactUploader` | compile task → bin/CE event | 系统负责人 |
 | `eval-worker` | `RunnerPool`、`CancelRegistry`、`WallDog` | eval task → result / special task | 系统负责人 |
 | `special-worker` | `SpecialJudgeServer`、`SpecialLimiter`、`SpecialReplyRouter` | special task → targeted result/fallback | 系统负责人 |
-| `scheduler` | `OnlineScheduler`、`AffinityRouter`、`PreplacementPlanner` | pending + node state → dispatch/plan | 算法负责人 |
+| `planning` | 独立 C++ 程序 `algoos-plan` | 机器与负载快照 → 池配比、首选节点与数据预热计划。control 的 Python 调度器负责实时派发 | 算法负责人 |
 | `simulation` | `DiscreteEventSimulator`、`MetricCollector` | trace + strategy → metrics | 算法负责人 |
 
 所有公共 C++ 接口都写 Doxygen。高频运行路径不得通过 Python 回调；Python 与 C++ 之间只共享 JSON schema、对象 hash 和数据库字段定义。
@@ -229,7 +156,7 @@ AlgoOS/
 | 包 | 内容 | 交付证据 |
 |---|---|---|
 | P0 协议冻结 | schema、枚举、golden message、版本策略 | Python/C++ 往返解析和 schema 测试 |
-| P1 Runner 重构 | 旧单机服务拆为 Runner + compare + classify | AC/WA/CE/RE/TLE/MLE/WR 的回归证据 |
+| P1 Runner 重构 | 旧单机服务拆为 Runner + compare + classify | AC/WA/CE/RE/TLE/MLE 的回归证据 |
 | P2 控制面 | API、DB migration、MinIO source 上传、compile task | `POST` 返回 202，DB 有 QUEUED，NATS 有消息 |
 | P3 编译集群 | 远程编译、日志、bin 内容寻址、CE 事件 | 成功/CE/编译超时三组测试 |
 | P4 评测集群 | 多 Worker、缓存、normal compare、result event | 两节点分发及结果聚合 |
@@ -273,13 +200,13 @@ Eval Worker 消费任务后的固定流程：
 
 `Evidence` 至少包含 `wait4` 退出状态、退出码、信号、CPU 时间、`ru_maxrss`、墙钟看门狗、cgroup `memory.events.oom_kill`、`memory.peak`、输出字节数和 limits。资源判定优先级严格按 `next_step.md`：OOM → wall timeout → SIGXCPU → 崩溃信号 → 非零退出 → 内存峰值 → CPU 超限 → 输出超限 → 比较输出。
 
-`Verdict` 与 `Reason` 分离：输出超限统一为 `WR/OUTPUT_LIMIT`，答案不匹配为 `WA/ANSWER_MISMATCH`，不再保留独立的输出超限 verdict。
+`Verdict` 与 `Reason` 分离：输出超限统一为 `WA/OUTPUT_LIMIT`，答案不匹配为 `WA/ANSWER_MISMATCH`，不再保留独立的输出超限 verdict。
 
 ### 4.3 沙箱分层
 
 | 层 | 首版实现 | 验证点 |
 |---|---|---|
-| 进程与资源 | `fork/exec`、进程组、`RLIMIT_CPU/AS/FSIZE/CORE`、`wait4` | TLE/MLE/RE/WR 基线 |
+| 进程与资源 | `fork/exec`、进程组、`RLIMIT_CPU/AS/FSIZE/CORE`、`wait4` | TLE/MLE/RE/WA 基线 |
 | cgroup v2 | `memory.max`、`memory.swap.max=0`、`pids.max`、`cpu.max`、`memory.peak` | OOM kill 与内存峰值 |
 | 文件系统 | 私有 workdir、只读 bin/tests、受限 tmpfs、清理器 | 无写入宿主、输出限额 |
 | namespace | PID、mount、network、UTS、IPC | 被测程序不能访问网络/宿主进程 |
@@ -293,7 +220,7 @@ Eval Worker 消费任务后的固定流程：
 2. special 任务将 `out_hash`、`ans_hash`、checker hash、限制、`reply_to(node_id, session_id, deadline)` 投入 `special.task`。
 3. Eval Worker 上传输出后立即释放 Runner slot；不能同步阻塞等待 checker。
 4. Special Worker 在独立受限沙箱运行 checker，产生特判 verdict。
-5. `SpecialReplyRouter` 查询 Redis 心跳：目标节点存活则发布 `special.result.<node_id>`；失活或 deadline 过期则投 `special.fallback`。
+5. `SpecialReplyRouter` 查询 Redis 心跳：目标节点存活则发布 `special.result.<node_id>`；失活或 deadline 过期则投 `algoos.fallback`。
 6. 原 Eval Worker 的 `SpecialResultRelay` 只接受自己的 node/session，读取本地取消状态，补 `source=special` 和 `short_circuited` 后投 `eval.result`。
 7. FallbackConsumer 将无主结果转换为标准 `eval.result`，不能让结果因原 Worker 下线永久悬挂。
 
@@ -415,6 +342,8 @@ evidence/<experiment_id>/<node_id>/<timestamp>.json        # 实验归档
 
 ### 6.2 批量预放置与模拟退火
 
+新 C++ 规划器与在线派单分别发布。下列副本放置模型是其数据预热部分；机器异构、任务依赖、池配比、计划导入及执行偏差的完整契约见[离线规划器与实际派单](../design/debian_offline_worker_pools.md#3-离线规划器怎样改变实际部署和派单)。
+
 这不是实时调度，而是对已知 workload window 的**离线任务映射和缓存预热**。输入为某一批已知任务、节点容量、初始缓存和网络代价；输出为 `task → node`、`object → prewarm nodes`。
 
 ```text
@@ -436,58 +365,19 @@ SA 配置必须写入 profile：初温、终温、降温率、最大迭代、mov
 
 ---
 
-## 7. KVM/QEMU 部署方案
+## 7. KVM/QEMU 离线部署方案
 
-### 7.1 最小完整拓扑
+正式实验拟用六台 Debian VM，分别为 control、data、compile-01、eval-01、eval-02、special-01。宿主提供 KVM/QEMU、libvirt、虚拟磁盘、隔离网桥与串口控制台。实验流量仅在来宾之间流动，数据持久化放在 data，规划、导入与 HTTP 回放放在 control。
 
-主机为 24 核时，建议保留至少 4 个物理核心给宿主机，示例采用 1 控制 + 2 编译 + 2 评测 + 2 特判的 VM 拓扑；角色数量可按负载扩展，不应把示例台数当成协议上限。
+| 顺序 | 设计决定 | 验收时留什么证据 |
+|---|---|---|
+| 1 | 用 Debian 13.8 DVD-1 安装基础系统，另制项目离线依赖盘 | 官方签名和哈希核对记录、无网络镜像的装机记录 |
+| 2 | 新建纯二层隔离桥，单网卡、静态 IP、无默认路由；data 提供 PostgreSQL、Redis、MinIO、NATS JetStream | 域网络清单、来宾路由表、从 control/Worker 到 data 的实际连接 |
+| 3 | 按角色封装关机母盘，按 inventory 分批克隆，每台拥有独立身份、磁盘、缓存与槽位 | 重跑 inventory 无重复域，两个 eval 分别有心跳且均执行过测试点 |
+| 4 | 先跑普通题与特判，再验证 data 重启持久性、节点失联与重派 | 每个提交的对象哈希、测试点结果、最终判定和事件链 |
+| 5 | 冻结快照、题包、提交轨迹和编译器，顺序运行各组实验 | 计划节点与实际节点、重复轮次、原始时延与传输量 |
 
-| VM | 规格建议 | 服务 | 说明 |
-|---|---:|---|---|
-| `algoos-control` | 2 vCPU / 6 GiB | API、PostgreSQL、Redis、NATS、MinIO、Aggregator、Fallback | 首版单点控制面 |
-| `algoos-compile-01` | 2 vCPU / 4 GiB | Compile Worker | 编译池节点 1 |
-| `algoos-compile-02` | 2 vCPU / 4 GiB | Compile Worker | 编译池节点 2 |
-| `algoos-eval-01` | 4 vCPU / 6 GiB | Eval Worker、Relay、缓存 | 评测池节点 1 |
-| `algoos-eval-02` | 4 vCPU / 6 GiB | Eval Worker、Relay、缓存 | 评测池节点 2 |
-| `algoos-special-01` | 2 vCPU / 4 GiB | Special Worker | 特判池节点 1 |
-| `algoos-special-02` | 2 vCPU / 4 GiB | Special Worker | 特判池节点 2 |
-
-后续扩容仅复制 `eval-*`、`compile-*` 或 `special-*` 镜像并登记 node_id。所有评测节点必须是相同 OS、内核、GCC、评测镜像和 cgroup 配置；不同硬件不混合计算性能结论。
-
-### 7.2 虚拟网络、存储与安全
-
-- libvirt 建立私有 `algoos-net`，控制节点固定 IP；Worker 仅允许访问控制节点的 NATS、MinIO、Redis 和时间同步服务。
-- 管理 SSH 只从宿主机进入；外部浏览器只访问 control VM 的 API 端口。
-- Worker 不拥有生产数据库账号；使用最小权限 NATS 凭证、MinIO bucket policy 和短期预签名 URL。
-- 密钥、密码、IP 真实清单只放 VM `/etc/algoos/*.env`，仓库仅提交 `env.example` 与脱敏 inventory。
-- Worker 的 local cache 置于 `/var/lib/algoos/cache`，workdir 置于独立 tmpfs 或受限磁盘分区；不共享宿主机目录给被测程序。
-- 使用 `chrony`/NTP；日志记录 UTC，展示时再转换时区。
-
-### 7.3 控制节点与 Worker 服务
-
-控制 VM 用 Compose 或 systemd 管理 PostgreSQL、NATS JetStream、Redis 和 MinIO；生产服务健康检查包括 DB 事务、NATS stream、Redis ping 和 MinIO bucket。Worker 使用 systemd：
-
-```text
-After=network-online.target
-Restart=on-failure
-NoNewPrivileges=yes
-PrivateTmp=yes
-ProtectSystem=strict
-Delegate=yes              # 允许 SandboxManager 创建受管 cgroup
-ReadWritePaths=/var/lib/algoos /run/algoos
-```
-
-每个 Worker 启动时向 `eval_nodes`/Redis 写入 `node_id`、版本、可用 slot、cache 摘要和心跳。健康检查失败后 Scheduler 停止派发，SpecialReplyRouter 开始 fallback。
-
-### 7.4 部署顺序与验收
-
-1. 创建并快照一组同版本 VM（示例拓扑为 5 台），记录镜像 hash、内核、GCC、CPU pinning、内存与磁盘配置。
-2. control VM 启动基础服务，创建 bucket、stream、数据库迁移和最小权限账号。
-3. 每个 Worker 安装同一 release，`--health`、NATS 连接、缓存目录权限和 cgroup 委派检查通过。
-4. 单 Worker 执行 AC/WA/CE/RE/TLE/MLE/WR；核验 DB、MinIO 和结果事件一致。
-5. 两 Eval Worker 并发回放，确认任务跨节点分布且 verdict 与单机基线一致。
-6. 启用取消、特判、节点 kill、fallback，保存可重放事件日志。
-7. 创建“实验前快照”；每轮实验恢复快照、导入固定 trace、运行、归档、清理。
+模板准备、完整克隆与链接克隆的选择、实例配置和重复执行语义见[离线集群部署与 Worker 克隆](../design/debian_offline_worker_pools.md#6-从一块母盘批量克隆同类-worker)。
 
 ---
 
@@ -530,14 +420,16 @@ ReadWritePaths=/var/lib/algoos /run/algoos
 
 ### 9.2 工作负载
 
+主实验使用已有 Codeforces 真实源码与正式测试点，候选场次为 991、478、143、98、94。建议先用 991 的六题与 561 个测试点，在比赛时间窗内筛出 10,582 个同场 C/C++ 提交事件（其中 C 为 81 条），先做 100 条试跑，再用固定连续 500 条比较策略。整场子集用于持续负载实验。早期 NASouth24 D1 生成方案仅作可选的缓存与故障对照，复用前需恢复该历史题包。每轮记录原始到达时间、真实重复率、实际执行测试点数与两平台的判定差异。[逐场数据清单](../../assets/contests/codeforces_archives.md) · [工作负载与实验矩阵](../design/debian_offline_worker_pools.md#7-用真实提交验收架构扩容和规划)
+
 | 组 | 内容 | 作用 |
 |---|---|---|
 | Micro | 短/中/长/重尾服务时间 | 测试队列策略的基本差异 |
-| Correctness | AC/WA/CE/RE/TLE/MLE/WR | 验证分布式结果口径 |
+| Correctness | AC/WA/CE/RE/TLE/MLE | 验证分布式结果口径 |
 | Burst | 10、50、100、500 份集中到达 | 检验吞吐与尾延迟 |
 | Cache | 同题重复、题目交替、大测试包 | 检验缓存亲和和预热 |
 | Failure | eval/special 节点中途下线、重复投递 | 检验幂等、回退与恢复 |
-| Real replay | 当前 `lazy_gold`、`sabotage` 和扩展题包 | 与真实题目联系 |
+| 比赛题回放 | Codeforces 991 固定赛时 C/C++ 轨迹，逐题导入正式测试点 | 比较相同题库、源码和到达轨迹下的跨 VM 调度表现 |
 
 ### 9.3 AlgoOS 与 DOMjudge 对比
 
@@ -585,7 +477,7 @@ Jain 公平性：`(sum wait)^2 / (n * sum(wait^2))`；同时报告最大等待�
 | 风险 | 应对 |
 |---|---|
 | cgroup/namespace 权限不完整 | 保持 `RlimitSandbox` 正确性基线；隔离增强作为明确的独立验收项 |
-| NATS/对象存储增加排障负担 | 先在 control VM 单节点 Compose 验证，再接多 VM Worker |
+| NATS/对象存储增加排障负担 | 先在 data VM 验证四项服务及持久卷，再接多 VM Worker |
 | 特判拖慢主线 | normal judge、聚合、策略实验先完成；特判使用单 checker 作为扩展 |
 | SA 参数过多且结论不稳定 | 冻结参数网格、固定 seed、报告敏感性，禁止只挑最好一次 |
 | DOMjudge 配置不等价 | 保留配置导出和 VM 快照；只比较 `all_cases` 等价场景 |
@@ -600,7 +492,7 @@ Jain 公平性：`(sum wait)^2 / (n * sum(wait^2))`；同时报告最大等待�
 1. 能从源码构建的 Python 控制面与 C++ Worker；
 2. 多节点 VM 的脱敏部署清单、初始化脚本和健康检查；
 3. 单机基线与分布式 verdict 一致性证据；
-4. AC/WA/CE/RE/TLE/MLE/WR、取消、重复投递、节点下线、特判/回退的测试记录；
+4. AC/WA/CE/RE/TLE/MLE、取消、重复投递、节点下线、特判/回退的测试记录；
 5. 可公开的 workload、profile、seed、环境 hash 和原始实验 CSV；
 6. AlgoOS 与 DOMjudge 的等价对比表；
 7. 在线贪心堆策略和离线预放置/SA 的参数、图表及结论边界；

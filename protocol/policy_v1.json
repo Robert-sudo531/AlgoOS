@@ -41,6 +41,351 @@
         "mem_bytes": 536870912,
         "out_bytes": 1048576
       }
+    },
+    "c90_v1": {
+      "language": "c90",
+      "compiler": "gcc",
+      "flags": [
+        "-std=c90",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnuc90_v1": {
+      "language": "gnuc90",
+      "compiler": "gcc",
+      "flags": [
+        "-std=gnu90",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "c99_v1": {
+      "language": "c99",
+      "compiler": "gcc",
+      "flags": [
+        "-std=c99",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnuc99_v1": {
+      "language": "gnuc99",
+      "compiler": "gcc",
+      "flags": [
+        "-std=gnu99",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "c11_v1": {
+      "language": "c11",
+      "compiler": "gcc",
+      "flags": [
+        "-std=c11",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnuc11_v1": {
+      "language": "gnuc11",
+      "compiler": "gcc",
+      "flags": [
+        "-std=gnu11",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "c17_v1": {
+      "language": "c17",
+      "compiler": "gcc",
+      "flags": [
+        "-std=c17",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnuc17_v1": {
+      "language": "gnuc17",
+      "compiler": "gcc",
+      "flags": [
+        "-std=gnu17",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "c23_v1": {
+      "language": "c23",
+      "compiler": "gcc",
+      "flags": [
+        "-std=c23",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnuc23_v1": {
+      "language": "gnuc23",
+      "compiler": "gcc",
+      "flags": [
+        "-std=gnu23",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "cpp98_v1": {
+      "language": "cpp98",
+      "compiler": "g++",
+      "flags": [
+        "-std=c++98",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnucpp98_v1": {
+      "language": "gnucpp98",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++98",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "cpp03_v1": {
+      "language": "cpp03",
+      "compiler": "g++",
+      "flags": [
+        "-std=c++03",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnucpp03_v1": {
+      "language": "gnucpp03",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++03",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "cpp11_v1": {
+      "language": "cpp11",
+      "compiler": "g++",
+      "flags": [
+        "-std=c++11",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnucpp11_v1": {
+      "language": "gnucpp11",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++11",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "cpp14_v1": {
+      "language": "cpp14",
+      "compiler": "g++",
+      "flags": [
+        "-std=c++14",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnucpp14_v1": {
+      "language": "gnucpp14",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++14",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnucpp17_v1": {
+      "language": "gnucpp17",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++17",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "cpp20_v1": {
+      "language": "cpp20",
+      "compiler": "g++",
+      "flags": [
+        "-std=c++20",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnucpp20_v1": {
+      "language": "gnucpp20",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++20",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "cpp23_v1": {
+      "language": "cpp23",
+      "compiler": "g++",
+      "flags": [
+        "-std=c++23",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
+    },
+    "gnucpp23_v1": {
+      "language": "gnucpp23",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++23",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      }
     }
   },
   "transport": {
@@ -82,7 +427,7 @@
     "wall_limit_rule": "cpu_ms_plus_wall_slack",
     "default_wall_slack_ms": 1000,
     "memory_limit_source": "cgroup_v2_memory_max",
-    "output_limit_mode": "verdict",
+    "output_limit_mode": "merge",
     "fsize_slack_bytes": 4096,
     "fsize_max_bytes": 268435456,
     "sandbox": {
@@ -99,7 +444,7 @@
       "seccomp": true,
       "tmpfs_size_bytes": 268435456
     },
-    "output_limit_verdict": "WR",
+    "output_limit_verdict": "WA",
     "output_limit_reason": "OUTPUT_LIMIT"
   },
   "special": {
@@ -158,8 +503,7 @@
         "RE",
         "SE",
         "TLE",
-        "WA",
-        "WR"
+        "WA"
       ]
     },
     "reason_by_verdict": {
@@ -194,9 +538,6 @@
         "ANSWER_MISMATCH",
         "OUTPUT_LIMIT",
         "SPECIAL_WA"
-      ],
-      "WR": [
-        "OUTPUT_LIMIT"
       ]
     },
     "classification_priority": [

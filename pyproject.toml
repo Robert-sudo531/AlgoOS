@@ -31,10 +31,15 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["python/tests"]
-pythonpath = ["python"]
+testpaths = ["tests/python"]
+pythonpath = [
+  ".", "nodes/control/python", "nodes/data/python", "nodes/workers/public/python",
+  "nodes/workers/compile/agent", "nodes/workers/eval/agent", "nodes/workers/special/agent",
+  "tests/support",
+]
 addopts = "-m 'not integration'"  # run integration explicitly with: pytest -m integration
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = ["integration: requires live Postgres/NATS/MinIO/Redis services"]
 
 [[tool.uv.index]]
@@ -56,11 +61,22 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = [
-  "python/algoos_protocol",
-  "python/algoos_algorithms",
-  "python/algoos_control",
-  "python/algoos_nodes",
-  "python/algoos_api",
-  "python/algoos_cli",
-  "python/algoos_testing",
+  "nodes/workers/public/python/algoos_protocol",
+  "nodes/control/python/algoos_algorithms",
+  "nodes/control/python/algoos_control",
+  "nodes/data/python/algoos_data",
+  "nodes/workers/public/python/algoos_config",
+  "nodes/workers/public/python/algoos_nodes",
+  "nodes/control/python/algoos_api",
+  "nodes/control/python/algoos_cli",
+  "tests/support/algoos_testing",
+  "nodes/workers/compile/agent/algoos_compile",
+  "nodes/workers/eval/agent/algoos_eval",
+  "nodes/workers/special/agent/algoos_special",
+  "nodes/control/python/algoos_web",
 ]
+
+
+[tool.hatch.build.targets.wheel.force-include]
+"protocol/policy_v1.json" = "algoos_protocol/policy_v1.json"
+"nodes/data/migrations" = "algoos_data/migrations"

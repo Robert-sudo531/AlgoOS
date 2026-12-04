@@ -1,0 +1,22 @@
+# 测试与回归资料
+
+| 目录 | 内容 |
+|---|---|
+| `nodes/control/python/` | Python 单元、契约与真实跨进程集成测试 |
+| `native/` | 公共 C++ 内核和沙箱测试 |
+| `fixtures/submissions/` | C/C++ 的 AC、CE、WA、超时、崩溃、内存和特判回归提交 |
+| `fixtures/problems/` | 功能与缓存实验所需的题包，包括大输入回归题 lazy_gold |
+| `scenarios/` | 特判链路、节点恢复和重复消息的可执行验收脚本 |
+
+编译器 profile 的原生测试归属于 `nodes/workers/compile/cpp/`，离线规划测试归属于 `planning/`。比赛正式实验资料位于 `assets/contests/`。
+
+```bash
+uv run pytest -v
+uv run pytest -v -m integration tests/python/integration
+uv run python tests/scenarios/verify_special_flow.py
+cmake -S . -B build -DALGOOS_SANITIZE=ON
+cmake --build build --parallel "$(nproc --ignore=4)"
+ctest --test-dir build --output-on-failure
+```
+
+跨进程资源判定使用独立的 Release Worker 构建，可通过 `ALGOOS_TEST_NATIVE_BUILD` 指向该构建的 Worker 目录。ASan/UBSan 的公共内核与编译配置测试使用独立构建目录。实验和验收记录进入 `artifacts/`。

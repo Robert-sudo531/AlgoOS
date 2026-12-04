@@ -1,0 +1,3 @@
+Notice that regardless of how the players move, the difference between the numbers of the lilypads the two players are standing on always alternates even and odd, depending on the starting configuration. Then, the key observation is that exactly one player has the following winning strategy:
+• Walk towards the other player, and do not stop until they are forced onto lilypad $$$1$$$ or $$$n$$$.
+In the case that they start on lilypads with different parity, analogous logic shows that Bob wins. Therefore, for each case, we only need to check the parity of the lilypads for a constant time solution.

@@ -1,0 +1,54 @@
+INFO:     Started server process [37437]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:46237 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45916 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45916 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45916 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45916 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45916 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45916 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/3b1f9a48-e404-4a21-a60b-bd2ddadedb91 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/797103aa-befa-423c-a4e0-f93a76936935 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/8284d48d-0338-4d3d-befc-c8c7daf99b7c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/a56f554d-52d5-479f-a9c9-cf1b26a8e4d6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/b4eacc83-ab61-4633-a30c-4490b9789ca1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/797103aa-befa-423c-a4e0-f93a76936935 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/a56f554d-52d5-479f-a9c9-cf1b26a8e4d6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/b4eacc83-ab61-4633-a30c-4490b9789ca1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/a56f554d-52d5-479f-a9c9-cf1b26a8e4d6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/b4eacc83-ab61-4633-a30c-4490b9789ca1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/a56f554d-52d5-479f-a9c9-cf1b26a8e4d6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/b4eacc83-ab61-4633-a30c-4490b9789ca1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/a56f554d-52d5-479f-a9c9-cf1b26a8e4d6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/b4eacc83-ab61-4633-a30c-4490b9789ca1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/b4eacc83-ab61-4633-a30c-4490b9789ca1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45916 - "GET /api/v1/submissions/100cee57-1181-47c9-a6ce-5af912ae25be HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37437]

@@ -1,60 +1,54 @@
 #!/usr/bin/env bash
-# Install and enable AlgoOS units on a cloud-init/KVM node. Run as root.
+# Run inside the target Debian VM after the offline release has been installed.
 set -euo pipefail
 ROOT=${ALGOOS_ROOT:-/opt/algoos}
+install_only=false
+if [[ ${1:-} == --install-only ]]; then install_only=true; shift; fi
 HOST=$(hostname -s)
-case "$HOST" in
-  algoos-control) NODE_KIND=control ;;
-  algoos-compile) NODE_KIND=compile; NODE=compile-01 ;;
-  algoos-compile-*) NODE_KIND=compile; NODE=${HOST#algoos-} ;;
-  algoos-eval-*) NODE_KIND=eval; NODE=${HOST#algoos-} ;;
-  algoos-special) NODE_KIND=special; NODE=special-01 ;;
-  algoos-special-*) NODE_KIND=special; NODE=${HOST#algoos-} ;;
-  *) echo "unknown AlgoOS hostname: $HOST" >&2; exit 2 ;;
-esac
-
+name=${HOST#algoos-}
+NODE_KIND=${1:-${name%%-*}}
+case "$NODE_KIND" in control|compile|eval|special) ;; *) echo "unknown role: $NODE_KIND" >&2; exit 2;; esac
+id algoos >/dev/null 2>&1 || { echo "create the algoos service account first" >&2; exit 1; }
 install -d -o algoos -g algoos /var/lib/algoos /var/cache/algoos /etc/algoos/nodes
-install -m 0644 "$ROOT"/deploy/systemd/*.service /etc/systemd/system/
+if [[ "$NODE_KIND" == control ]]; then
+  install -m 0644 "$ROOT"/nodes/control/systemd/*.service /etc/systemd/system/
+else
+  install -m 0644 "$ROOT"/nodes/workers/"$NODE_KIND"/systemd/*.service /etc/systemd/system/
+fi
 systemctl daemon-reload
+$install_only && exit 0
 
-ensure_node_config() {
-  local node_id=$1 role=$2 socket=$3
-  local file="/etc/algoos/nodes/${node_id}.json"
-  if [[ ! -f $file ]]; then
-    cat >"$file" <<JSON
-{
-  "node_id": "${node_id}",
-  "role": "${role}",
-  "native_socket": "${socket}",
-  "work_root": "/var/lib/algoos/${node_id}",
-  "cache_root": "/var/cache/algoos/${node_id}",
-  "cache_max_bytes": 4294967296,
-  "max_parallel": 2
-}
-JSON
-    chown root:algoos "$file"
-    chmod 0640 "$file"
-  fi
-}
-
-case "$NODE_KIND" in
-  control)
-    systemctl enable --now algoos-api.service algoos-control.service
-    ;;
-  compile)
-    ensure_node_config "$NODE" compile "/run/algoos/${NODE}.sock"
-    systemctl enable --now "algoos-compile-worker@${NODE}.service" \
-                         "algoos-compile-agent@${NODE}.service"
-    ;;
-  eval)
-    ensure_node_config "$NODE" eval "/run/algoos/${NODE}.sock"
-    systemctl enable --now "algoos-eval-worker@${NODE}.service" \
-                         "algoos-eval-agent@${NODE}.service"
-    ;;
-  special)
-    ensure_node_config "$NODE" special "/run/algoos/${NODE}.sock"
-    systemctl enable --now "algoos-special-worker@${NODE}.service" \
-                         "algoos-special-agent@${NODE}.service"
-    ;;
-esac
-echo "AlgoOS ${NODE_KIND} node installed on ${HOST}"
+if [[ "$NODE_KIND" == control ]]; then
+  systemctl enable --now algoos-api.service algoos-control.service
+  exit 0
+fi
+NODE=$name
+[[ "$NODE" == "$NODE_KIND" ]] && NODE="$NODE_KIND-01"
+CONFIG=/etc/algoos/nodes/$NODE.json
+if [[ ! -e "$CONFIG" ]]; then
+  "$ROOT/.venv/bin/python" - "$CONFIG" "$NODE" "$NODE_KIND" <<'PY'
+import json
+import os
+import sys
+path, node, role = sys.argv[1:]
+with open(path, "x", opener=lambda p, flags: os.open(p, flags, 0o640)) as stream:
+    json.dump({"node_id": node, "role": role, "native_socket": f"/run/algoos/{node}.sock",
+               "work_root": f"/var/lib/algoos/{role}/{node}", "cache_root": f"/var/cache/algoos/{node}",
+               "cache_max_bytes": 4294967296, "max_parallel": 2}, stream)
+PY
+fi
+# Validate cloned identity and derive both native concurrency and Agent slots.
+slots=$("$ROOT/.venv/bin/python" - "$CONFIG" "$NODE" "$NODE_KIND" <<'PY'
+import sys
+from algoos_config import load_node_config
+config = load_node_config(sys.argv[1])
+if config.node_id != sys.argv[2] or config.role != sys.argv[3]:
+    raise SystemExit("node configuration conflicts with hostname/role")
+print(config.max_parallel)
+PY
+)
+install -d -o algoos -g algoos "/var/lib/algoos/$NODE_KIND/$NODE" "/var/cache/algoos/$NODE"
+chown root:algoos "$CONFIG"
+printf 'ALGOOS_WORKERS=%s\n' "$slots" >/etc/algoos/node-slots.env
+systemctl enable --now "algoos-$NODE_KIND-worker@$NODE.service"
+systemctl enable --now "algoos-$NODE_KIND-agent@$NODE.service"

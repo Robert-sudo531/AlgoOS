@@ -1,0 +1,66 @@
+{
+  "id": 991,
+  "name": "Codeforces Round 491 (Div. 2)",
+  "start": "2018-06-23T23:35+08:00",
+  "dataset": "https://huggingface.co/datasets/open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "problems": [
+    {
+      "index": "A",
+      "title": "If at first you don't succeed...",
+      "url": "https://codeforces.com/contest/991/problem/A",
+      "open_r1_problem_id": "991/A",
+      "sample_pairs": 3,
+      "official_test_pairs": 76,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "B",
+      "title": "Getting an A",
+      "url": "https://codeforces.com/contest/991/problem/B",
+      "open_r1_problem_id": "991/B",
+      "sample_pairs": 3,
+      "official_test_pairs": 61,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "C",
+      "title": "Candies",
+      "url": "https://codeforces.com/contest/991/problem/C",
+      "open_r1_problem_id": "991/C",
+      "sample_pairs": 1,
+      "official_test_pairs": 69,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "D",
+      "title": "Bishwock",
+      "url": "https://codeforces.com/contest/991/problem/D",
+      "open_r1_problem_id": "991/D",
+      "sample_pairs": 4,
+      "official_test_pairs": 72,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "E",
+      "title": "Bus Number",
+      "url": "https://codeforces.com/contest/991/problem/E",
+      "open_r1_problem_id": "991/E",
+      "sample_pairs": 2,
+      "official_test_pairs": 61,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "F",
+      "title": "Concise and clear",
+      "url": "https://codeforces.com/contest/991/problem/F",
+      "open_r1_problem_id": "991/F",
+      "sample_pairs": 4,
+      "official_test_pairs": 222,
+      "open_r1_generated_checker": false
+    }
+  ],
+  "source_parquet_files": [
+    "data/train-00005-of-00011.parquet"
+  ]
+}

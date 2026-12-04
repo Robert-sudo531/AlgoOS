@@ -1,5 +1,10 @@
 # AlgoOS
 
+源码统一放在 `nodes/control/`、`nodes/data/` 和 `nodes/workers/{public,compile,eval,special}/`，离线规划直接放在 `planning/`。测试资料集中在 [tests](tests/README.md)，安装介质与比赛归档集中在 [assets](assets/README.md)。正式部署从 [Debian 离线流程](deploy/offline/README.md)进入。
+
+
+当前分池代码、C/C++ 选手标准、真实提交回放和 Debian 离线 KVM 入口见[本轮实施说明](docs/design/debian_offline_worker_pools.md#本轮已接入的入口)。
+
 面向算法竞赛的轻量分布式评测集群。当前实现按
 [实施总案](docs/requirements/distributed_implementation_plan.md) 与
 [目标 UML/接口](docs/requirements/next_step.md) 落地，覆盖：
@@ -14,21 +19,22 @@
 
 > 详细部署与自测步骤见 [deployment.md](deployment.md)。
 >
-> **验证边界**：本机已完成真实多进程集群验收；KVM 参考多节点资产已提供但
-> **未在本机执行**；生产隔离、真实 cgroup OOM、seccomp 逐 syscall、跨机性能实验仍待目标 VM 验证。
-> 不要把本机多进程结果写成跨机或云端结论。
+> **验证边界**：本机已完成真实多进程集群验收；四台 KVM 虚拟机
+> （control / compile / eval / special 各一台，共四个节点）已完成 systemd 部署和
+> 跨机主链路验证；生产隔离、真实 cgroup OOM、seccomp 逐 syscall、跨机性能实验
+> 仍未完成。不要把本机多进程结果写成生产或完整云端结论。
 
 ## 当前验收状态
 
 | 阶段 | 状态 | 证据 |
 |---|---|---|
 | 本机服务、迁移/题包、主要判定 | ✅ 本机通过 | [baseline smoke](artifacts/verification/20261116T082019Z_baseline_smoke/manifest.json) |
-| 特判 AC/WA/SE/超时、用户取消、有序短路 | ✅ 本机通过 | [special flow](artifacts/verification/20261116T135655Z_special_flow/manifest.json) |
-| 缓存、重复结果、Agent 重启、节点失联重派、特判 fallback | ✅ 本机通过 | [reliability flow](artifacts/verification/20261116T135725Z_reliability_flow/manifest.json) |
-| 真实 MinIO + 9 条集成测试 | ✅ 本机通过 | [integration](artifacts/verification/20261116T135504Z_minio_integration/manifest.json) |
-| systemd / cloud-init / inventory / KVM 参考多节点 | ◐ 资产已备，未执行 VM | [deploy/](deploy) |
+| 特判 AC/WA/SE/超时、用户取消、有序短路 | ✅ 本机通过 | [special flow](artifacts/verification/20261124T124232Z_special_flow/manifest.json) |
+| 缓存、重复结果、Agent 重启、节点失联重派、特判 fallback | ✅ 本机通过 | [reliability flow](artifacts/verification/20261124T124259Z_reliability_flow/manifest.json) |
+| 真实 MinIO + 9 条集成测试 | ✅ 本机通过 | [integration](artifacts/verification/20261124T124057Z_minio_integration/manifest.json) |
+| systemd / 四机 KVM 部署（control + compile + eval + special） | ✅ 主链路通过 | [deploy/kvm/](docs/archive/deployment/ubuntu_kvm.md) |
 | 真实集群实验、模拟器、SA 放置 | ◐ 小规模可跑 | [experiments/](experiments) |
-| 生产隔离、跨机、完整实验矩阵 | ❌ 待目标 VM | [实现状态](docs/status/implementation_status.md) |
+| 生产隔离、完整性能/故障矩阵 | ❌ 待补 | [实现状态](docs/status/implementation_status.md) |
 
 当前结论与待办见 [实现状态](docs/status/implementation_status.md) 和
 [交接说明](docs/status/handoff.md)。
@@ -43,33 +49,24 @@ flowchart LR
     API --> OB[outbox]
     OB --> MQ[(NATS JetStream)]
     MQ --> C1[编译 Worker compile-01]
-    MQ --> C2[编译 Worker compile-02]
     C1 --> S3
-    C2 --> S3
     C1 --> MQ
-    C2 --> MQ
     MQ --> S[调度器]
     S --> MQ
     MQ --> E1[评测 Worker eval-01]
-    MQ --> E2[评测 Worker eval-02]
     E1 --> S3
-    E2 --> S3
     E1 --> MQ
-    E2 --> MQ
     MQ --> SP1[特判 Worker special-01]
-    MQ --> SP2[特判 Worker special-02]
     SP1 --> S3
-    SP2 --> S3
     SP1 --> MQ
-    SP2 --> MQ
     MQ --> AG[聚合器]
     AG --> PG
     E1 --> R[(Redis)]
-    E2 --> R
-    SP --> R
+    SP1 --> R
 ```
 
-图中 2/2/2 只是本机默认示例，三种 Worker 都可由部署扩成任意数量的池。
+图中是当前四节点部署：API/Control 在 control，编译、评测、特判各一个 Worker。
+三种 Worker 都可由部署扩成任意数量的池，但额外节点不属于当前默认四节点拓扑。
 
 一次提交：API 写 `submissions + outbox` → 编译 Worker 消费 `compile.task` → 上传 bin →
 调度器按策略与缓存亲和派发 `eval.task.<node>` → 评测 Worker 运行并回传 `eval.result` →
@@ -79,17 +76,22 @@ flowchart LR
 ## 目录
 
 ```text
-cpp/                 C++23 执行内核、沙箱、编译/评测/特判服务、核心测试
-python/              protocol、控制面、节点 Agent、API、CLI、Web、测试
-protocol/            policy_v1.json、JSON Schema、golden、fixtures
-migrations/          PostgreSQL SQL 迁移
-deploy/              compose、systemd、cloud-init、inventory、KVM、脚本
-experiments/         真实集群运行器、模拟器、SA 放置、分析
-problems/            题目包
-examples/            验证程序
-scripts/             verification 流程脚本
-artifacts/           当前验收证据与实验输出
-docs/                需求、设计、运维、状态、规范、记录、报告、归档
+nodes/
+  control/           API、CLI、Web、调度、聚合和控制服务单元
+  data/              数据访问客户端、SQL 迁移、data 服务配置
+  workers/
+    public/          共用 C++ 内核、Agent、配置和协议
+    compile/         编译池
+    eval/            评测池
+    special/         特判池
+planning/            独立贪心、退火和池规划程序
+tests/               自动化测试、回归资料和验收场景
+assets/              安装介质与压缩比赛资料
+protocol/            编译 profile 与跨节点契约
+deploy/              离线 KVM 和开发部署工具
+experiments/         远程回放、仿真与分析
+artifacts/           实验与验收记录
+docs/                设计、运维、报告与历史记录
 ```
 
 完整文件树、命名规则、证据命名与删除规则见
@@ -103,17 +105,17 @@ docs/                需求、设计、运维、状态、规范、记录、报�
 # 1. Python 依赖与 C++ 构建
 uv sync
 export PATH="$PWD/.venv/bin:$PATH"
-cmake -S cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake -S nodes/workers/public/cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build/cpp --parallel "$(nproc --ignore=4)"
 
 # 2. 核心测试与静态检查
 ./build/cpp/algoos-core-tests
 uv run pytest -q
-uv run ruff check python experiments scripts protocol
+uv run ruff check nodes/control/python experiments scripts protocol
 
 # 3. 真实本机集群 E2E（Docker + MinIO + 多进程）
-PYTHONPATH=python uv run python scripts/verify_special_flow.py --actor "$USER"
-PYTHONPATH=python uv run python scripts/verify_reliability_flow.py --actor "$USER"
+uv run python tests/scenarios/verify_special_flow.py --actor "$USER"
+uv run python tests/scenarios/verify_reliability_flow.py --actor "$USER"
 
 # 4. pytest 集成测试（真实集群 + MinIO；较慢）
 uv run pytest -q -m integration
@@ -139,7 +141,7 @@ S3 默认使用固定 digest 的 MinIO（Chainguard 构建的 AGPLv3 社区版�
 
 ```bash
 uv run algoos import-problems
-uv run algoos submit --problem a_plus_b --file examples/a_plus_b.cpp
+uv run algoos submit --problem a_plus_b --file tests/fixtures/submissions/a_plus_b.cpp
 uv run algoos status <file_id>
 uv run algoos cancel <file_id>
 uv run algoos nodes
@@ -152,7 +154,7 @@ uv run algoos doctor
 
 ```bash
 # 真实本机集群固定轨迹
-PYTHONPATH=python uv run python -m experiments.runner --count 12 --actor "$USER"
+uv run python -m experiments.runner --count 12 --actor "$USER"
 
 # 离线离散事件模拟（严格标注 simulation）
 uv run python -m experiments.simulator.run --profile mixed --count 200 --nodes 2
@@ -170,12 +172,13 @@ uv run python -m experiments.analysis.report artifacts/experiments/<run>
 ## 部署
 
 - 本机/单机多进程：[deploy/scripts/local_cluster.sh](deploy/scripts/local_cluster.sh)
-- systemd：[deploy/systemd/](deploy/systemd)，环境变量模板 [deploy/env.example](deploy/env.example)
-- cloud-init / inventory：[deploy/cloud-init/](deploy/cloud-init)、[deploy/inventory/](deploy/inventory)
-- KVM 参考多节点：[deploy/kvm/README.md](deploy/kvm/README.md)
+- systemd：[nodes/control/systemd/](nodes/control/systemd)，环境变量模板 [deploy/env.example](deploy/env.example)
+- Debian 离线 KVM：[部署入口](deploy/offline/README.md)、[节点清单](deploy/inventory/nodes.example.yaml)
+- 历史四机部署：[Ubuntu KVM 记录](docs/archive/deployment/ubuntu_kvm.md)
 
-KVM 参考多节点拓扑覆盖控制面、编译池、评测池与特判池；当前未在本机执行，
-汇报时必须区分“本机多进程”和“KVM/云端”。
+当前 KVM 拓扑为 control + compile + eval + special 各一台，共四个节点；systemd
+部署和跨机主链路已验证。汇报时必须区分“本机多进程”、“四机 KVM 主链路”和
+“生产环境/完整性能实验”。
 
 ## 文档索引
 
@@ -183,9 +186,12 @@ KVM 参考多节点拓扑覆盖控制面、编译池、评测池与特判池；�
 - 部署与自测：[deployment.md](deployment.md)
 - 需求与目标：[docs/requirements/](docs/requirements)
 - 架构设计：[docs/design/distributed_architecture.md](docs/design/distributed_architecture.md)
+- 实现逻辑与代码导读：[docs/design/implementation_logic.md](docs/design/implementation_logic.md)
 - 部署运维：[docs/operations/cluster_deployment.md](docs/operations/cluster_deployment.md)
+- 模块文件清单：[docs/operations/module_file_manifest.md](docs/operations/module_file_manifest.md)
 - 实现状态：[docs/status/implementation_status.md](docs/status/implementation_status.md)
 - 交接说明：[docs/status/handoff.md](docs/status/handoff.md)
+- 阶段报告：[report.md](report.md)
 - 文件结构与命名：[docs/development/file_structure.md](docs/development/file_structure.md)
 - 开发记录：[docs/records/progress.md](docs/records/progress.md)
 - 历史归档：[docs/archive/](docs/archive)

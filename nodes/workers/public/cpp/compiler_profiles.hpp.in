@@ -1,0 +1,7 @@
+#pragma once
+#include <map>
+#include <string>
+#include <vector>
+
+inline const std::map<std::string, std::pair<std::string, std::vector<std::string>>> profiles{
+@entries@};

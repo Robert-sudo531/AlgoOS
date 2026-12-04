@@ -1,0 +1,57 @@
+{
+  "id": 98,
+  "name": "Codeforces Beta Round 78 (Div. 1 Only)",
+  "start": "2011-07-22T23:00+08:00",
+  "dataset": "https://huggingface.co/datasets/open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "problems": [
+    {
+      "index": "A",
+      "title": "Help Victoria the Wise",
+      "url": "https://codeforces.com/contest/98/problem/A",
+      "open_r1_problem_id": "98/A",
+      "sample_pairs": 3,
+      "official_test_pairs": 48,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "B",
+      "title": "Help King",
+      "url": "https://codeforces.com/contest/98/problem/B",
+      "open_r1_problem_id": "98/B",
+      "sample_pairs": 3,
+      "official_test_pairs": 150,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "C",
+      "title": "Help Greg the Dwarf",
+      "url": "https://codeforces.com/contest/98/problem/C",
+      "open_r1_problem_id": "98/C",
+      "sample_pairs": 4,
+      "official_test_pairs": 200,
+      "open_r1_generated_checker": true
+    },
+    {
+      "index": "D",
+      "title": "Help Monks",
+      "url": "https://codeforces.com/contest/98/problem/D",
+      "open_r1_problem_id": "98/D",
+      "sample_pairs": 3,
+      "official_test_pairs": 102,
+      "open_r1_generated_checker": true
+    },
+    {
+      "index": "E",
+      "title": "Help Shrek and Donkey",
+      "url": "https://codeforces.com/contest/98/problem/E",
+      "open_r1_problem_id": "98/E",
+      "sample_pairs": 3,
+      "official_test_pairs": 100,
+      "open_r1_generated_checker": true
+    }
+  ],
+  "source_parquet_files": [
+    "data/train-00002-of-00011.parquet"
+  ]
+}

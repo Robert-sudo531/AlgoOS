@@ -1,0 +1,5 @@
+{
+  "GNU C": "gnuc99",
+  "GNU C++": "gnucpp98",
+  "MS C++": "cpp17"
+}

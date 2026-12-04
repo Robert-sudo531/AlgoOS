@@ -27,7 +27,7 @@ DEFAULT_SOURCES = [
     {"problem_id": "a_plus_b", "file": "compile_error.cpp", "expected": "CE"},
     {"problem_id": "a_plus_b", "file": "runtime_error.cpp", "expected": "RE"},
     {"problem_id": "a_plus_b", "file": "time_limit.cpp", "expected": "TLE"},
-    {"problem_id": "a_plus_b", "file": "output_limit.cpp", "expected": "WR"},
+    {"problem_id": "a_plus_b", "file": "output_limit.cpp", "expected": "WA"},
     {"problem_id": "lazy_gold", "file": "lazy_gold.cpp", "expected": "AC"},
 ]
 
@@ -175,9 +175,10 @@ def run(profile: dict, *, count: int, strategy: str, gap_ms: int | None,
             while time.monotonic() < due:
                 time.sleep(min(0.05, max(0.0, due - time.monotonic())))
             fixture = entry["file"]
-            source = (ROOT / "examples" / fixture).read_text(encoding="utf-8")
+            source = (ROOT / "tests" / "fixtures" / "submissions" / fixture).read_text(encoding="utf-8")
             file_id = cluster.submit(entry["problem_id"], source,
-                                     evaluation_mode="all_cases", strategy=strategy)
+                                     evaluation_mode="all_cases", strategy=strategy,
+                                     language=entry.get("language", "cpp17"))
             pending[file_id] = {
                 "index": index, "file_id": file_id, "problem_id": entry["problem_id"],
                 "fixture": fixture, "expected": entry.get("expected"),

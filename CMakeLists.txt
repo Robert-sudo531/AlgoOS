@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.28)
+project(AlgoOS LANGUAGES CXX)
+enable_testing()
+add_subdirectory(nodes/workers/public/cpp cpp)
+add_subdirectory(planning)

@@ -28,6 +28,9 @@ deploy/compose/.env
 *.tar
 *.tar.gz
 *.tgz
+*.iso
+*.qcow2
+*.img
 
 # Editor/OS noise
 .DS_Store

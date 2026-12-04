@@ -189,7 +189,7 @@ SE（协议/文件/exec/setrlimit 失败）
  → trim 后严格相等（AC / WA）
 ```
 
-输出超限统一为 `WR/OUTPUT_LIMIT`，不再使用独立输出超限 verdict。
+输出超限统一为 `WA/OUTPUT_LIMIT`，不再使用独立输出超限 verdict。
 
 ## 9. UML
 

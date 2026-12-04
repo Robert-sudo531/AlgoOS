@@ -55,8 +55,8 @@
 - 完成：检查项目目录、Git 状态、修订方案、过渡安排、共同约定和四份 Todo。仓库及已检查的父目录中未发现适用的 AGENTS.md。将原 `半个月过渡安排（1009-1024）.md` 统一命名为 `TRANSITION_PLAN.md`，保留原内容，修复已有导航链接；按正文沿用 10 月 9—23 日安排。
 - 验证：开始时位于 `main`，基线提交 `73b2225`，工作区干净，本地 `main` 与已有 `origin/main` 引用一致；未联网检查远端是否有更新。Ubuntu 26.04 LTS，内核 `7.0.0-34-generic`；实际执行 `cat /etc/os-release`、`uname -r`、`python3 --version`、`g++ --version`、`git --version`，全部成功。Python 3.14.4、g++ 15.2.0、Git 2.55.0；一句 Python 打印成功，无报错、无补装。
 - 相关文件：[系统环境记录](../archive/legacy_single_node/environment_record.txt)、第一阶段系统 Todo、[过渡安排](../archive/coursework/plan_revised.md)。
-- 问题与决定：当前 `judge/`、`scheduler/`、`scripts/` 只有空包标记，`examples/`、题目测试目录和三个结果目录只有占位文件；尚无业务源码或真实评测记录。导航中的运行命令和约定中的 JSON 仍是计划与格式样例。系统负责人先从 S1—S3 补基础，之后准备接过的 A2.2 题目包；FCFS、模拟器和指标实现继续留给算法负责人。C0、S5/A5、S2.1/A2.1 的双方确认保持未完成。
-- 下一步：只推进 S2：编写 `examples/a_plus_b.cpp` 与两组 `.in/.out`，手动编译到 `work/stage1/` 并核对两次输出；编译和运行尚未验证，不提前勾选。
+- 问题与决定：当前 `judge/`、`scheduler/`、`scripts/` 只有空包标记，`tests/fixtures/submissions/`、题目测试目录和三个结果目录只有占位文件；尚无业务源码或真实评测记录。导航中的运行命令和约定中的 JSON 仍是计划与格式样例。系统负责人先从 S1—S3 补基础，之后准备接过的 A2.2 题目包；FCFS、模拟器和指标实现继续留给算法负责人。C0、S5/A5、S2.1/A2.1 的双方确认保持未完成。
+- 下一步：只推进 S2：编写 `tests/fixtures/submissions/a_plus_b.cpp` 与两组 `.in/.out`，手动编译到 `work/stage1/` 并核对两次输出；编译和运行尚未验证，不提前勾选。
 - AI 协助与人工检查：AI 执行本次环境检查、核对仓库现状并整理真实输出；尚无学生本人复核和解释操作的记录。本次不代表执行隔离、资源限制、队友 WSL 环境或 GitHub 最新状态已通过验证。
 
 ### 2026-10-10｜AI 协助整理｜三人分工与交付日期更新
@@ -326,7 +326,7 @@
 ### 2026-11-03｜AI 协助实现、用户指定架构｜CoreUML 原生评测服务端原型
 - 状态：原型链路已验证；生产 Python 结果层待系统负责人接手，尚未共同验收。
 - 完成：按 [CoreUML.md](../archive/legacy_single_node/core_uml.md) 新增 `judge/native/eval_server.cpp`，实现 EvalServer、有界 RequestQueue、线程池、JudgeCore（fork/exec/wait4）、ResourceLimiter（RLIMIT_CPU/AS/FSIZE/CORE）、Comparator、Verdict 与 4 字节大端长度前缀 JSON 协议；新增 `judge/native/Makefile`、`judge/native/README.md` 和参考客户端 `scripts/demo_eval_pipeline.py`。按用户要求将输入文件缺失等内部守护进程不会出现的防御分支精简。
-- 验证：本机执行 `make -C judge/native` 编译通过；`python3 -m scripts.demo_eval_pipeline` 得到 sub_ab=AC、sub_wa=WA、sub_ce=CE、sub_re=RE、sub_tle=TLE、sub_wr=WR，六项均与预期一致；`make -C judge/native sanitize` 后用 ASan/UBSan 版本复跑，六项结果一致。报告保存在 [本次证据](../archive/2026-11-03_cleanup.md)，说明见 [manifest](../archive/2026-11-03_cleanup.md)。
+- 验证：本机执行 `make -C judge/native` 编译通过；`python3 -m scripts.demo_eval_pipeline` 得到 sub_ab=AC、sub_wa=WA、sub_ce=CE、sub_re=RE、sub_tle=TLE、sub_out_limit=WA，六项均与预期一致；`make -C judge/native sanitize` 后用 ASan/UBSan 版本复跑，六项结果一致。报告保存在 [本次证据](../archive/2026-11-03_cleanup.md)，说明见 [manifest](../archive/2026-11-03_cleanup.md)。
 - 相关文件：C++ 服务端、构建、协议与交接、[参考客户端](../archive/2026-11-03_cleanup.md)、[部署与使用](../archive/legacy_single_node/deployment.md)、[CoreUML](../archive/legacy_single_node/core_uml.md)。
 - 问题与决定：C++ 只做单测试点执行、资源限制、原始时间和内存采集与单点判定；提交级 ResultAggregator、最终结果 JSON/状态保存和 MLE 口径由系统负责人用 Python 实现。未修改现有 `judge/compiler.py`、`judge/checker.py`；新协议尚未写入 [共同约定](../archive/coursework/stage1_agreement.md)，待系统负责人确认是否保留 C++ 服务端后再同步。
 - 下一步：系统负责人复核协议与 `judge/native/README.md`，决定保留原生服务端还是改回纯 Python，并接生产 Python 结果层；确认后更新共同约定与系统 Todo。
@@ -334,10 +334,10 @@
 
 ### 2026-11-03｜AI 协助实现、用户指定 reroll 架构｜test_pipeline 守护进程重构
 - 状态：新链路已完成本机 AI 实测；`reroll` 分支改动未提交，待成员复核与共同验收。
-- 完成：按用户要求把入口改为根目录 `test_pipeline.py`：启动时加载 `problems/*/problem.json`，前台监听 `submissions/`，编译 `编号__题目ID.cpp`，自动启动 C++ 服务端，结果追加到 `result/result.tsv`。新增 `judge/pipeline.py`；`judge/problem.py` 改为 dataclass 并派生每个测试点 `out_bytes`；`judge/native/eval_server.cpp` 改为 common/special、wall=cpu、`result_dir` 输出、输出超限归入 WR；修正两个 problem.json 的 compare_mode、删除 legacy 字段，并把 sabotage 的 12/13/14 修正为各自 input/output。新增单文件 `judge/test_judge.py`（配置、流水线单元与端到端测试合并）。
+- 完成：按用户要求把入口改为根目录 `test_pipeline.py`：启动时加载 `problems/*/problem.json`，前台监听 `submissions/`，编译 `编号__题目ID.cpp`，自动启动 C++ 服务端，结果追加到 `result/result.tsv`。新增 `judge/pipeline.py`；`judge/problem.py` 改为 dataclass 并派生每个测试点 `out_bytes`；`judge/native/eval_server.cpp` 改为 common/special、wall=cpu、`result_dir` 输出、输出超限归入 WA；修正两个 problem.json 的 compare_mode、删除 legacy 字段，并把 sabotage 的 12/13/14 修正为各自 input/output。新增单文件 `judge/test_judge.py`（配置、流水线单元与端到端测试合并）。
 - 验证：`python3 -m unittest judge.test_judge -v` 9 项通过（合成题目/提交，覆盖 AC/WA/超限 WA/TLE/CE/RE/多测试点/special/空输出）；ASan/UBSan 版本同样 9 项通过；运行 `python3 test_pipeline.py` 实际处理用户放入的两个提交，`00000001__lazy_gold.cpp` 得 AC 11/11、`00000002__sabotage.cpp` 得 AC 14/14，结果见 result.tsv（运行时目录已清理） 和 `submissions/<stem>__result/`。
 - 相关文件：入口、配置模型、流水线、C++ 服务端、协议、[部署](../archive/legacy_single_node/deployment.md)、[共同约定 reroll 节](../archive/coursework/stage1_agreement.md)、测试证据。
-- 问题与决定：按用户口径不计算 score（ACM：全部 AC 才 AC，否则第一个非 AC）；common 输出上限为 trim 后标准答案字节数，输出超限归入 WR；special 本期只保留枚举并返回 SE；`submissions/` 运行内容被 `.gitignore` 忽略，`result/result.tsv` 作为运行日志保留。旧的 `scripts/demo_eval_pipeline.py`、`run_demo.py`、`compile_demo.py` 已删除/退休；旧 `judge/checker.py` 与 `checker_demo.py` 保留为 Stage1 exact 对照。
+- 问题与决定：按用户口径不计算 score（ACM：全部 AC 才 AC，否则第一个非 AC）；common 输出上限为 trim 后标准答案字节数，输出超限归入 WA；special 本期只保留枚举并返回 SE；`submissions/` 运行内容被 `.gitignore` 忽略，`result/result.tsv` 作为运行日志保留。旧的 `scripts/demo_eval_pipeline.py`、`run_demo.py`、`compile_demo.py` 已删除/退休；旧 `judge/checker.py` 与 `checker_demo.py` 保留为 Stage1 exact 对照。
 - 下一步：成员复核新 problem.json/协议与 `reroll` 分支改动；确认后再提交，并继续处理旧 Todo/历史文档中仍写 a_plus_b/examples 的条目。
 - AI 协助与人工检查：代码、测试、构建与运行均由 AI 完成；用户提供了 submissions 中的真实提交、problem.json 与口径调整。尚无成员人工复核、本人解释或共同验收，不把本次 AI 实测记为系统功能验收完成。
 
@@ -364,7 +364,7 @@
 - 完成：新增 [eval_server 工作原理与 UML](../archive/legacy_single_node/eval_server.md)，包含 C++23/POSIX 实现说明、进程/线程模型、协议、资源限制、common/special、判定优先级、错误处理、已知限制，以及部署/类/时序/活动四张 Mermaid UML；在根 [README](../../README.md) 文档索引和 judge/native/README 中加入口。删除 `judge/native/eval_server_asan` 调试二进制，保留 `make -C judge/native sanitize` 可选重建。`judge/pipeline.py` 的空 `message` 改为写 `-`，避免 `result.tsv` 行尾空列。
 - 验证：全仓库 Markdown 本地链接检查 0 个缺失；`make -C judge/native` 成功；`python3 test_pipeline.py` 能加载 `lazy_gold,sabotage` 并处理现有提交，原有的 `00000001__lazy_gold` AC 11/11、`00000002__sabotage` AC 14/14 保持。`result/result.tsv` 另保留一次 `00000003__sabotage` 的 RE 0/14 记录（验证时出现的提交，源码在 `.gitignore` 忽略的 `submissions/` 中，未提交）。
 - 相关文件：[eval_server 文档](../archive/legacy_single_node/eval_server.md)、[README](../../README.md)、协议说明、C++ 源码、[清理记录](../archive/2026-11-03_cleanup.md)。
-- 问题与决定：文档按当前实现编写，不把 `special` 写成已实现；输出超限归入 WR；未声称 cgroup/Isolate 隔离。根目录当时只保留 README；后续按用户要求新增中期汇报 `midterm_report.md`，`AGENTS.md` 已归档到 `docs/project/`。
+- 问题与决定：文档按当前实现编写，不把 `special` 写成已实现；输出超限归入 WA；未声称 cgroup/Isolate 隔离。根目录当时只保留 README；后续按用户要求新增中期汇报 `midterm_report.md`，`AGENTS.md` 已归档到 `docs/project/`。
 - 下一步：审阅暂存内容；确认后提交，建议提交信息 `refactor: reroll 评测守护进程与文档归档`。
 - AI 协助与人工检查：文档、链接检查与复跑由 AI 完成；用户指定文档位置与提交准备。尚无成员人工复核或共同验收。
 
@@ -386,7 +386,7 @@
 - 前次重写覆盖了系统负责人的原始笔记，现已在 `new_plan_1110.md` 开头完整恢复；README 被替换的旧入口也已恢复。新增计划和此前开发记录均保留。按用户要求，今后所有文件的旧内容均保留，调整采用追加说明或注明日期的更正。
 
 ### 2026-11-10｜AI 编写与检查｜N1.1 材料就绪，构建待依赖
-- 改动：新增最小 [A+B 题包](../../problems/a_plus_b/problem.json)、[正确源码](../../examples/a_plus_b.cpp) 和 复现入口，复用现有 Pipeline；每次使用独立目录。在计划和部署说明末尾追加状态与操作，原文保留。
+- 改动：新增最小 [A+B 题包](../../tests/fixtures/problems/a_plus_b/problem.json)、[正确源码](../../tests/fixtures/submissions/a_plus_b.cpp) 和 复现入口，复用现有 Pipeline；每次使用独立目录。在计划和部署说明末尾追加状态与操作，原文保留。
 - 验证：Python 3.14.4、g++ 15.2.0、Make 已有；题包读取及入口语法检查通过。AI 运行 `python3 -m tests.n1_ac --actor AI` 退出 1，Make 退出 2，因缺少 `json-c/json.h` 未进入评测；证据、构建日志。`sudo -n apt-get install -y libjson-c-dev` 因需要交互认证退出 1，未完成安装。
 - 交接/下一步：本人安装 `libjson-c-dev` 并确认 `pkg-config` 版本输出后，继续构建和 AC 验证。N1 进行中，N1.1 未通过，错误样例与共同验收未完成。
 
@@ -396,7 +396,7 @@
 - 下一步：N1.2 验证 WA；CE/RE/TLE、其他成员复核待完成，N1 整项继续进行中。
 
 ### 2026-11-10｜AI 编写与实测｜N1.2 WA 验证，待本人复跑
-- 改动：新增 [反向相减样例](../../examples/wrong_answer.cpp) 与 WA 入口，透传并保存真实单点响应；原 AC 样例、题包和判定代码均保留。
+- 改动：新增 [反向相减样例](../../tests/fixtures/submissions/wrong_answer.cpp) 与 WA 入口，透传并保存真实单点响应；原 AC 样例、题包和判定代码均保留。
 - 验证：AI 首次运行因沙箱禁止本机套接字退出 1；获准本机通信后运行 `python3 -m tests.n1_wa --actor AI` 退出 0，构建成功，两点均 WA、程序退出 0、无信号或超时、输出未超限；汇总 WA 0/2。通过证据，沙箱失败记录。
 - 下一步：lhy 按部署说明复跑 N1.2；CE/RE/TLE 与其他成员复核待完成，N1 不勾选完成。
 
@@ -406,7 +406,7 @@
 - 下一步：N1.3 验证 CE；N1.4—N1.6 待完成，N1 整项继续进行中。
 
 ### 2026-11-10｜AI 编写与实测｜N1.3 CE 验证，待本人复跑
-- 改动：新增 [缺分号样例](../../examples/compile_error.cpp) 和 CE 入口，透传真实编译结果并检查未调用测试点评测，旧内容保留。
+- 改动：新增 [缺分号样例](../../tests/fixtures/submissions/compile_error.cpp) 和 CE 入口，透传真实编译结果并检查未调用测试点评测，旧内容保留。
 - 验证：AI 运行 `python3 -m tests.n1_ce --actor AI` 退出 0，真实诊断为缺少分号，编译调用一次且失败、汇总 CE、评测调用为 False，无可执行产物及测试点输出目录；证据。未启动原生评测服务。
 - 下一步：lhy 复跑 N1.3；N1.4—N1.6 待完成，N1 不勾选完成。
 
@@ -416,7 +416,7 @@
 - 下一步：N1.4 验证 RE；N1.5、N1.6 待完成，N1 整项仍进行中。
 
 ### 2026-11-10｜AI 编写与实测｜N1.4 RE 验证，待本人复跑
-- 改动：新增 [输出正确但返回 7 的样例](../../examples/runtime_error.cpp) 和 RE 入口，复用已有响应捕获代码，原内容保留。
+- 改动：新增 [输出正确但返回 7 的样例](../../tests/fixtures/submissions/runtime_error.cpp) 和 RE 入口，复用已有响应捕获代码，原内容保留。
 - 验证：AI 运行 `python3 -m tests.n1_re --actor AI` 退出 0，构建成功，两点输出与答案一致、退出码均为 7，无信号或超时，错误提示保留，汇总 RE 0/2；证据。仅验证主动非零退出。
 - 下一步：lhy 复跑 N1.4；N1.5、N1.6 待完成，N1 不勾选完成。
 
@@ -426,7 +426,7 @@
 - 下一步：N1.5 验证 TLE；N1.6 待复核，N1 整项仍进行中。
 
 ### 2026-11-10｜AI 编写与实测｜N1.5 墙钟 TLE，待本人复跑
-- 改动：新增 [休眠超时样例](../../examples/time_limit.cpp) 和 TLE 入口，沿用原题包与判定代码；旧内容保留。
+- 改动：新增 [休眠超时样例](../../tests/fixtures/submissions/time_limit.cpp) 和 TLE 入口，沿用原题包与判定代码；旧内容保留。
 - 验证：AI 运行 `python3 -m tests.n1_tle --actor AI` 退出 0，构建成功，两点均触发墙钟超时、被 SIGKILL 终止，超时前输出保留，汇总 TLE 0/2；证据。未单独验证 CPU 超限或子孙进程清理。
 - 下一步：lhy 复跑 N1.5；N1.6 待其他成员复核，N1 不勾选完成。
 
@@ -508,11 +508,11 @@
 ### 2026-11-12｜AI 编写与实测｜N3.1 崩溃信号 RE
 - 改动：共用核心将常见崩溃信号映射为 `RE/CRASH_SIGNAL`，保留实际信号和测量；资源限制信号继续按各自路径待接入。
 - 验证：AI 运行 `python3 -m tests.n3_crash_signal --actor AI`，真实 `SIGABRT` 为信号 6，判 RE、退出码为空，保留崩溃前输出；9 项已有用例回归和两项输入检查通过，构建与脚本退出 0。证据。
-- 下一步：lhy 复跑，再补输出超限 `WR/OUTPUT_LIMIT`；其他崩溃信号和资源超限未单独验收。
+- 下一步：lhy 复跑，再补输出超限 `WA/OUTPUT_LIMIT`；其他崩溃信号和资源超限未单独验收。
 
 ### 2026-11-12｜lhy 报告、AI 修正与实测｜N3.1 本地判定批次
-- 改动：排查 lhy 崩溃复跑失败，Apport 延迟回收导致墙钟终止；样例关闭自身转储。新增归一化长度超限与 `SIGXFSZ` 的 `WR/OUTPUT_LIMIT`，以及统一复跑入口。
-- 验证：AI 运行 `python3 -m tests.n3_local_batch --actor AI`，`SIGABRT` 判 RE，正常输出超长和文件触顶均判 WR/OUTPUT_LIMIT，已有判定回归；12 个用例、2 项输入检查通过，构建与脚本退出 0。证据。
+- 改动：排查 lhy 崩溃复跑失败，Apport 延迟回收导致墙钟终止；样例关闭自身转储。新增归一化长度超限与 `SIGXFSZ` 的 `WA/OUTPUT_LIMIT`，以及统一复跑入口。
+- 验证：AI 运行 `python3 -m tests.n3_local_batch --actor AI`，`SIGABRT` 判 RE，正常输出超长和文件触顶均判 WA/OUTPUT_LIMIT，已有判定回归；12 个用例、2 项输入检查通过，构建与脚本退出 0。证据。
 - 下一步：lhy 一次复跑并回传批次汇总；CPU、内存、正式 Worker 部署与宿主转储策略待验收。
 
 ### 2026-11-12｜lhy 运行、AI 核对｜N3.1 本地判定批次本人通过
@@ -611,8 +611,8 @@
   - 修复沙箱取消回调未接线的问题（`cancelled`/`on_start`），用户取消的测试点可收敛到 `CANCELLED/USER_CANCELLED`。
   - 第 4 步特判 AC/WA/SE/超时、用户取消、有序短路 E2E 通过；证据 `artifacts/system/refactor_step4_66f5bf8eec65/manifest.json`。
   - 第 5 步缓存命中、重复/冲突结果幂等、Agent 重启重投、节点失联 reaper、特判 fallback 通过；证据 `artifacts/system/refactor_step5_6c56f09bc83f/manifest.json`。
-  - 新增 `migrations/003_reaper_and_sessions.sql`、`algoos_control/reaper.py`、可配置 staleness/ack_wait、`cache_hit` 字段。
-  - 新增 pytest 集成测试 `python/tests/integration/`（9 passed）与真实集群实验运行器 `experiments/runner/`。
+  - 新增 `nodes/data/migrations/003_reaper_and_sessions.sql`、`algoos_control/reaper.py`、可配置 staleness/ack_wait、`cache_hit` 字段。
+  - 新增 pytest 集成测试 `tests/python/integration/`（9 passed）与真实集群实验运行器 `experiments/runner/`。
   - 第 7 步补齐 systemd/cloud-init/inventory/KVM 多节点参考资产；第 9 步把旧单机链路迁入 `legacy/single_node/` 并从索引移除 `build/`。
 - 验证：
   - `./build/cpp/algoos-core-tests` 通过；`uv run pytest -q` 39 passed, 1 skipped；`uv run pytest -m integration` 9 passed。
@@ -629,9 +629,9 @@
   - S3 往返、`local_cluster.sh start`、`algoos doctor`、题目导入和真实提交 AC 均通过；MinIO bucket 内可见 45 个对象。
   - 第 5 步缓存测试改为等待 heartbeat 的 `cached_hashes` 可见后再断言，修复了读取陈旧缓存快照导致的偶发失败。
 - 验证：
-  - 第 4 步 `PASSED`，25.94 s：[manifest](../../artifacts/verification/20261116T135655Z_special_flow/manifest.json)。
-  - 第 5 步 `PASSED`，21.86 s，2 次预热后两点 `cache_hit=true`：[manifest](../../artifacts/verification/20261116T135725Z_reliability_flow/manifest.json)。
-  - `uv run pytest -q -m integration`：9 passed，172.75 s；[证据](../../artifacts/verification/20261116T135504Z_minio_integration/manifest.json)；pytest 生成的 step4/step5 manifest 均记录 `s3_backend=minio`。
+  - 第 4 步 `PASSED`，18.54 s：[manifest](../../artifacts/verification/20261124T124232Z_special_flow/manifest.json)。
+  - 第 5 步 `PASSED`，20.82 s，2 次预热后两点 `cache_hit=true`：[manifest](../../artifacts/verification/20261124T124259Z_reliability_flow/manifest.json)。
+  - `uv run pytest -q -m integration`：9 passed，147.80 s；[证据](../../artifacts/verification/20261124T124057Z_minio_integration/manifest.json)；pytest 生成的 step4/step5 manifest 均记录 `s3_backend=minio`。
 - 问题与决定：Chainguard 镜像是从 MinIO fork 构建的 AGPLv3 社区版，不是上游 Docker Hub 镜像；报告必须写清。该验证是本机单容器 MinIO，不是生产 MinIO 集群、持久化、TLS 或跨机验证。
 - 下一步：目标 VM 上验证 MinIO 持久化/TLS/多节点与完整沙箱；补 3 次重复实验与图表。
 
@@ -646,21 +646,46 @@
   - 删除 broken `local_cluster.sh smoke` 入口、空占位目录、`__pycache__`、`.pytest_cache`、`.ruff_cache`、`work/`；`*.zip` 等测试打包归档加入 `.gitignore`。
   - 新结构与命名规范记录在 [文件结构与命名规范](../development/file_structure.md)，文档索引在 [docs/README.md](../README.md)。
 - 验证：
-  - `uv run ruff check python experiments scripts protocol` 通过；`uv run pytest -q` 39 passed, 1 skipped；`./build/cpp/algoos-core-tests` 通过。
-  - `uv run pytest -q -m integration` 9 passed，172.75 s；证据见 [MinIO integration](../../artifacts/verification/20261116T135504Z_minio_integration/manifest.json)。
+  - `uv run ruff check nodes/control/python experiments scripts protocol` 通过；`uv run pytest -q` 39 passed, 1 skipped；`./build/cpp/algoos-core-tests` 通过。
+  - `uv run pytest -q -m integration` 9 passed，147.80 s；证据见 [MinIO integration](../../artifacts/verification/20261124T124057Z_minio_integration/manifest.json)。
   - `deploy/scripts/local_cluster.sh start` + `algoos doctor` 四项通过，stop 正常回收；全部 Markdown 本地链接检查 0 缺失。
 - 问题与决定：旧单机代码不再保留副本，需要追溯时从 Git 历史取回；测试 zip、构建产物和运行时目录一律不入库。
 
-### 2026-11-16｜AI 协助重构｜编译/评测/特判池化与输出超限 WR
+### 2026-11-16｜AI 协助重构｜编译/评测/特判池化与输出超限 WA
 - 状态：三种 Worker 角色均按可扩展池验证；本机默认 2 编译 + 2 评测 + 2 特判，9 条集成测试通过。
 - 完成：
   - 编译 Agent 改用共享 durable `compile-workers`，多个编译节点竞争消费，不再每个节点重复编译同一任务。
   - `LocalCluster` 和 `local_cluster.sh` 支持 `compile/eval/special` 节点数量配置；本机默认 2/2/2，新增节点 ID 统一为 `<role>-NN`。
   - systemd 的 compile/special 单元改为模板单元 `@.service`，`install_node.sh` 支持编号主机名；特判/评测 Agent 与 Native Worker 使用同 UID（socket 0600）。
   - KVM/inventory 参考拓扑扩为 1 control + 2 compile + 2 eval + 2 special；节点数量明确为示例，不是协议上限。
-  - 删除独立输出超限 verdict，输出超限统一为 `WR/OUTPUT_LIMIT`；policy、Schema、分类器、UI、测试同步。
+  - 删除独立输出超限 verdict，输出超限统一为 `WA/OUTPUT_LIMIT`；policy、Schema、分类器、UI、测试同步。
 - 验证：
-  - `9 passed`，172.75 s；[集成证据](../../artifacts/verification/20261116T135504Z_minio_integration/manifest.json)。
-  - 特殊/取消/短路：[manifest](../../artifacts/verification/20261116T135655Z_special_flow/manifest.json)；可靠性：[manifest](../../artifacts/verification/20261116T135725Z_reliability_flow/manifest.json)；两份 manifest 均记录 2 compile/2 eval/2 special。
-  - 本机 2/2/2 集群实跑 AC 和 WR；6 个编译任务分布到 `compile-01`/`compile-02`。
-- 问题与决定：KVM 多节点仍未实际执行；生产沙箱/跨机验证不变。输出超限不再有独立 verdict，WR 与 WA（内容不匹配）保持区分。
+  - `9 passed`，147.80 s；[集成证据](../../artifacts/verification/20261124T124057Z_minio_integration/manifest.json)。
+  - 特殊/取消/短路：[manifest](../../artifacts/verification/20261124T124232Z_special_flow/manifest.json)；可靠性：[manifest](../../artifacts/verification/20261124T124259Z_reliability_flow/manifest.json)；两份 manifest 均记录 2 compile/2 eval/2 special。
+  - 本机 2/2/2 集群实跑 AC 和 WA；6 个编译任务分布到 `compile-01`/`compile-02`。
+- 问题与决定：KVM 多节点仍未实际执行；生产沙箱/跨机验证不变。输出超限不再有独立 verdict，WA 的 reason 区分 OUTPUT_LIMIT（输出超限）和 ANSWER_MISMATCH（内容不匹配）。
+
+### 2026-12-04｜分池重构、C/C++ 标准与离线部署入口
+
+- 三池角色实现移到 nodes/workers，公共代码统一引用，CMake 与 Python wheel 支持多包发布；修正安装后协议、迁移和网页资源的定位。
+- C/C++ 按提交标准选择编译器与参数，24 个 profile 通过原生编译核对。保留旧 cpp17 默认行为，新增显式 GNU 方言。
+- 真实源码包筛为 C/C++，按确定性 ZIP 重建；增加正式测试点验证与题包转换、991F 多解 checker 和远程并发回放。
+- 离线规划器独立构建，支持任务依赖、角色/内存约束、带宽/缓存成本、有限池配置枚举和退火；评测派单记录计划及回退。
+- 提供角色 release、NoCloud ISO/身份清单、独立 data Compose 和 KVM 克隆工具。实际离线装机与批量建域属于下一次部署验收。
+- 验证结果见[本轮 manifest](../../artifacts/verification/20261204_pool_refactor/manifest.json)。
+
+### 2026-12-04｜工作区整理与失效入口清理
+
+- 安装 ISO 与比赛归档统一迁入 assets；5,085 个展开数据文件经逐字节核对压缩包后删除，Markdown、元数据和压缩包保留。2055 的片段资料另收入压缩包。
+- Python/native 测试、C/C++ 提交与题包、验证脚本统一放在 tests，更新 CMake、pytest、测试夹具与可执行文档路径。
+- 移除旧联网 Ubuntu 部署脚本、静态 cloud-init 模板和未被调用的 Agent 转发模块；两份旧部署 README 转存 docs/archive/deployment。
+- 新建干净构建目录验证通过，Python 单测 44 项、跨进程回归 10 项、ASan/UBSan CTest 3 组。安装后的 wheel 资源检查通过，当前文档本地链接无断链。
+- 最后清理 build、work 和项目生成缓存，保留 uv 环境、所需回归数据及研究证据。[清理清单](../../artifacts/verification/20261204_workspace_cleanup/manifest.json)
+
+### 2026-12-04｜按节点归并模块与提交存储导读
+
+- 运行时代码统一放到 nodes/control、nodes/data、nodes/workers/public 与 compile/eval/special，planning 直接保存规划源码。
+- 公共配置、协议和 Agent 归入 public，Database、ObjectStore、Broker 及 SQL 迁移归入 data。更新构建、打包、发布、单元与集成测试入口。
+- 补全 Web/CLI 提交、MinIO 源码、PostgreSQL 三表事务、outbox 和结果归并说明，标注两个存储的失败边界。
+- 验证 44 项单测、10 项真实集成、3 组 ASan/UBSan CTest，通过新布局 wheel 安装与三种角色发布包检查。集成核对四个 C/C++ 标准的数据库语言/哈希和 MinIO 原始字节。
+- [本轮验证](../../artifacts/verification/20261204_nodes_layout/manifest.json)

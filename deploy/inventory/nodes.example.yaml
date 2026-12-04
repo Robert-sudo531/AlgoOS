@@ -1,42 +1,20 @@
-# AlgoOS reference inventory: 2 compile + 2 eval + 2 special + control.
-# Role counts are examples, not limits; add/remove nodes and keep IDs unique.
+# Static private network; all business services run inside VMs.
 version: 1
 network:
-  control: 192.168.123.10
-  compile: [192.168.123.11, 192.168.123.12]
-  eval: [192.168.123.21, 192.168.123.22]
-  special: [192.168.123.31, 192.168.123.32]
+  name: algoos-lab
+  bridge: virbr-alab
+  subnet: 10.77.0.0/16
+  dhcp: false
+  default_route: false
 nodes:
-  - node_id: control-01
-    role: control
-    host: 192.168.123.10
-    services: [algoos-api, algoos-control]
-  - node_id: compile-01
-    role: compile
-    host: 192.168.123.11
-    services: [algoos-compile-worker@compile-01, algoos-compile-agent@compile-01]
-  - node_id: compile-02
-    role: compile
-    host: 192.168.123.12
-    services: [algoos-compile-worker@compile-02, algoos-compile-agent@compile-02]
-  - node_id: eval-01
-    role: eval
-    host: 192.168.123.21
-    services: [algoos-eval-worker@eval-01, algoos-eval-agent@eval-01]
-  - node_id: eval-02
-    role: eval
-    host: 192.168.123.22
-    services: [algoos-eval-worker@eval-02, algoos-eval-agent@eval-02]
-  - node_id: special-01
-    role: special
-    host: 192.168.123.31
-    services: [algoos-special-worker@special-01, algoos-special-agent@special-01]
-  - node_id: special-02
-    role: special
-    host: 192.168.123.32
-    services: [algoos-special-worker@special-02, algoos-special-agent@special-02]
+  - {node_id: control-01, hostname: control, role: control, host: 10.77.0.10, vcpus: 2, memory_mib: 3072}
+  - {node_id: data-01, hostname: data, role: data, host: 10.77.0.20, vcpus: 2, memory_mib: 6144}
+  - {node_id: compile-01, hostname: compile-01, role: compile, host: 10.77.1.1, slots: 2, memory_mib: 3072}
+  - {node_id: eval-01, hostname: eval-01, role: eval, host: 10.77.2.1, slots: 2, memory_mib: 3072}
+  - {node_id: eval-02, hostname: eval-02, role: eval, host: 10.77.2.2, slots: 2, memory_mib: 3072}
+  - {node_id: special-01, hostname: special-01, role: special, host: 10.77.3.1, slots: 1, memory_mib: 2048}
 infrastructure:
-  postgres: 192.168.123.10:5432
-  redis: 192.168.123.10:6379
-  nats: 192.168.123.10:4222
-  s3: 192.168.123.10:9000
+  postgres: 10.77.0.20:5432
+  redis: 10.77.0.20:6379
+  nats: 10.77.0.20:4222
+  s3: 10.77.0.20:9000

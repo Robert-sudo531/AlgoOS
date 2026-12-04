@@ -15,7 +15,7 @@
 
 ```bash
 # 真实本机集群（需要 Docker、g++、MinIO 容器）
-PYTHONPATH=python uv run python -m experiments.runner --count 12
+uv run python -m experiments.runner --count 12
 
 # 离线模拟
 uv run python -m experiments.simulator.run --profile mixed --count 200 --nodes 2

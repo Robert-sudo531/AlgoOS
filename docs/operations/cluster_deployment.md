@@ -1,7 +1,8 @@
 # AlgoOS 集群部署
 
-本文覆盖**本机多进程**、**systemd/VM** 与 **KVM 参考多节点** 三种部署方式。所有命令从
-仓库根目录执行，Python 使用 `uv`。
+本文覆盖**本机多进程**、**systemd/VM** 与 **四节点 KVM** 三种部署方式。所有命令从
+仓库根目录执行，Python 使用 `uv`。当前 KVM 部署为 control、compile、eval、special
+各一台，共四个节点；控制节点计入总数。
 
 ## 1. 本机多进程（当前已验证）
 
@@ -17,7 +18,7 @@
 ```bash
 uv sync
 export PATH="$PWD/.venv/bin:$PATH"
-cmake -S cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake -S nodes/workers/public/cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build/cpp --parallel "$(nproc --ignore=4)"
 
 # 基础设施：PostgreSQL / Redis / NATS / MinIO
@@ -31,25 +32,54 @@ MinIO（Chainguard 构建的 AGPLv3 社区版，`RELEASE.2026-11-12T01-15-23Z`�
 `minio/minio` 镜像在当前环境被 registry 拒绝，`dl.min.io` 社区二进制返回 410，
 因此没有使用上游镜像。`ALGOOS_S3_MODE=moto` 是回退路径，moto 结果只能写成
 “S3 兼容测试”，不能写成 MinIO 验证。无论哪种，本机结果都不是生产对象存储、
-跨机或持久化验收。
+跨机或持久化验收。`local_cluster.sh` 默认每个角色启动一个节点，加上控制面共四个
+节点；需要扩容时用 `ALGOOS_COMPILE_NODES` 等环境变量显式增加。
 
 ### 最小验收
 
 ```bash
-PYTHONPATH=python uv run python scripts/verify_special_flow.py --actor "$USER"
-PYTHONPATH=python uv run python scripts/verify_reliability_flow.py --actor "$USER"
+uv run python tests/scenarios/verify_special_flow.py --actor "$USER"
+uv run python tests/scenarios/verify_reliability_flow.py --actor "$USER"
 uv run pytest -q -m integration
 ```
 
 ## 2. systemd 节点
 
-单元文件在 `deploy/systemd/`，环境模板 `deploy/env.example`：
+### 2.1 模块拆分与依赖
+
+| 模块 | 进程 | 依赖 |
+|---|---|---|
+| API | `algoos-api` | PostgreSQL、MinIO、本地 policy/problems |
+| 控制面 | `algoos-control` | PostgreSQL、NATS、MinIO |
+| 编译池 | `algoos-compile` + agent | NATS、MinIO、Redis |
+| 评测池 | `algoos-eval` + agent | NATS、MinIO、Redis；root/cgroup |
+| 特判池 | `algoos-special` + agent | NATS、MinIO、Redis；root/cgroup |
+
+API 和 Control 是独立 unit，可以分开部署；`install_node.sh` 只在控制主机上一起启用。
+Worker 节点不需要 PostgreSQL，也不需要共享文件系统；数据通过 MinIO 内容寻址共享。
+控制面当前按单活跃实例设计，不要同时运行多个调度循环。API 节点只启用 `algoos-api`，控制节点只启用 `algoos-control`；`install_node.sh` 的 control 角色只是把两者一起启用的便捷方式。逐模块文件清单见 [module_file_manifest.md](module_file_manifest.md)。
+
+当前四节点部署：
+
+| 主机名 | 节点 ID | 服务 |
+|---|---|---|
+| `control` | `control-01` | `algoos-api`、`algoos-control` |
+| `compile` | `compile-01` | `algoos-compile-worker@compile-01`、`algoos-compile-agent@compile-01` |
+| `eval` | `eval-01` | `algoos-eval-worker@eval-01`、`algoos-eval-agent@eval-01` |
+| `special` | `special-01` | `algoos-special-worker@special-01`、`algoos-special-agent@special-01` |
+
+控制面会以 `control-01` 写入心跳表，因此 `algoos nodes` 显示四个节点；额外的
+`compile-02` 等属于可选扩容，不是默认部署。每台 Worker VM 只保留本角色 Agent
+需要的 Python 包、`protocol/policy_v1.json` 和本角色二进制，不复制完整仓库。
+
+
+单元文件在 `nodes/control/systemd/`，环境模板 `deploy/env.example`：
 
 ```bash
 sudo install -d /etc/algoos /etc/algoos/nodes /var/lib/algoos /var/cache/algoos
 sudo cp deploy/env.example /etc/algoos/algoos.env
 sudo chown root:algoos /etc/algoos/algoos.env && sudo chmod 0640 /etc/algoos/algoos.env
-sudo install -m 0644 deploy/systemd/*.service /etc/systemd/system/
+sudo bash deploy/scripts/install_node.sh --install-only <role>
 sudo systemctl daemon-reload
 ```
 
@@ -71,20 +101,15 @@ sudo systemctl daemon-reload
 root/cgroup 权限；对应 Agent 也按 root 运行，因为它们要连接 `0600` 的 Native Socket。
 编译 Agent 与编译 Worker 使用普通用户 `algoos` 即可。
 
-## 3. cloud-init / KVM 参考多节点
+## 3. Debian 离线 KVM
 
-- 通用 cloud-init：`deploy/cloud-init/user-data.yaml`（替换凭据与仓库 URL）
-- 角色清单：`deploy/inventory/nodes.example.yaml`
-- 多节点参考脚本：`deploy/kvm/provision.sh` + `deploy/kvm/network.xml`
+使用[离线部署工具](../../deploy/offline/README.md)和[六节点 inventory](../../deploy/inventory/nodes.example.yaml)。control 与 data 单独安装，三个执行池从关机角色母盘克隆。每台 Worker 使用独立 NoCloud seed、磁盘、MAC、IP 和节点 ID。
 
 ```bash
-export ALGOOS_REPO_URL=... ALGOOS_SSH_PUBLIC_KEY=... ALGOOS_DB_DSN=... ...
-bash deploy/kvm/provision.sh
+deploy/offline/clone-workers.sh eval 2 full
 ```
 
-参考拓扑为 1 control + 2 compile + 2 eval + 2 special；节点数量可继续扩展。
-资源要求见 [deploy/kvm/README.md](../../deploy/kvm/README.md)。**当前未在本机执行
-多 VM**；该脚本是部署资产，不是已完成的云端验收。
+预演确认后用 `--apply` 实际创建。完整离线依赖盘、模板首启与 data 持久卷按[实施方案](../design/debian_offline_worker_pools.md)验收。早期 Ubuntu 联网方案保存在[历史记录](../archive/deployment/ubuntu_kvm.md)。
 
 ## 4. 健康检查
 
@@ -94,12 +119,13 @@ uv run algoos doctor
 uv run algoos nodes
 ```
 
-`doctor` 检查 PostgreSQL、S3、NATS、Redis TCP 连通性；`nodes` 读取心跳表。
+`doctor` 检查 PostgreSQL、S3、NATS、Redis TCP 连通性；`nodes` 读取心跳表，
+四节点部署下应看到 `control-01`、`compile-01`、`eval-01`、`special-01`。
 
 ## 5. 实验
 
 ```bash
-PYTHONPATH=python uv run python -m experiments.runner --count 12 --actor "$USER"
+uv run python -m experiments.runner --count 12 --actor "$USER"
 uv run python -m experiments.simulator.run --profile mixed --count 200
 uv run python -m experiments.placement.run
 uv run python -m experiments.analysis.report artifacts/experiments/<run>
