@@ -1,0 +1,44 @@
+[
+  {
+    "algorithm": "greedy",
+    "file_id": "ad78b078-d9c3-42eb-a2d0-67b012fd1d1c",
+    "verdict": "AC",
+    "cases": [
+      {
+        "test_id": "01",
+        "node_id": "eval-02",
+        "plan_id": "2c0d7b542bcad05446f9e210df819e04d5dd50db8f7482c9563fea6c03faafad",
+        "planned_node": "eval-02",
+        "plan_fallback_reason": null
+      },
+      {
+        "test_id": "02",
+        "node_id": "eval-01",
+        "plan_id": "2c0d7b542bcad05446f9e210df819e04d5dd50db8f7482c9563fea6c03faafad",
+        "planned_node": "eval-01",
+        "plan_fallback_reason": null
+      }
+    ]
+  },
+  {
+    "algorithm": "anneal",
+    "file_id": "5b6bac58-871c-4eec-a5ec-dd60a5d7e6c1",
+    "verdict": "AC",
+    "cases": [
+      {
+        "test_id": "01",
+        "node_id": "eval-02",
+        "plan_id": "16590a7f9b193f7e551814278035e270c9de210cfe281570924be25bf4cd77e0",
+        "planned_node": "eval-02",
+        "plan_fallback_reason": null
+      },
+      {
+        "test_id": "02",
+        "node_id": "eval-01",
+        "plan_id": "16590a7f9b193f7e551814278035e270c9de210cfe281570924be25bf4cd77e0",
+        "planned_node": "eval-01",
+        "plan_fallback_reason": null
+      }
+    ]
+  }
+]

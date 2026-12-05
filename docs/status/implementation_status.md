@@ -1,10 +1,26 @@
 # AlgoOS 实现状态
 
-> 更新：2026-11-25
+> 更新于 2026-12-05
 > 分支：`HEAD`
-> 结论：**本机分布式闭环通过；四机 KVM 主链路通过；生产隔离/跨机性能实验未完成。**
+> **Debian KVM 六机离线部署、跨机判题和数据盘重启验证通过，已完成 100 条真实提交回放。正式性能对照待开展。**
 > 需求来源：[实施总案](../requirements/distributed_implementation_plan.md)、
 > [目标 UML/接口](../requirements/next_step.md)。
+
+## 2026-12-05 六机集群与真实提交实验
+
+从 `initial` 制作五类 Debian 角色模板，完整克隆六台业务虚拟机，统一接入隔离网络 `algoos-lab`。data 独立承载 PostgreSQL、Redis、NATS 和 MinIO，持久卷位于独立的 24 GiB 数据盘。重启 data 后，原 AC 判定仍可查询，MinIO 源码 SHA-256 与原提交相符。
+
+| 验证项 | 实测结果 |
+|---|---|
+| 跨机判题 | C17、C++17 的 6 个用例均符合预期，覆盖普通 AC/WA/CE 与特判 AC/WA |
+| Codeforces 991 历史提交 | 100 条全部进入终态，99 AC、1 CE。两台 eval 分别完成 3,729 和 3,780 个测试点 |
+| 回放时间 | 100 倍到达速度、两台 eval 各 1 槽。首条接收至末条结束 1,527.601 秒，提交到终态的中位数 812.330 秒 |
+| 计划派单 | 贪心与退火各完成 1 个真实提交，每次 2 个测试点均按计划执行，无回退 |
+| 环境核对 | 16:49（北京时间）六台业务域运行，control 和四个执行节点心跳正常，四项数据服务连通。initial、准备机和五个角色模板均关机 |
+
+本次回放窗口的 100 条源码均为 C++，原归档判定均为 OK。一条在 Debian GCC 14.2 下因目标选项不匹配得到 CE。来宾 GCC 14.2 的 C23 配置测试未通过，宿主 GCC 16.2.1 的三组 ASan/UBSan CTest 均通过。队列超过回放器的 230 秒等待窗口后按原 file_id 等待终态，未重复提交。
+
+原始比赛题包和源码归档位于 `assets/contests/codeforces991/`。control 上的原始事件、逐条终态和汇总位于 `/var/lib/algoos/cf991/`，两种计划及验收结果位于 `/var/lib/algoos/plan-smoke/`。仓库归档保留逐条事件与终态，两份日志均已核对与来宾原文件的 SHA-256 一致。[六机实验记录](../../artifacts/verification/20261205_kvm_cluster/README.md)
 
 ## 2026-12-04 当前节点目录与存储流程
 
@@ -24,7 +40,7 @@
 
 本轮 Python 单测 43 项通过、1 项跳过；10 项真实 PostgreSQL/Redis/NATS/MinIO 集成回归通过，覆盖普通判定、特判、缓存、重复结果、恢复以及四个标准的计划派单。ASan/UBSan 的三组 CTest 通过，其中原生编译测试核对了 24 个标准 profile。991 的 561 对正式测试哈希与 F 的 222 个标准答案已校验。环境实际为 GCC 16.2.1、Python 3.14.10、uv 0.13.7。[本轮验证清单](../../artifacts/verification/20261204_pool_refactor/manifest.json)
 
-离线 VM 首装、依赖盘闭包和批量导入待部署环境验收。逐任务计划已接入 eval，compile/special 的任务使用共享消费者；其池数量与槽位可按规划结果部署。正式性能回放使用 Release Worker；ASan 的 RSS 开销会影响资源判定，调试测试使用单独构建目录。历史四机结果保留在下方表格中。
+当时已完成本地工具验证，六机实测记录见上节。逐任务计划已接入 eval，compile/special 的任务使用共享消费者；其池数量与槽位可按规划结果部署。正式性能回放使用 Release Worker；ASan 的 RSS 开销会影响资源判定，调试测试使用单独构建目录。历史四机结果保留在下方表格中。
 
 ## 1. 状态总表
 
@@ -36,14 +52,14 @@
 | 判定 | ✅ 本机通过 | AC/CE/WA/RE/TLE/SE/CANCELLED；输出超限并入 WA/OUTPUT_LIMIT |
 | 取消 / 有序短路 | ✅ 本机 E2E | 测试点收敛到 `CANCELLED`；短路边界按序号 |
 | 缓存 / 可靠性 | ✅ 本机 E2E | cache_hit、重复/冲突结果、Agent 重启、reaper、fallback |
-| 对象存储 | ✅ 本机 MinIO | 单容器、非生产持久化/TLS/集群验证 |
+| 对象存储 | ✅ 独立 data VM | MinIO 源码对象通过跨机读取与重启持久性验证 |
 | 沙箱 | ◐ 单测 | rlimit/namespace/cgroup/seccomp 已接入；真实 OOM/逐 syscall 未验证 |
-| 调度 / 实验 | ◐ 小规模 | 五种策略、模拟器、SA 放置；无正式重复矩阵 |
-| 部署资产 | ✅ 四机 KVM | control / compile / eval / special 各一台，共四个节点；systemd 部署与跨机主链路已验证 |
+| 调度 / 实验 | ◐ 已完成先导实验 | 100 条真实提交回放与两种计划派单已验证，正式对照待开展 |
+| 部署资产 | ✅ 六机 KVM | Debian 离线、独立 data 节点、隔离网桥、UEFI 克隆与串口首启已实测 |
 | Web / API 契约 / CI | ❌ 未完成 | 页面存在，缺少浏览器验收、契约专项和 CI |
 | 最终提交 | ❌ 未做 | 工作区有未提交重构 |
 
-## 2. 已验证证据
+## 2. 历史验证证据
 
 | 验证 | 结果 | 证据 |
 |---|---|---|
@@ -54,7 +70,7 @@
 | 特判 / 取消 / 短路 E2E | PASSED | [manifest](../../artifacts/verification/20261124T124232Z_special_flow/manifest.json) |
 | 缓存 / 重启 / 重派 / fallback E2E | PASSED | [manifest](../../artifacts/verification/20261124T124259Z_reliability_flow/manifest.json) |
 | 本机基线 smoke | PASSED | [manifest](../../artifacts/verification/20261116T082019Z_baseline_smoke/manifest.json) |
-| 真实集群实验 | 6/6 判定一致 | [manifest](../../artifacts/experiments/20261124T124416Z_cluster_cache_aware/manifest.json) |
+| 本机集群回放 | 6/6 判定一致 | [manifest](../../artifacts/experiments/20261124T124416Z_cluster_cache_aware/manifest.json) |
 | 四机 KVM 部署 | PASSED | `algoos nodes` 显示 control-01 / compile-01 / eval-01 / special-01；AC、CE、WA（含 OUTPUT_LIMIT）、特判 AC 已实测 |
 
 ## 3. 本机 S3 口径
@@ -80,9 +96,9 @@
 
 ## 5. 未完成 / 不能声称
 
-1. KVM 四节点主链路已执行；`deploy/kvm/provision.sh` 本轮未用于创建 VM，生产网络/时钟/故障注入未验证。
+1. 六机实测使用显式 UEFI 导入命令。现有批量脚本的 Q35/UEFI 应用路径、生产网络与时钟、跨机故障注入待验证。
 2. 生产沙箱未验证：真实 cgroup OOM、seccomp 逐 syscall、跨机 namespace/时钟。
-3. 本机 MinIO 是单容器，不是生产对象存储。
-4. 正式实验矩阵未做：需要至少 3 次重复、固定环境、p50/p95/方差和图表。
+3. 对象存储的生产级 TLS、高可用与故障恢复待验证。
+4. 正式实验矩阵待执行。包括匹配编译器和资源的 DOMjudge 对照、在线调度对照、贪心和退火性能比较，以及重复实验的 p50、p95 和波动。
 5. Web 浏览器交互/截图、完整 API 契约、CI 未补。
 6. 尚未 final commit/push。

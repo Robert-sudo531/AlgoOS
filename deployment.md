@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 本机多进程 | 开发、演示、集成测试 | 是 | 已实测 |
 | systemd 多机 | 真实多节点试部署 | 控制面/基础设施可用 Docker，Worker 节点不需要 | 四机 systemd 已实测 |
-| Debian 离线 KVM 六节点 | 正式分布式实验 | data 来宾内承载容器 | 工具已验证，实际装机待验收；见[离线部署入口](deploy/offline/README.md) |
+| Debian 离线 KVM 六节点 | 正式分布式实验 | data 来宾内承载容器 | 已完成六机部署与跨机判题，见[离线部署入口](deploy/offline/README.md) |
 
 ---
 
@@ -461,14 +461,11 @@ uv run algoos submit --problem a_plus_b --file tests/fixtures/submissions/a_plus
 
 ## 3. Debian 离线 KVM 集群
 
-当前正式部署采用 control、data、compile-01、eval-01、eval-02、special-01 六台 VM，静态私网使用独立二层桥。安装介质位于 `assets/os/`，比赛归档位于 `assets/contests/`。依赖盘、角色母盘和每台实例配置盘由准备环境制作，宿主运行虚拟化与克隆工具。
+正式集群按 **initial → 五类角色模板 → 六台运行实例** 部署。基础机用 Debian DVD 断网安装，固定 Q35、UEFI 和 virtio 系统盘。首次安装通过宿主回环 VNC 操作，在来宾内启用串口登录，重启后实际登录成功再封盘。角色模板关机保存，宿主只提供虚拟化和隔离网桥。先启动 data、control，再启动 compile-01、eval-01、eval-02、special-01。逐步命令、角色资源、配置盘、克隆和验收统一见[Debian 离线 KVM 部署手册](deploy/offline/README.md)。
 
-1. 按[离线部署入口](deploy/offline/README.md)准备 APT 闭包、Python wheelhouse、原生程序、角色 release 和 data 镜像。
-2. 按[六台节点清单](deploy/inventory/nodes.example.yaml)配置来宾地址和角色，定义[隔离网桥](deploy/offline/network.xml)。
-3. 为 Worker 生成 seed，执行 `deploy/offline/clone-workers.sh eval 2 full` 核对预演清单；实际创建时添加 `--apply`。
-4. 从 control 运行题包转换与远程 HTTP 回放，核对所有服务端点位于 VM 私网，并保存实验 manifest。
+现有批量脚本支持名称和地址预演，实际导入尚未显式指定 Q35/UEFI。当前按手册中的 UEFI 导入命令复制 Worker，先验证独立 NVRAM 首启，再扩容。
 
-2026-11-25 的 Ubuntu 四机经历保留在[历史 KVM 记录](docs/archive/deployment/ubuntu_kvm.md)与[历史 cloud-init 记录](docs/archive/deployment/ubuntu_cloud_init.md)。Debian 离线装机、模板首启与批量克隆仍按新流程验收。
+2026-12-05 已用 Debian 基础机和五类模板完成六机离线部署与跨机判题，见[六机实测记录](artifacts/verification/20261205_kvm_cluster/README.md)。2026-11-25 的 Ubuntu 四机记录见[历史 KVM 记录](docs/archive/deployment/ubuntu_kvm.md)与[历史 cloud-init 记录](docs/archive/deployment/ubuntu_cloud_init.md)。
 
 ---
 

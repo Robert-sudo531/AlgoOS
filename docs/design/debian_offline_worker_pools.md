@@ -1,6 +1,6 @@
 # AlgoOS 分池重构与 Debian 离线集群实验方案
 
-2026-12-03 修订。本文是下一轮实现与部署的设计。仓库已有三个 C++ Worker、对应的 Python Agent、控制面和五场 Codeforces 的题包与源码。2026-12-04 的代码实施与测试结果列于下节，后续章节保留完整部署设计。本轮拟交付的能力是按池阅读和发布、从 DVD 断网复建集群、按 inventory 批量扩容，以及让离线规划影响真实派单。已有四机验证记录和新六机方案分别留证。[已有实现与验证记录](../status/implementation_status.md) · [完整实施总案](../requirements/distributed_implementation_plan.md)
+2026-12-05 更新虚拟机部署方案。本文是下一轮实现与部署的设计。仓库已有三个 C++ Worker、对应的 Python Agent、控制面和五场 Codeforces 的题包与源码。2026-12-04 的代码实施与测试结果列于下节，后续章节保留完整部署设计。本轮拟交付的能力是按池阅读和发布、从 DVD 断网复建集群、按 inventory 批量扩容，以及让离线规划影响真实派单。已有四机验证记录和新六机方案分别留证。[已有实现与验证记录](../status/implementation_status.md) · [完整实施总案](../requirements/distributed_implementation_plan.md)
 
 ## 本轮已接入的入口
 
@@ -78,7 +78,7 @@ planning/                   直接放 C++ 模型、求解器、CLI、测试与�
 </network>
 ```
 
-将该定义作为新网络执行 `virsh net-define <xml路径>`、`virsh net-start algoos-lab` 和 `virsh net-autostart algoos-lab`（示例管理命令均针对 `qemu:///system`）。一帧从 eval 的 virtio 网卡经 tap→桥→data 的 tap 到达 data VM。data 内的 Compose 将 4222、9000、6379 发布在自己的业务地址，5432 仅允许 control 等授权客户端访问，用来宾防火墙限制来源。当前 Compose 绑定 loopback，需要 data 专用配置；Worker 只获得所需服务的凭据。API 的 8080 也只在来宾网内使用。[现有 Compose](../../deploy/compose/docker-compose.yml) · [数据端类图与事务](vm_cluster_and_task_planning.md#4-数据库类图与事务)
+将该定义作为新网络执行 `virsh net-define <xml路径>`、`virsh net-start algoos-lab` 和 `virsh net-autostart algoos-lab`（示例管理命令均针对 `qemu:///system`）。一帧从 eval 的 virtio 网卡经 tap→桥→data 的 tap 到达 data VM。data 内的 Compose 将 4222、9000、6379 发布在自己的业务地址，5432 仅允许 control 等授权客户端访问，用来宾防火墙限制来源。正式部署使用 data 角色的 Compose 和私网绑定；Worker 只获得所需服务的凭据。API 的 8080 也只在来宾网内使用。[data Compose](../../nodes/data/deploy/compose.yml) · [数据端类图与事务](vm_cluster_and_task_planning.md#4-数据库类图与事务)
 
 ## 5. 用 Debian DVD 从零离线安装
 
@@ -92,61 +92,17 @@ planning/                   直接放 C++ 模型、求解器、CLI、测试与�
 
 | 介质 | 放什么 | 谁使用 |
 |---|---|---|
-| Debian DVD-1 | 安装程序、基础系统和盘内软件包 | 新建的 control、data 和 Worker 母盘 |
+| Debian DVD-1 | 安装程序、基础系统和盘内软件包 | 通用基础机 initial |
 | 版本化项目盘 `algoos-release-<版本>.iso` | Debian 13 amd64 签名本地 APT 仓库及传递依赖，cloud-init、构建/运行库、与 CPU 模型兼容的工具链；固定 uv、Python 和 wheelhouse、项目 wheel、原生程序与 unit、协议/迁移、OCI 镜像归档、题包/源码/trace 与 SHA-256 清单。较大数据可单列只读数据盘 | 模板只安装对应角色所需内容；比赛归档仅交给 control/data。重复构建固定 Debian 快照和包版本 |
-| 每台 VM 的 `CIDATA` 配置盘 | 同名的 `meta-data`、`user-data`、`network-config` 文件，内容按单台 inventory 渲染 | 该实例首启使用，包含敏感配置时按实例限权保管。仓库仅保存占位模板 |
+| 每台 Worker 的 `CIDATA` 配置盘 | 同名的 `meta-data`、`user-data`、`network-config` 文件，内容按单台 inventory 渲染 | 该实例首启使用，包含敏感配置时按实例限权保管。仓库仅保存占位模板 |
 
-**安装顺序**
-
-1. 在准备机用同版本、同架构的干净 Debian 环境制作项目盘。项目 C++ 构建遵循 GCC 16.1.1/C++23，测试用 ASan/UBSan；固定 Python 3.14.6 与 uv 0.11.32 并准备匹配 ABI 的 wheel（项目最低要求 Python 3.13）。如使用预编译 Worker，仍需携带运行库和编译选手源码所需工具链。`-march=native` 要在与实验 VM 相同的 CPU 模型中构建。选手代码的编译参数独立取自 `cpp_baseline_v1`，两套评测平台对齐该设置。
-2. 新建空白 qcow2，挂 DVD 安装最小系统。模板安装可先用 `--network none`，在安装器选择跳过网络配置、拒绝网络镜像。基础系统重启后换挂项目盘，从签名的 `file:` 仓库或光盘安装包，只启用本地源。配置串口及 `serial-getty@ttyS0`，验证能从 libvirt 控制台登录，再封盘。[Debian 安装器说明](https://www.debian.org/releases/trixie/amd64/ch06s03.en.html)
-3. 项目依赖从 `uv.lock` 为目标 Python/平台导出带哈希的依赖并验证 wheelhouse 完整；在来宾用 `uv venv --nodes/control/python <本地解释器> /opt/algoos/.venv`，用 `uv pip install --nodes/control/python <venv解释器> --no-index --find-links <wheel目录> --require-hashes -r <锁定依赖文件>` 安装，再按介质哈希校验项目 wheel 并以 `--no-deps` 装入该 venv。设置 `UV_PYTHON_DOWNLOADS=never`，在无外网的空 VM 验证安装、动态库与 CLI。用共享 release 结构提供 unit 引用的 `/opt/algoos/build/cpp/`、协议和迁移路径。
-4. data 从项目盘离线安装容器引擎及 Compose，`docker load` 导入固定镜像归档，核对本地标签、镜像 ID 和归档哈希；在自己的数据盘上建卷，以 `docker compose up -d --pull never` 启动。control 做数据库迁移、建 bucket/stream、导入题包和配置账号。DOMjudge 对照所用 domserver、judgehost 及其依赖也在准备机固定版本并打包，实验时在来宾内切换至对应快照。
-5. 在业务网只有一张私网网卡、无默认路由的状态下从空模板重做一次。合格证据包括包版本和哈希、缺包数为零、服务可达、断网重启后的真实提交与结果。仓库的 Ubuntu 云镜像下载、apt 更新、git clone 和 NAT 引导属于旧路径，Debian 离线版需要新的介质安装入口。[旧 KVM 脚本](../archive/deployment/ubuntu_kvm.md) · [旧 cloud-init](../archive/deployment/ubuntu_cloud_init.md)
+安装顺序固定为 **initial → control、data、compile、eval、special 五种角色模板 → 正式实例**。initial 从 DVD 断网安装，1 vCPU、2 GiB、40 GiB qcow2，固定 Q35、UEFI 和 virtio 系统盘。首次安装通过宿主回环 VNC 操作，在来宾内启用串口登录，重启后实际登录成功再封盘。角色模板只安装本角色的离线依赖。control、data 也从关机模板复制，数据库卷在 data 正式实例首次启动时创建。具体命令见[部署手册](../../deploy/offline/README.md)。
 
 ## 6. 从一块母盘批量克隆同类 Worker
 
-### 6.1 只做一次的模板
+一份角色模板对应多份独立实例盘。以 eval 池为例，先制作 eval-v1，再分别生成 eval-01、eval-02 的 seed，挂到各自的实例。正式实验采用完整克隆，演示可用链接克隆。固定机型、固件和 CPU，每个域独占可写 NVRAM，每个节点独占 IP、MAC、node_id 和本地工作目录。
 
-以扩评测池为例，做一块 `eval-v1.qcow2` 母盘。模板内已有 Debian、已校验的 eval release、`algoos` 服务账号、可用的 NoCloud 和串口。compile、special 可以从同一 Debian 基础系统分别封装为角色母盘。每个池只维护一份在用的版本。data 的数据库卷、选手提交、模板制作者的私钥和运行中的任务均不进入 Worker 母盘。
-
-1. 从模板的**临时副本**做过角色冒烟后，回到干净模板。分开“安装 unit”和“启用实例”；现有安装器会立即启动服务，只在克隆机写完身份和凭据后调用适配后的启用步骤。清理模板的节点 JSON、work/cache、租约、实例凭据、旧 SSH host key；检查 D-Bus 的 machine-id 与系统 machine-id 一致。使用来宾内 `cloud-init clean --logs --machine-id` 清理首启状态（或在停机的模板副本上用 virt-sysprep 选择对应操作），保证下次启动重建 machine-id 和 host key。固定 NoCloud 本地数据源，清除与其冲突的网络配置，验证 Debian 的网络渲染器会按 MAC 配地址。[virt-sysprep 模板操作](https://libguestfs.org/virt-sysprep.1.html) · [NoCloud 配置盘](https://cloudinit.readthedocs.io/en/latest/reference/datasources/nocloud.html)
-2. 正常关机，在离线磁盘上检查 qcow2、记录母盘 SHA-256、release 版本、虚拟 CPU 模型、启动模式和磁盘路径。母盘置为只读，之后只启动子盘。更新镜像时发布 `eval-v2`，已有子盘继续引用原路径与原版本。若使用 UEFI，每个域单独分配可写 NVRAM；模板和子域使用一致的固件与 machine type。
-3. 在准备机从 inventory 渲染每台的 seed。以 `eval-02` 为例，`meta-data` 的 `instance-id` 可取 `eval-02-v1-001`，`local-hostname` 取 `eval-02`。同一 VM 重启保留 instance-id，重装使用新代次。NoCloud 的 `network-config` 写 `version: 2`、网卡的 `match.macaddress`、`addresses: [10.77.2.2/16]`，关闭 DHCP4/6 和 RA。来宾网卡 MAC 与域 XML 中一致。用 `cloud-localds --network-config=network-config eval-02-seed.iso user-data meta-data` 生成本地配置盘，由宿主作为只读光驱交给该 VM。
-4. `user-data` 调用发布包内的首启程序。它核对 hostname、角色、节点 ID 和地址，为本节点生成 `/etc/algoos/nodes/eval-02.json`、`/etc/algoos/algoos.env`、`/run/algoos/eval-02.sock` 对应的配置及 work/cache 目录。实例 unit 启用顺序为 Worker 就绪、Agent 连接，随后验证首个心跳。现有脚本默认 `max_parallel=2` 且只在不存在时写配置，unit 也固定 `--workers 2`；适配器要从 inventory 的同一 `slots` 值生成二者，遇到已有冲突身份就停止该实例。每台 VM 独立节点凭据；同一角色共享消费组的约定随协议发布。[当前 eval 单元](../../nodes/workers/eval/systemd/algoos-eval-worker@.service) · [当前 Agent 单元](../../nodes/workers/eval/systemd/algoos-eval-agent@.service)
-
-### 6.2 批量创建与重复执行
-
-inventory 一行即一个域。例如要建 `eval-01…eval-16`，序号 i 取 1…16，节点名用至少两位十进制，地址 `10.77.2.i`，MAC 最后一个字节用 i 的两位十六进制。于是 `eval-16` 对应 `10.77.2.16` 和 `52:54:00:77:02:10`。compile、special 使用不同的角色字节和 IP 段。预检所有域名、MAC、IP、磁盘路径和 instance-id 的唯一性。示例地址规则支持每池 1…254；实际最大规模由宿主内存、CPU 和磁盘预算确定。
-
-| 用途 | 子盘创建方式 | 代价与测量口径 |
-|---|---|---|
-| 实训演示、快速增减 Worker | 链接克隆，每台一份可写 qcow2 overlay，引用同一只读母盘 | 省空间、建盘耗时在目标存储上实测，共享底层块可能提高宿主页缓存命中。归档必须携带完整 backing chain |
-| 正式性能对比 | 每台从同一母盘完整转换一次，得到无 backing file 的独立磁盘 | 需要更多时间和磁盘。两套系统使用同种磁盘格式、缓存模式及预热协议；完整复制仍可能受宿主页缓存影响 |
-
-下面是**单行 inventory 的展开示例**，供实现批量工具时对照。假定域与目标文件尚不存在，宿主 libvirt 的存储池可读母盘和 seed，可写实例目录；母盘采用传统 BIOS、virtio 根盘，示例环境的 osinfo 数据库识别 `debian13`。实际脚本从 inventory 渲染这些参数，CPU 模型和模板相同。以下命令未在现役 VM 执行。[QEMU 磁盘命令](https://www.qemu.org/docs/master/tools/qemu-img.html)
-
-```bash
-# 示范实例 eval-02。由批量工具在预检之后择一创建子盘。
-base=/var/lib/libvirt/images/algoos/templates/eval-v1.qcow2
-disk=/var/lib/libvirt/images/algoos/instances/eval-02.qcow2
-seed=/var/lib/libvirt/images/algoos/seeds/eval-02-seed.iso
-qemu-img create -f qcow2 -F qcow2 -b "$base" "$disk"     # 链接克隆
-# 正式对照将上一行替换为 qemu-img convert -O qcow2 "$base" "$disk"
-qemu-img info --backing-chain "$disk"
-
-virt-install --connect qemu:///system --virt-type kvm --import \
-  --name eval-02 --vcpus 2 --memory 3072 --osinfo debian13 \
-  --disk path="$disk",format=qcow2,bus=virtio \
-  --disk path="$seed",device=cdrom,readonly=on \
-  --network network=algoos-lab,model=virtio,mac=52:54:00:77:02:02 \
-  --cpu host-passthrough --graphics none --console pty,target_type=serial \
-  --noautoconsole
-```
-
-批量工具建议分四步。① 输出 dry-run 清单及预算，先试建一台；② 为缺失节点创建子盘和域，域由 libvirt 分配全新 UUID，每次最多同时启动 2～4 台，按磁盘吞吐调整；③ 等待 `cloud-init status --wait` 完成、角色 unit 正常并在 control 收到心跳，才把该节点计入可派单容量；④ 对照 inventory 导出实际域、IP、MAC、心跳槽位和 release 哈希。发现已有域则比对配置，一致的跳过，冲突的单列。中断后保留已成功项；只有磁盘而无域时先核对作业记录和 backing chain，再决定接续。禁止用同一个可写 qcow2 启动两台 VM。
-
-缩容先停止向该节点派新任务，等已领取任务完成或重派并核对结果，再关机、归档或回收该实例。保留其他域仍引用的母盘。演示中可以先从 1 台 eval 加到 2 台，再在资源允许时批量扩到 4 或 8 台；16 是命名示例。若每台维持 3 GiB，16 台 eval 仅来宾内存就要 48 GiB，另计其他角色及宿主。
+当前克隆脚本可输出编号清单。其实际导入命令尚未指定 Q35 和 UEFI，现阶段依照手册显式导入。每批先验证 EFI 和 NoCloud 首启，再核对控制面心跳和真实评测结果。模板制作、复制命令、脚本适用范围和验收步骤统一维护在[Debian 离线 KVM 部署手册](../../deploy/offline/README.md)。
 
 ## 7. 用真实提交验收架构、扩容和规划
 
