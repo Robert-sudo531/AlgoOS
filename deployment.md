@@ -1,5 +1,7 @@
 # AlgoOS 部署与自测指南
 
+> 2026-12-06职责规划接入：新部署先生成职责方案、逐机运行包和control名册，再启用roles模式；control固定cache_aware，旧位置表需显式legacy模式。本机恢复验收已通过，六机迁移尚未执行。配置与停机回收命令统一见[planning说明](planning/README.md)，发布前核对[交审清单](docs/status/handoff.md)。下方旧部署记录保留作基线。
+
 正式集群部署采用[Debian 离线 KVM 流程](#3-debian-离线-kvm-集群)。开发期间可按[本机单机多进程](#1-本机单机多进程推荐先做)验证消息与判定链路。
 
 > **验证边界**：本机模式会启动真实 PostgreSQL、Redis、NATS、MinIO 容器和原生 C++

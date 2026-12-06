@@ -1,0 +1,25 @@
+{
+  "node": "eval-m4-ce855b00",
+  "files": [
+    {
+      "path": "cache_staging/algoos-job-88cpr0xn/answer-0b2f06dddfa807ee574a78468d3a05904873b97f44377eb93481e091c257b800.out",
+      "bytes": 3
+    },
+    {
+      "path": "cache_staging/algoos-job-88cpr0xn/bin-df510862b495850e314f784ceb16f7f93dcca265aba49dd07b50fb0f03bb197d",
+      "bytes": 16520
+    },
+    {
+      "path": "cache_staging/algoos-job-88cpr0xn/input-e8b85870ce1971fb92ad8183f96e437663d939839d9625ff0bf2065954ead068.in",
+      "bytes": 5
+    },
+    {
+      "path": "case-3182895458357-14230999710741785170/stderr.err",
+      "bytes": 0
+    },
+    {
+      "path": "case-3182895458357-14230999710741785170/stdout.out",
+      "bytes": 0
+    }
+  ]
+}

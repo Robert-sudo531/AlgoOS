@@ -1,0 +1,10 @@
+{
+  "cache_max_bytes": 2147483648,
+  "cache_root": "/var/cache/algoos/eval-m3",
+  "max_parallel": 1,
+  "native_socket": "/run/algoos/eval-m3.sock",
+  "node_id": "eval-m3",
+  "role": "eval",
+  "staging_max_bytes_per_job": 67108864,
+  "work_root": "/var/lib/algoos/eval/eval-m3"
+}

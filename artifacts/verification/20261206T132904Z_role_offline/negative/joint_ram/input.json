@@ -1,0 +1,171 @@
+{
+  "kind": "role_planning_input",
+  "version": 2,
+  "description": "P3.1评估合成场景：沿用两机多角色配置，补齐对象大小估计；所有数值仅供离线模型验证。",
+  "reference_cpu": "P1合成参考单核，score=1；不指向实际机器",
+  "runtime_policy": "cache_aware",
+  "machines": [
+    {
+      "machine_id": "control-host",
+      "cpu_cores": 2,
+      "cpu_score": 1,
+      "memory_bytes": 4294967296,
+      "cache_bytes": 0,
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 1
+      },
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 1073741824
+      },
+      "fixed_roles": [
+        "control"
+      ],
+      "allowed_roles": []
+    },
+    {
+      "machine_id": "data-host",
+      "cpu_cores": 2,
+      "cpu_score": 1,
+      "memory_bytes": 6442450944,
+      "cache_bytes": 0,
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 1
+      },
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 2147483648
+      },
+      "fixed_roles": [
+        "data"
+      ],
+      "allowed_roles": []
+    },
+    {
+      "machine_id": "worker-a",
+      "cpu_cores": 3,
+      "cpu_score": 1,
+      "memory_bytes": 903872512,
+      "cache_bytes": 2147483648,
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 1
+      },
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 536870912
+      },
+      "fixed_roles": [],
+      "allowed_roles": [
+        "compile",
+        "eval",
+        "special"
+      ]
+    },
+    {
+      "machine_id": "worker-b",
+      "cpu_cores": 2,
+      "cpu_score": 1,
+      "memory_bytes": 3221225472,
+      "cache_bytes": 2147483648,
+      "network": {
+        "bandwidth_mbps": 100,
+        "rtt_ms": 10
+      },
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 536870912
+      },
+      "fixed_roles": [],
+      "allowed_roles": []
+    }
+  ],
+  "problems": [
+    {
+      "problem_id": "demo_normal",
+      "judge_mode": "normal",
+      "test_case_count": 4,
+      "expected_submissions": 4,
+      "size_parameters": {
+        "n": 10000
+      },
+      "input_bytes_per_case": 65536,
+      "output_bytes_per_case": 64,
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)",
+      "limits": {
+        "time_ms": 1000,
+        "memory_bytes": 268435456
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 400,
+          "memory_bytes": 268435456,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "eval": {
+          "cpu_ms": 80,
+          "memory_bytes": 67108864,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "special": null
+      },
+      "artifacts": {
+        "source_bytes": 1024,
+        "binary_bytes": 4096,
+        "answer_bytes_per_case": 64,
+        "checker_bytes": null,
+        "source": "P3.1合成估计，非实际测量"
+      }
+    },
+    {
+      "problem_id": "demo_special",
+      "judge_mode": "special",
+      "test_case_count": 3,
+      "expected_submissions": 4,
+      "size_parameters": {
+        "n": 2000
+      },
+      "input_bytes_per_case": 32768,
+      "output_bytes_per_case": 4096,
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)",
+      "limits": {
+        "time_ms": 2000,
+        "memory_bytes": 536870912
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 500,
+          "memory_bytes": 268435456,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "eval": {
+          "cpu_ms": 150,
+          "memory_bytes": 134217728,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "special": {
+          "cpu_ms": 25,
+          "memory_bytes": 33554432,
+          "source": "P1合成估计，仅用于契约样例"
+        }
+      },
+      "artifacts": {
+        "source_bytes": 1024,
+        "binary_bytes": 4096,
+        "answer_bytes_per_case": 4096,
+        "checker_bytes": 8192,
+        "source": "P3.1合成估计，非实际测量"
+      }
+    }
+  ],
+  "workload": {
+    "problem_count": 2,
+    "arrival_pattern": "batch",
+    "window_ms": null,
+    "cache_state": "cold"
+  }
+}

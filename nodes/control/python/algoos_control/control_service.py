@@ -3,9 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import hashlib
-import json
-import os
 import signal
 import time
 from contextlib import suppress
@@ -19,11 +16,12 @@ from algoos_protocol import loads
 
 from .aggregator import fallback_to_eval_result, handle_eval_result
 from .compile_flow import handle_compile_result
+from .deployment_mode import DeploymentMode
 from .heartbeat import mark_stale, record_heartbeat
 from .outbox import publish_pending
-from .placement_plan import read_plan
 from .problem import import_problem, load_problem
 from .reaper import reap_once
+from .role_binding import RoleBindingError, decode_json
 from .scheduler import dispatch_once
 from .submissions import upsert_problem
 
@@ -40,9 +38,10 @@ def import_all_problems(database: Database, store: ObjectStore, settings: Settin
 class ControlService:
     def __init__(self, settings: Settings | None = None):
         self.settings = settings or Settings()
-        plan_path = os.environ.get("ALGOOS_PLACEMENT_PLAN")
-        self.placement_plan_id = hashlib.sha256(Path(plan_path).read_bytes()).hexdigest() if plan_path else None
-        self.placement_plan = read_plan(Path(plan_path)) if plan_path else {}
+        self.deployment = DeploymentMode.load(self.settings)
+        self.placement_plan_id = self.deployment.placement_id
+        self.placement_plan = self.deployment.placement
+        self.role_roster = self.deployment.roster
         self.policy = load_policy(self.settings)
         self.db = Database(self.settings)
         self.store = ObjectStore(self.settings)
@@ -57,7 +56,14 @@ class ControlService:
                 continue
             try:
                 payload = loads(message.data, self.policy)
+                if self.role_roster:
+                    self.role_roster.validate_identity(
+                        payload.get("runtime_identity"), node_id=payload["node_id"], role="compile"
+                    )
                 await asyncio.to_thread(handle_compile_result, self.db, self.policy, payload)
+                await message.ack()
+            except RoleBindingError as error:
+                print(f"[control] rejected compile producer: {error}", flush=True)
                 await message.ack()
             except Exception as error:  # keep the stream moving, surface the error
                 print(f"[control] compile result error: {error}", flush=True)
@@ -72,7 +78,16 @@ class ControlService:
                 continue
             try:
                 payload = loads(message.data, self.policy)
+                if self.role_roster:
+                    self.role_roster.validate_identity(
+                        payload.get("runtime_identity"), node_id=payload["node_id"], role="eval"
+                    )
+                    if payload.get("source") == "special":
+                        self.role_roster.validate_identity(payload.get("special_runtime_identity"), role="special")
                 await asyncio.to_thread(handle_eval_result, self.db, self.policy, payload)
+                await message.ack()
+            except RoleBindingError as error:
+                print(f"[control] rejected eval producer: {error}", flush=True)
                 await message.ack()
             except Exception as error:
                 print(f"[control] eval result error: {error}", flush=True)
@@ -87,8 +102,15 @@ class ControlService:
                 continue
             try:
                 fallback = loads(message.data, self.policy)
+                if self.role_roster:
+                    self.role_roster.validate_identity(fallback.get("runtime_identity"), role="special")
                 result = fallback_to_eval_result(self.policy, fallback)
+                if fallback.get("runtime_identity") is not None:
+                    result["special_runtime_identity"] = fallback["runtime_identity"]
                 await asyncio.to_thread(handle_eval_result, self.db, self.policy, result)
+                await message.ack()
+            except RoleBindingError as error:
+                print(f"[control] rejected fallback producer: {error}", flush=True)
                 await message.ack()
             except Exception as error:
                 print(f"[control] fallback error: {error}", flush=True)
@@ -102,8 +124,8 @@ class ControlService:
             if message is None:
                 continue
             try:
-                payload = json.loads(message.data)
-                await asyncio.to_thread(record_heartbeat, self.db, payload)
+                payload = decode_json(message.data)
+                await asyncio.to_thread(record_heartbeat, self.db, payload, self.role_roster)
                 await message.ack()
             except Exception as error:
                 print(f"[control] heartbeat error: {error}", flush=True)
@@ -123,7 +145,7 @@ class ControlService:
                 "sent_at_ms": int(time.time() * 1000),
             }
             try:
-                await asyncio.to_thread(record_heartbeat, self.db, payload)
+                await asyncio.to_thread(record_heartbeat, self.db, payload, self.role_roster)
             except Exception as error:
                 print(f"[control] heartbeat failed: {error}", flush=True)
             with suppress(TimeoutError):
@@ -141,9 +163,15 @@ class ControlService:
     async def _dispatch_loop(self) -> None:
         while not self.stop.is_set():
             try:
-                await asyncio.to_thread(dispatch_once, self.db, self.policy,
-                                        alive_seconds=self.settings.stale_seconds,
-                                        plan=self.placement_plan, plan_id=self.placement_plan_id)
+                await asyncio.to_thread(
+                    dispatch_once,
+                    self.db,
+                    self.policy,
+                    alive_seconds=self.settings.stale_seconds,
+                    plan=self.placement_plan,
+                    plan_id=self.placement_plan_id,
+                    roster=self.role_roster,
+                )
             except Exception as error:
                 print(f"[control] dispatch error: {error}", flush=True)
             await asyncio.sleep(0.3)
@@ -152,8 +180,7 @@ class ControlService:
         while not self.stop.is_set():
             try:
                 await asyncio.to_thread(mark_stale, self.db, self.settings.stale_seconds)
-                reaped = await asyncio.to_thread(
-                    reap_once, self.db, stale_seconds=self.settings.stale_seconds)
+                reaped = await asyncio.to_thread(reap_once, self.db, stale_seconds=self.settings.stale_seconds)
                 if reaped:
                     print(f"[control] re-queued {reaped} stranded case(s)", flush=True)
             except Exception as error:

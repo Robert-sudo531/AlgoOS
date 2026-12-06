@@ -1,0 +1,40 @@
+{
+  "kind": "role_machine_inventory",
+  "version": 2,
+  "description": "P4.1合成映射，仅用于离线配置预览；不对应现有来宾地址，实际部署前须另行核实。",
+  "example_only": true,
+  "machines": [
+    {
+      "machine_id": "control-host",
+      "host": "control-host.example.invalid",
+      "cpu_cores": 2,
+      "memory_bytes": 4294967296,
+      "cache_bytes": 0,
+      "capacity_source": "沿用P3合成输入，非实测主机"
+    },
+    {
+      "machine_id": "data-host",
+      "host": "data-host.example.invalid",
+      "cpu_cores": 2,
+      "memory_bytes": 6442450944,
+      "cache_bytes": 0,
+      "capacity_source": "沿用P3合成输入，非实测主机"
+    },
+    {
+      "machine_id": "worker-a",
+      "host": "worker-a.example.invalid",
+      "cpu_cores": 3,
+      "memory_bytes": 4294967296,
+      "cache_bytes": 2147483648,
+      "capacity_source": "沿用P3合成输入，非实测主机"
+    },
+    {
+      "machine_id": "worker-b",
+      "host": "worker-b.example.invalid",
+      "cpu_cores": 2,
+      "memory_bytes": 3221225472,
+      "cache_bytes": 2147483648,
+      "capacity_source": "沿用P3合成输入，非实测主机"
+    }
+  ]
+}

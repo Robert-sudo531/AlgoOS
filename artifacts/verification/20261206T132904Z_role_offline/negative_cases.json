@@ -1,0 +1,92 @@
+[
+  {
+    "scenario": "missing_ram",
+    "algorithm": "greedy",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "missing_ram",
+    "algorithm": "anneal",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "missing_bandwidth",
+    "algorithm": "greedy",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "missing_bandwidth",
+    "algorithm": "anneal",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "missing_cost",
+    "algorithm": "greedy",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "missing_cost",
+    "algorithm": "anneal",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "missing_artifacts",
+    "algorithm": "greedy",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "missing_artifacts",
+    "algorithm": "anneal",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "unknown_demand",
+    "algorithm": "greedy",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "unknown_demand",
+    "algorithm": "anneal",
+    "status": "needs_information"
+  },
+  {
+    "scenario": "no_compile",
+    "algorithm": "greedy",
+    "status": "infeasible"
+  },
+  {
+    "scenario": "no_compile",
+    "algorithm": "anneal",
+    "status": "infeasible"
+  },
+  {
+    "scenario": "joint_ram",
+    "algorithm": "greedy",
+    "status": "infeasible"
+  },
+  {
+    "scenario": "joint_ram",
+    "algorithm": "anneal",
+    "status": "infeasible"
+  },
+  {
+    "scenario": "model_limit",
+    "algorithm": "greedy",
+    "status": "draft"
+  },
+  {
+    "scenario": "model_limit",
+    "algorithm": "anneal",
+    "status": "draft"
+  },
+  {
+    "scenario": "boolean_cpu",
+    "algorithm": "greedy",
+    "status": "invalid_input"
+  },
+  {
+    "scenario": "boolean_cpu",
+    "algorithm": "anneal",
+    "status": "invalid_input"
+  }
+]

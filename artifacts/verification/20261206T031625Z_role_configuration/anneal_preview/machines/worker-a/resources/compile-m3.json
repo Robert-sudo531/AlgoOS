@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 0,
+    "cpu_cores": 1.8125,
+    "memory_bytes": 805306368,
+    "slots": 3
+  },
+  "machine_id": "worker-a",
+  "node_id": "compile-m3",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-compile-agent@compile-m3.service",
+    "algoos-compile-worker@compile-m3.service"
+  ]
+}

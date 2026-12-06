@@ -1,0 +1,156 @@
+{
+  "activation_ready": false,
+  "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+  "deployment_executed": false,
+  "file_sha256": {
+    "machines/control-host/machine.json": "sha256:768446582eee47b181821033cddf4a5af12a03759534ab70de00c744a9cf42aa",
+    "machines/data-host/machine.json": "sha256:18cdade55a6e3f23335138c7d32cd1a1672c5e143cbba84123538bafeea72279",
+    "machines/worker-a/instances/compile-m3.env": "sha256:4dce2de23bde13e284a5b7644f20994a0d5081f94ccb4b733e6ecea6956a554c",
+    "machines/worker-a/instances/eval-m3.env": "sha256:78271ce432ea1a78c618fd3d3d2fb09f27c931e533d4f3a3c6c510277dda3cdd",
+    "machines/worker-a/machine.json": "sha256:4f47e9e88f08f963e99b9c0e07116eed9482bda2bf226d4a00ef8548ad2f7fbb",
+    "machines/worker-a/nodes/compile-m3.json": "sha256:fb23c0a56212fb737244b94c74fecb4798a4976ab233bc568b7fad00ecfb5714",
+    "machines/worker-a/nodes/eval-m3.json": "sha256:e4e3644071b78ad656e2d8cb09f8cbb9d620613b3a4b1c9686d839bbac389fe7",
+    "machines/worker-a/resources/compile-m3.json": "sha256:5c87ec3af1076083e83567d1c9f2afba21c17dac114870944a432f89beb475fd",
+    "machines/worker-a/resources/eval-m3.json": "sha256:3ed8838876136b36e21d07ba8e945ed2823c44d43345c5cbc9026e4efabc5fea",
+    "machines/worker-b/instances/eval-m4.env": "sha256:78271ce432ea1a78c618fd3d3d2fb09f27c931e533d4f3a3c6c510277dda3cdd",
+    "machines/worker-b/instances/special-m4.env": "sha256:78271ce432ea1a78c618fd3d3d2fb09f27c931e533d4f3a3c6c510277dda3cdd",
+    "machines/worker-b/machine.json": "sha256:233c2b0a75d727c3c4739949c034161ef8dfbc358885d16ca1f68d96317d5e44",
+    "machines/worker-b/nodes/eval-m4.json": "sha256:d4b3781bdd985009d07b7fa0bca91b1ea472ea0895e8992198910d4818483adb",
+    "machines/worker-b/nodes/special-m4.json": "sha256:f92420e8a4e89949c605dcfd879a053db0ad63d61e7169ef63d3dc296525766f",
+    "machines/worker-b/resources/eval-m4.json": "sha256:610616463c15141c9d8d4294ea5fceb2dec4280ff028eb9b123d761859561b47",
+    "machines/worker-b/resources/special-m4.json": "sha256:fb8792c2b7e7242a7e42df189163ceacd8744376b648f6352edb3721bc6a089c",
+    "sources/deployment_plan.json": "sha256:788876b77b4786fc63ca2aa4b0a0c99d313e1454a39b49d4ed670f7f03875cc4",
+    "sources/machine_inventory.json": "sha256:81daacd49f5e219db0ae1e8d759be1a71554db6f32d9648658b46cdcb7046b48",
+    "sources/role_input.json": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+    "validation/evaluation.json": "sha256:29ba0a3885d4f694214894ac259a1436318551edbbd4aace6625a9ab553dd9e9",
+    "validation/inspection.json": "sha256:7a6a0d1badf26156f24f0408ffc24db07926a3eace188900219dd4fd9baf7104"
+  },
+  "input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+  "instance_count": 4,
+  "inventory_example_only": true,
+  "inventory_sha256": "sha256:81daacd49f5e219db0ae1e8d759be1a71554db6f32d9648658b46cdcb7046b48",
+  "kind": "role_configuration_bundle",
+  "live_host_checks_performed": false,
+  "machine_count": 4,
+  "machines": [
+    {
+      "capacity_source": "沿用P3合成输入，非实测主机",
+      "declared_capacity": {
+        "cache_bytes": 0,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296
+      },
+      "execution_budgets": {
+        "cache_bytes": 0,
+        "cpu_cores": 0,
+        "memory_bytes": 0
+      },
+      "fixed_roles": [
+        "control"
+      ],
+      "host": "control-host.example.invalid",
+      "machine_id": "control-host",
+      "node_ids": [],
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 1073741824
+      }
+    },
+    {
+      "capacity_source": "沿用P3合成输入，非实测主机",
+      "declared_capacity": {
+        "cache_bytes": 0,
+        "cpu_cores": 2,
+        "memory_bytes": 6442450944
+      },
+      "execution_budgets": {
+        "cache_bytes": 0,
+        "cpu_cores": 0,
+        "memory_bytes": 0
+      },
+      "fixed_roles": [
+        "data"
+      ],
+      "host": "data-host.example.invalid",
+      "machine_id": "data-host",
+      "node_ids": [],
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 2147483648
+      }
+    },
+    {
+      "capacity_source": "沿用P3合成输入，非实测主机",
+      "declared_capacity": {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 3,
+        "memory_bytes": 4294967296
+      },
+      "execution_budgets": {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 2.5,
+        "memory_bytes": 671088640
+      },
+      "fixed_roles": [],
+      "host": "worker-a.example.invalid",
+      "machine_id": "worker-a",
+      "node_ids": [
+        "compile-m3",
+        "eval-m3"
+      ],
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 268435456
+      }
+    },
+    {
+      "capacity_source": "沿用P3合成输入，非实测主机",
+      "declared_capacity": {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 2,
+        "memory_bytes": 3221225472
+      },
+      "execution_budgets": {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 1.5,
+        "memory_bytes": 167772160
+      },
+      "fixed_roles": [],
+      "host": "worker-b.example.invalid",
+      "machine_id": "worker-b",
+      "node_ids": [
+        "eval-m4",
+        "special-m4"
+      ],
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 268435456
+      }
+    }
+  ],
+  "pending_steps": [
+    "P4.2 per-instance startup, aggregate resource scopes and cache/staging semantics",
+    "P4.3 live host checks, registration and online dispatch integration"
+  ],
+  "plan_sha256": "sha256:788876b77b4786fc63ca2aa4b0a0c99d313e1454a39b49d4ed670f7f03875cc4",
+  "planner_sha256": "sha256:22401e4b2ed220fa046890f2acea95dbc7657673e4521d17fac07a4c8ea20731",
+  "runtime_destinations": {
+    "machines/worker-a/instances/compile-m3.env": "/etc/algoos/instances/compile-m3.env",
+    "machines/worker-a/instances/eval-m3.env": "/etc/algoos/instances/eval-m3.env",
+    "machines/worker-a/nodes/compile-m3.json": "/etc/algoos/nodes/compile-m3.json",
+    "machines/worker-a/nodes/eval-m3.json": "/etc/algoos/nodes/eval-m3.json",
+    "machines/worker-a/resources/compile-m3.json": "/etc/algoos/resources/compile-m3.json",
+    "machines/worker-a/resources/eval-m3.json": "/etc/algoos/resources/eval-m3.json",
+    "machines/worker-b/instances/eval-m4.env": "/etc/algoos/instances/eval-m4.env",
+    "machines/worker-b/instances/special-m4.env": "/etc/algoos/instances/special-m4.env",
+    "machines/worker-b/nodes/eval-m4.json": "/etc/algoos/nodes/eval-m4.json",
+    "machines/worker-b/nodes/special-m4.json": "/etc/algoos/nodes/special-m4.json",
+    "machines/worker-b/resources/eval-m4.json": "/etc/algoos/resources/eval-m4.json",
+    "machines/worker-b/resources/special-m4.json": "/etc/algoos/resources/special-m4.json"
+  },
+  "runtime_policy": "cache_aware",
+  "shared_environment_file": "/etc/algoos/algoos.env",
+  "stage": "P4.1",
+  "status": "preview",
+  "version": 1
+}

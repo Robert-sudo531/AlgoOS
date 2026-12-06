@@ -1,0 +1,12 @@
+[control] migrations: []
+[control] problems ready: a_plus_b, special_pair
+[control] connected to nats://127.0.0.1:32782
+[control] heartbeat error: Agent/Worker slot capacity differs from roster
+[control] migrations: []
+[control] problems ready: a_plus_b, special_pair
+[control] connected to nats://127.0.0.1:32782
+[control] re-queued 1 stranded case(s)
+[aggregator] conflicting duplicate ignored: 7b46dddf-d617-441c-96be-4001ee3c87b4:01:1
+[control] re-queued 1 stranded case(s)
+[aggregator] conflicting duplicate ignored: 3cb49305-4ef4-44ed-a949-05203682f1cf:02:1
+[control] stopped

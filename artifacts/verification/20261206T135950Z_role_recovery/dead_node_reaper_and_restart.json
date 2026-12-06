@@ -1,0 +1,189 @@
+{
+  "dead_node": "eval-m4-ce855b00",
+  "case_row": [
+    "eval-m3-ce855b00",
+    2,
+    "3cb49305-4ef4-44ed-a949-05203682f1cf:02:1",
+    "DONE"
+  ],
+  "view": {
+    "ver": 1,
+    "file_id": "3cb49305-4ef4-44ed-a949-05203682f1cf",
+    "problem_id": "a_plus_b",
+    "user_id": "api-user",
+    "language": "cpp17",
+    "source_hash": "sha256:44aefbef3c418ffc33c56849e8f6127b48a1d70c28f64fcaf43fbd343cbfd0cf",
+    "status": "FINAL",
+    "verdict": "AC",
+    "reason": "NONE",
+    "compile_log": "",
+    "submitted_at": "2026-12-06T14:01:50.945483+00:00",
+    "finalized_at": "2026-12-06T14:01:57.174403+00:00",
+    "evaluation_mode": "all_cases",
+    "short_circuit_window": 4,
+    "cancel_reason": null,
+    "per_test": [
+      {
+        "test_id": "01",
+        "sequence": 1,
+        "node_id": "eval-m3-ce855b00",
+        "state": "DONE",
+        "judge_mode": "normal",
+        "verdict": "AC",
+        "reason": "NONE",
+        "cpu_ms": 4,
+        "wall_ms": 1208,
+        "mem_bytes": 262144,
+        "memory_source": "cgroup_peak",
+        "out_bytes": 1,
+        "source": "runner",
+        "short_circuited": false,
+        "cache_hit": true,
+        "limits": {
+          "cpu_ms": 1000,
+          "wall_ms": 2000,
+          "mem_bytes": 268435456,
+          "out_bytes": 1,
+          "input_hash": "sha256:f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+          "answer_hash": "sha256:1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "checker_hash": null
+        }
+      },
+      {
+        "test_id": "02",
+        "sequence": 2,
+        "node_id": "eval-m3-ce855b00",
+        "state": "DONE",
+        "judge_mode": "normal",
+        "verdict": "AC",
+        "reason": "NONE",
+        "cpu_ms": 5,
+        "wall_ms": 1209,
+        "mem_bytes": 262144,
+        "memory_source": "cgroup_peak",
+        "out_bytes": 2,
+        "source": "runner",
+        "short_circuited": false,
+        "cache_hit": true,
+        "limits": {
+          "cpu_ms": 1000,
+          "wall_ms": 2000,
+          "mem_bytes": 268435456,
+          "out_bytes": 2,
+          "input_hash": "sha256:e8b85870ce1971fb92ad8183f96e437663d939839d9625ff0bf2065954ead068",
+          "answer_hash": "sha256:0b2f06dddfa807ee574a78468d3a05904873b97f44377eb93481e091c257b800",
+          "checker_hash": null
+        }
+      }
+    ]
+  },
+  "residue_before": [
+    {
+      "path": "cache_staging/algoos-job-88cpr0xn/answer-0b2f06dddfa807ee574a78468d3a05904873b97f44377eb93481e091c257b800.out",
+      "bytes": 3
+    },
+    {
+      "path": "cache_staging/algoos-job-88cpr0xn/bin-df510862b495850e314f784ceb16f7f93dcca265aba49dd07b50fb0f03bb197d",
+      "bytes": 16520
+    },
+    {
+      "path": "cache_staging/algoos-job-88cpr0xn/input-e8b85870ce1971fb92ad8183f96e437663d939839d9625ff0bf2065954ead068.in",
+      "bytes": 5
+    },
+    {
+      "path": "case-3182895458357-14230999710741785170/stderr.err",
+      "bytes": 0
+    },
+    {
+      "path": "case-3182895458357-14230999710741785170/stdout.out",
+      "bytes": 0
+    }
+  ],
+  "recovery": {
+    "status": "recovered",
+    "node_id": "eval-m4-ce855b00",
+    "removed": [
+      {
+        "path": "/tmp/algoos-e2e-mvmmwofs/work/eval-m4-ce855b00/case-3182895458357-14230999710741785170",
+        "bytes": 0
+      },
+      {
+        "path": "/tmp/algoos-e2e-mvmmwofs/work/eval-m4-ce855b00/cache_staging/algoos-job-88cpr0xn",
+        "bytes": 16528
+      }
+    ],
+    "persistent_cache_preserved": true,
+    "services_started": false
+  },
+  "fresh_AC": {
+    "ver": 1,
+    "file_id": "3d75c4c2-da97-4946-8454-a989b4582c67",
+    "problem_id": "a_plus_b",
+    "user_id": "api-user",
+    "language": "cpp17",
+    "source_hash": "sha256:54306d07a3d65375822f39408810826d8737dde3eb9d68b6964a06e9cb67150e",
+    "status": "FINAL",
+    "verdict": "AC",
+    "reason": "NONE",
+    "compile_log": "",
+    "submitted_at": "2026-12-06T14:01:59.208214+00:00",
+    "finalized_at": "2026-12-06T14:02:00.881761+00:00",
+    "evaluation_mode": "all_cases",
+    "short_circuit_window": 4,
+    "cancel_reason": null,
+    "per_test": [
+      {
+        "test_id": "01",
+        "sequence": 1,
+        "node_id": "eval-m3-ce855b00",
+        "state": "DONE",
+        "judge_mode": "normal",
+        "verdict": "AC",
+        "reason": "NONE",
+        "cpu_ms": 6,
+        "wall_ms": 9,
+        "mem_bytes": 0,
+        "memory_source": "cgroup_peak",
+        "out_bytes": 1,
+        "source": "runner",
+        "short_circuited": false,
+        "cache_hit": true,
+        "limits": {
+          "cpu_ms": 1000,
+          "wall_ms": 2000,
+          "mem_bytes": 268435456,
+          "out_bytes": 1,
+          "input_hash": "sha256:f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+          "answer_hash": "sha256:1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "checker_hash": null
+        }
+      },
+      {
+        "test_id": "02",
+        "sequence": 2,
+        "node_id": "eval-m3-ce855b00",
+        "state": "DONE",
+        "judge_mode": "normal",
+        "verdict": "AC",
+        "reason": "NONE",
+        "cpu_ms": 4,
+        "wall_ms": 18,
+        "mem_bytes": 0,
+        "memory_source": "cgroup_peak",
+        "out_bytes": 2,
+        "source": "runner",
+        "short_circuited": false,
+        "cache_hit": true,
+        "limits": {
+          "cpu_ms": 1000,
+          "wall_ms": 2000,
+          "mem_bytes": 268435456,
+          "out_bytes": 2,
+          "input_hash": "sha256:e8b85870ce1971fb92ad8183f96e437663d939839d9625ff0bf2065954ead068",
+          "answer_hash": "sha256:0b2f06dddfa807ee574a78468d3a05904873b97f44377eb93481e091c257b800",
+          "checker_hash": null
+        }
+      }
+    ]
+  }
+}

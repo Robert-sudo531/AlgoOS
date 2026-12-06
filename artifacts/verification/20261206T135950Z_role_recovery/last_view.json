@@ -1,0 +1,45 @@
+{
+  "ver": 1,
+  "file_id": "17eaf59f-127e-4e74-a8a2-5bc57888d136",
+  "problem_id": "special_pair",
+  "user_id": "anonymous",
+  "language": "cpp17",
+  "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "FINAL",
+  "verdict": "AC",
+  "reason": "NONE",
+  "compile_log": "",
+  "submitted_at": "2026-12-06T14:02:02.190191+00:00",
+  "finalized_at": "2026-12-06T14:02:02.265947+00:00",
+  "evaluation_mode": "all_cases",
+  "short_circuit_window": 4,
+  "cancel_reason": null,
+  "per_test": [
+    {
+      "test_id": "01",
+      "sequence": 1,
+      "node_id": "eval-m3-ce855b00",
+      "state": "DONE",
+      "judge_mode": "special",
+      "verdict": "AC",
+      "reason": "NONE",
+      "cpu_ms": null,
+      "wall_ms": null,
+      "mem_bytes": null,
+      "memory_source": null,
+      "out_bytes": null,
+      "source": "fallback",
+      "short_circuited": false,
+      "cache_hit": false,
+      "limits": {
+        "cpu_ms": 5000,
+        "wall_ms": 5000,
+        "mem_bytes": 536870912,
+        "out_bytes": 65536,
+        "input_hash": "sha256:f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+        "answer_hash": "sha256:d7c007a0cb9cc72ddef24e95126661302d3b901e6b20ab068f20e6b6da3f58de",
+        "checker_hash": "sha256:3fb88cc7690306fd4746e97b94499793f2d4513f6da80d15d94894e75e379b4a"
+      }
+    }
+  ]
+}

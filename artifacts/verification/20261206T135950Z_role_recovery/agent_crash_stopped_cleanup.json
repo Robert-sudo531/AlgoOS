@@ -1,0 +1,18 @@
+{
+  "live_recovery": {
+    "status": "rejected_while_running",
+    "output": "role Worker launch rejected: runtime files are in use; stop Agent and Worker before recovery"
+  },
+  "stopped_recovery": {
+    "status": "recovered",
+    "node_id": "eval-m3-ce855b00",
+    "removed": [
+      {
+        "path": "/tmp/algoos-e2e-mvmmwofs/work/eval-m3-ce855b00/cache_staging/algoos-job-0mgamkmn",
+        "bytes": 16526
+      }
+    ],
+    "persistent_cache_preserved": true,
+    "services_started": false
+  }
+}

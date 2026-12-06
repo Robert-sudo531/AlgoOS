@@ -1,0 +1,73 @@
+{
+  "status": "PASSED",
+  "added_local_links": [
+    {
+      "document": "README.md",
+      "target": "规划模块改造进度.md"
+    },
+    {
+      "document": "README.md",
+      "target": "planning/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/status/handoff.md"
+    },
+    {
+      "document": "planning/README.md",
+      "target": "role_planning_contract.md"
+    },
+    {
+      "document": "planning/README.md",
+      "target": "../artifacts/verification/20261206T135950Z_role_recovery/manifest.json"
+    },
+    {
+      "document": "planning/README.md",
+      "target": "../docs/status/handoff.md"
+    },
+    {
+      "document": "deployment.md",
+      "target": "planning/README.md"
+    },
+    {
+      "document": "deployment.md",
+      "target": "docs/status/handoff.md"
+    },
+    {
+      "document": "tests/README.md",
+      "target": "../planning/README.md"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../规划模块改造进度.md"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../planning/role_planning_contract.md"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../artifacts/verification/20261206T132904Z_role_offline/manifest.json"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../artifacts/verification/20261206T135950Z_role_recovery/manifest.json"
+    },
+    {
+      "document": "docs/status/implementation_status.md",
+      "target": "handoff.md"
+    },
+    {
+      "document": "规划模块改造进度.md",
+      "target": "artifacts/verification/20261206T135950Z_role_recovery/manifest.json"
+    },
+    {
+      "document": "规划模块改造进度.md",
+      "target": "docs/status/handoff.md"
+    }
+  ]
+}

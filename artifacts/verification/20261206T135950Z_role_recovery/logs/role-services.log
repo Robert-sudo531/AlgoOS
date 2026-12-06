@@ -1,0 +1,63 @@
+Dec 06 22:01:00 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-compile-worker@compile-m3-ce855b00.service - AlgoOS native compile worker compile-m3-ce855b00.
+Dec 06 22:01:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-worker@eval-m3-ce855b00.service - AlgoOS native eval worker eval-m3-ce855b00.
+Dec 06 22:01:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-worker@eval-m4-ce855b00.service - AlgoOS native eval worker eval-m4-ce855b00.
+Dec 06 22:01:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-special-worker@special-m4-ce855b00.service - AlgoOS native special worker special-m4-ce855b00.
+Dec 06 22:01:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-compile-agent@compile-m3-ce855b00.service - AlgoOS compile agent compile-m3-ce855b00...
+Dec 06 22:01:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-compile-agent@compile-m3-ce855b00.service - AlgoOS compile agent compile-m3-ce855b00.
+Dec 06 22:01:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00...
+Dec 06 22:01:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00.
+Dec 06 22:01:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-eval-agent@eval-m4-ce855b00.service - AlgoOS eval agent eval-m4-ce855b00...
+Dec 06 22:01:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-agent@eval-m4-ce855b00.service - AlgoOS eval agent eval-m4-ce855b00.
+Dec 06 22:01:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-special-agent@special-m4-ce855b00.service - AlgoOS special agent special-m4-ce855b00...
+Dec 06 22:01:06 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-special-agent@special-m4-ce855b00.service - AlgoOS special agent special-m4-ce855b00.
+Dec 06 22:01:26 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopping algoos-compile-agent@compile-m3-ce855b00.service - AlgoOS compile agent compile-m3-ce855b00...
+Dec 06 22:01:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-compile-agent@compile-m3-ce855b00.service - AlgoOS compile agent compile-m3-ce855b00.
+Dec 06 22:01:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-compile-agent@compile-m3-ce855b00.service: Consumed 2.548s CPU time over 24.619s wall clock time, 72M memory peak.
+Dec 06 22:01:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-compile-agent@compile-m3-ce855b00.service - AlgoOS compile agent compile-m3-ce855b00...
+Dec 06 22:01:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-compile-agent@compile-m3-ce855b00.service - AlgoOS compile agent compile-m3-ce855b00.
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Sent signal SIGKILL to main process 33719 (python) on client request.
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Killed unit cgroup '/user.slice/user-1000.slice/user@1000.service/algoos_6576616c2d6d332d6365383535623030.slice/algoos-eval-agent@eval-m3-ce855b00.service' with SIGKILL on client request.
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Main process exited, code=killed, status=9/KILL
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Failed with result 'signal'.
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Consumed 2.465s CPU time over 39.316s wall clock time, 71.7M memory peak.
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00.
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Consumed 2.465s CPU time over 1ms wall clock time, 71.7M memory peak.
+Dec 06 22:01:42 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00...
+Dec 06 22:01:43 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00.
+Dec 06 22:01:47 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopping algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00...
+Dec 06 22:01:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00.
+Dec 06 22:01:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Consumed 2.409s CPU time over 6.253s wall clock time, 71.2M memory peak.
+Dec 06 22:01:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopping algoos-eval-worker@eval-m3-ce855b00.service - AlgoOS native eval worker eval-m3-ce855b00...
+Dec 06 22:01:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[33698]: algoos-eval ready node=eval-m3-ce855b00 socket=/tmp/algoos-e2e-mvmmwofs/native/eval-m3-ce855b00.sock workers=1
+Dec 06 22:01:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-eval-worker@eval-m3-ce855b00.service - AlgoOS native eval worker eval-m3-ce855b00.
+Dec 06 22:01:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m3-ce855b00.service: Consumed 1.397s CPU time over 47.876s wall clock time, 66.6M memory peak.
+Dec 06 22:01:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-worker@eval-m3-ce855b00.service - AlgoOS native eval worker eval-m3-ce855b00.
+Dec 06 22:01:50 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00...
+Dec 06 22:01:50 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m4-ce855b00.service: Sent signal SIGKILL to main process 33723 (python) on client request.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m4-ce855b00.service: Killed unit cgroup '/user.slice/user-1000.slice/user@1000.service/algoos_6576616c2d6d342d6365383535623030.slice/algoos-eval-agent@eval-m4-ce855b00.service' with SIGKILL on client request.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m4-ce855b00.service: Sent signal SIGKILL to main process 33703 (algoos-eval) on client request.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m4-ce855b00.service: Killed unit cgroup '/user.slice/user-1000.slice/user@1000.service/algoos_6576616c2d6d342d6365383535623030.slice/algoos-eval-worker@eval-m4-ce855b00.service' with SIGKILL on client request.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopping algoos-eval-agent@eval-m4-ce855b00.service - AlgoOS eval agent eval-m4-ce855b00...
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m4-ce855b00.service: Main process exited, code=killed, status=9/KILL
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m4-ce855b00.service: Failed with result 'signal'.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m4-ce855b00.service: Consumed 1.387s CPU time over 50.460s wall clock time, 67.1M memory peak.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m4-ce855b00.service: Main process exited, code=killed, status=9/KILL
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m4-ce855b00.service: Failed with result 'signal'.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-eval-agent@eval-m4-ce855b00.service - AlgoOS eval agent eval-m4-ce855b00.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m4-ce855b00.service: Consumed 2.574s CPU time over 47.833s wall clock time, 72.1M memory peak.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-eval-worker@eval-m4-ce855b00.service - AlgoOS native eval worker eval-m4-ce855b00.
+Dec 06 22:01:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m4-ce855b00.service: Consumed 1.387s CPU time over 8ms wall clock time, 67.1M memory peak.
+Dec 06 22:01:57 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-worker@eval-m4-ce855b00.service - AlgoOS native eval worker eval-m4-ce855b00.
+Dec 06 22:01:58 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-eval-agent@eval-m4-ce855b00.service - AlgoOS eval agent eval-m4-ce855b00...
+Dec 06 22:01:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-agent@eval-m4-ce855b00.service - AlgoOS eval agent eval-m4-ce855b00.
+Dec 06 22:02:00 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopping algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00...
+Dec 06 22:02:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00.
+Dec 06 22:02:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-agent@eval-m3-ce855b00.service: Consumed 2.536s CPU time over 12.007s wall clock time, 71.3M memory peak.
+Dec 06 22:02:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopping algoos-eval-worker@eval-m3-ce855b00.service - AlgoOS native eval worker eval-m3-ce855b00...
+Dec 06 22:02:02 robert-OMEN-Gaming-Laptop-16-am0xxx python[34922]: algoos-eval ready node=eval-m3-ce855b00 socket=/tmp/algoos-e2e-mvmmwofs/native/eval-m3-ce855b00.sock workers=1
+Dec 06 22:02:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Stopped algoos-eval-worker@eval-m3-ce855b00.service - AlgoOS native eval worker eval-m3-ce855b00.
+Dec 06 22:02:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: algoos-eval-worker@eval-m3-ce855b00.service: Consumed 711ms CPU time over 12.549s wall clock time, 66.5M memory peak.
+Dec 06 22:02:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-worker@eval-m3-ce855b00.service - AlgoOS native eval worker eval-m3-ce855b00.
+Dec 06 22:02:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Starting algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00...
+Dec 06 22:02:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5414]: Started algoos-eval-agent@eval-m3-ce855b00.service - AlgoOS eval agent eval-m3-ce855b00.

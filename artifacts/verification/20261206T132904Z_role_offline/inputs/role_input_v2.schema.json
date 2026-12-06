@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AlgoOS role planning input v2",
+  "$comment": "P2 inspect and P3.1 evaluate v2 role input; optional artifacts profile is required for transfer prediction of active workloads.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "role_planning_input"
+    },
+    "version": {
+      "const": 2
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "not": {
+        "pattern": "\u0000"
+      }
+    },
+    "reference_cpu": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "not": {
+            "pattern": "\u0000"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "runtime_policy": {
+      "const": "cache_aware"
+    },
+    "machines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "machine_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "not": {
+              "pattern": "\u0000"
+            }
+          },
+          "cpu_cores": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cpu_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory_bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cache_bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "network": {
+            "type": "object",
+            "properties": {
+              "bandwidth_mbps": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rtt_ms": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "bandwidth_mbps",
+              "rtt_ms"
+            ],
+            "additionalProperties": false
+          },
+          "reserved_resources": {
+            "type": "object",
+            "properties": {
+              "cpu_cores": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "memory_bytes": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "cpu_cores",
+              "memory_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "fixed_roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "control",
+                "data"
+              ]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "allowed_roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "compile",
+                "eval",
+                "special"
+              ]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "machine_id",
+          "cpu_cores",
+          "cpu_score",
+          "memory_bytes",
+          "cache_bytes",
+          "network",
+          "reserved_resources",
+          "fixed_roles",
+          "allowed_roles"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "problem_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "not": {
+              "pattern": "\u0000"
+            }
+          },
+          "judge_mode": {
+            "enum": [
+              "normal",
+              "special"
+            ]
+          },
+          "test_case_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_submissions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size_parameters": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "input_bytes_per_case": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "output_bytes_per_case": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "time_complexity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "not": {
+                  "pattern": "\u0000"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "space_complexity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "not": {
+                  "pattern": "\u0000"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "time_ms": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "memory_bytes": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9223372036854775807
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "time_ms",
+              "memory_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "costs": {
+            "type": "object",
+            "properties": {
+              "compile": {
+                "type": "object",
+                "properties": {
+                  "cpu_ms": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "memory_bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "not": {
+                      "pattern": "\u0000"
+                    }
+                  }
+                },
+                "required": [
+                  "cpu_ms",
+                  "memory_bytes",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "eval": {
+                "type": "object",
+                "properties": {
+                  "cpu_ms": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "memory_bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "not": {
+                      "pattern": "\u0000"
+                    }
+                  }
+                },
+                "required": [
+                  "cpu_ms",
+                  "memory_bytes",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "special": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "cpu_ms": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "memory_bytes": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9223372036854775807
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180,
+                        "not": {
+                          "pattern": "\u0000"
+                        }
+                      }
+                    },
+                    "required": [
+                      "cpu_ms",
+                      "memory_bytes",
+                      "source"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "compile",
+              "eval",
+              "special"
+            ],
+            "additionalProperties": false
+          },
+          "artifacts": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "source_bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "binary_bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "answer_bytes_per_case": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "checker_bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9223372036854775807
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "not": {
+                      "pattern": "\u0000"
+                    }
+                  }
+                },
+                "required": [
+                  "source_bytes",
+                  "binary_bytes",
+                  "answer_bytes_per_case",
+                  "checker_bytes",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "problem_id",
+          "judge_mode",
+          "test_case_count",
+          "expected_submissions",
+          "size_parameters",
+          "input_bytes_per_case",
+          "output_bytes_per_case",
+          "time_complexity",
+          "space_complexity",
+          "limits",
+          "costs"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "judge_mode": {
+                  "const": "normal"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "costs": {
+                  "properties": {
+                    "special": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "judge_mode": {
+                  "const": "special"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "costs": {
+                  "properties": {
+                    "special": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "judge_mode": {
+                  "const": "normal"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "artifacts": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "checker_bytes": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 100000
+    },
+    "workload": {
+      "type": "object",
+      "properties": {
+        "problem_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9223372036854775807
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "arrival_pattern": {
+          "enum": [
+            "batch",
+            "uniform",
+            "unknown"
+          ]
+        },
+        "window_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cache_state": {
+          "enum": [
+            "cold",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "problem_count",
+        "arrival_pattern",
+        "window_ms",
+        "cache_state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "arrival_pattern": {
+                "const": "batch"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "window_ms": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "version",
+    "description",
+    "reference_cpu",
+    "runtime_policy",
+    "machines",
+    "problems",
+    "workload"
+  ],
+  "additionalProperties": false
+}

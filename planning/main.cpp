@@ -1,5 +1,9 @@
 #include "model.hpp"
 #include "solver.hpp"
+#include "role_model.hpp"
+#include "role_evaluator.hpp"
+#include "role_greedy.hpp"
+#include "role_anneal.hpp"
 #include <json-c/json.h>
 #include <fstream>
 #include <iostream>
@@ -19,7 +23,15 @@ void string_field(json_object* object,const char* key,const std::string& value) 
 
 int main(int argc,char** argv) try {
   using namespace algoos::planning;
-  if (argc<2) throw std::runtime_error("usage: algoos-plan greedy|anneal [seed] [--input file.json] [--iterations N] [--json]");
+  if (argc >= 2 && std::string(argv[1]) == "inspect")
+    return algoos::planning::roles::inspect_cli(argc, argv);
+  if (argc >= 2 && std::string(argv[1]) == "evaluate")
+    return algoos::planning::roles::evaluate_cli(argc, argv);
+  if (argc >= 2 && std::string(argv[1]) == "roles-greedy")
+    return algoos::planning::roles::roles_greedy_cli(argc, argv);
+  if (argc >= 2 && std::string(argv[1]) == "roles-anneal")
+    return algoos::planning::roles::roles_anneal_cli(argc, argv);
+  if (argc<2) throw std::runtime_error("usage: algoos-plan inspect|evaluate|roles-greedy|roles-anneal --input role_input.json [options]; or legacy greedy|anneal [seed] [--input file.json] [--iterations N] [--json]");
   std::string mode=argv[1],path;
   uint32_t seed=1;
   size_t iterations=1000;

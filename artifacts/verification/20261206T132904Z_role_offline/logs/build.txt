@@ -1,0 +1,16 @@
+[1/59] Generating CXX dyndep file cpp/CMakeFiles/algoos_core.dir/CXX.dd
+[2/50] Generating CXX dyndep file planning/CMakeFiles/algoos_plan_core.dir/CXX.dd
+[3/47] Generating CXX dyndep file planning/CMakeFiles/algoos_role_model.dir/CXX.dd
+[4/40] Generating CXX dyndep file cpp/CMakeFiles/algoos_core_tests.dir/CXX.dd
+[5/38] Generating CXX dyndep file cpp/workers/compile/CMakeFiles/algoos_compile.dir/CXX.dd
+[6/35] Generating CXX dyndep file cpp/workers/compile/CMakeFiles/algoos-profile-tests.dir/CXX.dd
+[7/32] Generating CXX dyndep file cpp/workers/eval/CMakeFiles/algoos_eval.dir/CXX.dd
+[8/29] Generating CXX dyndep file cpp/workers/special/CMakeFiles/algoos_special.dir/CXX.dd
+[9/26] Generating CXX dyndep file planning/CMakeFiles/algoos-plan.dir/CXX.dd
+[10/24] Generating CXX dyndep file planning/CMakeFiles/algoos-plan-tests.dir/CXX.dd
+[11/22] Generating CXX dyndep file planning/CMakeFiles/algoos-role-model-tests.dir/CXX.dd
+[12/20] Generating CXX dyndep file planning/CMakeFiles/algoos-role-evaluator-tests.dir/CXX.dd
+[13/18] Generating CXX dyndep file planning/CMakeFiles/algoos-role-greedy-tests.dir/CXX.dd
+[14/16] Generating CXX dyndep file planning/CMakeFiles/algoos-role-anneal-tests.dir/CXX.dd
+
+--- stderr ---

@@ -1,0 +1,60 @@
+{
+  "invalid_heartbeat": {
+    "node_id": "eval-m3-ce855b00",
+    "role": "eval",
+    "version": "1.0.0",
+    "slots_total": 2,
+    "slots_used": 0,
+    "load_score": 0.0,
+    "cached_hashes": [
+      "sha256:0b2f06dddfa807ee574a78468d3a05904873b97f44377eb93481e091c257b800",
+      "sha256:0ccdb5a77ba5bf7687f2565a8ed97dfb9c1af45503c496fb646312239fab5101",
+      "sha256:1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "sha256:2cef89a6993d3d9f04255885eaf137ebe260d70fd1f9c470e729e30910a629a1",
+      "sha256:50b60d16f19df136ee6d181c005ad7823304eac30042e87a0b5b589de1f5601f",
+      "sha256:59b5e422336d85ac90881836be90ef00d579157fe5b49e456634e1f04b5efe7c",
+      "sha256:615597fb8c154ff10eec5de05cbd1f11c69868ec2bf768478eb4e5657782a60d",
+      "sha256:6b9c3c736a784ed30ef7b4618c9484e7f58a04b5635c9eabcaa8d4f066a60e49",
+      "sha256:953fb5b2d4ad6a8ade073e3be9037ebbccdfccf86762f1f5f6307c23c950fe8e",
+      "sha256:961ae6ac327622f74b623185d6bb99e763aaaf78cf464ca4b361a230464772bf",
+      "sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sha256:d7c007a0cb9cc72ddef24e95126661302d3b901e6b20ab068f20e6b6da3f58de",
+      "sha256:e8b85870ce1971fb92ad8183f96e437663d939839d9625ff0bf2065954ead068",
+      "sha256:f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+      "sha256:f22d41521e5d42e3c8f7d91e57716cb047cabe26bbd04b3841767b48adfd61d7",
+      "sha256:f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+      "sha256:fccd9d4114fae666f77505d5bb1c060e03fbfe4213dbf75095300f82047e6dfd"
+    ],
+    "sent_at_ms": 3163432,
+    "endpoint": "/tmp/algoos-e2e-mvmmwofs/native/eval-m3-ce855b00.sock",
+    "runtime_identity": {
+      "node_id": "eval-m3-ce855b00",
+      "role": "eval",
+      "machine_id": "worker-a",
+      "profile_sha256": "sha256:23eee1f87041d8b467129aaad67f06ad5fbe0f1534041052eb68269a6d7632b5",
+      "runtime_api": 1,
+      "cpu_quota_us": 1000000,
+      "cpu_period_us": 1000000,
+      "memory_max_bytes": 268435456
+    }
+  },
+  "rejected": {
+    "node_id": "eval-m3-ce855b00",
+    "role": "eval",
+    "version": "1.0.0",
+    "slots_total": 1,
+    "slots_used": 0,
+    "load_score": 0.0,
+    "status": "DEAD",
+    "cached_hashes": 17,
+    "machine_id": "worker-a",
+    "resource_profile_sha256": null,
+    "runtime_api": 1,
+    "runtime_cpu_quota_us": 1000000,
+    "runtime_cpu_period_us": 1000000,
+    "runtime_memory_max_bytes": 268435456,
+    "admission_error": "Agent/Worker slot capacity differs from roster",
+    "admitted": false,
+    "last_heartbeat": "2026-12-06T14:01:32.493535+00:00"
+  }
+}

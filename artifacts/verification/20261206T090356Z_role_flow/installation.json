@@ -1,0 +1,35 @@
+{
+  "status": "PASSED",
+  "project_root": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report",
+  "source_hashes_match_tested_stage": true,
+  "python_modules_resolved": {
+    "algoos_config.config": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/nodes/workers/public/python/algoos_config/config.py",
+    "algoos_control.deployment_mode": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/nodes/control/python/algoos_control/deployment_mode.py",
+    "algoos_control.role_binding": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/nodes/control/python/algoos_control/role_binding.py",
+    "algoos_nodes.resource_runtime": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/nodes/workers/public/python/algoos_nodes/resource_runtime.py",
+    "algoos_data.database": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/nodes/data/python/algoos_data/database.py"
+  },
+  "protected_sources_unchanged": true,
+  "owned_containers_absent": [
+    "algoos-e2e-pg-536b9082",
+    "algoos-e2e-redis-536b9082",
+    "algoos-e2e-nats-536b9082",
+    "algoos-e2e-minio-536b9082"
+  ],
+  "owned_units_and_files_absent": [
+    "algoos-compile-worker@compile-m3-259cdc25.service",
+    "algoos-compile-agent@compile-m3-259cdc25.service",
+    "algoos_636f6d70696c652d6d332d3235396364633235.slice",
+    "algoos-eval-worker@eval-m3-259cdc25.service",
+    "algoos-eval-agent@eval-m3-259cdc25.service",
+    "algoos_6576616c2d6d332d3235396364633235.slice",
+    "algoos-eval-worker@eval-m4-259cdc25.service",
+    "algoos-eval-agent@eval-m4-259cdc25.service",
+    "algoos_6576616c2d6d342d3235396364633235.slice",
+    "algoos-special-worker@special-m4-259cdc25.service",
+    "algoos-special-agent@special-m4-259cdc25.service",
+    "algoos_7370656369616c2d6d342d3235396364633235.slice"
+  ],
+  "existing_KVM_rollout": "NOT_RUN",
+  "git_mutation": false
+}

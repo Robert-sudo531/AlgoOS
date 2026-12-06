@@ -1,0 +1,88 @@
+{
+  "scope": "P3.1 unified evaluator of a GIVEN role allocation; P3.2/P3.3 NOT STARTED",
+  "status": "PASSED",
+  "executed_by": "AI",
+  "date_local": "2026-12-05",
+  "repository": "innovation_training_report",
+  "branch": "Maybe-Final",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "checks": {
+    "ctest_targets": 3,
+    "sanitized_ctest_targets": 3,
+    "evaluator_assertions_including_timeline_invariants": 1512,
+    "synthetic_operations": 270,
+    "evaluator_cli_scenarios": 15,
+    "existing_python_policy_parity_snapshots": 24,
+    "p2_model_checks": 72,
+    "p2_cli_regression": 15,
+    "schemas": 2,
+    "input_examples": 4,
+    "candidate_examples": 2,
+    "schema_negatives": 5
+  },
+  "sample_forecast_only": {
+    "estimated_makespan_ms": 21284.154047999997,
+    "estimated_download_bytes": 1280256,
+    "estimated_upload_bytes": 327680,
+    "local_object_bytes": 0
+  },
+  "commands": [
+    "cmake -S planning -B build/plan -DALGOOS_SANITIZE=ON",
+    "cmake --build build/plan --parallel 2",
+    "ctest --test-dir build/plan --output-on-failure",
+    "python3 artifacts/verification/20261205T150234Z_planning_evaluator/verify_evaluator.py --binary build/plan/algoos-plan",
+    "build/plan/algoos-plan evaluate --input planning/examples/role_input_evaluation.json --plan planning/examples/role_candidate_evaluation.json"
+  ],
+  "model_assumptions": [
+    "all successful submissions; all_cases, distinct source/bin/output per submission",
+    "single-thread jobs share each role CPU quota, no borrowing across roles",
+    "ideal immediate heartbeat; existing eval cache_aware snapshot score; shared compile/special queue FCFS tie convention",
+    "separate per-instance write-time FIFO caches; conservative serialized machine and data NICs, both directions",
+    "no real storage/messaging/DB/heartbeat/startup latency, failure or short-circuit simulation",
+    "default 20000 operations and 5000000 dispatch comparisons; excess yields model_limit with no partial metrics"
+  ],
+  "validation_environment": {
+    "compiler": "GCC 15.2.0",
+    "cmake": "4.2.3",
+    "json_c": "0.18",
+    "sanitizers": "address,undefined with leak detection; test outside sandbox due known ptrace limitation"
+  },
+  "changed_files_sha256": {
+    "planning/CMakeLists.txt": "0619e44f58bdea058d796ff0743b409ceba92961e034b16bdfaaee3a06680afc",
+    "planning/main.cpp": "c3198fa98f042e4d95e6080c665b90cd2f25725d69a0cefc948fa19b14f981eb",
+    "planning/README.md": "4f6e2c4efc7f75ff0a6e8c3ccbcfa9a06563cbfcc9099846b3851b45d8ebb17b",
+    "planning/role_model.hpp": "363ea4a20bb65c5abc78c92f92dd38cffa9d21f60d035da8e69e242d3edb3057",
+    "planning/role_model.cpp": "936d76c9e4200279bfdb297de8a2d27c9c974ec8221c2e4b9661dcca32e12d25",
+    "planning/role_evaluator.hpp": "d41bcde1000f251843b4f9a75533622fee1f6d5ba2b6804f8351732f6238c481",
+    "planning/role_evaluator.cpp": "c40cc0a4437a5e862a7b037c0f3048e25c769449338ff8910a66ceb29cf719ea",
+    "planning/role_evaluator_tests.cpp": "ff3b45a3194606c23f10d895dfca461b4b8d12210c0d34bbb7a3bc33ee5e330a",
+    "planning/role_planning_contract.md": "9a7c7e5fec8b375d250072541cf92d2825423d105c10463dcbbc93d29a1f7fd7",
+    "planning/schemas/role_input_v2.schema.json": "81cc433bae8faee0ffdbea724d8ddb1aa622146a6076ffcb0857a4ffecf99061",
+    "planning/examples/role_input_evaluation.json": "303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+    "planning/examples/role_candidate_evaluation.json": "accb033c0300a6a83dcd2e2abd5ab811f695f542fcba8a13547c579d87c601af",
+    "规划模块改造进度.md": "ed4de56e62a440955afc27423bfde88b45c21cfb0c8ea7d60390d96e95c1c022"
+  },
+  "protected_files_sha256": {
+    "planning/solver.cpp": "5c4ab33fd955334f5fa90258b6295215a5254608b7dea64fa5cef400553ec42d",
+    "planning/solver.hpp": "44e4e7c6ae600756bbd7e3db7542a036daedbe00ba3497865f5305df8ebeada9",
+    "planning/model.cpp": "54794308ddef1acf73892ad09bc49b0ce3d32ce012b01c9d1d8a1b2b3c75470c",
+    "planning/model.hpp": "a997f255dc767b4e2be762d1ec7c78fd1f242afe55f758a4b87f725c42943044",
+    "planning/tests.cpp": "772685278fa8ad035b7de853af5e702a144cb791b639fb6718e75fe2e011df9f",
+    "planning/role_model_tests.cpp": "df6c85db8f0335156121e302f6711ebd1000fb36018449650176bd07ede7fd14",
+    "planning/examples/role_input_multi_role.json": "e98bd9ca65a71d4dfa10af1466161398e6f282905cdccd25208ff8434c2eef25",
+    "planning/examples/role_output_reference.json": "bcfcdab8ca3a12a839fe1a3cd30065b4af601690ef4e7f633dedddc3bfbf40e2",
+    "nodes/control/python/algoos_algorithms/policies.py": "68f101ba8583be9db7030a29ea22a44c8d86522cdaa211e5627dc606bb588c2d",
+    "nodes/control/python/algoos_control/scheduler.py": "02af43cdaa645c708028dcf12498c4cecf46e16616fed270df86abe712ddbed2",
+    "nodes/control/python/algoos_control/control_service.py": "65b947a7deb3bf37187df8083ff7ae2530826f14928372e7ca752aef7d325afc",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071",
+    "deploy/scripts/install_node.sh": "f16033214ea388d101930611cf1b752dae310c82f9cfb65127e47869d103c90c",
+    "deploy/offline/make_seed.py": "09e9dce8cda695065d3d3712eb7a4dbc90cf63419a0655de66b11f5a528c69cd"
+  },
+  "not_run": [
+    "role greedy construction (P3.2)",
+    "role simulated annealing/comparison (P3.3)",
+    "control or deployment changes (P4)",
+    "VM/cluster performance or calibration experiment",
+    "git commit/push/merge"
+  ]
+}

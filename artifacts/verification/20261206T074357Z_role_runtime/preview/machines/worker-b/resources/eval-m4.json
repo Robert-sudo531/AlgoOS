@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 1514173881,
+    "cpu_cores": 1.0,
+    "memory_bytes": 134217728,
+    "slots": 1
+  },
+  "machine_id": "worker-b",
+  "node_id": "eval-m4",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-eval-agent@eval-m4.service",
+    "algoos-eval-worker@eval-m4.service"
+  ]
+}

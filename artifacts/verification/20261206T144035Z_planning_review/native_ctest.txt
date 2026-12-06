@@ -1,0 +1,11 @@
+Test project /tmp/algoos_planning_p51/build
+    Start 1: algoos_core
+1/2 Test #1: algoos_core ......................   Passed    0.01 sec
+    Start 2: algoos_compiler_profiles
+2/2 Test #2: algoos_compiler_profiles .........   Passed    1.67 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.68 sec
+
+--- stderr ---

@@ -83,7 +83,8 @@ def test_c_cpp_standards_and_planned_dispatch(tmp_path: Path) -> None:
     plan = tmp_path / "plan.tsv"
     plan.write_text("problem_id\ttest_id\tnode_id\na_plus_b\t01\teval-02\na_plus_b\t02\teval-02\n")
     with LocalCluster(problems=("a_plus_b",), compile_nodes=1, eval_nodes=2, special_nodes=1,
-                      extra_env={"ALGOOS_PLACEMENT_PLAN": str(plan)}, log_dir=tmp_path / "logs") as cluster:
+                      extra_env={"ALGOOS_PLACEMENT_PLAN": str(plan), "ALGOOS_PLANNING_MODE": "legacy"},
+                      log_dir=tmp_path / "logs") as cluster:
         for language, macro, value in [
             ("c11", "__STDC_VERSION__", 201112),
             ("c23", "__STDC_VERSION__", 202311),

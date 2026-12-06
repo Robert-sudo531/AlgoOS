@@ -1,0 +1,36 @@
+[
+  {
+    "case": "complete",
+    "algorithm": "greedy",
+    "status": "ready",
+    "only_diagnostics_changed": true,
+    "estimated_metrics": {
+      "estimated_makespan_ms": 14348.345521777777,
+      "estimated_download_bytes": 1337856
+    }
+  },
+  {
+    "case": "complete",
+    "algorithm": "anneal",
+    "status": "ready",
+    "only_diagnostics_changed": true,
+    "estimated_metrics": {
+      "estimated_makespan_ms": 12597.584494452887,
+      "estimated_download_bytes": 1448448
+    }
+  },
+  {
+    "case": "partial",
+    "algorithm": "greedy",
+    "status": "needs_information",
+    "only_diagnostics_changed": true,
+    "estimated_metrics": null
+  },
+  {
+    "case": "partial",
+    "algorithm": "anneal",
+    "status": "needs_information",
+    "only_diagnostics_changed": true,
+    "estimated_metrics": null
+  }
+]

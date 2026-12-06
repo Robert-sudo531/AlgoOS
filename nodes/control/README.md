@@ -1,5 +1,7 @@
 # 控制节点
 
+当前新职责流程：planning在部署前确定实例职责与配额；control在运行时使用cache_aware派发。先读[模式选择](python/algoos_control/deployment_mode.py)和[实例准入](python/algoos_control/role_binding.py)，再按下表跟踪任务链路。旧位置计划和其他在线策略仅在显式legacy模式启用。[完整配置与复现](../../planning/README.md)
+
 | 阅读顺序 | 文件 | 职责 |
 |---|---|---|
 | 1 | [API](python/algoos_api/app.py) | 接收 HTTP 提交、验证身份、返回 file_id |

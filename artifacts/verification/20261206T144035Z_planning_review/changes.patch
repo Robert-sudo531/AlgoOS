@@ -1,0 +1,274 @@
+--- a/README.md
++++ b/README.md
+@@ -175,9 +175,18 @@
+ # 模拟退火副本放置
+ uv run python -m experiments.placement.run
+ 
++# 当前职责规划：部署前生成机器职责和资源配额
++mkdir -p work/planning
++build/planning/algoos-plan roles-greedy \
++  --input planning/examples/role_input_evaluation.json \
++  --report work/planning/greedy_comparison.json > work/planning/deployment_plan.json
++
++# 旧任务位置计划（历史对照；导入 control 须显式启用 legacy）
+ # 用独立 C++ 规划器输出可导入 control 的计划
+ build/planning/algoos-plan greedy --input planning/example.json --json > plan.json
+ ```
++
++当前职责方案经配置转换、逐机运行包和control名册接入，步骤见[planning用法](planning/README.md)。上面的experiments.simulator与experiments.placement保留独立仿真／副本放置实验；新职责规划固定运行时cache_aware，其他在线策略的对照使用显式legacy模式。
+ 
+ 本机运行器和离散事件模拟器用 `manifest.json` 中的 `data_source` 记录采集方式。固定负载、在线策略与退火参数见 [实验配置](experiments/profiles)，集群计划输入与生效方式见 [规划器文档](planning/README.md)。
+ 
+--- a/deploy/offline/README.md
++++ b/deploy/offline/README.md
+@@ -1,4 +1,6 @@
+ # Debian 离线 KVM 部署手册
++
++> 2026-12-06：本手册的单角色模板、配置盘与六机记录保留为部署基线。当前多职责接入先生成v2职责方案、逐机运行包与control名册，再使用install_role_runtime入口；命令和新旧消费者切换顺序见[planning用法](../../planning/README.md)。新职责方案尚未迁入六机，现有克隆流程不自动完成此次切换。
+ 
+ 整套集群只安装一次 Debian。先装通用机 `initial`，由它分别制作五种关机角色模板，再由模板复制正式节点。宿主负责虚拟化、磁盘、只读介质、网桥与串口。数据服务、API、编译、评测、特判和实验回放全部在来宾中运行。以下命令供部署时执行，宿主示例使用有权连接 `qemu:///system` 的账号。
+ 
+--- a/docs/design/debian_offline_worker_pools.md
++++ b/docs/design/debian_offline_worker_pools.md
+@@ -1,4 +1,10 @@
+ # AlgoOS 分池重构与 Debian 离线集群实验方案
++
++## 2026-12-06 当前职责规划接口
++
++planning现按机器的CPU／RAM／网络和题目成本等概况规划compile／eval／special职责与配额，control/data固定；control运行时按实际实例执行cache_aware。当前输出是v2职责方案，经配置预览、逐机运行包及control名册接入。[当前契约与命令](../../planning/README.md)
++
++下文第3节的逐任务首选位置／预热方案、第7节的多在线策略与计划兑现率，保留为旧设计或legacy实验对照。新职责实验固定cache_aware后比较职责贪心与退火，分别记录模型预测、规划开销与实际运行数据；六机迁移和跨机收益实验待执行，原实验结果继续保留。
+ 
+ 2026-12-05 更新虚拟机部署方案。本文是下一轮实现与部署的设计。仓库已有三个 C++ Worker、对应的 Python Agent、控制面和五场 Codeforces 的题包与源码。2026-12-04 的代码实施与测试结果列于下节，后续章节保留完整部署设计。本轮拟交付的能力是按池阅读和发布、从 DVD 断网复建集群、按 inventory 批量扩容，以及让离线规划影响真实派单。已有四机验证记录和新六机方案分别留证。[已有实现与验证记录](../status/implementation_status.md) · [完整实施总案](../requirements/distributed_implementation_plan.md)
+ 
+@@ -49,6 +55,8 @@
+ 根 CMake 构建公共内核与各池，Worker 产物位于 build/cpp。根 pyproject.toml 将分布于各模块的独立 Python 包一起构建为 wheel。包名表达职责，源码目录表达节点归属。公共模块由各角色复用，数据访问客户端随调用方运行。安装器与离线发布工具按这个目录挑选角色单元。[节点阅读入口](../../nodes/README.md) · [目录规范](../development/file_structure.md)
+ 
+ ## 3. 离线规划器怎样改变实际部署和派单
++
++> 本节保留旧任务位置／预热方案。当前输出是deployment_plan.json中的机器职责与配额，部署层生成逐机运行包及control名册；control运行时执行cache_aware。具体接口见[planning说明](../../planning/README.md)。
+ 
+ 1. **用户输入。** 在 control 运行拟建的 `algoos-plan`，交互输入机器数 n，再逐台输入名称、允许角色、vCPU、槽位、内存、缓存、相对算力、到 data 的双向有效带宽和 RTT。批处理可读取同格式 JSON。机器参数来自来宾内的基准测试；题目输入含版本、各阶段耗时估计、输入规模、字节数、峰值内存、checker 类型和预计到达量。历史成本用独立校准集测量。
+ 2. **共同模型。** 将一份提交展开为编译→测试点→按需特判的依赖图。仿真推进到实际或预计到达时刻；文件按哈希和节点缓存计算，链路传输用对象字节数 × 8 / 有效 bit/s 加往返时延，按共享带宽更新占用。每次指派更新槽位、内存和缓存。角色、内存、磁盘上限是硬约束。成本可用归一化的完工时间、网络字节和池间负载不均衡加权，记录权重与归一化基准。
+--- a/docs/design/distributed_architecture.md
++++ b/docs/design/distributed_architecture.md
+@@ -1,4 +1,10 @@
+ # AlgoOS 分布式架构说明
++
++## 2026-12-06 当前职责与调度边界
++
++planning在部署前规划机器职责和资源配额，一台机器可对应多个独立Agent／Worker实例。control/data固定，实例名册核对身份、槽位和CPU／RAM，control运行时执行cache_aware。compile／special继续使用共享消费者。`roles`加载名册，`dynamic`提供普通在线模式，其他在线策略与旧位置表仅在显式`legacy`启用。
++
++资源注册由004迁移保存，Agent上报runtime_identity，control核对后准入并接收结果。启动、共享slice和显式停机回收见[planning说明](../../planning/README.md)。本机接入／恢复已验收，六机迁移与生产隔离／完整故障矩阵待做。以下原架构细节保留为改造前基线。
+ 
+ > 对应实施总案与 `next_step.md` 的组件/UML。本文描述**当前代码实际实现**，
+ > 并明确哪些能力已在本机验证、哪些仍只在 VM/云环境成立。
+@@ -90,6 +96,8 @@
+ 
+ ## 5. 调度与实验
+ 
++当前roles／dynamic模式固定cache_aware；下面多在线策略与副本放置条目保留为legacy／历史实验范围。当前职责规划使用planning下的roles-greedy／roles-anneal，经统一评估器输出机器职责和配额。
++
+ - 在线策略：FCFS、SJF、Aging-SJF、Earliest-Finish、Cache-aware。
+ - `cache_aware` 按 heartbeat 的 `cached_hashes` 匹配真实 bin/bundle 内容哈希。
+ - 有序短路窗口默认 4，由 `submissions.short_circuit_window` 冻结。
+--- a/docs/design/implementation_logic.md
++++ b/docs/design/implementation_logic.md
+@@ -1,4 +1,10 @@
+ # AlgoOS 实现逻辑与代码导读
++
++## 2026-12-06 当前接入补充
++
++在既有提交→编译→评测→聚合链路外，新增离线职责规划→逐机运行包→control名册。`deployment_mode.py`选择dynamic／roles／legacy；`role_binding.py`核对实例与容量；新流程的scheduler按cache_aware在线派发。数据库004迁移补充资源准入字段，特判转发保留special_runtime_identity。
++
++以下2026-12-04导读保留为业务链路基线；新模式、资源字段、逐实例启动和停机回收见[当前用法](../../planning/README.md)，源码入口见[control导读](../../nodes/control/README.md)。最新完成状态见[实现状态](../status/implementation_status.md)。
+ 
+ > 更新于 2026-12-04。源码按 nodes/control、nodes/data、nodes/workers 分组，规划程序位于 planning。本文说明当前提交、持久化、派单与聚合代码。
+ 
+--- a/docs/design/vm_cluster_and_task_planning.md
++++ b/docs/design/vm_cluster_and_task_planning.md
+@@ -1,4 +1,6 @@
+ # AlgoOS 虚拟机内网、执行池与异构任务预规划
++
++> 2026-12-06 阅读说明：本文保留2026-12-02的任务位置／预热设计及早期环境记录。当前planning已改为离线职责组合与资源配额，control负责运行时cache_aware派发；旧任务位置仅用于显式legacy对照。当前接口见[职责契约](../../planning/role_planning_contract.md)，部署与验收见[planning用法](../../planning/README.md)。本轮新职责方案的六机迁移仍待完成。
+ 
+ 2026-12-02 的设计与环境记录。2026-12-03 修订的目标目录、无外网桥、Debian 模板、批量克隆和主回放语料见[分池重构与离线集群方案](debian_offline_worker_pools.md)。本文以仓库当前代码和四台已有 VM 为起点。建议先把集群的外部依赖迁入 VM，再用两个可独立寻址的评测节点验证预规划。下文的新增节点名、地址和计划格式是设计值。
+ 
+@@ -114,6 +116,8 @@
+ 这些实体和约束可直接与三份迁移核对。规划器将来单独增加计划及任务映射的持久记录，通过控制面导入，复用现有测试点和结果表。[建表 SQL](../../nodes/data/migrations/001_init.sql) · [派发代次](../../nodes/data/migrations/002_dispatch_generation.sql) · [会话及派发时间](../../nodes/data/migrations/003_reaper_and_sessions.sql) · [提交事务](../../nodes/control/python/algoos_control/submissions.py) · [outbox](../../nodes/control/python/algoos_control/outbox.py)
+ 
+ ## 5. C++ 预规划器的输入、算法与执行契约
++
++> 本节为2026-12-02任务位置规划的历史设计。当前职责规划契约与实现见[role_planning_contract.md](../../planning/role_planning_contract.md)；本节的首选位置、任务移动和预热清单用于旧方案对照。
+ 
+ **已有能力。** Python 的 placement 实验将题包映射为一组副本节点，输入有 demand、capacity 和合成的节点间传输代价，输出 placement.json/CSV。贪心初始化对每个题包用相同的剩余容量排序，没有逐次扣减已分配负载。退火循环用 `next(neighbours(placement), None)` 取枚举的第一个邻居，限制了搜索范围。`size_bytes` 已有字段，当前目标函数没有按字节和实测带宽求传输时间。在线 `dispatch_once()` 调用独立的 `assign()`，以心跳、槽位和缓存派发 READY 测试点，未读入上述副本计划。[离线算法](../../nodes/control/python/algoos_algorithms/placement.py) · [实验入口](../../experiments/placement/run.py) · [实验产物说明](../../artifacts/experiments/20261124T124432Z_placement_sa/manifest.json) · [在线派发](../../nodes/control/python/algoos_control/scheduler.py)
+ 
+--- a/docs/requirements/distributed_implementation_plan.md
++++ b/docs/requirements/distributed_implementation_plan.md
+@@ -1,4 +1,10 @@
+ # AlgoOS 分布式集群算法评测平台：完整实施总案
++
++## 2026-12-06 职责规划补充约定
++
++本轮planning的输入是机器资源和题目／负载概况，输出为职责组合、执行实例及资源配额；支持多职责共机和显式缺失信息。固定control/data，贪心与模拟退火使用同一评估器，control运行时固定cache_aware。新职责方案经部署层和实例名册接入。
++
++RQ3按“相同总资源和运行时策略下，职责贪心与模拟退火的预测及实机收益”展开；当前离线与本机功能验收已完成，实机收益／跨机校准待实验。其他在线策略、逐任务位置和预热模型保留为legacy／后续实验范围。下文原总案及分工保留，涉及“首选节点／预热计划”的原条目按这一范围阅读。[当前契约](../../planning/role_planning_contract.md) · [实际进度](../../规划模块改造进度.md)
+ 
+ > 2026-12-03 修订稿，待团队定稿后实施。目标接口见 [next_step.md](next_step.md)，现有目录见[文件结构与命名规范](../development/file_structure.md)。本次修订的目标目录、离线物料、克隆流程及真实比赛回放见[分池重构与 Debian 离线集群实验方案](../design/debian_offline_worker_pools.md)。
+ 
+@@ -133,8 +139,10 @@
+ | `compile-worker` | `CompilePool`、`CompileLimiter`、`ArtifactUploader` | compile task → bin/CE event | 系统负责人 |
+ | `eval-worker` | `RunnerPool`、`CancelRegistry`、`WallDog` | eval task → result / special task | 系统负责人 |
+ | `special-worker` | `SpecialJudgeServer`、`SpecialLimiter`、`SpecialReplyRouter` | special task → targeted result/fallback | 系统负责人 |
+-| `planning` | 独立 C++ 程序 `algoos-plan` | 机器与负载快照 → 池配比、首选节点与数据预热计划。control 的 Python 调度器负责实时派发 | 算法负责人 |
++| `planning` | 独立 C++ 程序 `algoos-plan` | 机器资源与题目／负载概况 → 机器职责组合、执行实例及CPU／RAM／槽位／缓存配额（v2）。control负责运行时cache_aware派发 | 算法负责人 |
+ | `simulation` | `DiscreteEventSimulator`、`MetricCollector` | trace + strategy → metrics | 算法负责人 |
++
++> planning原接口记录（历史原文）：机器与负载快照 → 池配比、首选节点与数据预热计划。control 的 Python 调度器负责实时派发。
+ 
+ 所有公共 C++ 接口都写 Doxygen。高频运行路径不得通过 Python 回调；Python 与 C++ 之间只共享 JSON schema、对象 hash 和数据库字段定义。
+ 
+--- a/docs/status/handoff.md
++++ b/docs/status/handoff.md
+@@ -3,6 +3,8 @@
+ ## 2026-12-06 职责规划改造交审
+ 
+ **当前：P1–P5本机范围已验收，P6说明与自审材料已整理；Git提交／PR／评审待安排。** control/data位置固定；planning离线分配compile／eval／special职责及配额，control运行时使用cache_aware。旧逐测试点位置计划通过显式legacy模式保留。下方2026-11-25内容作为历史记录保留。
++
++提交前文档已按当前实现对齐，旧方案和历史证据原文保留。最新[文件清单](../../artifacts/verification/20261206T144035Z_planning_review/review_files.json)、[暂存路径清单](../../artifacts/verification/20261206T144035Z_planning_review/commit_paths.txt)及[收尾检查](../../artifacts/verification/20261206T144035Z_planning_review/manifest.json)包含本次补充；下方P5证据继续保留当时的版本指纹。
+ 
+ 建议按以下顺序接手：
+ 
+@@ -18,7 +20,7 @@
+ 
+ 提交前检查：
+ 
+-- 按本批证据目录中的review_files.json逐项审阅；范围是planning及其control／部署／测试配套，个人报告和模板调整另行处理。
++- 按上方最新review_files.json逐项审阅；commit_paths.txt覆盖源码、配套说明与被引用证据，个人报告和模板调整另行处理。
+ - 一并带上004迁移、更新后的Python运行库、三个Worker和服务模板；旧运行包需重生成。准备机使用完整仓库生成包，目标机使用已安装wheel和该机运行包。
+ - 保留所有原始证据。发布前核对目标ISA／系统库及编译器；本机的-march=native构建需在实际目标环境重新确认兼容性。
+ - 建议提交说明：`refactor(planning): plan offline roles and retain online dispatch`，正文附本机验收结果与尚未迁移六机的范围。
+--- a/docs/status/implementation_status.md
++++ b/docs/status/implementation_status.md
+@@ -10,6 +10,8 @@
+ | P6交审 | 说明、自审与文件清单齐备；Git提交／PR／实际评审待安排 |
+ 
+ 本机恢复覆盖control重启、真实结果倒序回传与去重、Agent强杀重投、节点失联重派、停机回收及重新准入、特判fallback。源码与证据入口见[交审指引](handoff.md)。新职责方案尚未迁入六机；跨机校准、生产隔离及完整故障矩阵保留待办。本机关闭namespace／seccomp，启用共享及逐任务cgroup。
++
++提交前已完成当前／历史接口表述对齐，并刷新交审及暂存清单。CLI诊断和Schema说明改为描述命令执行范围，四组新旧结果对照确认方案字段与预测一致，Schema约束保持一致；[本批检查](../../artifacts/verification/20261206T144035Z_planning_review/manifest.json)另存，原验收记录保持不变。
+ 
+ ## 既有实现记录（原文保留）
+ 
+--- a/nodes/control/README.md
++++ b/nodes/control/README.md
+@@ -1,4 +1,6 @@
+ # 控制节点
++
++当前新职责流程：planning在部署前确定实例职责与配额；control在运行时使用cache_aware派发。先读[模式选择](python/algoos_control/deployment_mode.py)和[实例准入](python/algoos_control/role_binding.py)，再按下表跟踪任务链路。旧位置计划和其他在线策略仅在显式legacy模式启用。[完整配置与复现](../../planning/README.md)
+ 
+ | 阅读顺序 | 文件 | 职责 |
+ |---|---|---|
+--- a/planning/README.md
++++ b/planning/README.md
+@@ -182,6 +182,8 @@
+ 
+ 只生成role_roster.json、control-mode.env和manifest。包必须来自同一方案，名册覆盖全部执行实例。目标路径为`/etc/algoos/role_roster.json`与`/etc/algoos/control-mode.env`；control／API的systemd模板读取同一env。正式发布需一起更新Python运行库、三个Worker、服务模板及迁移004；API／control启动时运行迁移。已有角色包须重生成后才可激活，示例包仍禁止正式apply。真实六机切换留在待办。
+ 
++后续目标集群切换须协调进行：暂停新提交并排空在途任务／未发布outbox，保存旧release和环境配置；停用旧compile／special共享消费者及旧执行实例；一并更新迁移004、Python运行库、Worker、运行包和API／control的模式／名册配置，再启动新实例，验证准入与普通AC／CE／特判后恢复提交。旧共享消费者也能领取任务，切换期间应避免新旧池同时接收同一队列。实际六机切换尚未执行。
++
+ - Agent配置成对提供machine_id／resource_profile；名册核对实例、角色、机器、槽位、资源文件SHA-256及实际cpu.max／memory.max。容量不符时撤销准入，恢复匹配心跳后可重新准入。运行时只向名册中存活且容量匹配的eval派单。
+ - 编译、评测、特判转发和fallback附资源身份，control校验后接收。`/api/v1/nodes`可查admitted、admission_error及有效资源；`/healthz`给出模式与名册指纹。
+ - `ALGOOS_FULL_SANDBOX=0`仅供可信本机验收：关闭namespace／seccomp，保留共享及逐任务cgroup，Worker须支持namespace_independent_cgroups能力；不用于运行不可信提交。
+@@ -251,7 +253,7 @@
+ 
+ ## 旧任务规划模式（历史对照，保留原说明）
+ 
+-以下按改造前状态保留；当前入口须显式设置ALGOOS_PLANNING_MODE=legacy，新模式用法以上节为准。
++以下按改造前状态保留，其中“待P4”等文字记录当时进度；旧入口现已收口到显式ALGOOS_PLANNING_MODE=legacy，新模式用法以上节为准。
+ 
+ 下方`greedy/anneal`仍操作旧任务位置表，尚未改成v2职责规划；旧control消费入口也保留，待P4收口。
+ 
+--- a/planning/role_anneal.cpp
++++ b/planning/role_anneal.cpp
+@@ -243,7 +243,7 @@
+   settings.add("temperature_fraction",json_object_new_double(r.options.temperature_fraction));settings.add("initial_temperature_ms",json_object_new_double(r.initial_temperature_ms));settings.add("cooling_ratio",json_object_new_double(r.options.cooling_ratio));settings.add_int("generation_attempts_per_iteration",MAX_GENERATION_ATTEMPTS);
+   settings.add_string("neighborhood","role add/remove/migrate; CPU quota; slots with peak RAM; disk-cache quota");settings.add_string("CPU_floor","min(0.125, machine_available_CPU/(16*local_role_count))");a.add("value",std::move(settings));json_object_array_add(assumptions,a.release());
+   auto diagnostics=Json::array();for(const auto& d:r.candidate.diagnostics)json_object_array_add(diagnostics.get(),json_object_new_string(d.c_str()));
+-  std::string summary="P3.3 search_status="+r.status+"; stop="+r.stop_reason+"; P4 deployment/control integration not run";json_object_array_add(diagnostics.get(),json_object_new_string(summary.c_str()));j.add("diagnostics",std::move(diagnostics));return j.dump();
++  std::string summary="search_status="+r.status+"; stop="+r.stop_reason+"; offline role plan; activation requires validated runtime packages and control roster";json_object_array_add(diagnostics.get(),json_object_new_string(summary.c_str()));j.add("diagnostics",std::move(diagnostics));return j.dump();
+ }
+ std::string anneal_report_json(const AnnealResult& r){
+   auto j=Json::object();j.add_string("kind","role_anneal_comparison");j.add_int("version",2);j.add_string("status",r.status);j.add_string("input_sha256",r.candidate.input_sha256);j.add_bool("deployment_executed",false);j.add_string("objective","estimated_makespan_ms");
+--- a/planning/role_greedy.cpp
++++ b/planning/role_greedy.cpp
+@@ -245,7 +245,7 @@
+   auto a=Json::object();a.add_string("path","/machines");a.add_string("basis","P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks");
+   auto settings=Json::object();settings.add_string("selection",r.options.variant);settings.add_int("evaluations_per_variant",r.options.evaluations_per_variant);settings.add_int("construction_steps",r.options.construction_steps);settings.add_int("refinement_rounds",r.options.refinement_rounds);settings.add_int("max_operations",r.options.evaluator.max_operations);settings.add_int("max_dispatch_comparisons",r.options.evaluator.max_dispatch_comparisons);settings.add("cpu_growth_cores",json_object_new_double(0.5));settings.add_string("cache_policy","per-host working-set weights; compile gets zero cache");a.add("value",std::move(settings));json_object_array_add(assumptions.get(),a.release());j.add("assumptions",std::move(assumptions));
+   auto missing=Json::array();for(const auto& x:r.inspection.missing_fields){auto v=Json::object();v.add_string("path",x.path);v.add_string("reason",x.reason);json_object_array_add(missing.get(),v.release());}j.add("missing_fields",std::move(missing));
+-  auto diagnostics=c.diagnostics;diagnostics.push_back("search_status="+r.status+"; runtime control remains cache_aware; P3.3 annealing and P4 deployment integration not run");j.add("diagnostics",strings(diagnostics));return j.dump();
++  auto diagnostics=c.diagnostics;diagnostics.push_back("search_status="+r.status+"; runtime policy=cache_aware; offline role plan; activation requires validated runtime packages and control roster");j.add("diagnostics",strings(diagnostics));return j.dump();
+ }
+ 
+ std::string greedy_report_json(const GreedyResult& r){
+--- a/planning/role_planning_contract.md
++++ b/planning/role_planning_contract.md
+@@ -1,4 +1,16 @@
+ # 职责规划输入输出契约
++
++## 当前规则与完成状态（2026-12-06）
++
++planning在部署前读取机器资源和题目／负载特征，以职责贪心或模拟退火输出`deployment_plan.json`（v2）：机器职责组合、执行实例、CPU／RAM／槽位／缓存配额与预测。control/data位置固定；control按实际准入实例运行cache_aware，compile／special保留共享消费者。新流程不输出逐测试点首选位置或预热清单。
++
++P1–P5的离线与本机接入／恢复已验收；P6提交前说明已整理，Git交审待安排。六机迁移、跨机校准、生产隔离与完整故障矩阵仍待完成。当前命令见[用法](README.md)，具体状态见[改造进度](../规划模块改造进度.md)。
++
++`roles`读取control名册，`dynamic`提供普通在线运行；两者固定cache_aware。旧位置表和其他在线策略仅在显式`legacy`模式启用。`ready`表示离线约束和预测评价通过，激活还需运行包、名册及目标主机核验。
++
++## 契约与分期记录（原文保留）
++
++下文P1–P4的“本次／待开始”等文字记录对应批次，字段约束继续沿用；最新完成状态与命令入口见上节。
+ 
+ P1，2026-12-05，基线 `Maybe-Final / 87a41d1`。用户已确认：**control/data固定；只搜索compile、eval、special的职责组合；运行时默认沿用control已有的cache_aware贪心。**
+ 
+--- a/planning/schemas/role_input_v2.schema.json
++++ b/planning/schemas/role_input_v2.schema.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "AlgoOS role planning input v2",
+-  "$comment": "P2 inspect and P3.1 evaluate v2 role input; optional artifacts profile is required for transfer prediction of active workloads.",
++  "$comment": "v2 role-planning input for inspect, evaluate, roles-greedy and roles-anneal; active-workload transfer prediction requires the artifacts profile.",
+   "type": "object",
+   "properties": {
+     "kind": {
+--- a/planning/schemas/role_output_v2.schema.json
++++ b/planning/schemas/role_output_v2.schema.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "AlgoOS role deployment plan v2",
+-  "$comment": "v2 role plans emitted by P3.2 roles-greedy or P3.3 roles-anneal. ready means resource/offline evaluation passed; P4 deployment/control integration remains pending.",
++  "$comment": "v2 offline role plans emitted by roles-greedy or roles-anneal. ready means resource/offline evaluation passed; activation also requires validated runtime packages, a control roster and live host checks.",
+   "type": "object",
+   "properties": {
+     "kind": {
+--- a/规划模块改造进度.md
++++ b/规划模块改造进度.md
+@@ -19,6 +19,8 @@
+ 例如，方案可以让机器A承担编译和评测，机器B承担评测和特判；每项职责带资源配置，各职责的总预算受整机资源约束。
+ 
+ ## 2. 当前起点
++
++本节记录2026-12-05改造开始前的基线，保留原文；当前实现与完成状态见本文件开头及后续进度记录。
+ 
+ - [现有planning](planning/README.md)已经是离线程序，但核心仍是具体任务到节点的分配。`Machine.role`是单角色，退火主要改变任务所在节点；自动角色搜索也只为每台机器选择一个角色。
+ - control的[计划读取](nodes/control/python/algoos_control/placement_plan.py)和[调度器](nodes/control/python/algoos_control/scheduler.py)会依据旧计划优先派往指定节点。新职责规划要同时调整这个消费入口。
+@@ -188,3 +190,9 @@
+ - **验证：**AI在独立真实PostgreSQL／Redis／NATS／MinIO和4个Agent／C++ Worker上通过判定、取消／短路、容量准入、control重启、真实结果乱序／去重、Agent中断重投、失联重派、停机回收、恢复后AC及特判fallback。fallback为测试预置任务串联真实checker。168项非集成Python回归、7项CTest及相关Ruff通过；1项原有heartbeat测试按设计跳过，10项旧集成测试未选中。日志、资源与清理记录见[本批证据](artifacts/verification/20261206T135950Z_role_recovery/manifest.json)。
+ - **P6：**在现有README、planning用法、部署／测试入口、实现状态和[交审说明](docs/status/handoff.md)集中更新，保留历史内容；本批证据附review_files.json供逐项审阅，个人报告与模板不混入清单。
+ - **未完成：**真实六机迁移、跨机校准、生产隔离／完整故障矩阵，以及Git提交／PR／实际评审。未更改现有业务集群，未提交、推送或合并。
++
++### 2026-12-06 P6提交前文档收尾
++
++- 对齐README新职责规划示例、契约导语、总案接口、架构／代码导读及离线部署入口；旧任务位置／预热方案标明legacy或历史范围，原文与验收证据保留。补充排空任务、停旧共享消费者、整套配置切换与验收的顺序；六机迁移仍待执行。
++- CLI诊断和Schema注释改为描述本次命令范围，算法／约束未改。AI验证四组新旧输出除diagnostics外相同，Schema约束相同，README新示例ready；5项规划CTest＋2项原生CTest、168项非集成Python回归通过，1项原有heartbeat检查按设计跳过，10项旧集成测试未选中。
++- 最新[检查记录](artifacts/verification/20261206T144035Z_planning_review/manifest.json)、[交审清单](artifacts/verification/20261206T144035Z_planning_review/review_files.json)及[暂存路径](artifacts/verification/20261206T144035Z_planning_review/commit_paths.txt)集中保存；个人报告和模板变动排除。文档收尾完成，Git提交／推送／实际评审待用户操作。

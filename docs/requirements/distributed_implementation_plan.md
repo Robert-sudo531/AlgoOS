@@ -1,5 +1,11 @@
 # AlgoOS 分布式集群算法评测平台：完整实施总案
 
+## 2026-12-06 职责规划补充约定
+
+本轮planning的输入是机器资源和题目／负载概况，输出为职责组合、执行实例及资源配额；支持多职责共机和显式缺失信息。固定control/data，贪心与模拟退火使用同一评估器，control运行时固定cache_aware。新职责方案经部署层和实例名册接入。
+
+RQ3按“相同总资源和运行时策略下，职责贪心与模拟退火的预测及实机收益”展开；当前离线与本机功能验收已完成，实机收益／跨机校准待实验。其他在线策略、逐任务位置和预热模型保留为legacy／后续实验范围。下文原总案及分工保留，涉及“首选节点／预热计划”的原条目按这一范围阅读。[当前契约](../../planning/role_planning_contract.md) · [实际进度](../../规划模块改造进度.md)
+
 > 2026-12-03 修订稿，待团队定稿后实施。目标接口见 [next_step.md](next_step.md)，现有目录见[文件结构与命名规范](../development/file_structure.md)。本次修订的目标目录、离线物料、克隆流程及真实比赛回放见[分池重构与 Debian 离线集群实验方案](../design/debian_offline_worker_pools.md)。
 
 ---
@@ -133,8 +139,10 @@ control VM 中的 Python API Gateway ── data VM 上的 PostgreSQL（提交�
 | `compile-worker` | `CompilePool`、`CompileLimiter`、`ArtifactUploader` | compile task → bin/CE event | 系统负责人 |
 | `eval-worker` | `RunnerPool`、`CancelRegistry`、`WallDog` | eval task → result / special task | 系统负责人 |
 | `special-worker` | `SpecialJudgeServer`、`SpecialLimiter`、`SpecialReplyRouter` | special task → targeted result/fallback | 系统负责人 |
-| `planning` | 独立 C++ 程序 `algoos-plan` | 机器与负载快照 → 池配比、首选节点与数据预热计划。control 的 Python 调度器负责实时派发 | 算法负责人 |
+| `planning` | 独立 C++ 程序 `algoos-plan` | 机器资源与题目／负载概况 → 机器职责组合、执行实例及CPU／RAM／槽位／缓存配额（v2）。control负责运行时cache_aware派发 | 算法负责人 |
 | `simulation` | `DiscreteEventSimulator`、`MetricCollector` | trace + strategy → metrics | 算法负责人 |
+
+> planning原接口记录（历史原文）：机器与负载快照 → 池配比、首选节点与数据预热计划。control 的 Python 调度器负责实时派发。
 
 所有公共 C++ 接口都写 Doxygen。高频运行路径不得通过 Python 回调；Python 与 C++ 之间只共享 JSON schema、对象 hash 和数据库字段定义。
 

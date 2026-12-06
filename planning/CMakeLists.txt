@@ -14,10 +14,42 @@ if(ALGOOS_SANITIZE)
   target_link_options(algoos_plan_core PUBLIC -fsanitize=address,undefined)
 endif()
 add_executable(algoos-plan main.cpp)
-target_link_libraries(algoos-plan PRIVATE algoos_plan_core)
+
+# Reuse only the public JSON/SHA-256 helpers; the role model has no worker,
+# control-plane, VM or task-placement dependency.
+set(protocol_dir "${CMAKE_CURRENT_SOURCE_DIR}/../nodes/workers/public/cpp")
+add_library(algoos_role_model STATIC
+  role_model.cpp
+  role_evaluator.cpp
+  role_greedy.cpp
+  role_anneal.cpp
+  "${protocol_dir}/src/protocol/json.cpp"
+  "${protocol_dir}/src/protocol/digest.cpp"
+)
+target_include_directories(algoos_role_model PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" "${protocol_dir}/include")
+target_link_libraries(algoos_role_model PUBLIC PkgConfig::PLAN_JSONC)
+target_compile_features(algoos_role_model PUBLIC cxx_std_23)
+target_compile_options(algoos_role_model PRIVATE -O2 -Wall -Wextra -Wpedantic)
+if(ALGOOS_SANITIZE)
+  target_compile_options(algoos_role_model PUBLIC -g -ggdb3 -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(algoos_role_model PUBLIC -fsanitize=address,undefined)
+endif()
+target_link_libraries(algoos-plan PRIVATE algoos_plan_core algoos_role_model)
 if(ALGOOS_BUILD_TESTS)
   enable_testing()
   add_executable(algoos-plan-tests tests.cpp)
   target_link_libraries(algoos-plan-tests PRIVATE algoos_plan_core)
   add_test(NAME algoos_plan COMMAND algoos-plan-tests)
+  add_executable(algoos-role-model-tests role_model_tests.cpp)
+  target_link_libraries(algoos-role-model-tests PRIVATE algoos_role_model)
+  add_test(NAME algoos_role_model COMMAND algoos-role-model-tests "${CMAKE_CURRENT_SOURCE_DIR}/examples")
+  add_executable(algoos-role-evaluator-tests role_evaluator_tests.cpp)
+  target_link_libraries(algoos-role-evaluator-tests PRIVATE algoos_role_model)
+  add_test(NAME algoos_role_evaluator COMMAND algoos-role-evaluator-tests "${CMAKE_CURRENT_SOURCE_DIR}/examples")
+  add_executable(algoos-role-greedy-tests role_greedy_tests.cpp)
+  target_link_libraries(algoos-role-greedy-tests PRIVATE algoos_role_model)
+  add_test(NAME algoos_role_greedy COMMAND algoos-role-greedy-tests "${CMAKE_CURRENT_SOURCE_DIR}/examples")
+  add_executable(algoos-role-anneal-tests role_anneal_tests.cpp)
+  target_link_libraries(algoos-role-anneal-tests PRIVATE algoos_role_model)
+  add_test(NAME algoos_role_anneal COMMAND algoos-role-anneal-tests "${CMAKE_CURRENT_SOURCE_DIR}/examples")
 endif()

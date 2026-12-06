@@ -382,7 +382,7 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
       static_cast<rlim_t>(fsize),
       sandbox_user_program && request.config.use_seccomp,
       sandbox_user_program && request.config.readonly_root,
-      sandbox_user_program && request.config.use_cgroup,
+      sandbox_user_program && request.config.use_namespaces,
       sandbox_user_program && request.config.use_namespaces,
       request.config.tmpfs_bytes,
       argv.data(),

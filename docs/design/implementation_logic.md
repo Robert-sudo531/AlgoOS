@@ -1,5 +1,11 @@
 # AlgoOS 实现逻辑与代码导读
 
+## 2026-12-06 当前接入补充
+
+在既有提交→编译→评测→聚合链路外，新增离线职责规划→逐机运行包→control名册。`deployment_mode.py`选择dynamic／roles／legacy；`role_binding.py`核对实例与容量；新流程的scheduler按cache_aware在线派发。数据库004迁移补充资源准入字段，特判转发保留special_runtime_identity。
+
+以下2026-12-04导读保留为业务链路基线；新模式、资源字段、逐实例启动和停机回收见[当前用法](../../planning/README.md)，源码入口见[control导读](../../nodes/control/README.md)。最新完成状态见[实现状态](../status/implementation_status.md)。
+
 > 更新于 2026-12-04。源码按 nodes/control、nodes/data、nodes/workers 分组，规划程序位于 planning。本文说明当前提交、持久化、派单与聚合代码。
 
 ---

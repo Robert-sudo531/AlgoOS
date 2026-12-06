@@ -1,0 +1,22 @@
+Test project /tmp/algoos_planning_p2/build-sanitize
+    Start 1: algoos_plan
+1/2 Test #1: algoos_plan ......................***Failed    0.06 sec
+==5==LeakSanitizer has encountered a fatal error.
+==5==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==5==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 2: algoos_role_model
+2/2 Test #2: algoos_role_model ................***Failed    0.30 sec
+==8==LeakSanitizer has encountered a fatal error.
+==8==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==8==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+0% tests passed, 2 tests failed out of 2
+
+Total Test time (real) =   0.36 sec
+
+The following tests FAILED:
+	  1 - algoos_plan (Failed)
+	  2 - algoos_role_model (Failed)
+Errors while running CTest

@@ -7,6 +7,7 @@ import contextlib
 import json
 import signal
 from contextlib import suppress
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -17,6 +18,7 @@ from algoos_data.object_store import ObjectStore
 
 from algoos_nodes.cache import LocalCache
 from algoos_nodes.native_client import NativeClient, NodeHealth
+from algoos_nodes.resource_runtime import runtime_identity
 
 HEARTBEAT_INTERVAL_S = 2.0
 HEARTBEAT_TTL_S = 6
@@ -30,8 +32,15 @@ class NodeAgentBase:
         self.settings = settings or Settings()
         self.policy = load_policy(self.settings)
         self.store = ObjectStore(self.settings)
-        self.cache = LocalCache(config.cache_root, config.cache_max_bytes)
+        self.cache = LocalCache(
+            config.cache_root,
+            config.cache_max_bytes,
+            staging_root=Path(config.work_root) / "cache_staging",
+            staging_max_bytes_per_job=config.staging_max_bytes_per_job,
+            max_jobs=config.max_parallel,
+        )
         self.native = NativeClient(config.native_socket)
+        runtime_identity(config)
         self.broker = Broker(self.settings, self.policy)
         self.redis: redis.Redis | None = None
         self.health = NodeHealth(config.max_parallel)
@@ -72,8 +81,7 @@ class NodeAgentBase:
 
     def cancel_reason(self, file_id: str, judge_id: str, sequence: int) -> str:
         state = self.cancels.get(file_id, {})
-        if state.get("all") or (state.get("boundary") is not None
-                                and sequence > state["boundary"]):
+        if state.get("all") or (state.get("boundary") is not None and sequence > state["boundary"]):
             return state.get("reason", "SHORT_CIRCUITED")
         if judge_id in state.get("judges", set()):
             return state.get("reason", "USER_CANCELLED")
@@ -85,9 +93,9 @@ class NodeAgentBase:
 
             cancel = loads(message.data, self.policy)
             file_id = cancel["file_id"]
-            state = self.cancels.setdefault(file_id, {
-                "all": False, "boundary": None, "judges": set(), "generation": 0,
-                "reason": "SHORT_CIRCUITED"})
+            state = self.cancels.setdefault(
+                file_id, {"all": False, "boundary": None, "judges": set(), "generation": 0, "reason": "SHORT_CIRCUITED"}
+            )
             if cancel["cancel_generation"] < state["generation"]:
                 await message.ack()
                 return
@@ -97,16 +105,20 @@ class NodeAgentBase:
                 state["judges"].add(cancel["judge_id"])
             elif cancel["sequence_boundary"] is not None:
                 boundary = int(cancel["sequence_boundary"])
-                state["boundary"] = boundary if state["boundary"] is None else min(
-                    boundary, state["boundary"])
+                state["boundary"] = boundary if state["boundary"] is None else min(boundary, state["boundary"])
             else:
                 state["all"] = True
             if self.role == "eval":
                 try:
-                    self.native.call({"cmd": "cancel", "file_id": file_id,
-                                      "judge_id": cancel.get("judge_id"),
-                                      "sequence_boundary": cancel.get("sequence_boundary"),
-                                      "reason": cancel["reason"]})
+                    self.native.call(
+                        {
+                            "cmd": "cancel",
+                            "file_id": file_id,
+                            "judge_id": cancel.get("judge_id"),
+                            "sequence_boundary": cancel.get("sequence_boundary"),
+                            "reason": cancel["reason"],
+                        }
+                    )
                 except Exception as error:
                     print(f"[{self.node_id}] native cancel failed: {error}", flush=True)
             await message.ack()
@@ -132,12 +144,16 @@ class NodeAgentBase:
                 "endpoint": self.native.socket_path,
             }
             try:
-                await self.redis.setex(f"algoos:heartbeat:{self.node_id}", HEARTBEAT_TTL_S,
-                                       json.dumps(payload))
+                if self.config.resource_profile is not None:
+                    try:
+                        payload["runtime_identity"] = runtime_identity(self.config, strict=False)
+                    except (ValueError, OSError) as error:
+                        payload["runtime_identity_error"] = str(error)
+                await self.redis.setex(f"algoos:heartbeat:{self.node_id}", HEARTBEAT_TTL_S, json.dumps(payload))
                 assert self.broker.client is not None
                 await self.broker.client.publish(
-                    transport["heartbeat_subject"],
-                    json.dumps(payload, separators=(",", ":")).encode("utf-8"))
+                    transport["heartbeat_subject"], json.dumps(payload, separators=(",", ":")).encode("utf-8")
+                )
             except Exception as error:
                 print(f"[{self.node_id}] heartbeat failed: {error}", flush=True)
             with contextlib.suppress(TimeoutError):
@@ -145,6 +161,8 @@ class NodeAgentBase:
 
     # ---- helpers -----------------------------------------------------
     async def publish(self, subject: str, message: dict) -> None:
+        if self.config.resource_profile is not None:
+            message = message | {"runtime_identity": runtime_identity(self.config)}
         await self.broker.publish(subject, message, message["msg_id"])
 
     def install_signals(self) -> None:
@@ -156,10 +174,8 @@ class NodeAgentBase:
     async def run(self) -> None:  # pragma: no cover - abstract
         raise NotImplementedError
 
-    async def _consume(self, subject: str, durable: str, handler,
-                       ack_wait: int | None = None) -> None:
-        subscription = await self.broker.pull(
-            subject, durable, ack_wait=ack_wait or self.settings.eval_ack_wait)
+    async def _consume(self, subject: str, durable: str, handler, ack_wait: int | None = None) -> None:
+        subscription = await self.broker.pull(subject, durable, ack_wait=ack_wait or self.settings.eval_ack_wait)
         while not self.stop.is_set():
             from algoos_data.broker import wait_for_message
 
@@ -178,7 +194,19 @@ class NodeAgentBase:
             estimate = 1500.0
             self.health.start(estimate)
             try:
-                await handler(message)
+                with self.cache.job():
+                    # Cancelling the consumer must not delete snapshots while
+                    # a NativeClient/to_thread operation still uses them.
+                    work = asyncio.create_task(handler(message))
+                    cancelled = False
+                    while not work.done():
+                        try:
+                            await asyncio.shield(work)
+                        except asyncio.CancelledError:
+                            cancelled = True
+                    work.result()
+                    if cancelled:
+                        raise asyncio.CancelledError
             except Exception as error:
                 print(f"[{self.node_id}] message failed: {error}", flush=True)
                 with contextlib.suppress(Exception):

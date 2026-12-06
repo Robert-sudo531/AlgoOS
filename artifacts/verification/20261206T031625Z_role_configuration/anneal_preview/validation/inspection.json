@@ -1,0 +1,85 @@
+{
+  "assumptions": [],
+  "candidate_status": "resource_checks_only",
+  "deployment_ready": false,
+  "diagnostics": [
+    "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+    "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+    "Candidate resource checks do not verify prediction accuracy and never deploy services."
+  ],
+  "input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+  "kind": "role_model_inspection",
+  "machine_resources": [
+    {
+      "available_cpu_cores": 1.0,
+      "available_memory_bytes": 3221225472,
+      "effective_cache_bytes": 0,
+      "machine_id": "control-host",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 1.0,
+      "available_memory_bytes": 4294967296,
+      "effective_cache_bytes": 0,
+      "machine_id": "data-host",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 2.5,
+      "available_memory_bytes": 4026531840,
+      "effective_cache_bytes": 2147483648,
+      "machine_id": "worker-a",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 1.5,
+      "available_memory_bytes": 2952790016,
+      "effective_cache_bytes": 2147483648,
+      "machine_id": "worker-b",
+      "shared_bandwidth_mbps": 100.0
+    }
+  ],
+  "missing_fields": [],
+  "problem_workloads": [
+    {
+      "logical_io_bytes": 10496000,
+      "problem_id": "demo_normal",
+      "submissions": 40,
+      "test_runs": 160
+    },
+    {
+      "logical_io_bytes": 1105920,
+      "problem_id": "demo_special",
+      "submissions": 10,
+      "test_runs": 30
+    }
+  ],
+  "required_roles": [
+    "compile",
+    "eval",
+    "special"
+  ],
+  "role_workloads": [
+    {
+      "operations": 50,
+      "peak_memory_per_slot": 268435456,
+      "reference_cpu_work_ms": 21000.0,
+      "role": "compile"
+    },
+    {
+      "operations": 190,
+      "peak_memory_per_slot": 134217728,
+      "reference_cpu_work_ms": 17300.0,
+      "role": "eval"
+    },
+    {
+      "operations": 30,
+      "peak_memory_per_slot": 33554432,
+      "reference_cpu_work_ms": 750.0,
+      "role": "special"
+    }
+  ],
+  "runtime_policy": "cache_aware",
+  "status": "model_ready",
+  "version": 2
+}

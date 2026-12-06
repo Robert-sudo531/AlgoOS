@@ -1,0 +1,16 @@
+{
+  "agent_service": "algoos-compile-agent@compile-m3.service",
+  "cache_bytes": 0,
+  "cpu_cores": 1.5,
+  "cpu_period_us": 1000000,
+  "cpu_quota_us": 1500000,
+  "memory_max_bytes": 603979776,
+  "node_id": "compile-m3",
+  "overhead_memory_bytes": 67108864,
+  "role": "compile",
+  "slice": "algoos_636f6d70696c652d6d33.slice",
+  "slots": 2,
+  "staging_max_bytes_per_job": 67108864,
+  "worker_service": "algoos-compile-worker@compile-m3.service",
+  "workload_memory_bytes": 536870912
+}

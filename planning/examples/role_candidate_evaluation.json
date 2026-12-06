@@ -1,0 +1,79 @@
+{
+  "kind": "role_deployment_plan",
+  "version": 2,
+  "example_only": true,
+  "input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+  "algorithm": "greedy",
+  "variant": "manual-evaluation-reference",
+  "seed": 7,
+  "iterations": 0,
+  "runtime_policy": "cache_aware",
+  "status": "draft",
+  "machines": [
+    {
+      "machine_id": "control-host",
+      "fixed_roles": [
+        "control"
+      ],
+      "allocations": []
+    },
+    {
+      "machine_id": "data-host",
+      "fixed_roles": [
+        "data"
+      ],
+      "allocations": []
+    },
+    {
+      "machine_id": "worker-a",
+      "fixed_roles": [],
+      "allocations": [
+        {
+          "role": "compile",
+          "node_id": "compile-01",
+          "cpu_cores": 1,
+          "memory_bytes": 536870912,
+          "slots": 1,
+          "cache_bytes": 536870912
+        },
+        {
+          "role": "eval",
+          "node_id": "eval-01",
+          "cpu_cores": 1.5,
+          "memory_bytes": 1073741824,
+          "slots": 2,
+          "cache_bytes": 1073741824
+        }
+      ]
+    },
+    {
+      "machine_id": "worker-b",
+      "fixed_roles": [],
+      "allocations": [
+        {
+          "role": "eval",
+          "node_id": "eval-02",
+          "cpu_cores": 1,
+          "memory_bytes": 1073741824,
+          "slots": 1,
+          "cache_bytes": 1073741824
+        },
+        {
+          "role": "special",
+          "node_id": "special-01",
+          "cpu_cores": 0.5,
+          "memory_bytes": 536870912,
+          "slots": 1,
+          "cache_bytes": 536870912
+        }
+      ]
+    }
+  ],
+  "estimated_metrics": null,
+  "assumptions": [],
+  "missing_fields": [],
+  "diagnostics": [
+    "P1手工结构示例；没有运行规划算法，没有预测性能，不可用于部署。",
+    "P3.1手工候选：用于评估器验收，尚未运行职责贪心或退火。"
+  ]
+}

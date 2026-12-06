@@ -1,0 +1,38 @@
+[
+  {
+    "node_id": "compile-m3-259cdc25",
+    "machine_id": "worker-a",
+    "cpu_max": [
+      1500000,
+      1000000
+    ],
+    "memory_max": 671088640
+  },
+  {
+    "node_id": "eval-m3-259cdc25",
+    "machine_id": "worker-a",
+    "cpu_max": [
+      1000000,
+      1000000
+    ],
+    "memory_max": 268435456
+  },
+  {
+    "node_id": "eval-m4-259cdc25",
+    "machine_id": "worker-b",
+    "cpu_max": [
+      1000000,
+      1000000
+    ],
+    "memory_max": 268435456
+  },
+  {
+    "node_id": "special-m4-259cdc25",
+    "machine_id": "worker-b",
+    "cpu_max": [
+      500000,
+      1000000
+    ],
+    "memory_max": 167772160
+  }
+]

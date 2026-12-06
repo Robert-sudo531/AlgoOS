@@ -1,0 +1,29 @@
+{
+  "status": "PASSED",
+  "schemas": 2,
+  "input_examples": 4,
+  "candidate_examples": 2,
+  "negative_cases": [
+    [
+      "source_bytes",
+      0
+    ],
+    [
+      "binary_bytes",
+      true
+    ],
+    [
+      "binary_bytes",
+      -1
+    ],
+    [
+      "answer_bytes_per_case",
+      -1
+    ],
+    [
+      "checker_bytes",
+      10
+    ]
+  ],
+  "unknown_checker_allowed_for_needs_information": true
+}

@@ -2,7 +2,15 @@
 
 AlgoOS 是面向算法竞赛的分布式评测系统，用于研究编译、评测和特判分池后，资源配额、缓存与调度策略如何影响判题吞吐和延迟。系统接收 C/C++ 提交，由 Python 服务协调任务，由 C++ Worker 编译、运行和判定代码。
 
+## 职责规划改造（2026-12-06）
+
+planning现已在部署前依据机器资源和题目／负载特征规划compile、eval、special职责与配额，支持多职责共机；control/data位置固定，control在运行时执行cache_aware贪心。新流程使用v2职责方案及实例名册，旧任务位置计划仅在显式legacy模式启用。
+
+离线规划、配置转换、本机多实例链路与恢复已验证；P6说明和自审材料已整理，Git交审待安排。真实六机迁移、跨机校准及生产隔离验收仍待完成。[改造进度](规划模块改造进度.md) · [复现入口](planning/README.md) · [交审指引](docs/status/handoff.md)
+
 ## 当前验收状态
+
+本节保留2026-12-05的改造前六机基线；其中“离线计划派单”对应旧逐测试点位置计划。
 
 截至 2026-12-05，已从 Debian 基础机 `initial` 制作五类角色模板，并在 `algoos-lab` 隔离网络上运行六台 KVM 来宾。data 具有独立持久盘，两个 eval 节点均执行过实际测试点。[现阶段成果](docs/status/implementation_status.md) · [离线部署手册](deploy/offline/README.md)
 
@@ -167,9 +175,18 @@ uv run python -m experiments.simulator.run --profile mixed --count 200 --nodes 2
 # 模拟退火副本放置
 uv run python -m experiments.placement.run
 
+# 当前职责规划：部署前生成机器职责和资源配额
+mkdir -p work/planning
+build/planning/algoos-plan roles-greedy \
+  --input planning/examples/role_input_evaluation.json \
+  --report work/planning/greedy_comparison.json > work/planning/deployment_plan.json
+
+# 旧任务位置计划（历史对照；导入 control 须显式启用 legacy）
 # 用独立 C++ 规划器输出可导入 control 的计划
 build/planning/algoos-plan greedy --input planning/example.json --json > plan.json
 ```
+
+当前职责方案经配置转换、逐机运行包和control名册接入，步骤见[planning用法](planning/README.md)。上面的experiments.simulator与experiments.placement保留独立仿真／副本放置实验；新职责规划固定运行时cache_aware，其他在线策略的对照使用显式legacy模式。
 
 本机运行器和离散事件模拟器用 `manifest.json` 中的 `data_source` 记录采集方式。固定负载、在线策略与退火参数见 [实验配置](experiments/profiles)，集群计划输入与生效方式见 [规划器文档](planning/README.md)。
 

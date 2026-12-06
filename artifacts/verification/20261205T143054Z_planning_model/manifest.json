@@ -1,0 +1,72 @@
+{
+  "scope": "P2 v2 input, workload and shared physical-machine resource model only",
+  "status": "PASSED",
+  "executed_by": "AI",
+  "date_local": "2026-12-05",
+  "repository": "innovation_training_report",
+  "branch": "Maybe-Final",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "p1_audit": "Complete for agreed scope: fixed control/data, compile/eval/special search, online control cache_aware; P2/P3/P4 implementation remains separate.",
+  "checks": {
+    "model_assertions": 72,
+    "cli_scenarios": 15,
+    "ctest_targets": 2,
+    "sanitized_ctest_targets": 2,
+    "schema_definitions": 2,
+    "provided_examples": 4,
+    "uniform_window_variants": 2,
+    "schema_negatives": 6
+  },
+  "commands": [
+    "cmake -S planning -B build/plan -DALGOOS_SANITIZE=ON",
+    "cmake --build build/plan --parallel 2",
+    "ctest --test-dir build/plan --output-on-failure",
+    "python3 artifacts/verification/20261205T143054Z_planning_model/verify_cli.py --binary build/plan/algoos-plan"
+  ],
+  "validation_environment": {
+    "compiler": "GCC 15.2.0",
+    "cmake": "4.2.3",
+    "json_c": "0.18",
+    "sanitizers": "address,undefined (including leak detection outside sandbox)"
+  },
+  "sanitizer_note": "Initial sandbox run blocked LeakSanitizer because of ptrace; rerun outside sandbox passed. Both logs preserved.",
+  "semantics": {
+    "complete_exit": 0,
+    "partial_exit": 2,
+    "invalid_or_infeasible_exit": 1,
+    "inspection_deployment_ready": false,
+    "multi_role_reference": "reference_only",
+    "logical_io_bytes": "input + output volumes, excludes source/bin/checker; not total S3/download"
+  },
+  "changed_files_sha256": {
+    "planning/CMakeLists.txt": "e7fdff7213452733ace027211af6fdd32e9d0501100ba55fe1a7e07240adc3fc",
+    "planning/main.cpp": "4902ba2b193156b7ca3c9e984010e4033f0c1728c38a5615b6324af7d0c68f35",
+    "planning/README.md": "4fc482e5c94d5c06f6631001d441b7c2be10112702a1121c7926258d5890b5d1",
+    "planning/role_model.hpp": "7733547df7849be4f37664fbdfe94d835751687140266a05eb099921b16ecb45",
+    "planning/role_model.cpp": "40a58fc2fe9139bab1b1340a9250ef0780eca9efa9d18f2a4d6fdf8d898975b1",
+    "planning/role_model_tests.cpp": "df6c85db8f0335156121e302f6711ebd1000fb36018449650176bd07ede7fd14",
+    "planning/role_planning_contract.md": "21991a7318bf019368596702cd20678c8f6d855fe3916051133f30ea8d83f1f6",
+    "planning/schemas/role_input_v2.schema.json": "a9d90fd072c8fdf7d8b8abe66a57aaa81b9faf8f9966eeb2f79f6700f9225bd9",
+    "planning/schemas/role_output_v2.schema.json": "e6f2e49be127abd68fc8214587305ac670a1b521f85044409bdfcc4ffa02cfbe",
+    "规划模块改造进度.md": "6c52720fe9dc215bd8210cb019f18d007614edc3881e06cb6195d937ae10e2fc"
+  },
+  "protected_files_sha256": {
+    "planning/model.hpp": "a997f255dc767b4e2be762d1ec7c78fd1f242afe55f758a4b87f725c42943044",
+    "planning/model.cpp": "54794308ddef1acf73892ad09bc49b0ce3d32ce012b01c9d1d8a1b2b3c75470c",
+    "planning/solver.hpp": "44e4e7c6ae600756bbd7e3db7542a036daedbe00ba3497865f5305df8ebeada9",
+    "planning/solver.cpp": "5c4ab33fd955334f5fa90258b6295215a5254608b7dea64fa5cef400553ec42d",
+    "planning/tests.cpp": "772685278fa8ad035b7de853af5e702a144cb791b639fb6718e75fe2e011df9f",
+    "nodes/control/python/algoos_control/scheduler.py": "02af43cdaa645c708028dcf12498c4cecf46e16616fed270df86abe712ddbed2",
+    "nodes/control/python/algoos_control/control_service.py": "65b947a7deb3bf37187df8083ff7ae2530826f14928372e7ca752aef7d325afc",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071",
+    "deploy/scripts/install_node.sh": "f16033214ea388d101930611cf1b752dae310c82f9cfb65127e47869d103c90c",
+    "deploy/offline/make_seed.py": "09e9dce8cda695065d3d3712eb7a4dbc90cf63419a0655de66b11f5a528c69cd",
+    "deploy/inventory/nodes.example.yaml": "96e5dd615ea0bf8826aacee58048c1abe2cb57b45293367114b855b64e2b6bd4"
+  },
+  "not_run": [
+    "new role optimizer (P3)",
+    "control and deployment integration (P4)",
+    "VM cluster or performance experiment",
+    "git commit/push/merge"
+  ]
+}

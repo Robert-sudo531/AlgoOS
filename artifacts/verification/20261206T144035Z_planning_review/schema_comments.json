@@ -1,0 +1,12 @@
+[
+  {
+    "path": "planning/schemas/role_input_v2.schema.json",
+    "before": "P2 inspect and P3.1 evaluate v2 role input; optional artifacts profile is required for transfer prediction of active workloads.",
+    "after": "v2 role-planning input for inspect, evaluate, roles-greedy and roles-anneal; active-workload transfer prediction requires the artifacts profile."
+  },
+  {
+    "path": "planning/schemas/role_output_v2.schema.json",
+    "before": "v2 role plans emitted by P3.2 roles-greedy or P3.3 roles-anneal. ready means resource/offline evaluation passed; P4 deployment/control integration remains pending.",
+    "after": "v2 offline role plans emitted by roles-greedy or roles-anneal. ready means resource/offline evaluation passed; activation also requires validated runtime packages, a control roster and live host checks."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "ver": 1,
+  "file_id": "323f48f1-0e62-489a-a8aa-a790ddcdb0b1",
+  "problem_id": "a_plus_b",
+  "user_id": "api-user",
+  "language": "cpp17",
+  "source_hash": "sha256:74f2b10216f6de470434ba459fbea235f07ec042b666e07bce65e0233e831f94",
+  "status": "FINAL",
+  "verdict": "SE",
+  "reason": "SYSTEM_ERROR",
+  "compile_log": "source object failed SHA-256 verification",
+  "submitted_at": "2026-12-06T14:01:27.252808+00:00",
+  "finalized_at": "2026-12-06T14:01:30.332094+00:00",
+  "evaluation_mode": "all_cases",
+  "short_circuit_window": 4,
+  "cancel_reason": null,
+  "per_test": []
+}

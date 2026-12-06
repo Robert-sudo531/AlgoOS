@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-05",
+  "executed_by": "AI",
+  "phase": "P1",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "scope": "Contract, JSON Schema and synthetic examples only; no parser, solver, control or VM execution.",
+  "confirmed_decisions": {
+    "fixed_roles": [
+      "control",
+      "data"
+    ],
+    "optimized_roles": [
+      "compile",
+      "eval",
+      "special"
+    ],
+    "runtime_policy": "cache_aware"
+  },
+  "validation": {
+    "schema_definitions": 2,
+    "valid_input_examples": 3,
+    "valid_reference_outputs": 1,
+    "negative_cases_rejected": 15,
+    "negative_cases": [
+      "旧输入版本",
+      "输入夹带逐任务位置表",
+      "基础职责进入搜索集合",
+      "CPU类型错误",
+      "带宽0冒充未知",
+      "退火写成运行时策略",
+      "旧输出版本",
+      "输出夹带逐测试点位置",
+      "执行实例使用基础角色",
+      "示例伪装成ready",
+      "缺信息状态未列缺项",
+      "不可行状态未列原因",
+      "职责CPU预算为0",
+      "JSON重复键",
+      "JSON非有限数值"
+    ],
+    "reference_identity_and_budget_checks": "PASSED",
+    "runtime_parser_solver_deployment": "NOT_RUN",
+    "status": "PASSED",
+    "executed_by": "AI",
+    "scope": "P1 contract and synthetic examples only"
+  },
+  "validation_python_used": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+  "reproduce_with_current_dev_environment": "uv run python artifacts/verification/20261205T135134Z_planning_contract/verify_contract.py",
+  "source_hashes": {
+    "planning/README.md": "7e0e1dcf533ca3689546659b641032a408e0ad52e6ca69dd487d4d8fcec07111",
+    "planning/examples/role_input_complete.json": "da936eb80d40a005d53413c30c3481c111e543d02b019b54531dc5c34d856e8b",
+    "planning/examples/role_input_multi_role.json": "e98bd9ca65a71d4dfa10af1466161398e6f282905cdccd25208ff8434c2eef25",
+    "planning/examples/role_input_partial.json": "fe5cc43eaf140db25cc6679841ad83362aa8e4803d87cc972ed402d608e16be5",
+    "planning/examples/role_output_reference.json": "bcfcdab8ca3a12a839fe1a3cd30065b4af601690ef4e7f633dedddc3bfbf40e2",
+    "planning/role_planning_contract.md": "089d3d79b1c6c501d5aa7af77239e0358d49f4161e78a69697bce25b15a6d2c3",
+    "planning/schemas/role_input_v2.schema.json": "c65b635cdfca42e32ce39395ceee5772c8c246214df08c560d0171535cf5d0c0",
+    "planning/schemas/role_output_v2.schema.json": "9b5e208efbf238a930a66f261803938f646017dd17f861c2a85b1cd3b2d66473"
+  },
+  "protected_runtime_hashes": {
+    "planning/model.hpp": "a997f255dc767b4e2be762d1ec7c78fd1f242afe55f758a4b87f725c42943044",
+    "planning/model.cpp": "54794308ddef1acf73892ad09bc49b0ce3d32ce012b01c9d1d8a1b2b3c75470c",
+    "planning/solver.hpp": "44e4e7c6ae600756bbd7e3db7542a036daedbe00ba3497865f5305df8ebeada9",
+    "planning/solver.cpp": "5c4ab33fd955334f5fa90258b6295215a5254608b7dea64fa5cef400553ec42d",
+    "planning/main.cpp": "a8c9ee5a8547bfb44678f0e908821ecf9334bf909b29fb5bbe80f13f052a80f6",
+    "planning/tests.cpp": "772685278fa8ad035b7de853af5e702a144cb791b639fb6718e75fe2e011df9f",
+    "planning/example.json": "c811aeab88a4ffdfb165e0531aad046a077f0872302cd8641604b5489c9bccff",
+    "planning/example.txt": "4e8c88f9969f5dc397b05e65700ce94f825d7e8fe07d557b5796943e3a607e6b",
+    "planning/CMakeLists.txt": "b19ad46929f78d274f248eaf8d212d1edb7d83e534768d457e49c6de31edaf62",
+    "nodes/control/python/algoos_control/scheduler.py": "02af43cdaa645c708028dcf12498c4cecf46e16616fed270df86abe712ddbed2",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071",
+    "nodes/control/python/algoos_control/control_service.py": "65b947a7deb3bf37187df8083ff7ae2530826f14928372e7ca752aef7d325afc",
+    "deploy/scripts/install_node.sh": "f16033214ea388d101930611cf1b752dae310c82f9cfb65127e47869d103c90c",
+    "deploy/offline/make_seed.py": "09e9dce8cda695065d3d3712eb7a4dbc90cf63419a0655de66b11f5a528c69cd",
+    "deploy/inventory/nodes.example.yaml": "96e5dd615ea0bf8826aacee58048c1abe2cb57b45293367114b855b64e2b6bd4"
+  },
+  "parser_solver_control_deployment": "NOT_RUN",
+  "status": "PASSED",
+  "exit_code": 0
+}

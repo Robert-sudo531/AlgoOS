@@ -1,0 +1,46 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_control_identity_collision_has_no_partial_output _____________
+
+control_sources = (PosixPath('/tmp/pytest-of-robert/pytest-1/role-control0/preview'), [PosixPath('/tmp/pytest-of-robert/pytest-1/role-co.../pytest-of-robert/pytest-1/role-control0/worker-b')], PosixPath('/tmp/algoos_planning_p51/build/planning/algoos-plan'))
+tmp_path = PosixPath('/tmp/pytest-of-robert/pytest-1/test_control_identity_collisio0')
+
+    def test_control_identity_collision_has_no_partial_output(control_sources, tmp_path):
+        metadata, _ = load_package(control_sources[1][0])
+        with pytest.raises(ValueError, match="identity"):
+            generate(control_sources, tmp_path / "rejected", control_id=metadata["instances"][0]["node_id"])
+>       assert not (tmp_path / "rejected").exists()
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/tmp/pytest-of-robert/pytest-1/test_control_identity_collisio0') / 'rejected').exists
+
+tests/python/test_role_control_configuration.py:136: AssertionError
+_________ test_zero_demand_plan_remains_preview_without_control_roster _________
+
+control_sources = (PosixPath('/tmp/pytest-of-robert/pytest-1/role-control0/preview'), [PosixPath('/tmp/pytest-of-robert/pytest-1/role-co.../pytest-of-robert/pytest-1/role-control0/worker-b')], PosixPath('/tmp/algoos_planning_p51/build/planning/algoos-plan'))
+tmp_path = PosixPath('/tmp/pytest-of-robert/pytest-1/test_zero_demand_plan_remains_0')
+
+    def test_zero_demand_plan_remains_preview_without_control_roster(control_sources, tmp_path):
+        original = json.loads((ROOT / "planning/examples/role_input_evaluation.json").read_bytes())
+        for problem in original["problems"]:
+            problem["expected_submissions"] = 0
+        source = tmp_path / "idle.json"
+        source.write_text(json.dumps(original))
+        plan = tmp_path / "plan.json"
+        planner = control_sources[2]
+        plan.write_bytes(subprocess.check_output([str(planner), "roles-greedy", "--input", str(source)]))
+        preview = tmp_path / "preview"
+        rendered = render_bundle(source, plan, ROOT / "deploy/inventory/role_machines.example.json", planner, preview)
+        assert rendered["instance_count"] == 0
+        with pytest.raises(ValueError):
+            prepare_control(preview, [], planner, "control-01", tmp_path / "rejected")
+>       assert not (tmp_path / "rejected").exists()
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/tmp/pytest-of-robert/pytest-1/test_zero_demand_plan_remains_0') / 'rejected').exists
+
+tests/python/test_role_control_configuration.py:153: AssertionError
+=========================== short test summary info ============================
+FAILED tests/python/test_role_control_configuration.py::test_control_identity_collision_has_no_partial_output
+FAILED tests/python/test_role_control_configuration.py::test_zero_demand_plan_remains_preview_without_control_roster
+2 failed, 10 deselected in 1.82s

@@ -1,0 +1,60 @@
+{
+  "configuration_sha256": "sha256:61d78e73c130dda54673ee75668485d7946e49315a515c1677106b0341899978",
+  "control_node_id": "control-p43-259cdc25",
+  "example_only": true,
+  "input_sha256": "sha256:8429b701c94d9cb6f5ffc3c7d5bb466b02e0e9589fd7de6c7460b5e5e5c26f30",
+  "kind": "control_role_roster",
+  "nodes": [
+    {
+      "cache_bytes": 0,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 1500000,
+      "machine_id": "worker-a",
+      "memory_max_bytes": 671088640,
+      "node_id": "compile-m3-259cdc25",
+      "profile_sha256": "sha256:b6edded5afc85aca3f650a246f10aee5ed1a510dc1185d74df2292a799cfdefb",
+      "role": "compile",
+      "runtime_api": 1,
+      "slots_total": 2
+    },
+    {
+      "cache_bytes": 2147483648,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 1000000,
+      "machine_id": "worker-a",
+      "memory_max_bytes": 268435456,
+      "node_id": "eval-m3-259cdc25",
+      "profile_sha256": "sha256:e9de8076fea90838fcffb9520303079993a00e119c888ef1c29d88fe9d97c5c6",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 1
+    },
+    {
+      "cache_bytes": 1514173881,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 1000000,
+      "machine_id": "worker-b",
+      "memory_max_bytes": 268435456,
+      "node_id": "eval-m4-259cdc25",
+      "profile_sha256": "sha256:27e625f7f96cdd6e8cadae5b1da3542a6b1ab4e41a7dfe2f4d6086deeabc4487",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 1
+    },
+    {
+      "cache_bytes": 633309767,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 500000,
+      "machine_id": "worker-b",
+      "memory_max_bytes": 167772160,
+      "node_id": "special-m4-259cdc25",
+      "profile_sha256": "sha256:9b5f4d0f2e370806925180f20e09e292be37a5edb6fa767bf68a698890e2c9f1",
+      "role": "special",
+      "runtime_api": 1,
+      "slots_total": 1
+    }
+  ],
+  "plan_sha256": "sha256:bf6fc4088e57ad426488255a0ab08e50c655e99106dc29497ce48865438d6659",
+  "runtime_policy": "cache_aware",
+  "version": 1
+}

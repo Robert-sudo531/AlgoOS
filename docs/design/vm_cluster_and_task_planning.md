@@ -1,5 +1,7 @@
 # AlgoOS 虚拟机内网、执行池与异构任务预规划
 
+> 2026-12-06 阅读说明：本文保留2026-12-02的任务位置／预热设计及早期环境记录。当前planning已改为离线职责组合与资源配额，control负责运行时cache_aware派发；旧任务位置仅用于显式legacy对照。当前接口见[职责契约](../../planning/role_planning_contract.md)，部署与验收见[planning用法](../../planning/README.md)。本轮新职责方案的六机迁移仍待完成。
+
 2026-12-02 的设计与环境记录。2026-12-03 修订的目标目录、无外网桥、Debian 模板、批量克隆和主回放语料见[分池重构与离线集群方案](debian_offline_worker_pools.md)。本文以仓库当前代码和四台已有 VM 为起点。建议先把集群的外部依赖迁入 VM，再用两个可独立寻址的评测节点验证预规划。下文的新增节点名、地址和计划格式是设计值。
 
 ## 1. 实际部署与目标部署
@@ -114,6 +116,8 @@ classDiagram
 这些实体和约束可直接与三份迁移核对。规划器将来单独增加计划及任务映射的持久记录，通过控制面导入，复用现有测试点和结果表。[建表 SQL](../../nodes/data/migrations/001_init.sql) · [派发代次](../../nodes/data/migrations/002_dispatch_generation.sql) · [会话及派发时间](../../nodes/data/migrations/003_reaper_and_sessions.sql) · [提交事务](../../nodes/control/python/algoos_control/submissions.py) · [outbox](../../nodes/control/python/algoos_control/outbox.py)
 
 ## 5. C++ 预规划器的输入、算法与执行契约
+
+> 本节为2026-12-02任务位置规划的历史设计。当前职责规划契约与实现见[role_planning_contract.md](../../planning/role_planning_contract.md)；本节的首选位置、任务移动和预热清单用于旧方案对照。
 
 **已有能力。** Python 的 placement 实验将题包映射为一组副本节点，输入有 demand、capacity 和合成的节点间传输代价，输出 placement.json/CSV。贪心初始化对每个题包用相同的剩余容量排序，没有逐次扣减已分配负载。退火循环用 `next(neighbours(placement), None)` 取枚举的第一个邻居，限制了搜索范围。`size_bytes` 已有字段，当前目标函数没有按字节和实测带宽求传输时间。在线 `dispatch_once()` 调用独立的 `assign()`，以心跳、槽位和缓存派发 READY 测试点，未读入上述副本计划。[离线算法](../../nodes/control/python/algoos_algorithms/placement.py) · [实验入口](../../experiments/placement/run.py) · [实验产物说明](../../artifacts/experiments/20261124T124432Z_placement_sa/manifest.json) · [在线派发](../../nodes/control/python/algoos_control/scheduler.py)
 

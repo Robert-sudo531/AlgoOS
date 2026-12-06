@@ -1,0 +1,21 @@
+[Unit]
+Description=AlgoOS eval agent eval-m3
+After=algoos-eval-worker@eval-m3.service
+Requires=algoos-eval-worker@eval-m3.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/algoos
+Slice=algoos_6576616c2d6d33.slice
+EnvironmentFile=-/etc/algoos/algoos.env
+EnvironmentFile=/etc/algoos/instances/eval-m3.env
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+ExecStartPre=/opt/algoos/.venv/bin/python /opt/algoos/deploy/scripts/run_role_worker.py --role eval --node-id eval-m3 --config /etc/algoos/nodes/eval-m3.json --wait-ready
+ExecStart=/opt/algoos/.venv/bin/algoos eval-agent --config /etc/algoos/nodes/eval-m3.json
+
+[Install]
+WantedBy=multi-user.target

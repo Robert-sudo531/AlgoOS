@@ -1,0 +1,5 @@
+[control] migrations: []
+[control] problems ready: a_plus_b, special_pair
+[control] connected to nats://127.0.0.1:32774
+[control] heartbeat error: Agent/Worker slot capacity differs from roster
+[control] stopped

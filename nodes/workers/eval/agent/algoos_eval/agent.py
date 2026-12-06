@@ -196,6 +196,8 @@ class EvalAgent(NodeAgentBase):
                 source="special",
                 cache_hit=bool(result.get("cache_hit", False)),
             )
+            if result.get("runtime_identity") is not None:
+                payload["special_runtime_identity"] = result["runtime_identity"]
             await self.publish(self.policy["transport"]["eval_result_subject"], payload)
             await message.ack()
         except Exception as error:

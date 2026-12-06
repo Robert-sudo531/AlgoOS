@@ -7,6 +7,8 @@ import socket
 import struct
 from typing import Any
 
+from algoos_nodes.cache import native_job_files
+
 
 class NativeError(RuntimeError):
     pass
@@ -18,6 +20,10 @@ class NativeClient:
         self.timeout = timeout
 
     def call(self, payload: dict[str, Any]) -> dict[str, Any]:
+        with native_job_files():
+            return self._call(payload)
+
+    def _call(self, payload: dict[str, Any]) -> dict[str, Any]:
         data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
             client.settimeout(self.timeout)

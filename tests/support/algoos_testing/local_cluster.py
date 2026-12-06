@@ -98,7 +98,7 @@ def _docker_run(
 
 
 def _docker_stop(name: str) -> None:
-    subprocess.run(["docker", "rm", "-f", name], capture_output=True, text=True)
+    subprocess.run(["docker", "rm", "-f", "-v", name], capture_output=True, text=True)
 
 
 def _node_ids(role: str, count: int) -> tuple[str, ...]:
@@ -310,6 +310,7 @@ class LocalCluster:
         self.env = {
             "PATH": os.pathsep.join(path_parts),
             "LANG": "C.UTF-8",
+            "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONPATH": os.pathsep.join(
                 str(path)
                 for path in [
@@ -329,6 +330,7 @@ class LocalCluster:
             "ALGOOS_REDIS_URL": f"redis://127.0.0.1:{self.redis_port}/0",
             "ALGOOS_API_TOKEN": self.api_token,
             "ALGOOS_SCHEDULING_STRATEGY": self.strategy,
+            "ALGOOS_PLANNING_MODE": "legacy" if self.strategy != "cache_aware" else "dynamic",
             "ALGOOS_PROBLEMS_DIR": str(self.root / "problems"),
         }
         self.env.update(self.extra_env)

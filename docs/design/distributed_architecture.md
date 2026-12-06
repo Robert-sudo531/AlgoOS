@@ -1,5 +1,11 @@
 # AlgoOS 分布式架构说明
 
+## 2026-12-06 当前职责与调度边界
+
+planning在部署前规划机器职责和资源配额，一台机器可对应多个独立Agent／Worker实例。control/data固定，实例名册核对身份、槽位和CPU／RAM，control运行时执行cache_aware。compile／special继续使用共享消费者。`roles`加载名册，`dynamic`提供普通在线模式，其他在线策略与旧位置表仅在显式`legacy`启用。
+
+资源注册由004迁移保存，Agent上报runtime_identity，control核对后准入并接收结果。启动、共享slice和显式停机回收见[planning说明](../../planning/README.md)。本机接入／恢复已验收，六机迁移与生产隔离／完整故障矩阵待做。以下原架构细节保留为改造前基线。
+
 > 对应实施总案与 `next_step.md` 的组件/UML。本文描述**当前代码实际实现**，
 > 并明确哪些能力已在本机验证、哪些仍只在 VM/云环境成立。
 
@@ -89,6 +95,8 @@ SE → OOM_KILL → WALL_TIMEOUT → CPU_TIMEOUT → OUTPUT_SIGNAL
 不当作 CPU 超限；MLE 必须有 cgroup 峰值或可比内存证据。
 
 ## 5. 调度与实验
+
+当前roles／dynamic模式固定cache_aware；下面多在线策略与副本放置条目保留为legacy／历史实验范围。当前职责规划使用planning下的roles-greedy／roles-anneal，经统一评估器输出机器职责和配额。
 
 - 在线策略：FCFS、SJF、Aging-SJF、Earliest-Finish、Cache-aware。
 - `cache_aware` 按 heartbeat 的 `cached_hashes` 匹配真实 bin/bundle 内容哈希。

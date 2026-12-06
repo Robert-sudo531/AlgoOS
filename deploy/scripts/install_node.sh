@@ -2,6 +2,11 @@
 # Run inside the target Debian VM after the offline release has been installed.
 set -euo pipefail
 ROOT=${ALGOOS_ROOT:-/opt/algoos}
+if [[ ${1:-} == --runtime-package ]]; then
+  package=${2:?supply a prepared runtime package}
+  shift 2
+  exec "$ROOT/.venv/bin/python" "$ROOT/deploy/scripts/install_role_runtime.py" --package "$package" "$@"
+fi
 install_only=false
 if [[ ${1:-} == --install-only ]]; then install_only=true; shift; fi
 HOST=$(hostname -s)

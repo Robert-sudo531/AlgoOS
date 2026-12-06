@@ -1,0 +1,191 @@
+{
+  "status": "PASSED",
+  "scope": "P3.3 simulated annealing only; no deployment",
+  "cli_scenarios": 28,
+  "schema_validation": true,
+  "matrix": {
+    "scope": "synthetic offline model only; added SA search cost shown separately",
+    "scenarios": 3,
+    "seeds": [
+      7,
+      42,
+      2026
+    ],
+    "runs": 9,
+    "independent_plan_checks": 9,
+    "worsened_runs": 0,
+    "improved_runs": 5,
+    "tied_runs": 4,
+    "cli_elapsed_scope": "startup + greedy initialization + SA + serialization; not judge runtime or a statistical performance benchmark"
+  },
+  "results": [
+    {
+      "label": "default_200_steps",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "fixed_seed_repeat",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "trace_does_not_change_search",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "P2_independent_resource_check",
+      "exit_code": 0,
+      "kind": "role_model_inspection",
+      "status": "model_ready"
+    },
+    {
+      "label": "P31_independent_prediction",
+      "exit_code": 0,
+      "kind": "role_plan_evaluation",
+      "status": "evaluated"
+    },
+    {
+      "label": "different_seed",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "one_eval_greedy_baseline",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "network_greedy_baseline",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "zero_iterations_max_seed",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "missing_information",
+      "exit_code": 2,
+      "kind": "role_deployment_plan",
+      "status": "needs_information"
+    },
+    {
+      "label": "missing_artifact_sizes",
+      "exit_code": 2,
+      "kind": "role_deployment_plan",
+      "status": "needs_information"
+    },
+    {
+      "label": "operation_model_cap",
+      "exit_code": 1,
+      "kind": "role_deployment_plan",
+      "status": "draft"
+    },
+    {
+      "label": "known_positive_demand_no_hosts",
+      "exit_code": 1,
+      "kind": "role_deployment_plan",
+      "status": "infeasible"
+    },
+    {
+      "label": "unknown_demand_no_hosts",
+      "exit_code": 2,
+      "kind": "role_deployment_plan",
+      "status": "needs_information"
+    },
+    {
+      "label": "zero_demand",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "unknown_cache_capacity",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready"
+    },
+    {
+      "label": "negative_seed",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "seed_overflow",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "fractional_seed",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "iterations_over_limit",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "invalid_iterations",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "zero_greedy_budget",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "bad_greedy_variant",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "duplicate_seed",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "trace_without_report",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "unknown_option",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "protect_input",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    },
+    {
+      "label": "protect_hardlinked_input",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input"
+    }
+  ]
+}

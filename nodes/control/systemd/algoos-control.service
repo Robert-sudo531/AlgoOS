@@ -9,6 +9,7 @@ User=algoos
 Group=algoos
 WorkingDirectory=/opt/algoos
 EnvironmentFile=-/etc/algoos/algoos.env
+EnvironmentFile=-/etc/algoos/control-mode.env
 ExecStart=/opt/algoos/.venv/bin/algoos control
 Restart=on-failure
 RestartSec=2

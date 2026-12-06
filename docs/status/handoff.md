@@ -1,5 +1,34 @@
 # AlgoOS 交接说明
 
+## 2026-12-06 职责规划改造交审
+
+**当前：P1–P5本机范围已验收，P6说明与自审材料已整理；Git提交／PR／评审待安排。** control/data位置固定；planning离线分配compile／eval／special职责及配额，control运行时使用cache_aware。旧逐测试点位置计划通过显式legacy模式保留。下方2026-11-25内容作为历史记录保留。
+
+提交前文档已按当前实现对齐，旧方案和历史证据原文保留。最新[文件清单](../../artifacts/verification/20261206T144035Z_planning_review/review_files.json)、[暂存路径清单](../../artifacts/verification/20261206T144035Z_planning_review/commit_paths.txt)及[收尾检查](../../artifacts/verification/20261206T144035Z_planning_review/manifest.json)包含本次补充；下方P5证据继续保留当时的版本指纹。
+
+建议按以下顺序接手：
+
+| 看什么 | 入口 |
+| --- | --- |
+| 需求、分工与未完成项 | [改造进度](../../规划模块改造进度.md) |
+| 输入、评估、贪心与退火规则 | [planning契约](../../planning/role_planning_contract.md)；源码role_model／role_evaluator／role_greedy／role_anneal |
+| 配置、逐机启动、名册和回收操作 | [planning用法](../../planning/README.md)；deploy/offline的render／prepare工具，deploy/scripts的安装和Worker入口 |
+| control在线边界与实例准入 | nodes/control/python/algoos_control下deployment_mode.py、role_binding.py、scheduler.py |
+| 最新结果 | [P5.1离线](../../artifacts/verification/20261206T132904Z_role_offline/manifest.json)、[P5.2本机恢复](../../artifacts/verification/20261206T135950Z_role_recovery/manifest.json) |
+
+接手者先按planning说明复跑离线批次，再复跑本机恢复批次。后者创建独立容器和用户systemd实例，使用可信样例，关闭namespace／seccomp，保留共享及逐任务cgroup；不调用virsh。CSV预测值、本机实测值、旧六机基线分别使用。
+
+提交前检查：
+
+- 按上方最新review_files.json逐项审阅；commit_paths.txt覆盖源码、配套说明与被引用证据，个人报告和模板调整另行处理。
+- 一并带上004迁移、更新后的Python运行库、三个Worker和服务模板；旧运行包需重生成。准备机使用完整仓库生成包，目标机使用已安装wheel和该机运行包。
+- 保留所有原始证据。发布前核对目标ISA／系统库及编译器；本机的-march=native构建需在实际目标环境重新确认兼容性。
+- 建议提交说明：`refactor(planning): plan offline roles and retain online dispatch`，正文附本机验收结果与尚未迁移六机的范围。
+
+仍待完成：新职责方案六机迁移、跨机性能／网络校准、生产隔离和完整故障矩阵、Git提交与评审。本批没有启用目标业务实例。
+
+## 既有交接记录（原文保留）
+
 > 更新：2026-11-25
 > 分支：`HEAD`
 > 适用对象：接手仓库的开发/运维人员

@@ -1,0 +1,21 @@
+[Unit]
+Description=AlgoOS compile agent compile-m3
+After=algoos-compile-worker@compile-m3.service
+Requires=algoos-compile-worker@compile-m3.service
+
+[Service]
+Type=simple
+User=algoos
+Group=algoos
+WorkingDirectory=/opt/algoos
+Slice=algoos_636f6d70696c652d6d33.slice
+EnvironmentFile=-/etc/algoos/algoos.env
+EnvironmentFile=/etc/algoos/instances/compile-m3.env
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+ExecStartPre=/opt/algoos/.venv/bin/python /opt/algoos/deploy/scripts/run_role_worker.py --role compile --node-id compile-m3 --config /etc/algoos/nodes/compile-m3.json --wait-ready
+ExecStart=/opt/algoos/.venv/bin/algoos compile-agent --config /etc/algoos/nodes/compile-m3.json
+
+[Install]
+WantedBy=multi-user.target

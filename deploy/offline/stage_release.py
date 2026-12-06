@@ -49,6 +49,8 @@ def main() -> None:
             copy(args.wheel, "wheelhouse/" + args.wheel.name)
             copy(project / "protocol/policy_v1.json", "protocol/policy_v1.json")
             copy(project / "deploy/scripts/install_node.sh", "deploy/scripts/install_node.sh")
+            copy(project / "deploy/scripts/run_role_worker.py", "deploy/scripts/run_role_worker.py")
+            copy(project / "deploy/scripts/install_role_runtime.py", "deploy/scripts/install_role_runtime.py")
             if args.role == "control":
                 copy(args.planner, "build/planning/algoos-plan")
                 copy(project / "nodes/control/systemd", "nodes/control/systemd")

@@ -1,0 +1,15 @@
+{
+  "scope": "synthetic offline model only; added SA search cost shown separately",
+  "scenarios": 3,
+  "seeds": [
+    7,
+    42,
+    2026
+  ],
+  "runs": 9,
+  "independent_plan_checks": 9,
+  "worsened_runs": 0,
+  "improved_runs": 5,
+  "tied_runs": 4,
+  "cli_elapsed_scope": "startup + greedy initialization + SA + serialization; not judge runtime or a statistical performance benchmark"
+}

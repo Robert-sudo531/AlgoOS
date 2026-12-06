@@ -52,6 +52,10 @@ Options parse_options(int argc, char** argv) {
 
 int main(int argc, char** argv) {
   try {
+    if (argc == 2 && std::string(argv[1]) == "--runtime-api-version") {
+      std::cout << R"({"kind":"worker_runtime_capabilities","role":"compile","resource_api":1,"delegated_cgroup_root":false})" << '\n';
+      return 0;
+    }
     const auto options = parse_options(argc, argv);
     algoos::worker::CompileService::Config config;
     config.compiler = options.compiler;

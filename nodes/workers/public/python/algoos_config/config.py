@@ -53,6 +53,13 @@ class Settings:
     reaper_interval: float = field(default_factory=lambda: float(_env("ALGOOS_REAPER_INTERVAL", "2")))
     eval_ack_wait: int = field(default_factory=lambda: int(_env("ALGOOS_EVAL_ACK_WAIT", "60")))
     control_ack_wait: int = field(default_factory=lambda: int(_env("ALGOOS_CONTROL_ACK_WAIT", "60")))
+    planning_mode: str = field(default_factory=lambda: _env("ALGOOS_PLANNING_MODE", "dynamic"))
+    role_manifest_path: Path | None = field(
+        default_factory=lambda: Path(v) if (v := _env("ALGOOS_ROLE_MANIFEST", "")) else None
+    )
+    placement_plan_path: Path | None = field(
+        default_factory=lambda: Path(v) if (v := _env("ALGOOS_PLACEMENT_PLAN", "")) else None
+    )
 
 
 @dataclass(frozen=True)
@@ -67,6 +74,9 @@ class NodeConfig:
     cache_max_bytes: int = 4 << 30
     max_parallel: int = 4
     special: bool = False
+    staging_max_bytes_per_job: int = 64 << 20
+    machine_id: str | None = None
+    resource_profile: str | None = None
 
 
 def load_node_config(path: Path | str) -> NodeConfig:
@@ -80,8 +90,19 @@ def load_node_config(path: Path | str) -> NodeConfig:
         raise ValueError(f"unsupported role: {role}")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", data["node_id"]):
         raise ValueError("invalid node_id")
-    if type(data.get("max_parallel", 4)) is not int or data.get("max_parallel", 4) < 1:
-        raise ValueError("max_parallel must be a positive integer")
+    if type(data.get("max_parallel", 4)) is not int or not 1 <= data.get("max_parallel", 4) <= 1024:
+        raise ValueError("max_parallel must be an integer in 1..1024")
+    for key, default, minimum in (("cache_max_bytes", 4 << 30, 0), ("staging_max_bytes_per_job", 64 << 20, 1)):
+        value = data.get(key, default)
+        if type(value) is not int or not minimum <= value <= 2**63 - 1:
+            raise ValueError(f"{key} must be an integer >= {minimum} within int64")
+    if (data.get("machine_id") is None) != (data.get("resource_profile") is None):
+        raise ValueError("machine_id and resource_profile must be configured together")
+    if data.get("machine_id") is not None:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", data["machine_id"]):
+            raise ValueError("invalid machine_id")
+        if not isinstance(data["resource_profile"], str) or not Path(data["resource_profile"]).is_absolute():
+            raise ValueError("resource_profile must be an absolute path")
     return NodeConfig(
         node_id=data["node_id"],
         role=role,
@@ -91,10 +112,25 @@ def load_node_config(path: Path | str) -> NodeConfig:
         cache_max_bytes=int(data.get("cache_max_bytes", 4 << 30)),
         max_parallel=int(data.get("max_parallel", 4)),
         special=bool(data.get("special", False)),
+        staging_max_bytes_per_job=data.get("staging_max_bytes_per_job", 64 << 20),
+        machine_id=data.get("machine_id"),
+        resource_profile=data.get("resource_profile"),
     )
 
 
 def load_policy(settings: Settings) -> dict:
     from algoos_protocol import load_policy as load
 
-    return load(settings.policy_path)
+    policy = load(settings.policy_path)
+    if settings.planning_mode not in {"dynamic", "roles", "legacy"}:
+        raise ValueError("invalid planning mode")
+    if settings.planning_mode != "legacy":
+        if settings.default_strategy != "cache_aware":
+            raise ValueError("other runtime strategies require explicit legacy mode")
+        policy["scheduling"]["strategies"] = ["cache_aware"]
+        policy["scheduling"]["default_strategy"] = "cache_aware"
+    else:
+        if settings.default_strategy not in policy["scheduling"]["strategies"]:
+            raise ValueError("unsupported legacy strategy")
+        policy["scheduling"]["default_strategy"] = settings.default_strategy
+    return policy

@@ -1,0 +1,4 @@
+Dec 06 16:03:06 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5455]: Started algoos-eval-worker@eval-p42-905cb62b9e.service - AlgoOS native eval worker eval-p42-905cb62b9e.
+Dec 06 16:03:06 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5455]: Starting algoos-eval-agent@eval-p42-905cb62b9e.service - AlgoOS eval agent eval-p42-905cb62b9e...
+Dec 06 16:03:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5455]: Started algoos-eval-agent@eval-p42-905cb62b9e.service - AlgoOS eval agent eval-p42-905cb62b9e.
+Dec 06 16:03:12 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5455]: algoos-eval-agent@eval-p42-905cb62b9e.service: The kernel OOM killer killed some processes in this unit.

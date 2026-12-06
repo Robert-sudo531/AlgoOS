@@ -71,6 +71,7 @@ AlgoOS/
 
 - Worker 节点 ID：`<role>-NN`，例如 `compile-01`、`eval-03`、`special-02`；
   `compile`/`eval`/`special` 都是可扩展池，不设固定台数。
+- 职责规划v2实例使用`<role>-m<机器序号>`，与machine_id分开；同机可有多个执行角色实例。沿用规划输出的ID，Socket、目录和槽位文件均逐实例命名。
 - systemd 模板：`algoos-compile-worker@<node>.service`、`algoos-eval-worker@<node>.service`、
   `algoos-special-worker@<node>.service`，Agent 单元同理。
 - 本机 `local_cluster.sh` 用 `ALGOOS_COMPILE_NODES`、`ALGOOS_EVAL_NODES`、
@@ -142,3 +143,13 @@ AlgoOS/
 6. 是证据？放 `artifacts/verification/` 或 `artifacts/experiments/`，必须带 manifest。
 
 2026-12-04 清理约定：运行生成物使用 `build/`、`work/` 或临时目录，验收后清理。比赛数据以 `assets/contests/` 中的压缩包为主，避免将数千个展开测试点留在源码树。旧联网 Ubuntu 部署脚本和内部 Agent 转发模块已移除。
+
+2026-12-06 职责配置接口：准备机转换工具为`deploy/offline/render_role_config.py`，机器映射Schema和合成示例放`deploy/inventory/role_machine_inventory.schema.json`、`role_machines.example.json`。可重复测试为`tests/python/test_role_configuration.py`，验收入口为`tests/scenarios/verify_role_configuration.py`；预览产物放work/、/tmp或带manifest的验收证据目录。
+
+2026-12-06 P4.2：运行包准备入口为`deploy/offline/prepare_role_runtime.py`，应用入口为`deploy/scripts/install_role_runtime.py`，Worker包装器为`deploy/scripts/run_role_worker.py`；共用限额／委派逻辑在`algoos_nodes/resource_runtime.py`。测试与隔离验收分别为`tests/python/test_role_runtime.py`、`tests/scenarios/verify_role_runtime.py`；probe_agent仅为验收进程，不连接业务服务。
+
+2026-12-06 P4.3：`deploy/offline/prepare_role_control.py`汇总职责名册；control的模式边界与身份准入分别放`deployment_mode.py`、`role_binding.py`。节点容量字段由`nodes/data/migrations/004_role_admission.sql`迁移；可重复测试为`tests/python/test_role_admission.py`，本机真实链路入口为`tests/scenarios/verify_role_flow.py`，共用夹具为`tests/support/algoos_testing/role_cluster.py`。当前只完成本机隔离接入，真实六机迁移继续保留待办。
+
+2026-12-06 P5.1：离线统一验收入口为`tests/scenarios/verify_role_offline.py`，control运行包组合的回归放`tests/python/test_role_control_configuration.py`。证据以manifest／CSV为入口；生成配置合并保存在各组configuration.json中，保留文件路径、哈希与原始文本，避免大量重复文件。
+
+2026-12-06 P5.2：本机恢复入口为`tests/scenarios/verify_role_recovery.py`；停机回收和进程锁复用`algoos_nodes/resource_runtime.py`及`deploy/scripts/run_role_worker.py`，保护性测试放`tests/python/test_role_recovery.py`，中断样例为`tests/fixtures/submissions/recovery_sleep.cpp`。P6交审说明集中在`docs/status/handoff.md`，不另建交接文档。

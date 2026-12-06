@@ -1,0 +1,35 @@
+Start testing: Dec 05 22:33 CST
+----------------------------------------------------------
+1/2 Testing: algoos_plan
+1/2 Test: algoos_plan
+Command: "/tmp/algoos_planning_p2/build-sanitize/algoos-plan-tests"
+Directory: /tmp/algoos_planning_p2/build-sanitize
+"algoos_plan" start time: Dec 05 22:33 CST
+Output:
+----------------------------------------------------------
+planner dependencies, cache, roles, memory and seed passed
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"algoos_plan" end time: Dec 05 22:33 CST
+"algoos_plan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: algoos_role_model
+2/2 Test: algoos_role_model
+Command: "/tmp/algoos_planning_p2/build-sanitize/algoos-role-model-tests" "/tmp/algoos_planning_p2/stage/planning/examples"
+Directory: /tmp/algoos_planning_p2/build-sanitize
+"algoos_role_model" start time: Dec 05 22:33 CST
+Output:
+----------------------------------------------------------
+P2 role-model checks passed: 72
+<end of output>
+Test time =   0.41 sec
+----------------------------------------------------------
+Test Passed.
+"algoos_role_model" end time: Dec 05 22:33 CST
+"algoos_role_model" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 05 22:33 CST
