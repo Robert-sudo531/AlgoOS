@@ -1,0 +1,73 @@
+{
+  "status": "PASSED",
+  "actual_imports": {
+    "deploy.offline.run_planning": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/deploy/offline/run_planning.py",
+    "deploy.offline.automatic_deployment": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/deploy/offline/automatic_deployment.py",
+    "deploy.offline.planning_report": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/deploy/offline/planning_report.py",
+    "algoos_api.app": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/nodes/control/python/algoos_api/app.py",
+    "algoos_config.config": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report/nodes/workers/public/python/algoos_config/config.py"
+  },
+  "commands": {
+    "installed_python_regression.txt": {
+      "exit_code": 0,
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "tests/python",
+        "-o",
+        "cache_dir=/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/installed-pytest-cache"
+      ]
+    },
+    "installed_ruff.txt": {
+      "exit_code": 0,
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "nodes/workers/public/python/algoos_config/config.py",
+        "nodes/control/python/algoos_api/app.py",
+        "deploy/offline/stage_release.py",
+        "deploy/offline/automatic_deployment.py",
+        "deploy/offline/planning_report.py",
+        "deploy/offline/run_planning.py",
+        "deploy/scripts/role_deployment.py",
+        "tests/python/test_automatic_planning.py",
+        "tests/scenarios/verify_automatic_planning.py",
+        "tests/support/algoos_testing/automatic_cluster.py"
+      ]
+    },
+    "installed_diff_check.txt": {
+      "exit_code": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "nodes/workers/public/python/algoos_config/config.py",
+        "nodes/control/python/algoos_api/app.py",
+        "planning/README.md",
+        "planning/role_planning_contract.md",
+        "deploy/offline/stage_release.py",
+        "README.md",
+        "规划模块改造进度.md",
+        "docs/development/file_structure.md",
+        "docs/status/handoff.md",
+        "deploy/inventory/automatic_deployment.example.json",
+        "deploy/offline/automatic_deployment.py",
+        "deploy/offline/planning_report.py",
+        "deploy/offline/run_planning.py",
+        "deploy/scripts/role_deployment.py",
+        "tests/python/test_automatic_planning.py",
+        "tests/scenarios/verify_automatic_planning.py",
+        "tests/support/algoos_testing/automatic_cluster.py"
+      ]
+    }
+  },
+  "new_local_document_links_checked": 8,
+  "source_hashes_match": true,
+  "personal_report_files_unchanged": true
+}

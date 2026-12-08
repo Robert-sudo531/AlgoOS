@@ -1,0 +1,224 @@
+{
+  "scope": "R2 real local automatic rollout and rollback",
+  "status": "PASSED",
+  "executed_by": "AI",
+  "data_source": "cluster",
+  "cluster_type": "local_isolated_user_systemd",
+  "namespaces": false,
+  "seccomp": false,
+  "shared_and_per_job_cgroups": true,
+  "cases": [
+    {
+      "case": "initial_apply",
+      "status": "PASSED",
+      "nodes": [
+        "compile-m1-r2-7f13413a",
+        "eval-m1-r2-7f13413a",
+        "special-m1-r2-7f13413a"
+      ]
+    },
+    {
+      "case": "unchanged_no_restart",
+      "status": "PASSED"
+    },
+    {
+      "case": "drain_gate_query_and_cutover",
+      "status": "PASSED",
+      "accepted_file_id": "dda207f3-8410-45b3-8eb2-38b64bdec3a5",
+      "old_signature": "sha256:3d67cc5a731fd89fb63b5a6a9fa55588a124e13ca6c41dd47c4803badf30919d",
+      "new_signature": "sha256:7c74148def285a0fa7d10f505df11c45b90e4f00b42c23561236b4a4747f512e"
+    },
+    {
+      "case": "automatic_rollback",
+      "status": "PASSED",
+      "restored_signature": "sha256:7c74148def285a0fa7d10f505df11c45b90e4f00b42c23561236b4a4747f512e"
+    },
+    {
+      "case": "post_rollout_verdicts",
+      "status": "PASSED",
+      "submissions": 5
+    }
+  ],
+  "not_run": [
+    "six-VM migration",
+    "real remote SSH rollout",
+    "cross-machine performance",
+    "production isolation",
+    "Git commit/push/merge"
+  ],
+  "owned_containers": [
+    "algoos-e2e-pg-3ee96cf9",
+    "algoos-e2e-redis-3ee96cf9",
+    "algoos-e2e-nats-3ee96cf9",
+    "algoos-e2e-minio-3ee96cf9"
+  ],
+  "minio_image": "cgr.dev/chainguard/minio@sha256:9158c67aa441627c366442e84656f689e16bec4809851ec64318561a365b69e4",
+  "final_health": {
+    "resources": [
+      {
+        "node_id": "compile-m1-r2-7f13413a",
+        "cpu_max": [
+          1500000,
+          1000000
+        ],
+        "memory_max": 671088640
+      },
+      {
+        "node_id": "eval-m1-r2-7f13413a",
+        "cpu_max": [
+          1000000,
+          1000000
+        ],
+        "memory_max": 268435456
+      },
+      {
+        "node_id": "special-m1-r2-7f13413a",
+        "cpu_max": [
+          500000,
+          1000000
+        ],
+        "memory_max": 167772160
+      }
+    ],
+    "control": {
+      "health": {
+        "status": "ok",
+        "node": "control-r2-7f13413a",
+        "planning_mode": "roles",
+        "role_roster_sha256": "sha256:038b849e747f6b0d8bb6204a18d53853a401859c528a9cd193cb5e99a0d3fab1",
+        "deployment_pause_supported": true,
+        "deployment_paused": false,
+        "submission_inflight": 0
+      },
+      "registered_nodes": [
+        {
+          "node_id": "compile-m1-r2-7f13413a",
+          "role": "compile",
+          "version": "1.0.0",
+          "slots_total": 2,
+          "slots_used": 0,
+          "load_score": 0.0,
+          "status": "ALIVE",
+          "cached_hashes": 0,
+          "machine_id": "local-host",
+          "resource_profile_sha256": "sha256:5c19133f60ca7a1855633d3c9d5dc71e9b9f2f0cdd8dc781764e1eda7b92237c",
+          "runtime_api": 1,
+          "runtime_cpu_quota_us": 1500000,
+          "runtime_cpu_period_us": 1000000,
+          "runtime_memory_max_bytes": 671088640,
+          "admission_error": null,
+          "admitted": true,
+          "last_heartbeat": "2026-12-08T01:11:54.408250+00:00"
+        },
+        {
+          "node_id": "eval-m1-r2-7f13413a",
+          "role": "eval",
+          "version": "1.0.0",
+          "slots_total": 1,
+          "slots_used": 0,
+          "load_score": 0.0,
+          "status": "ALIVE",
+          "cached_hashes": 15,
+          "machine_id": "local-host",
+          "resource_profile_sha256": "sha256:3c8c0eef5bfb38fa4e723790f3020c86418d86768915b571f9b5b7d6831bd60f",
+          "runtime_api": 1,
+          "runtime_cpu_quota_us": 1000000,
+          "runtime_cpu_period_us": 1000000,
+          "runtime_memory_max_bytes": 268435456,
+          "admission_error": null,
+          "admitted": true,
+          "last_heartbeat": "2026-12-08T01:11:55.690491+00:00"
+        },
+        {
+          "node_id": "special-m1-r2-7f13413a",
+          "role": "special",
+          "version": "1.0.0",
+          "slots_total": 1,
+          "slots_used": 0,
+          "load_score": 0.0,
+          "status": "ALIVE",
+          "cached_hashes": 13,
+          "machine_id": "local-host",
+          "resource_profile_sha256": "sha256:ceddc74552f03bc044223f3bc3fcfd55b4c4fe319e6615ca1a68966f79761270",
+          "runtime_api": 1,
+          "runtime_cpu_quota_us": 500000,
+          "runtime_cpu_period_us": 1000000,
+          "runtime_memory_max_bytes": 167772160,
+          "admission_error": null,
+          "admitted": true,
+          "last_heartbeat": "2026-12-08T01:11:54.873267+00:00"
+        }
+      ]
+    }
+  },
+  "owned_units": [
+    "algoos-compile-agent@compile-m1-r2-7f13413a.service",
+    "algoos-compile-worker@compile-m1-r2-7f13413a.service",
+    "algoos-eval-agent@eval-m1-r2-7f13413a.service",
+    "algoos-eval-worker@eval-m1-r2-7f13413a.service",
+    "algoos-r2-7f13413a-api.service",
+    "algoos-r2-7f13413a-control.service",
+    "algoos-special-agent@special-m1-r2-7f13413a.service",
+    "algoos-special-worker@special-m1-r2-7f13413a.service",
+    "algoos_636f6d70696c652d6d312d72322d3766313334313361.slice",
+    "algoos_6576616c2d6d312d72322d3766313334313361.slice",
+    "algoos_7370656369616c2d6d312d72322d3766313334313361.slice"
+  ],
+  "base_branch": "Maybe-Final",
+  "base_commit": "626033d",
+  "source_hashes": "source_hashes.json",
+  "source_changes": "source_changes.json",
+  "python_regression": {
+    "passed": 280,
+    "skipped": 1,
+    "integration_deselected": 10,
+    "warning": "third-party Starlette TestClient httpx deprecation",
+    "log": "python_regression.txt"
+  },
+  "native_ctest": {
+    "passed": 7,
+    "failed": 0,
+    "log": "ctest.txt"
+  },
+  "ruff": {
+    "status": "PASSED",
+    "log": "ruff.txt"
+  },
+  "final_report_checks": {
+    "status": "PASSED",
+    "log": "report_tests.txt"
+  },
+  "synthetic_scope": [
+    "two-target transaction order, rollback, lost commit response and pending recovery",
+    "API submission-inflight concurrency and target drain counter"
+  ],
+  "post_live_changes": [
+    "Markdown summary/format and saved anneal comparison metric extraction",
+    "report metadata: operational normalization audit and rollback signatures",
+    "one-time configuration example and existing documentation"
+  ],
+  "sample_report": "sample_planning_report.md",
+  "sample_json": "sample_planning_report.json",
+  "cleanup": "cleanup.json",
+  "command_context": {
+    "workspace": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage",
+    "build_dir": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build",
+    "live_scenario": "python tests/scenarios/verify_automatic_planning.py --build-dir <build> --output <evidence> --actor AI",
+    "cached_images": {
+      "ALGOOS_PG_IMAGE": "postgres:17-alpine",
+      "ALGOOS_REDIS_IMAGE": "redis:7.4-alpine",
+      "ALGOOS_NATS_IMAGE": "nats:2.11-alpine",
+      "minio": "cgr.dev/chainguard/minio@sha256:9158c67aa441627c366442e84656f689e16bec4809851ec64318561a365b69e4"
+    },
+    "python": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+    "note": "Dependencies reused; project imports point to the staged new source, not the dependency checkout."
+  },
+  "binaries": {
+    "planning/algoos-plan": "9dfcbd8e89dd7513e215d201c38516c39288445eda97f51e808aad7bb278c27c",
+    "cpp/algoos-compile": "364755b5eca723f78ec8f1d00e4764fbf8029746539fbb45b6aad63d7bb00b73",
+    "cpp/algoos-eval": "88d6121751fc09607be9223a4188238aec68e63e17ecd43bedac435242cdfba7",
+    "cpp/algoos-special": "062c286909bbb103bd07d7462be90a51237f37cac372eeea430c284a8c95ca68"
+  },
+  "installation": "installation.json",
+  "installed_verification": "installed_verification.json"
+}

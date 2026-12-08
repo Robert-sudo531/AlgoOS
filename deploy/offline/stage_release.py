@@ -51,6 +51,7 @@ def main() -> None:
             copy(project / "deploy/scripts/install_node.sh", "deploy/scripts/install_node.sh")
             copy(project / "deploy/scripts/run_role_worker.py", "deploy/scripts/run_role_worker.py")
             copy(project / "deploy/scripts/install_role_runtime.py", "deploy/scripts/install_role_runtime.py")
+            copy(project / "deploy/scripts/role_deployment.py", "deploy/scripts/role_deployment.py")
             if args.role == "control":
                 copy(args.planner, "build/planning/algoos-plan")
                 copy(project / "nodes/control/systemd", "nodes/control/systemd")

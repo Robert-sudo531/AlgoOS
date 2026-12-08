@@ -8,6 +8,10 @@ planning现已在部署前依据机器资源和题目／负载特征规划compil
 
 离线规划、配置转换、本机多实例链路与恢复已验证；P6说明和自审材料已整理，Git交审待安排。真实六机迁移、跨机校准及生产隔离验收仍待完成。[改造进度](规划模块改造进度.md) · [复现入口](planning/README.md) · [交审指引](docs/status/handoff.md)
 
+## 自动规划与部署（2026-12-08）
+
+统一入口 `deploy.offline.run_planning` 已串联自动补全、职责规划、参考报告和自动部署；目标配置完成一次后，每轮无需人工审批。配置未变则沿用服务，需切换时先排空任务，失败自动回退。报告同时给出模型预测、实际应用状态和原始证据。本机独立集群已验收，真实SSH／六机迁移仍待执行。[用法与首次配置](planning/README.md#统一入口报告与自动部署r22026-12-08) · [报告样例](artifacts/verification/20261208T010811Z_automatic_planning/sample_planning_report.md)
+
 ## 当前验收状态
 
 本节保留2026-12-05的改造前六机基线；其中“离线计划派单”对应旧逐测试点位置计划。
@@ -175,6 +179,12 @@ uv run python -m experiments.simulator.run --profile mixed --count 200 --nodes 2
 # 模拟退火副本放置
 uv run python -m experiments.placement.run
 
+# 当前统一入口：报告预览；完成一次性目标配置后去掉--report-only自动部署
+uv run python -m deploy.offline.run_planning --report-only \
+  --input planning/examples/role_input_partial.json \
+  --planner build/planning/algoos-plan --output work/planning/auto
+
+# 严格C++入口（完整输入、诊断与复现）
 # 当前职责规划：部署前生成机器职责和资源配额
 mkdir -p work/planning
 build/planning/algoos-plan roles-greedy \

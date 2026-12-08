@@ -1,0 +1,12 @@
+{
+  "cache_max_bytes": 2417621,
+  "cache_root": "/var/cache/algoos/special-m1-r2-7f13413a",
+  "machine_id": "local-host",
+  "max_parallel": 1,
+  "native_socket": "/run/algoos/special-m1-r2-7f13413a.sock",
+  "node_id": "special-m1-r2-7f13413a",
+  "resource_profile": "/etc/algoos/resources/special-m1-r2-7f13413a.json",
+  "role": "special",
+  "staging_max_bytes_per_job": 67108864,
+  "work_root": "/var/lib/algoos/special/special-m1-r2-7f13413a"
+}

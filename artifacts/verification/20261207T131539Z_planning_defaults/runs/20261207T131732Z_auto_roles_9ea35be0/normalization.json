@@ -1,0 +1,192 @@
+{
+  "changes": [
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/0/cpu_score",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/0/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/0/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/0/reserved_resources/cpu_cores",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/1/cpu_score",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/1/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/1/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/1/reserved_resources/cpu_cores",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/2/cpu_score",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/2/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/2/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/3/cpu_score",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 100,
+      "path": "/machines/3/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 100.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 10,
+      "path": "/machines/3/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 10.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 10000,
+      "path": "/problems/0/size_parameters/n",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 10000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/0/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 400,
+      "path": "/problems/0/costs/compile/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 400.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 80,
+      "path": "/problems/0/costs/eval/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 80.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 2000,
+      "path": "/problems/1/size_parameters/n",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 2000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 2000,
+      "path": "/problems/1/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 2000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 500,
+      "path": "/problems/1/costs/compile/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 500.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 150,
+      "path": "/problems/1/costs/eval/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 150.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 25,
+      "path": "/problems/1/costs/special/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 25.0
+    }
+  ],
+  "completed_input_sha256": "sha256:a174e8def3502878c1544ddd463a17b462ef106d6b85a4783defe2ec35339fc2",
+  "original_input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+  "policy_id": "conservative-v1",
+  "profile": "baseline"
+}

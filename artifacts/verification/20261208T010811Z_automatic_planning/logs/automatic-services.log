@@ -1,0 +1,318 @@
+Dec 08 09:09:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:09:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:09:32 robert-OMEN-Gaming-Laptop-16-am0xxx python[19430]: [control] migrations: []
+Dec 08 09:09:33 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Started server process [19429]
+Dec 08 09:09:33 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Waiting for application startup.
+Dec 08 09:09:33 robert-OMEN-Gaming-Laptop-16-am0xxx python[19430]: [control] problems ready: a_plus_b, special_pair
+Dec 08 09:09:33 robert-OMEN-Gaming-Laptop-16-am0xxx python[19430]: [control] connected to nats://127.0.0.1:32770
+Dec 08 09:09:34 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Application startup complete.
+Dec 08 09:09:34 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Uvicorn running on http://127.0.0.1:58297 (Press CTRL+C to quit)
+Dec 08 09:09:34 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     127.0.0.1:49970 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:09:34 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     127.0.0.1:49970 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:09:39 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     127.0.0.1:51778 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:09:40 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     127.0.0.1:51784 - "POST /api/v1/submissions HTTP/1.1" 503 Service Unavailable
+Dec 08 09:09:40 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     127.0.0.1:51794 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service...
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx python[19430]: [control] stopped
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service...
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Shutting down
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Waiting for application shutdown.
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Application shutdown complete.
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx python[19429]: INFO:     Finished server process [19429]
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-control.service: Consumed 2.858s CPU time over 11.233s wall clock time, 125.7M memory peak.
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:09:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-api.service: Consumed 2.521s CPU time over 11.244s wall clock time, 137.2M memory peak.
+Dec 08 09:09:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_636f6d70696c652d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:09:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Created slice algoos_636f6d70696c652d6d312d72322d3766313334313361.slice - AlgoOS shared Agent/Worker budget for compile-m1-r2-7f13413a.
+Dec 08 09:09:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a.
+Dec 08 09:09:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a...
+Dec 08 09:09:45 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a.
+Dec 08 09:09:45 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_6576616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:09:45 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Created slice algoos_6576616c2d6d312d72322d3766313334313361.slice - AlgoOS shared Agent/Worker budget for eval-m1-r2-7f13413a.
+Dec 08 09:09:45 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a.
+Dec 08 09:09:45 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a...
+Dec 08 09:09:46 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a.
+Dec 08 09:09:46 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_7370656369616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:09:46 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Created slice algoos_7370656369616c2d6d312d72322d3766313334313361.slice - AlgoOS shared Agent/Worker budget for special-m1-r2-7f13413a.
+Dec 08 09:09:46 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a.
+Dec 08 09:09:46 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a...
+Dec 08 09:09:48 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a.
+Dec 08 09:09:48 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:09:48 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:09:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[19626]: [control] migrations: []
+Dec 08 09:09:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Started server process [19627]
+Dec 08 09:09:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Waiting for application startup.
+Dec 08 09:09:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[19626]: [control] problems ready: a_plus_b, special_pair
+Dec 08 09:09:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[19626]: [control] connected to nats://127.0.0.1:32770
+Dec 08 09:09:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Application startup complete.
+Dec 08 09:09:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Uvicorn running on http://127.0.0.1:58297 (Press CTRL+C to quit)
+Dec 08 09:09:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:44934 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:09:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:44946 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:09:57 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:44948 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:09:57 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:44954 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:10:05 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57256 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:05 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57260 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:10:05 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+Dec 08 09:10:05 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:05 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:05 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:06 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:06 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:06 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:06 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:06 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:06 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:07 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:07 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:11 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39330 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:12 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+Dec 08 09:10:13 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39342 - "POST /api/v1/submissions HTTP/1.1" 503 Service Unavailable
+Dec 08 09:10:13 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39358 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:13 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39374 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:14 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39376 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:14 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39386 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:14 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39394 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:14 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39408 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39418 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39426 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39432 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39446 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:16 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39454 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:16 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39468 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:16 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:39474 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:16 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "POST /api/v1/submissions HTTP/1.1" 503 Service Unavailable
+Dec 08 09:10:16 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     127.0.0.1:57272 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service...
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx python[19626]: [control] stopped
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service...
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Shutting down
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Waiting for application shutdown.
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Application shutdown complete.
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx python[19627]: INFO:     Finished server process [19627]
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-api.service: Consumed 3.142s CPU time over 29.430s wall clock time, 135.8M memory peak.
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-control.service: Consumed 4.927s CPU time over 29.509s wall clock time, 125.6M memory peak.
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a...
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a...
+Dec 08 09:10:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a...
+Dec 08 09:10:18 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a.
+Dec 08 09:10:18 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-compile-agent@compile-m1-r2-7f13413a.service: Consumed 2.549s CPU time over 34.249s wall clock time, 71.5M memory peak.
+Dec 08 09:10:18 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a...
+Dec 08 09:10:18 robert-OMEN-Gaming-Laptop-16-am0xxx python[19596]: algoos-compile ready socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/compile-m1-r2-7f13413a.sock compiler=g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Dec 08 09:10:18 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a.
+Dec 08 09:10:18 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-compile-worker@compile-m1-r2-7f13413a.service: Consumed 1.562s CPU time over 34.360s wall clock time, 61M memory peak.
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a.
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-special-agent@special-m1-r2-7f13413a.service: Consumed 2.705s CPU time over 32.813s wall clock time, 71.7M memory peak.
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a...
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a.
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-eval-agent@eval-m1-r2-7f13413a.service: Consumed 2.588s CPU time over 33.811s wall clock time, 71M memory peak.
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a...
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx python[19608]: algoos-eval ready node=eval-m1-r2-7f13413a socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/eval-m1-r2-7f13413a.sock workers=1
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a.
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-eval-worker@eval-m1-r2-7f13413a.service: Consumed 742ms CPU time over 33.890s wall clock time, 66.5M memory peak.
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx python[19617]: algoos-special ready socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/special-m1-r2-7f13413a.sock
+Dec 08 09:10:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a.
+Dec 08 09:10:20 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_636f6d70696c652d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:10:20 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_6576616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:10:20 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_7370656369616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:10:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a.
+Dec 08 09:10:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a...
+Dec 08 09:10:22 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a.
+Dec 08 09:10:22 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a.
+Dec 08 09:10:22 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a...
+Dec 08 09:10:23 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a.
+Dec 08 09:10:23 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a.
+Dec 08 09:10:23 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a...
+Dec 08 09:10:25 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a.
+Dec 08 09:10:25 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:10:25 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:10:27 robert-OMEN-Gaming-Laptop-16-am0xxx python[20355]: [control] migrations: []
+Dec 08 09:10:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Started server process [20356]
+Dec 08 09:10:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Waiting for application startup.
+Dec 08 09:10:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20355]: [control] problems ready: a_plus_b, special_pair
+Dec 08 09:10:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20355]: [control] connected to nats://127.0.0.1:32770
+Dec 08 09:10:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20355]: [control] heartbeat error: runtime profile or effective capacity mismatch
+Dec 08 09:10:29 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Application startup complete.
+Dec 08 09:10:29 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Uvicorn running on http://127.0.0.1:58297 (Press CTRL+C to quit)
+Dec 08 09:10:30 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:58778 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:30 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:58780 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:10:34 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:58792 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:10:34 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:58808 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:10:37 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:58814 - "GET /api/v1/submissions/dda207f3-8410-45b3-8eb2-38b64bdec3a5 HTTP/1.1" 200 OK
+Dec 08 09:10:37 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:58814 - "GET /api/v1/submissions/dda207f3-8410-45b3-8eb2-38b64bdec3a5 HTTP/1.1" 200 OK
+Dec 08 09:11:00 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:43702 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:02 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:43706 - "POST /api/v1/submissions HTTP/1.1" 503 Service Unavailable
+Dec 08 09:11:02 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     127.0.0.1:43718 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service...
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx python[20355]: [control] stopped
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service...
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Shutting down
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Waiting for application shutdown.
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Application shutdown complete.
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx python[20356]: INFO:     Finished server process [20356]
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-api.service: Consumed 2.851s CPU time over 38.113s wall clock time, 135.7M memory peak.
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-control.service: Consumed 5.518s CPU time over 38.199s wall clock time, 125M memory peak.
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a...
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a...
+Dec 08 09:11:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a...
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-compile-agent@compile-m1-r2-7f13413a.service: Consumed 2.613s CPU time over 42.776s wall clock time, 70.6M memory peak.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-special-agent@special-m1-r2-7f13413a.service: Consumed 2.797s CPU time over 40.666s wall clock time, 71.7M memory peak.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a...
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a...
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx python[20241]: algoos-compile ready socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/compile-m1-r2-7f13413a.sock compiler=g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx python[20346]: algoos-special ready socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/special-m1-r2-7f13413a.sock
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-eval-agent@eval-m1-r2-7f13413a.service: Consumed 2.767s CPU time over 41.921s wall clock time, 71M memory peak.
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a...
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx python[20252]: algoos-eval ready node=eval-m1-r2-7f13413a socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/eval-m1-r2-7f13413a.sock workers=2
+Dec 08 09:11:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a.
+Dec 08 09:11:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_636f6d70696c652d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_6576616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_7370656369616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_636f6d70696c652d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_6576616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_7370656369616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a.
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a.
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a.
+Dec 08 09:11:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a...
+Dec 08 09:11:09 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a.
+Dec 08 09:11:09 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a...
+Dec 08 09:11:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a.
+Dec 08 09:11:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a...
+Dec 08 09:11:10 robert-OMEN-Gaming-Laptop-16-am0xxx python[20957]: [control] migrations: []
+Dec 08 09:11:11 robert-OMEN-Gaming-Laptop-16-am0xxx python[20957]: [control] problems ready: a_plus_b, special_pair
+Dec 08 09:11:11 robert-OMEN-Gaming-Laptop-16-am0xxx python[20957]: [control] connected to nats://127.0.0.1:32770
+Dec 08 09:11:12 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a.
+Dec 08 09:11:12 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:11:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Started server process [21009]
+Dec 08 09:11:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Waiting for application startup.
+Dec 08 09:11:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Application startup complete.
+Dec 08 09:11:15 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Uvicorn running on http://127.0.0.1:58297 (Press CTRL+C to quit)
+Dec 08 09:11:16 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     127.0.0.1:44394 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:17 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     127.0.0.1:44410 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:17 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     127.0.0.1:44424 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:11:20 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     127.0.0.1:45562 - "GET /api/v1/submissions/7bb9ee2b-dcb4-418a-a1ba-a6259d0a58ba HTTP/1.1" 200 OK
+Dec 08 09:11:24 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     127.0.0.1:45568 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:26 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     127.0.0.1:45574 - "POST /api/v1/submissions HTTP/1.1" 503 Service Unavailable
+Dec 08 09:11:26 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     127.0.0.1:45578 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service...
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx python[20957]: [control] stopped
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service...
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Shutting down
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Waiting for application shutdown.
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Application shutdown complete.
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx python[21009]: INFO:     Finished server process [21009]
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-api.service: Consumed 2.768s CPU time over 15.403s wall clock time, 136.8M memory peak.
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-r2-7f13413a-control.service: Consumed 3.810s CPU time over 19.077s wall clock time, 126.2M memory peak.
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a...
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a...
+Dec 08 09:11:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a...
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-compile-agent@compile-m1-r2-7f13413a.service: Consumed 2.670s CPU time over 19.838s wall clock time, 71.2M memory peak.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a...
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20953]: algoos-compile ready socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/compile-m1-r2-7f13413a.sock compiler=g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-eval-agent@eval-m1-r2-7f13413a.service: Consumed 2.657s CPU time over 18.806s wall clock time, 71.2M memory peak.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a...
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20955]: algoos-eval ready node=eval-m1-r2-7f13413a socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/eval-m1-r2-7f13413a.sock workers=2
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: algoos-special-agent@special-m1-r2-7f13413a.service: Consumed 2.676s CPU time over 17.981s wall clock time, 71.5M memory peak.
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopping algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a...
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx python[20959]: algoos-special ready socket=/tmp/algoos-e2e-7dbxbsg1/managed/run/algoos/special-m1-r2-7f13413a.sock
+Dec 08 09:11:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Stopped algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a.
+Dec 08 09:11:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_636f6d70696c652d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_6576616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: /run/user/1000/systemd/user/algoos_7370656369616c2d6d312d72322d3766313334313361.slice:5: Support for option CPUAccounting= has been removed and it is ignored
+Dec 08 09:11:31 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-worker@compile-m1-r2-7f13413a.service - AlgoOS native compile worker compile-m1-r2-7f13413a.
+Dec 08 09:11:31 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a...
+Dec 08 09:11:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-compile-agent@compile-m1-r2-7f13413a.service - AlgoOS compile agent compile-m1-r2-7f13413a.
+Dec 08 09:11:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-worker@eval-m1-r2-7f13413a.service - AlgoOS native eval worker eval-m1-r2-7f13413a.
+Dec 08 09:11:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a...
+Dec 08 09:11:33 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-eval-agent@eval-m1-r2-7f13413a.service - AlgoOS eval agent eval-m1-r2-7f13413a.
+Dec 08 09:11:33 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-worker@special-m1-r2-7f13413a.service - AlgoOS native special worker special-m1-r2-7f13413a.
+Dec 08 09:11:33 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Starting algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a...
+Dec 08 09:11:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-special-agent@special-m1-r2-7f13413a.service - AlgoOS special agent special-m1-r2-7f13413a.
+Dec 08 09:11:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-control.service - AlgoOS isolated R2 base algoos-r2-7f13413a-control.service.
+Dec 08 09:11:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[5346]: Started algoos-r2-7f13413a-api.service - AlgoOS isolated R2 base algoos-r2-7f13413a-api.service.
+Dec 08 09:11:37 robert-OMEN-Gaming-Laptop-16-am0xxx python[21385]: [control] migrations: []
+Dec 08 09:11:38 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     Started server process [21386]
+Dec 08 09:11:38 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     Waiting for application startup.
+Dec 08 09:11:38 robert-OMEN-Gaming-Laptop-16-am0xxx python[21385]: [control] problems ready: a_plus_b, special_pair
+Dec 08 09:11:38 robert-OMEN-Gaming-Laptop-16-am0xxx python[21385]: [control] connected to nats://127.0.0.1:32770
+Dec 08 09:11:38 robert-OMEN-Gaming-Laptop-16-am0xxx python[21385]: [control] heartbeat error: runtime profile or effective capacity mismatch
+Dec 08 09:11:39 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     Application startup complete.
+Dec 08 09:11:39 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     Uvicorn running on http://127.0.0.1:58297 (Press CTRL+C to quit)
+Dec 08 09:11:40 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57566 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:40 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57568 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:11:44 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57582 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:44 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57588 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+Dec 08 09:11:47 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+Dec 08 09:11:47 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:47 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:47 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:47 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/055c83ea-9222-41f0-bf0e-2fddd46fb503 HTTP/1.1" 200 OK
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+Dec 08 09:11:48 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/34efc177-653d-4d5c-9ae5-83df3e863210 HTTP/1.1" 200 OK
+Dec 08 09:11:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/34efc177-653d-4d5c-9ae5-83df3e863210 HTTP/1.1" 200 OK
+Dec 08 09:11:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/34efc177-653d-4d5c-9ae5-83df3e863210 HTTP/1.1" 200 OK
+Dec 08 09:11:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+Dec 08 09:11:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:50 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/1c1b78b1-fe97-4aea-90a3-324fda3ddb60 HTTP/1.1" 200 OK
+Dec 08 09:11:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+Dec 08 09:11:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:51 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/810cc809-06ed-4631-8a6d-b8fe8b5f2b79 HTTP/1.1" 200 OK
+Dec 08 09:11:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+Dec 08 09:11:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:53 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:54 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:54 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:54 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:54 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:54 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:55 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:55 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:57590 - "GET /api/v1/submissions/64d1ef65-cc1d-4a90-9867-1a15af65e269 HTTP/1.1" 200 OK
+Dec 08 09:11:56 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:40494 - "GET /healthz HTTP/1.1" 200 OK
+Dec 08 09:11:56 robert-OMEN-Gaming-Laptop-16-am0xxx python[21386]: INFO:     127.0.0.1:40508 - "GET /api/v1/nodes HTTP/1.1" 200 OK

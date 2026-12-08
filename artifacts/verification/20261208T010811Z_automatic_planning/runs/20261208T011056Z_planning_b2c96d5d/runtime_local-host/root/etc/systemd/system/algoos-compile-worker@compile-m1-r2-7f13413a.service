@@ -1,0 +1,19 @@
+[Unit]
+Description=AlgoOS native compile worker compile-m1-r2-7f13413a
+After=network-online.target
+
+[Service]
+Type=simple
+User=algoos
+Group=algoos
+WorkingDirectory=/opt/algoos
+Slice=algoos_636f6d70696c652d6d312d72322d3766313334313361.slice
+EnvironmentFile=-/etc/algoos/algoos.env
+EnvironmentFile=/etc/algoos/instances/compile-m1-r2-7f13413a.env
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+ExecStart=/opt/algoos/.venv/bin/python /opt/algoos/deploy/scripts/run_role_worker.py --role compile --node-id compile-m1-r2-7f13413a --config /etc/algoos/nodes/compile-m1-r2-7f13413a.json
+
+[Install]
+WantedBy=multi-user.target

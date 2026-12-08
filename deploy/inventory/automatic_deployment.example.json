@@ -1,0 +1,110 @@
+{
+  "kind": "role_automatic_deployment",
+  "version": 1,
+  "example_only": true,
+  "cluster_id": "lab",
+  "node_suffix": "lab",
+  "control_machine_id": "control-host",
+  "control_node_id": "control-01",
+  "drain_timeout_s": 120,
+  "readiness_timeout_s": 60,
+  "service_timeout_s": 45,
+  "targets": [
+    {
+      "machine_id": "control-host",
+      "host": "10.77.0.10",
+      "transport": "ssh",
+      "mode": "system",
+      "root": "/",
+      "ssh_user": "algoos-deploy",
+      "ssh_port": 22,
+      "sudo": true,
+      "app_root": "/opt/algoos",
+      "runtime_root": "/opt/algoos",
+      "python": "/opt/algoos/.venv/bin/python",
+      "shared_env_file": "/etc/algoos/algoos.env",
+      "api_url": "http://127.0.0.1:8080",
+      "api_unit": "algoos-api.service",
+      "control_unit": "algoos-control.service",
+      "adopt_node_ids": [],
+      "runtime": {
+        "outside_instances_memory_bytes": 268435456,
+        "instance_overhead_memory_bytes": 134217728,
+        "staging_max_bytes_per_job": 67108864,
+        "disk_reserve_bytes": 268435456
+      }
+    },
+    {
+      "machine_id": "data-host",
+      "host": "10.77.0.20",
+      "transport": "ssh",
+      "mode": "system",
+      "root": "/",
+      "ssh_user": "algoos-deploy",
+      "ssh_port": 22,
+      "sudo": true,
+      "app_root": "/opt/algoos",
+      "runtime_root": "/opt/algoos",
+      "python": "/opt/algoos/.venv/bin/python",
+      "shared_env_file": "/etc/algoos/algoos.env",
+      "api_url": "http://127.0.0.1:8080",
+      "api_unit": "algoos-api.service",
+      "control_unit": "algoos-control.service",
+      "adopt_node_ids": [],
+      "runtime": {
+        "outside_instances_memory_bytes": 268435456,
+        "instance_overhead_memory_bytes": 134217728,
+        "staging_max_bytes_per_job": 67108864,
+        "disk_reserve_bytes": 268435456
+      }
+    },
+    {
+      "machine_id": "worker-a",
+      "host": "10.77.1.1",
+      "transport": "ssh",
+      "mode": "system",
+      "root": "/",
+      "ssh_user": "algoos-deploy",
+      "ssh_port": 22,
+      "sudo": true,
+      "app_root": "/opt/algoos",
+      "runtime_root": "/opt/algoos",
+      "python": "/opt/algoos/.venv/bin/python",
+      "shared_env_file": "/etc/algoos/algoos.env",
+      "api_url": "http://127.0.0.1:8080",
+      "api_unit": "algoos-api.service",
+      "control_unit": "algoos-control.service",
+      "adopt_node_ids": [],
+      "runtime": {
+        "outside_instances_memory_bytes": 268435456,
+        "instance_overhead_memory_bytes": 134217728,
+        "staging_max_bytes_per_job": 67108864,
+        "disk_reserve_bytes": 268435456
+      }
+    },
+    {
+      "machine_id": "worker-b",
+      "host": "10.77.2.1",
+      "transport": "ssh",
+      "mode": "system",
+      "root": "/",
+      "ssh_user": "algoos-deploy",
+      "ssh_port": 22,
+      "sudo": true,
+      "app_root": "/opt/algoos",
+      "runtime_root": "/opt/algoos",
+      "python": "/opt/algoos/.venv/bin/python",
+      "shared_env_file": "/etc/algoos/algoos.env",
+      "api_url": "http://127.0.0.1:8080",
+      "api_unit": "algoos-api.service",
+      "control_unit": "algoos-control.service",
+      "adopt_node_ids": [],
+      "runtime": {
+        "outside_instances_memory_bytes": 268435456,
+        "instance_overhead_memory_bytes": 134217728,
+        "staging_max_bytes_per_job": 67108864,
+        "disk_reserve_bytes": 268435456
+      }
+    }
+  ]
+}

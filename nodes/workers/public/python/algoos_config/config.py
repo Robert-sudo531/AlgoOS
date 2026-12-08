@@ -46,6 +46,9 @@ class Settings:
     api_token: str = field(default_factory=lambda: _env("ALGOOS_API_TOKEN", ""))
     api_host: str = field(default_factory=lambda: _env("ALGOOS_API_HOST", "127.0.0.1"))
     api_port: int = field(default_factory=lambda: int(_env("ALGOOS_API_PORT", "8080")))
+    deployment_pause_file: Path = field(
+        default_factory=lambda: Path(_env("ALGOOS_DEPLOYMENT_PAUSE_FILE", "/var/lib/algoos/auto-deployment/pause.json"))
+    )
     default_strategy: str = field(default_factory=lambda: _env("ALGOOS_SCHEDULING_STRATEGY", "cache_aware"))
     control_node_id: str = field(default_factory=lambda: _env("ALGOOS_CONTROL_NODE_ID", "control-01"))
     ensure_stream: bool = field(default_factory=lambda: _env("ALGOOS_ENSURE_STREAM", "1") == "1")

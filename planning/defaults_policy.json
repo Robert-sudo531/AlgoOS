@@ -1,0 +1,43 @@
+{
+  "kind": "role_defaults_policy",
+  "version": 1,
+  "policy_id": "conservative-v1",
+  "description": "Offline planning estimates, not machine measurements. User facts take precedence.",
+  "machine": {
+    "cpu_cores": 2,
+    "cpu_score": 1,
+    "memory_bytes": 4294967296,
+    "cache_bytes": 0,
+    "bandwidth_mbps": 100,
+    "rtt_ms": 10,
+    "reserved_cpu_cores": 0.5,
+    "reserved_memory_bytes": 536870912
+  },
+  "problem": {
+    "judge_mode": "normal",
+    "test_case_count": 2,
+    "expected_submissions": 10,
+    "input_bytes_per_case": 65536,
+    "output_bytes_per_case": 64,
+    "time_limit_ms": 1000,
+    "memory_limit_bytes": 268435456
+  },
+  "costs": {
+    "compile": {"cpu_ms": 400, "memory_bytes": 268435456},
+    "eval": {"cpu_ms": 100, "memory_bytes": 67108864},
+    "special": {"cpu_ms": 20, "memory_bytes": 33554432}
+  },
+  "compact_costs": {
+    "compile": {"memory_bytes": 134217728},
+    "eval": {"memory_bytes": 33554432},
+    "special": {"memory_bytes": 16777216}
+  },
+  "artifacts": {
+    "source_bytes": 4096,
+    "binary_bytes": 262144,
+    "answer_bytes_per_case": 64,
+    "checker_bytes": 262144
+  },
+  "workload": {"arrival_pattern": "batch", "window_ms": 1000, "cache_state": "cold"},
+  "solver": {"algorithm": "anneal", "seed": 7, "iterations": 200, "budget": 32, "timeout_s": 30}
+}

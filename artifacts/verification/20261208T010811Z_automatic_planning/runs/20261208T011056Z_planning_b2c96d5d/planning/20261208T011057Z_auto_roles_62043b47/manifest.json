@@ -1,0 +1,330 @@
+{
+  "R2_report_and_automatic_deployment": "not implemented in this batch",
+  "attempts": [
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "roles-greedy",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/inputs/baseline.json",
+        "--report",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/search_reports/baseline_greedy_4.json",
+        "--budget",
+        "4"
+      ],
+      "elapsed_seconds": 0.013016,
+      "logs": "attempts/000_baseline_greedy_4",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "inspect",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/candidates/baseline_greedy_4.json"
+      ],
+      "elapsed_seconds": 0.00615,
+      "logs": "attempts/001_baseline_greedy_4_inspect",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "evaluate",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/candidates/baseline_greedy_4.json"
+      ],
+      "elapsed_seconds": 0.006907,
+      "logs": "attempts/002_baseline_greedy_4_evaluate",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "roles-anneal",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/inputs/baseline.json",
+        "--report",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/search_reports/baseline_anneal.json",
+        "--greedy-budget",
+        "4",
+        "--seed",
+        "7",
+        "--iterations",
+        "12"
+      ],
+      "elapsed_seconds": 0.017129,
+      "logs": "attempts/003_baseline_anneal",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "inspect",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/candidates/baseline_anneal.json"
+      ],
+      "elapsed_seconds": 0.006006,
+      "logs": "attempts/004_baseline_anneal_inspect",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "evaluate",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011056Z_planning_b2c96d5d/planning/20261208T011057Z_auto_roles_62043b47/candidates/baseline_anneal.json"
+      ],
+      "elapsed_seconds": 0.007168,
+      "logs": "attempts/005_baseline_anneal_evaluate",
+      "returncode": 0
+    }
+  ],
+  "automatic_resource_verification_required": false,
+  "completed_input_sha256": "sha256:576f996e17239d7f44fc0f1b3bb43e5d953b5956027a1a5cf2c4ebdd5caad892",
+  "configuration_input_file": "input.completed.json",
+  "deployment_executed": false,
+  "estimated_or_defaulted_fields": [],
+  "fallbacks": [],
+  "input_profiles": [
+    {
+      "changes": "inputs/baseline.changes.json",
+      "profile": "baseline"
+    }
+  ],
+  "kind": "automatic_role_planning_run",
+  "normalization": "normalization.json",
+  "options": {
+    "algorithm": "anneal",
+    "budget": 4,
+    "iterations": 12,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "original_input_sha256": "sha256:576f996e17239d7f44fc0f1b3bb43e5d953b5956027a1a5cf2c4ebdd5caad892",
+  "parameter_adjustments": [
+    {
+      "action": "policy_override",
+      "path": "/artifacts/answer_bytes_per_case",
+      "value": 64
+    },
+    {
+      "action": "policy_override",
+      "path": "/artifacts/binary_bytes",
+      "value": 262144
+    },
+    {
+      "action": "policy_override",
+      "path": "/artifacts/checker_bytes",
+      "value": 262144
+    },
+    {
+      "action": "policy_override",
+      "path": "/artifacts/source_bytes",
+      "value": 4096
+    },
+    {
+      "action": "policy_override",
+      "path": "/compact_costs/compile/memory_bytes",
+      "value": 134217728
+    },
+    {
+      "action": "policy_override",
+      "path": "/compact_costs/eval/memory_bytes",
+      "value": 33554432
+    },
+    {
+      "action": "policy_override",
+      "path": "/compact_costs/special/memory_bytes",
+      "value": 16777216
+    },
+    {
+      "action": "policy_override",
+      "path": "/costs/compile/cpu_ms",
+      "value": 400.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/costs/compile/memory_bytes",
+      "value": 268435456
+    },
+    {
+      "action": "policy_override",
+      "path": "/costs/eval/cpu_ms",
+      "value": 100.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/costs/eval/memory_bytes",
+      "value": 67108864
+    },
+    {
+      "action": "policy_override",
+      "path": "/costs/special/cpu_ms",
+      "value": 20.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/costs/special/memory_bytes",
+      "value": 33554432
+    },
+    {
+      "action": "policy_override",
+      "path": "/description",
+      "value": "Offline planning estimates, not machine measurements. User facts take precedence."
+    },
+    {
+      "action": "policy_override",
+      "path": "/kind",
+      "value": "role_defaults_policy"
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/bandwidth_mbps",
+      "value": 100.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/cache_bytes",
+      "value": 0
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/cpu_cores",
+      "value": 2
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/cpu_score",
+      "value": 1.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/memory_bytes",
+      "value": 4294967296
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/reserved_cpu_cores",
+      "value": 0.5
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/reserved_memory_bytes",
+      "value": 536870912
+    },
+    {
+      "action": "policy_override",
+      "path": "/machine/rtt_ms",
+      "value": 10.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/policy_id",
+      "value": "conservative-v1"
+    },
+    {
+      "action": "policy_override",
+      "path": "/problem/expected_submissions",
+      "value": 10
+    },
+    {
+      "action": "policy_override",
+      "path": "/problem/input_bytes_per_case",
+      "value": 65536
+    },
+    {
+      "action": "policy_override",
+      "path": "/problem/judge_mode",
+      "value": "normal"
+    },
+    {
+      "action": "policy_override",
+      "path": "/problem/memory_limit_bytes",
+      "value": 268435456
+    },
+    {
+      "action": "policy_override",
+      "path": "/problem/output_bytes_per_case",
+      "value": 64
+    },
+    {
+      "action": "policy_override",
+      "path": "/problem/test_case_count",
+      "value": 2
+    },
+    {
+      "action": "policy_override",
+      "path": "/problem/time_limit_ms",
+      "value": 1000.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/solver/algorithm",
+      "value": "anneal"
+    },
+    {
+      "action": "policy_override",
+      "path": "/solver/budget",
+      "value": 32
+    },
+    {
+      "action": "policy_override",
+      "path": "/solver/iterations",
+      "value": 200
+    },
+    {
+      "action": "policy_override",
+      "path": "/solver/seed",
+      "value": 7
+    },
+    {
+      "action": "policy_override",
+      "path": "/solver/timeout_s",
+      "value": 30.0
+    },
+    {
+      "action": "policy_override",
+      "path": "/version",
+      "value": 1
+    },
+    {
+      "action": "policy_override",
+      "path": "/workload/arrival_pattern",
+      "value": "batch"
+    },
+    {
+      "action": "policy_override",
+      "path": "/workload/cache_state",
+      "value": "cold"
+    },
+    {
+      "action": "policy_override",
+      "path": "/workload/window_ms",
+      "value": 1000.0
+    }
+  ],
+  "phase": "R1",
+  "planner": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+  "planner_sha256": "sha256:9dfcbd8e89dd7513e215d201c38516c39288445eda97f51e808aad7bb278c27c",
+  "policy_id": "conservative-v1",
+  "policy_sha256": "sha256:598f8aeac437e60dc278d199f8cc95ab1d7d8254157b1f151197097b5b457f4c",
+  "selected_algorithm": "anneal",
+  "selected_plan": "deployment_plan.json",
+  "status": "ready",
+  "version": 1
+}

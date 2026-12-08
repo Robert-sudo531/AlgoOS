@@ -1,0 +1,105 @@
+{
+  "algorithm": "anneal",
+  "assumptions": [
+    {
+      "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+      "path": "/workload",
+      "value": "synthetic_all_cases"
+    },
+    {
+      "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+      "path": "/runtime_policy",
+      "value": "ideal_heartbeat"
+    },
+    {
+      "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+      "path": "/machines",
+      "value": "processor_sharing"
+    },
+    {
+      "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+      "path": "/workload/cache_state",
+      "value": "cold_fifo"
+    },
+    {
+      "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+      "path": "/machines",
+      "value": "shared_data_link"
+    },
+    {
+      "basis": "P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks",
+      "path": "/machines",
+      "value": {
+        "cache_policy": "per-host working-set weights; compile gets zero cache",
+        "construction_steps": 4096,
+        "cpu_growth_cores": 0.5,
+        "evaluations_per_variant": 4,
+        "max_dispatch_comparisons": 5000000,
+        "max_operations": 20000,
+        "refinement_rounds": 4,
+        "selection": "best"
+      }
+    },
+    {
+      "basis": "P3.3 bounded simulated annealing from the recorded greedy baseline; final best retained including the initial candidate",
+      "path": "/machines",
+      "value": {
+        "CPU_floor": "min(0.125, machine_available_CPU/(16*local_role_count))",
+        "actual_iterations": 12,
+        "anneal_evaluations": 11,
+        "cooling_ratio": 0.001,
+        "generation_attempts_per_iteration": 16,
+        "greedy_evaluations": 3,
+        "initial_temperature_ms": 440.0,
+        "neighborhood": "role add/remove/migrate; CPU quota; slots with peak RAM; disk-cache quota",
+        "requested_iterations": 12,
+        "seed": 7,
+        "temperature_fraction": 0.1
+      }
+    }
+  ],
+  "diagnostics": [
+    "search_status=ready; stop=iteration_budget_reached; offline role plan; activation requires validated runtime packages and control roster"
+  ],
+  "estimated_metrics": {
+    "estimated_download_bytes": 0,
+    "estimated_makespan_ms": 4400.0
+  },
+  "example_only": false,
+  "input_sha256": "sha256:523b0a447dbe63d14621dd411e3b053545455f8c7009e312d2f3bd26da8e29dc",
+  "iterations": 12,
+  "kind": "role_deployment_plan",
+  "machines": [
+    {
+      "allocations": [
+        {
+          "cache_bytes": 0,
+          "cpu_cores": 1.0,
+          "memory_bytes": 268435456,
+          "node_id": "compile-m1",
+          "role": "compile",
+          "slots": 1
+        },
+        {
+          "cache_bytes": 0,
+          "cpu_cores": 0.5,
+          "memory_bytes": 67108864,
+          "node_id": "eval-m1",
+          "role": "eval",
+          "slots": 1
+        }
+      ],
+      "fixed_roles": [
+        "control",
+        "data"
+      ],
+      "machine_id": "host"
+    }
+  ],
+  "missing_fields": [],
+  "runtime_policy": "cache_aware",
+  "seed": 7,
+  "status": "ready",
+  "variant": "role_sa",
+  "version": 2
+}

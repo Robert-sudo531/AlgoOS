@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 12262443,
+    "cpu_cores": 1.0,
+    "memory_bytes": 134217728,
+    "slots": 1
+  },
+  "machine_id": "local-host",
+  "node_id": "eval-m1-r2-7f13413a",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-eval-agent@eval-m1-r2-7f13413a.service",
+    "algoos-eval-worker@eval-m1-r2-7f13413a.service"
+  ]
+}

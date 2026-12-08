@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import threading
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -23,7 +24,7 @@ from algoos_control.submissions import (
 from algoos_data.database import Database
 from algoos_data.object_store import ObjectStore
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -104,6 +105,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.policy = policy
     app.state.limiter = limiter
     app.state.deployment = deployment
+    app.state.submission_inflight = 0
+    submission_counter_lock = threading.Lock()
+
+    @app.middleware("http")
+    async def deployment_gate(request: Request, call_next):
+        submission = request.method == "POST" and request.url.path.rstrip("/") == "/api/v1/submissions"
+        if not submission:
+            return await call_next(request)
+        with submission_counter_lock:
+            if settings.deployment_pause_file.exists():
+                return JSONResponse(
+                    status_code=503,
+                    content={"detail": "role deployment in progress; retry shortly"},
+                    headers={"Retry-After": "5"},
+                )
+            app.state.submission_inflight += 1
+        try:
+            return await call_next(request)
+        finally:
+            with submission_counter_lock:
+                app.state.submission_inflight -= 1
 
     if STATIC.is_dir():
         app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -127,6 +149,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "node": settings.control_node_id,
             "planning_mode": deployment.mode,
             "role_roster_sha256": deployment.roster.sha256 if deployment.roster else None,
+            "deployment_pause_supported": True,
+            "deployment_paused": settings.deployment_pause_file.exists(),
+            "submission_inflight": app.state.submission_inflight,
         }
 
     @app.get("/")

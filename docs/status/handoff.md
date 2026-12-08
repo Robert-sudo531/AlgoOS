@@ -1,5 +1,11 @@
 # AlgoOS 交接说明
 
+## 2026-12-08 自动规划交接
+
+R1补全与R2参考报告／自动部署已在独立本机集群验收。接手先看 [planning用法](../../planning/README.md) 和根目录 [改造进度](../../规划模块改造进度.md)；[最新证据](../../artifacts/verification/20261208T010811Z_automatic_planning/manifest.json)集中保存。R2代码尚未提交，真实SSH／六机迁移、跨机校准、生产隔离及实际评审仍待安排。
+
+日常使用 `deploy.offline.run_planning`。首次准备当前发布版本、数据端点／凭据、SSH权限及目标配置；以后自动生成参考报告并按配置差异部署，无每轮确认。先用 `--report-only` 熟悉报告；不要直接启用合成目标示例。出现失败先看本次planning_report.json和目标事务日志，保持同一cluster身份重跑恢复；不要删除暂停文件／日志来绕过恢复。下方记录保留原时间口径。
+
 ## 2026-12-06 职责规划改造交审
 
 **当前：P1–P5本机范围已验收，P6说明与自审材料已整理；Git提交／PR／评审待安排。** control/data位置固定；planning离线分配compile／eval／special职责及配额，control运行时使用cache_aware。旧逐测试点位置计划通过显式legacy模式保留。下方2026-11-25内容作为历史记录保留。

@@ -1,0 +1,21 @@
+[Unit]
+Description=AlgoOS special agent special-m1-r2-7f13413a
+After=algoos-special-worker@special-m1-r2-7f13413a.service
+Requires=algoos-special-worker@special-m1-r2-7f13413a.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/algoos
+Slice=algoos_7370656369616c2d6d312d72322d3766313334313361.slice
+EnvironmentFile=-/etc/algoos/algoos.env
+EnvironmentFile=/etc/algoos/instances/special-m1-r2-7f13413a.env
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+ExecStartPre=/opt/algoos/.venv/bin/python /opt/algoos/deploy/scripts/run_role_worker.py --role special --node-id special-m1-r2-7f13413a --config /etc/algoos/nodes/special-m1-r2-7f13413a.json --wait-ready
+ExecStart=/opt/algoos/.venv/bin/algoos special-agent --config /etc/algoos/nodes/special-m1-r2-7f13413a.json
+
+[Install]
+WantedBy=multi-user.target

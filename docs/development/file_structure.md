@@ -153,3 +153,7 @@ AlgoOS/
 2026-12-06 P5.1：离线统一验收入口为`tests/scenarios/verify_role_offline.py`，control运行包组合的回归放`tests/python/test_role_control_configuration.py`。证据以manifest／CSV为入口；生成配置合并保存在各组configuration.json中，保留文件路径、哈希与原始文本，避免大量重复文件。
 
 2026-12-06 P5.2：本机恢复入口为`tests/scenarios/verify_role_recovery.py`；停机回收和进程锁复用`algoos_nodes/resource_runtime.py`及`deploy/scripts/run_role_worker.py`，保护性测试放`tests/python/test_role_recovery.py`，中断样例为`tests/fixtures/submissions/recovery_sleep.cpp`。P6交审说明集中在`docs/status/handoff.md`，不另建交接文档。
+
+2026-12-07 R1：准备机自动规划入口为`deploy/offline/plan_roles.py`，补全逻辑在`planning_defaults.py`，版本化策略为`planning/defaults_policy.json`；单测和批次分别为`tests/python/test_planning_defaults.py`、`tests/scenarios/verify_planning_defaults.py`。结果归入独立运行子目录，R2报告和自动部署待后续实现。
+
+2026-12-08 R2：日常入口为 `deploy/offline/run_planning.py`，参考报告由 `planning_report.py` 从JSON生成，部署编排在 `automatic_deployment.py`，目标端事务执行器为 `deploy/scripts/role_deployment.py`；首次配置参考 `deploy/inventory/automatic_deployment.example.json`。单测、独立真实链路分别为 `tests/python/test_automatic_planning.py`、`tests/scenarios/verify_automatic_planning.py`；默认策略和R1内层入口继续保留。用法统一看 [planning说明](../../planning/README.md)，进度集中在根目录改造进度。

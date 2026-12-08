@@ -2,6 +2,93 @@
 
 P1–P3离线职责规划已完成：`inspect`检查输入与资源，`evaluate`评价给定方案，`roles-greedy`构造职责与配额，`roles-anneal`在贪心起点上退火搜索。契约见[数据契约](role_planning_contract.md)。P4本机接入、P5离线与本机恢复验收已通过；P6说明与自审材料已整理，Git交审待安排。真实六机迁移和跨机校准保留待办。
 
+## 统一入口：报告与自动部署（R2，2026-12-08）
+
+日常使用 `deploy.offline.run_planning`：先执行R1补全和求解，输出人可读报告与JSON；设置一次性目标配置后，自动核验资源、重算方案、生成配置并完成部署。**每轮无需人工审批。** planning仍在部署前安排职责，control继续按cache_aware在运行时派发任务。
+
+先按根README构建；在仓库根目录整块运行以下命令，可先查看报告：
+
+```bash
+uv run python -m deploy.offline.run_planning \
+  --input planning/examples/role_input_partial.json \
+  --planner build/planning/algoos-plan --output work/planning/workflow \
+  --report-only
+```
+
+每次在output下创建新目录，CLI返回report路径。重点看 `planning_report.md`；相邻 `planning_report.json` 保存全部处理记录和部署回执，`deployment_plan.json` 保存生效建议，原始／补全输入、策略和搜索结果一并保留。Markdown显示职责、CPU／RAM／缓存、资源余量、候选比较、补全依据和部署结果；预测值来自统一离线模型，部署／判题结果来自实际服务检查。
+
+### 首次部署只配置一次
+
+1. 先用既有离线发布流程安装当前版本的Python运行库、deploy/scripts和目标允许承担角色的C++ Worker；更新控制机API，使其支持提交暂停与在途请求计数。准备账号、cgroup v2、systemd和基础数据服务。此入口切换角色配置与服务，不负责安装操作系统、上传新版本或迁移数据库。
+2. 参考 [目标配置示例](../deploy/inventory/automatic_deployment.example.json)，在本地工作目录保存正式配置。填写每台机器的ID、地址、路径和部署账号，ID须与planning输入一致；control/data保持固定。SSH使用密钥和已核对的known_hosts；部署账号须能无交互执行所需命令（示例为sudo -n）。机器清单和账号属于不可推测的连接信息，缺少时保留报告并明确诊断。
+3. `/etc/algoos/algoos.env` 由既有部署流程在各运行目标上准备，保存实际数据端点和凭据；报告不携带凭据。`runtime`中的服务开销、暂存空间和磁盘余量可按机器调整。可选 `capacity_budget` 仅含 `cpu_cores`／`memory_bytes`，表示分给本集群的容量上限；系统同时核验它不超过实机容量。仅承担data的机器可只做系统资源探测，不安装Worker。
+4. 若接管已有执行实例，把实际旧node_id填写到对应 `adopt_node_ids`；先核对清单，避免旧共享队列消费者继续运行。保留稳定的cluster_id与node_suffix。确认目标配置后把 `example_only` 改为false；原样例会被拒绝。
+
+在完成上述初始准备的环境中，设置一次环境变量，此后重复统一命令即可自动衔接：
+
+```bash
+export ALGOOS_PLANNING_DEPLOYMENT_CONFIG="$PWD/work/planning/deployment.json"
+uv run python -m deploy.offline.run_planning \
+  --input work/planning/input.json \
+  --planner build/planning/algoos-plan --output work/planning/workflow
+```
+
+也可用 `--deployment-config` 显式指定。没有目标配置时只生成报告，标记 `not_configured`；`--report-only` 始终跳过目标连接。不要将合成机器样例直接当作真实容量清单。
+
+### 自动切换与故障恢复
+
+资源探测只替换估计值，已知预算不扩大；CPU、RAM按内核可表示单位规范化后再独立评价。运行配置指纹相同且健康时返回 `unchanged`，不重启。存在差异时：暂缓新提交（HTTP 503、Retry-After），等待已接收请求／数据库任务／outbox及占槽任务排空，再停旧实例、写配置、启动服务、检查内核配额和control准入，最后恢复提交。查询与已接收任务在排空期间继续。
+
+切换前保存受管配置、文件权限和服务启停状态。提交决定前失败则自动回退；中断后的下次运行读取目标事务日志，继续提交或回退。状态分别记录为 `applied`、`rolled_back`、`rollback_failed`、`committed_pending_recovery` 或 `decision_unknown`；后两类应先恢复目标连接，再用同一cluster配置重跑并核对报告。无法核实安全状态时保留日志和提交暂停，不把半完成切换报为成功。目标事务记录位于 `/var/lib/algoos/auto-deployment/`，不要手工删除。
+
+**已验收范围：**[本机真实闭环](../artifacts/verification/20261208T010811Z_automatic_planning/manifest.json)通过首次应用、不变跳过、排空切换、故障回退和再次应用；普通／特判判题回归通过。使用独立容器和用户systemd、可信样例及真实cgroup，namespace／seccomp关闭；真实SSH多机切换、六台KVM迁移、跨机性能和生产隔离仍待验收。双目标故障／响应丢失／事务续跑另有合成Transport检查。
+
+复跑本机批次（需Linux、Docker、用户systemd、当前构建和Python依赖；只使用其独立资源，不调用virsh）：
+
+```bash
+uv run python tests/scenarios/verify_automatic_planning.py \
+  --build-dir build --output work/planning/automatic_verify --actor "$USER"
+```
+
+## 自动补全内层入口（R1，2026-12-07）
+
+日常规划使用准备机入口，先自动规范化、补全和有界恢复，再调用现有C++检查与求解。原始有效值及合法0保留；默认策略由AI协助讨论后固化，运行时不接AI服务。R1内层入口只生成结构化规划结果与审计文件；上方R2入口增加参考报告和自动部署编排。
+
+先按根README完成构建，在仓库根目录运行（uv sync包含准备机的jsonschema依赖）：
+
+```bash
+uv run python -m deploy.offline.plan_roles \
+  --input planning/examples/role_input_partial.json \
+  --planner build/planning/algoos-plan --output work/planning/auto
+```
+
+若仅构建planning，planner改为build/plan/algoos-plan。output作为结果父目录，每次自动创建新子目录，保留已有结果。返回status=ready、退出码0表示已得到经inspect／evaluate独立复核的方案；最终无法合理恢复时返回failed、退出码1，manifest与attempts保留原因及日志，CLI不输出堆栈。
+
+默认策略为[defaults_policy.json](defaults_policy.json)：
+
+| 项目 | 基准估计 |
+| --- | --- |
+| 未知机器 | 2核、4GiB、相对单核算力1、100Mbps、RTT 10ms、零缓存。 |
+| 缺少预留 | CPU取0.5核与整机1/4中的较小值；RAM取512MiB与整机1/8中的较小值。 |
+| 未知负载 | 每题2点、10份提交，集中到达、冷缓存；输入64KiB、输出64bytes。 |
+| 成本模板 | compile 400ms／256MiB、eval 100ms／64MiB、special 20ms／32MiB；均为估计。 |
+| 备用估计档位 | 基准无法求解时，仅将未提供的成本RAM估计改为compile 128MiB、eval 32MiB、special 16MiB；已知成本及容量不改。 |
+
+机器清单至少提供一个明确machine_id；缺少固定职责时，从未指定的候选中按名称／顺序推定control与data，记录为待实际资源核验的假设。显式固定位置和允许职责保留，歧义身份及无法满足的已知约束最终诊断。题目概况缺失时可生成标明来源的占位概况；声明题目数超过已给概况时最多自动补256份，避免无界展开。
+
+覆盖缺字段、null／空值、可解释的数字字符串和单位、无效数值与缺失组。MB和MiB按十进制／二进制区分，MB/s换算为Mbps；布尔值不当成数值事实。未知键、冲突的固定身份、破损JSON及无法解释的结构保留明确错误。--defaults-policy可覆盖单项策略；无效覆盖回退内置值并留痕。--algorithm、--seed、--iterations、--budget和--timeout-s可设置求解参数，越界预算有界修正。退火超时／失败／预测不一致时保留已验证贪心；基准搜索失败可减小搜索预算重试，所有尝试有界。
+
+结果子目录中：input.original.json保持原始字节；input.completed.json是实际求解输入；defaults_policy.json和normalization.json保存策略、字段前后值及依据；deployment_plan.json为选定方案；inputs／attempts／search_reports保存各次输入和日志。plan的input_sha256绑定补全文件，原始／补全双哈希另存。假设资源标记用于后续R2自动核验，不要求人工审批。R1不改变现有服务。
+
+复跑整批验收（先构建根项目中的三个Worker、规划器和测试）：
+
+```bash
+uv run python tests/scenarios/verify_planning_defaults.py \
+  --build-dir build --output work/planning/defaults_verify --actor "$USER"
+```
+
+下方C++入口继续执行严格诊断；直接给它不完整输入仍会返回needs_information。原P1–P6证据保留，[R1新批次](../artifacts/verification/20261207T131539Z_planning_defaults/manifest.json)单独登记。
+
 ## 构建和检查
 
 依赖C++23、CMake、json-c；复用仓库公共JSON／SHA-256工具，不依赖运行中的服务。以下命令可整块复制，在仓库根目录运行：

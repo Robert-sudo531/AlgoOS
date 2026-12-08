@@ -1,0 +1,92 @@
+{
+  "base_branch": "Maybe-Final",
+  "base_commit": "626033d",
+  "files": [
+    {
+      "path": "nodes/workers/public/python/algoos_config/config.py",
+      "previous_sha256": "8da017c56184ece6ee748fae2f1761f7aa581d2e9f3b8a7dd18602a7cf135168",
+      "sha256": "e95e99d68efeb4dfdd0df73cee0e55bfe1990d1d59b76238292124f0c85501b0"
+    },
+    {
+      "path": "nodes/control/python/algoos_api/app.py",
+      "previous_sha256": "4a2ef8b3e1a9b5faf8e58fe4dbd2aead890e34f6a86e13c297c6595876e9c069",
+      "sha256": "c717d42deb67aa2e2a9520245823c604d9c4febb292904a5a3da7d44d2fdedef"
+    },
+    {
+      "path": "planning/README.md",
+      "previous_sha256": "6bd6ecab6a030b303f1cd262c2a2d0a5581c053b456471bb14102cb9f0aa6960",
+      "sha256": "a68fcca4c3221e9a5640a3dee5e8b47825595354ddcbf4e0793140574660319c"
+    },
+    {
+      "path": "planning/role_planning_contract.md",
+      "previous_sha256": "e286fb11e9078abb728e13df09ca851a6cb730e914027aed604c6288f1511d9d",
+      "sha256": "4545e70923d1945f3013d40ba844f9996bd3cc8854d945e3a3bc5a05f3332ac9"
+    },
+    {
+      "path": "deploy/offline/stage_release.py",
+      "previous_sha256": "fc9b96948b64e212241d61ea1f4610458eb2a3aa8cc158117c8187a7442d2f7d",
+      "sha256": "7103c491d5c2f268ea6aba180eb5f3f39a8a0d44ac470adea067c123b54fb8d8"
+    },
+    {
+      "path": "README.md",
+      "previous_sha256": "cbf8a8df9a3fb67898278d7bf34f10458c3800711d1664e344e163cc0fa707ee",
+      "sha256": "222c1a1268c345de174c9a7a13c2b5cc9b19746fe0251123aa4c4f889cdc50d4"
+    },
+    {
+      "path": "规划模块改造进度.md",
+      "previous_sha256": "ad645ba9d40e96aaf2594591674c06a91e7dd8afefac48200fb0555154e6f60b",
+      "sha256": "1f77c47b01c373774282c7c985526fc3546941c7bbe598f763a8b8ebd623d663"
+    },
+    {
+      "path": "docs/development/file_structure.md",
+      "previous_sha256": "dcf97a182d3a634834b1b08ae87572f76f1eefdb2765e29c99e6bb787d29f927",
+      "sha256": "0d6fe0ee90fe6babebea2adecd50d82b698b4a760bda9d55884a6d27ada79ce1"
+    },
+    {
+      "path": "docs/status/handoff.md",
+      "previous_sha256": "ff95bc9ea59500e100a036659926fbae665300a7f3f3e5715558fb4de4fe518b",
+      "sha256": "5566d1442f7f3465b2a0330619c16a67bf61eaea7768e20e443fa7365e5aa13b"
+    },
+    {
+      "path": "deploy/inventory/automatic_deployment.example.json",
+      "previous_sha256": null,
+      "sha256": "9c9e2570f5f7a80d65d2e1e7cd0a3ea10333c5a0740ccf656c51aff791042d51"
+    },
+    {
+      "path": "deploy/offline/automatic_deployment.py",
+      "previous_sha256": null,
+      "sha256": "cbc3d3892ea29b989f9cc32265d5d9997fd61b6fa8a936292f71fcc7db9be724"
+    },
+    {
+      "path": "deploy/offline/planning_report.py",
+      "previous_sha256": null,
+      "sha256": "832988eb31d78b2b10704004f7a82ab8e6e4c62e12abdc91ad8d7930ae27ca77"
+    },
+    {
+      "path": "deploy/offline/run_planning.py",
+      "previous_sha256": null,
+      "sha256": "ed51ba08d35f096dc7b201976973db7937bfc491ecf9d6239f97d4c0b0c2fe08"
+    },
+    {
+      "path": "deploy/scripts/role_deployment.py",
+      "previous_sha256": null,
+      "sha256": "3b65aeb62564a5ad7759de2ac5f710b3a80984963c8263cf38fabce97cadc4f0"
+    },
+    {
+      "path": "tests/python/test_automatic_planning.py",
+      "previous_sha256": null,
+      "sha256": "95cfc2a212173637d3462d031ff86c94e5b8d30b3501131bebb0502ea06af0f8"
+    },
+    {
+      "path": "tests/scenarios/verify_automatic_planning.py",
+      "previous_sha256": null,
+      "sha256": "b2b8038a9e3d1ddedbdabb5153186ee679f270c82afc5012f3fcc348486574cd"
+    },
+    {
+      "path": "tests/support/algoos_testing/automatic_cluster.py",
+      "previous_sha256": null,
+      "sha256": "48f38d8f9c106d76029bafdd1a224e5298ec5a9c0fbf450538d0de7c2c896de3"
+    }
+  ],
+  "personal_report_files": "Preserved; excluded from this installation."
+}

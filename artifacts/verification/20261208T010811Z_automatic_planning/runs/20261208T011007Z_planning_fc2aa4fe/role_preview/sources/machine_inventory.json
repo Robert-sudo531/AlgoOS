@@ -1,0 +1,16 @@
+{
+  "description": "automatic target probes and configured budgets",
+  "example_only": true,
+  "kind": "role_machine_inventory",
+  "machines": [
+    {
+      "cache_bytes": 16777216,
+      "capacity_source": "configured envelope checked against target probe",
+      "cpu_cores": 3,
+      "host": "localhost",
+      "machine_id": "local-host",
+      "memory_bytes": 4294967296
+    }
+  ],
+  "version": 2
+}
