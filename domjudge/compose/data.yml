@@ -1,0 +1,23 @@
+name: dj-data
+services:
+  mariadb:
+    image: mariadb:11.4
+    pull_policy: never
+    environment:
+      MARIADB_DATABASE: domjudge
+      MARIADB_USER: domjudge
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:?set in private env file}
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set in private env file}
+      MARIADB_ROOT_HOST: ${DJ_CONTROL_IP:-10.77.0.10}
+    ports:
+      - "${DJ_DATA_IP:-10.77.0.20}:3306:3306"
+    command: ["--max-allowed-packet=512M"]
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  mariadb-data:

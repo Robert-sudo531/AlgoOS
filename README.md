@@ -27,6 +27,8 @@ planning现已在部署前依据机器资源和题目／负载特征规划compil
 
 回放加速 100 倍，两台 eval 各 1 槽。整批从首条接收到末条结束耗时 1,527.601 秒，单条提交到终态的中位数为 812.330 秒。该窗口均为 C++，唯一的 CE 来自 GCC 14.2 的目标选项不匹配。同一来宾工具链的 C23 配置测试也未通过。在线策略、离线规划和 DOMjudge 的正式性能对照，以及完整的生产隔离验收仍待开展。[实验记录](artifacts/verification/20261205_kvm_cluster/README.md) · [数据汇总](artifacts/verification/20261205_kvm_cluster/replay-100-summary.json)
 
+DOMjudge 对照组位于 `domjudge/`，收录原始部署脚本、单机判定记录和 Debian 六机对照方案。六机方案将 MariaDB 放在 data，按相同执行资源预算回放 CF991 的开场和中段窗口。两端配对实测待执行。[对照组索引](domjudge/README.md) · [部署与实验步骤](domjudge/benchmark.md)
+
 ## 进入已部署集群
 
 在 KVM 宿主查看域状态并接入控制机串口。按回车后使用来宾账号登录，按 Ctrl+] 退出串口。

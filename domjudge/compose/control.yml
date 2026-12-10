@@ -1,0 +1,14 @@
+name: dj-control
+services:
+  domserver:
+    image: domjudge/domserver:9.0.1
+    pull_policy: never
+    environment:
+      CONTAINER_TIMEZONE: UTC
+      MYSQL_HOST: ${DJ_DATA_IP:-10.77.0.20}
+      MYSQL_DATABASE: domjudge
+      MYSQL_USER: domjudge
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set in private env file}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set in private env file}
+    ports:
+      - "${DJ_CONTROL_IP:-10.77.0.10}:12345:80"
