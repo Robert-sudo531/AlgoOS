@@ -1,0 +1,168 @@
+name: algoos
+
+x-app: &app
+  image: algoos-node:local
+  restart: unless-stopped
+  init: true
+  environment: &env
+    ALGOOS_DB_DSN: postgresql://${POSTGRES_USER:-algoos}:${POSTGRES_PASSWORD:-algoos}@postgres:5432/${POSTGRES_DB:-algoos}
+    ALGOOS_REDIS_URL: redis://redis:6379/0
+    ALGOOS_NATS_URL: nats://nats:4222
+    ALGOOS_S3_ENDPOINT: http://minio:9000
+    ALGOOS_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-algoos}
+    ALGOOS_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-algoos-secret}
+    ALGOOS_S3_BUCKET: algoos
+    ALGOOS_S3_REGION: us-east-1
+    ALGOOS_POLICY: /opt/algoos/protocol/policy_v1.json
+    ALGOOS_MIGRATIONS_DIR: /opt/algoos/nodes/data/migrations
+    ALGOOS_PROBLEMS_DIR: /opt/algoos/tests/fixtures/problems
+    ALGOOS_API_HOST: 0.0.0.0
+    ALGOOS_API_PORT: "8080"
+    ALGOOS_API_URL: http://api:8080
+    ALGOOS_API_TOKEN: ${ALGOOS_API_TOKEN:-}
+    ALGOOS_CONTROL_NODE_ID: control-01
+    ALGOOS_SANDBOX_MODE: ${ALGOOS_SANDBOX_MODE:-full}
+    ALGOOS_MAX_PARALLEL: "2"
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:17-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-algoos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-algoos}
+      POSTGRES_DB: ${POSTGRES_DB:-algoos}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7.4-alpine}
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  nats:
+    image: ${NATS_IMAGE:-nats:2.11-alpine}
+    restart: unless-stopped
+    command: ["-js", "-sd", "/data", "-m", "4096"]
+    volumes:
+      - natsdata:/data
+
+  minio:
+    image: ${MINIO_IMAGE:-cgr.dev/chainguard/minio@sha256:9158c67aa441627c366442e84656f689e16bec4809851ec64318561a365b69e4}
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-algoos}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-algoos-secret}
+      MINIO_BROWSER: "off"
+      MINIO_UPDATE: "off"
+    volumes:
+      - miniodata:/data
+
+  api:
+    <<: *app
+    build:
+      context: ../..
+      dockerfile: deploy/algoos-vm/Dockerfile
+    command: ["api"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_started
+      minio:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+
+  control:
+    <<: *app
+    command: ["control"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  compile-01:
+    <<: *app
+    command: ["node", "compile", "compile-01"]
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - compile-work:/var/lib/algoos
+      - compile-cache:/var/cache/algoos
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /run/algoos/compile-01.sock && test -s /run/algoos/agent.pid"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+  eval-01:
+    <<: *app
+    command: ["node", "eval", "eval-01"]
+    user: "0:0"
+    privileged: true
+    cgroup: host
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - eval-work:/var/lib/algoos
+      - eval-cache:/var/cache/algoos
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /run/algoos/eval-01.sock && test -s /run/algoos/agent.pid"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+  special-01:
+    <<: *app
+    command: ["node", "special", "special-01"]
+    user: "0:0"
+    privileged: true
+    cgroup: host
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - special-work:/var/lib/algoos
+      - special-cache:/var/cache/algoos
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /run/algoos/special-01.sock && test -s /run/algoos/agent.pid"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  pgdata:
+  miniodata:
+  natsdata:
+  compile-work:
+  compile-cache:
+  eval-work:
+  eval-cache:
+  special-work:
+  special-cache:
