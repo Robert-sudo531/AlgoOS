@@ -1,0 +1,714 @@
+{
+  "platform_id": "10",
+  "judgement_id": "14",
+  "native_verdict": "AC",
+  "verdict": "AC",
+  "reason": null,
+  "start_time": "2026-12-10T16:41:03.127+00:00",
+  "end_time": "2026-12-10T16:41:28.725+00:00",
+  "max_run_time": 0.004,
+  "actual_runs": 76,
+  "judgements": [
+    {
+      "start_time": "2026-12-10T16:41:03.127+00:00",
+      "start_contest_time": "0:32:23.127",
+      "end_time": "2026-12-10T16:41:28.725+00:00",
+      "end_contest_time": "0:32:48.725",
+      "max_run_time": 0.004,
+      "submission_id": "10",
+      "id": "14",
+      "valid": true,
+      "judgement_type_id": "AC"
+    }
+  ],
+  "runs": [
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:05.472+00:00",
+      "contest_time": "0:32:25.472",
+      "judgement_id": "14",
+      "ordinal": 1,
+      "id": "789",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:05.769+00:00",
+      "contest_time": "0:32:25.769",
+      "judgement_id": "14",
+      "ordinal": 2,
+      "id": "790",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:06.085+00:00",
+      "contest_time": "0:32:26.085",
+      "judgement_id": "14",
+      "ordinal": 3,
+      "id": "791",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:06.391+00:00",
+      "contest_time": "0:32:26.391",
+      "judgement_id": "14",
+      "ordinal": 4,
+      "id": "792",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:06.701+00:00",
+      "contest_time": "0:32:26.701",
+      "judgement_id": "14",
+      "ordinal": 5,
+      "id": "793",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:07.011+00:00",
+      "contest_time": "0:32:27.011",
+      "judgement_id": "14",
+      "ordinal": 6,
+      "id": "794",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:07.307+00:00",
+      "contest_time": "0:32:27.307",
+      "judgement_id": "14",
+      "ordinal": 7,
+      "id": "795",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:07.618+00:00",
+      "contest_time": "0:32:27.618",
+      "judgement_id": "14",
+      "ordinal": 8,
+      "id": "796",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:07.952+00:00",
+      "contest_time": "0:32:27.952",
+      "judgement_id": "14",
+      "ordinal": 9,
+      "id": "797",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:08.257+00:00",
+      "contest_time": "0:32:28.257",
+      "judgement_id": "14",
+      "ordinal": 10,
+      "id": "798",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.004,
+      "time": "2026-12-10T16:41:08.565+00:00",
+      "contest_time": "0:32:28.565",
+      "judgement_id": "14",
+      "ordinal": 11,
+      "id": "799",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:08.882+00:00",
+      "contest_time": "0:32:28.882",
+      "judgement_id": "14",
+      "ordinal": 12,
+      "id": "800",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:09.190+00:00",
+      "contest_time": "0:32:29.190",
+      "judgement_id": "14",
+      "ordinal": 13,
+      "id": "801",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:09.509+00:00",
+      "contest_time": "0:32:29.509",
+      "judgement_id": "14",
+      "ordinal": 14,
+      "id": "802",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:09.827+00:00",
+      "contest_time": "0:32:29.827",
+      "judgement_id": "14",
+      "ordinal": 15,
+      "id": "803",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:10.131+00:00",
+      "contest_time": "0:32:30.131",
+      "judgement_id": "14",
+      "ordinal": 16,
+      "id": "804",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:10.426+00:00",
+      "contest_time": "0:32:30.426",
+      "judgement_id": "14",
+      "ordinal": 17,
+      "id": "805",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:10.731+00:00",
+      "contest_time": "0:32:30.731",
+      "judgement_id": "14",
+      "ordinal": 18,
+      "id": "806",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:11.036+00:00",
+      "contest_time": "0:32:31.036",
+      "judgement_id": "14",
+      "ordinal": 19,
+      "id": "807",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:11.336+00:00",
+      "contest_time": "0:32:31.336",
+      "judgement_id": "14",
+      "ordinal": 20,
+      "id": "808",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:11.651+00:00",
+      "contest_time": "0:32:31.651",
+      "judgement_id": "14",
+      "ordinal": 21,
+      "id": "809",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:11.949+00:00",
+      "contest_time": "0:32:31.949",
+      "judgement_id": "14",
+      "ordinal": 22,
+      "id": "810",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:12.260+00:00",
+      "contest_time": "0:32:32.260",
+      "judgement_id": "14",
+      "ordinal": 23,
+      "id": "811",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:12.576+00:00",
+      "contest_time": "0:32:32.576",
+      "judgement_id": "14",
+      "ordinal": 24,
+      "id": "812",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:12.883+00:00",
+      "contest_time": "0:32:32.883",
+      "judgement_id": "14",
+      "ordinal": 25,
+      "id": "813",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:13.240+00:00",
+      "contest_time": "0:32:33.240",
+      "judgement_id": "14",
+      "ordinal": 26,
+      "id": "814",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:13.559+00:00",
+      "contest_time": "0:32:33.559",
+      "judgement_id": "14",
+      "ordinal": 27,
+      "id": "815",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.004,
+      "time": "2026-12-10T16:41:13.866+00:00",
+      "contest_time": "0:32:33.866",
+      "judgement_id": "14",
+      "ordinal": 28,
+      "id": "816",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:14.157+00:00",
+      "contest_time": "0:32:34.157",
+      "judgement_id": "14",
+      "ordinal": 29,
+      "id": "817",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:14.452+00:00",
+      "contest_time": "0:32:34.452",
+      "judgement_id": "14",
+      "ordinal": 30,
+      "id": "818",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:14.772+00:00",
+      "contest_time": "0:32:34.772",
+      "judgement_id": "14",
+      "ordinal": 31,
+      "id": "819",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:15.089+00:00",
+      "contest_time": "0:32:35.089",
+      "judgement_id": "14",
+      "ordinal": 32,
+      "id": "820",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:15.397+00:00",
+      "contest_time": "0:32:35.397",
+      "judgement_id": "14",
+      "ordinal": 33,
+      "id": "821",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.004,
+      "time": "2026-12-10T16:41:15.705+00:00",
+      "contest_time": "0:32:35.705",
+      "judgement_id": "14",
+      "ordinal": 34,
+      "id": "822",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:16.010+00:00",
+      "contest_time": "0:32:36.010",
+      "judgement_id": "14",
+      "ordinal": 35,
+      "id": "823",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:16.319+00:00",
+      "contest_time": "0:32:36.319",
+      "judgement_id": "14",
+      "ordinal": 36,
+      "id": "824",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:16.624+00:00",
+      "contest_time": "0:32:36.624",
+      "judgement_id": "14",
+      "ordinal": 37,
+      "id": "825",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:16.927+00:00",
+      "contest_time": "0:32:36.927",
+      "judgement_id": "14",
+      "ordinal": 38,
+      "id": "826",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:17.236+00:00",
+      "contest_time": "0:32:37.236",
+      "judgement_id": "14",
+      "ordinal": 39,
+      "id": "827",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:17.525+00:00",
+      "contest_time": "0:32:37.525",
+      "judgement_id": "14",
+      "ordinal": 40,
+      "id": "828",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:17.831+00:00",
+      "contest_time": "0:32:37.831",
+      "judgement_id": "14",
+      "ordinal": 41,
+      "id": "829",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.004,
+      "time": "2026-12-10T16:41:18.154+00:00",
+      "contest_time": "0:32:38.154",
+      "judgement_id": "14",
+      "ordinal": 42,
+      "id": "830",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:18.460+00:00",
+      "contest_time": "0:32:38.460",
+      "judgement_id": "14",
+      "ordinal": 43,
+      "id": "831",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:18.775+00:00",
+      "contest_time": "0:32:38.775",
+      "judgement_id": "14",
+      "ordinal": 44,
+      "id": "832",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:19.073+00:00",
+      "contest_time": "0:32:39.073",
+      "judgement_id": "14",
+      "ordinal": 45,
+      "id": "833",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:19.379+00:00",
+      "contest_time": "0:32:39.379",
+      "judgement_id": "14",
+      "ordinal": 46,
+      "id": "834",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:19.678+00:00",
+      "contest_time": "0:32:39.678",
+      "judgement_id": "14",
+      "ordinal": 47,
+      "id": "835",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:19.985+00:00",
+      "contest_time": "0:32:39.985",
+      "judgement_id": "14",
+      "ordinal": 48,
+      "id": "836",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:20.289+00:00",
+      "contest_time": "0:32:40.289",
+      "judgement_id": "14",
+      "ordinal": 49,
+      "id": "837",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:20.592+00:00",
+      "contest_time": "0:32:40.592",
+      "judgement_id": "14",
+      "ordinal": 50,
+      "id": "838",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:20.926+00:00",
+      "contest_time": "0:32:40.926",
+      "judgement_id": "14",
+      "ordinal": 51,
+      "id": "839",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:21.247+00:00",
+      "contest_time": "0:32:41.247",
+      "judgement_id": "14",
+      "ordinal": 52,
+      "id": "840",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:21.559+00:00",
+      "contest_time": "0:32:41.559",
+      "judgement_id": "14",
+      "ordinal": 53,
+      "id": "841",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:21.854+00:00",
+      "contest_time": "0:32:41.854",
+      "judgement_id": "14",
+      "ordinal": 54,
+      "id": "842",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:22.167+00:00",
+      "contest_time": "0:32:42.167",
+      "judgement_id": "14",
+      "ordinal": 55,
+      "id": "843",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:22.440+00:00",
+      "contest_time": "0:32:42.440",
+      "judgement_id": "14",
+      "ordinal": 56,
+      "id": "844",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:22.729+00:00",
+      "contest_time": "0:32:42.729",
+      "judgement_id": "14",
+      "ordinal": 57,
+      "id": "845",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:23.019+00:00",
+      "contest_time": "0:32:43.019",
+      "judgement_id": "14",
+      "ordinal": 58,
+      "id": "846",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:23.315+00:00",
+      "contest_time": "0:32:43.315",
+      "judgement_id": "14",
+      "ordinal": 59,
+      "id": "847",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:23.610+00:00",
+      "contest_time": "0:32:43.609",
+      "judgement_id": "14",
+      "ordinal": 60,
+      "id": "848",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:23.911+00:00",
+      "contest_time": "0:32:43.911",
+      "judgement_id": "14",
+      "ordinal": 61,
+      "id": "849",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:24.220+00:00",
+      "contest_time": "0:32:44.220",
+      "judgement_id": "14",
+      "ordinal": 62,
+      "id": "850",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:24.531+00:00",
+      "contest_time": "0:32:44.531",
+      "judgement_id": "14",
+      "ordinal": 63,
+      "id": "851",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:24.837+00:00",
+      "contest_time": "0:32:44.837",
+      "judgement_id": "14",
+      "ordinal": 64,
+      "id": "852",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:25.154+00:00",
+      "contest_time": "0:32:45.154",
+      "judgement_id": "14",
+      "ordinal": 65,
+      "id": "853",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:25.451+00:00",
+      "contest_time": "0:32:45.450",
+      "judgement_id": "14",
+      "ordinal": 66,
+      "id": "854",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:25.753+00:00",
+      "contest_time": "0:32:45.753",
+      "judgement_id": "14",
+      "ordinal": 67,
+      "id": "855",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:26.043+00:00",
+      "contest_time": "0:32:46.043",
+      "judgement_id": "14",
+      "ordinal": 68,
+      "id": "856",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:26.339+00:00",
+      "contest_time": "0:32:46.339",
+      "judgement_id": "14",
+      "ordinal": 69,
+      "id": "857",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:26.627+00:00",
+      "contest_time": "0:32:46.627",
+      "judgement_id": "14",
+      "ordinal": 70,
+      "id": "858",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:26.923+00:00",
+      "contest_time": "0:32:46.923",
+      "judgement_id": "14",
+      "ordinal": 71,
+      "id": "859",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:27.241+00:00",
+      "contest_time": "0:32:47.241",
+      "judgement_id": "14",
+      "ordinal": 72,
+      "id": "860",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:27.536+00:00",
+      "contest_time": "0:32:47.536",
+      "judgement_id": "14",
+      "ordinal": 73,
+      "id": "861",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:27.846+00:00",
+      "contest_time": "0:32:47.846",
+      "judgement_id": "14",
+      "ordinal": 74,
+      "id": "862",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:41:28.133+00:00",
+      "contest_time": "0:32:48.133",
+      "judgement_id": "14",
+      "ordinal": 75,
+      "id": "863",
+      "judgement_type_id": "AC"
+    },
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:41:28.452+00:00",
+      "contest_time": "0:32:48.452",
+      "judgement_id": "14",
+      "ordinal": 76,
+      "id": "864",
+      "judgement_type_id": "AC"
+    }
+  ],
+  "node_id": null,
+  "wall_ms": null,
+  "mem_bytes": null,
+  "metric_note": "Native run_time is not client turnaround; node/wall/memory absent from API remain null."
+}

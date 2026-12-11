@@ -1,0 +1,4 @@
+# Keep the pinned official source distribution for reproducible clones.
+!upstream/domjudge-9.0.1.tar.gz
+# Expanded sources can use a local Linux filesystem when the checkout is NTFS.
+/upstream/domjudge-9.0.1

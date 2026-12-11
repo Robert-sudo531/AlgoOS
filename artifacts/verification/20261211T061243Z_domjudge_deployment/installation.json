@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "destination": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report",
+  "source_files": 22,
+  "all_source_hashes_match": true,
+  "assets_unchanged": 69,
+  "official_archive_preserved": true,
+  "private_access_location": "work/domjudge/access.json (ignored)",
+  "git_mutation": false
+}

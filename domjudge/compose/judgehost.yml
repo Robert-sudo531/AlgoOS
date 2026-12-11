@@ -3,6 +3,7 @@ services:
   judgehost:
     image: domjudge/judgehost:9.0.1
     pull_policy: never
+    restart: unless-stopped
     hostname: ${DJ_JUDGEHOST_NAME:?set a unique name per VM}
     privileged: true
     cgroup: host
@@ -10,8 +11,11 @@ services:
     environment:
       CONTAINER_TIMEZONE: UTC
       DOMSERVER_BASEURL: "http://${DJ_CONTROL_IP:-10.77.0.10}:12345/"
-      JUDGEDAEMON_USERNAME: judgehost
+      JUDGEDAEMON_USERNAME: ${JUDGEDAEMON_USERNAME:-judgehost}
       JUDGEDAEMON_PASSWORD: ${JUDGEDAEMON_PASSWORD:?set in private env file}
       DAEMON_ID: "${DJ_CPU:-0}"
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - judgehost-state:/opt/domjudge/judgehost/judgings
+volumes:
+  judgehost-state:

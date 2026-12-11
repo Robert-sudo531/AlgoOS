@@ -1,0 +1,128 @@
+{
+  "kind": "domjudge_deployment_verification",
+  "version": 1,
+  "status": "PASSED_FOR_N1_DEPLOYMENT",
+  "base_branch": "Maybe-Final",
+  "base_commit": "bbb425c",
+  "executed_by": "AI",
+  "created_at": "2026-12-11T07:12:36.573772+00:00",
+  "data_source": "cluster",
+  "cluster_type": "real_libvirt_kvm",
+  "primary_deliverable": "domjudge/deployment.md",
+  "architecture": "one domserver + N judgehosts",
+  "tested_judgehosts": 1,
+  "nodes": [
+    {
+      "name": "domserver",
+      "address": "192.168.122.168"
+    },
+    {
+      "name": "judgehost",
+      "address": "192.168.122.252"
+    }
+  ],
+  "upstream": {
+    "version": "9.0.1",
+    "archive_sha256": "3d46b31c296581833ac9f8e9b249d929fc28710e834b1cec68723791a2dceb97",
+    "verified_regular_files": 19336,
+    "modified": false,
+    "full_archive_kept_for_clone": true
+  },
+  "functional": {
+    "submissions": 31,
+    "expected_verdict_checks_passed": 30,
+    "memory_observations": 1,
+    "memory_native_verdict": "RTE",
+    "memory_unified_verdict": "RE",
+    "summary": "functional/summary.json",
+    "cf991_archive_examples": "A-F one accepted original submission each; 561 official case executions",
+    "dialect_probes": "7 positive AC and 7 negative CE"
+  },
+  "replay": {
+    "submitted": 10,
+    "terminal": 10,
+    "verdicts": {
+      "AC": 10
+    },
+    "actual_runs": 760,
+    "resume_no_duplicate": true,
+    "read_only_export_passed": true,
+    "formal_pair_completed": false
+  },
+  "persistent_data": {
+    "official_cases": 561,
+    "backend_hashes_equal_original": true,
+    "old_41_verdicts_preserved": true,
+    "vm_reboot_recovered": true,
+    "fresh_post_reboot_ac_cases": 2
+  },
+  "python_tests": {
+    "passed": 297,
+    "skipped": 1,
+    "legacy_integration_deselected": 10,
+    "new_adapter_tests": 17,
+    "warning": "third-party Starlette TestClient httpx deprecation"
+  },
+  "source_hashes": "source-hashes.json",
+  "images": "images.json",
+  "assets": "assets-preservation.json",
+  "runtime_snapshots": [
+    "domserver-runtime.json",
+    "judgehost-runtime.json"
+  ],
+  "not_run": [
+    "N>1 actual expansion",
+    "matched AlgoOS/DOMjudge formal performance pairs",
+    "complete memory/OOM and compiler/limit equivalence matrix",
+    "Git commit/push/merge"
+  ],
+  "notes": [
+    "Original materials and failed/recovery histories retained.",
+    "Initial staging test collection lacked deploy modules; corrected staging rerun passed 297 tests.",
+    "A direct probe of guessed /chroot path failed; actual language standards were verified by real compiler probes.",
+    "Compiler flags follow AlgoOS profiles; compile/resource limits still need counterpart calibration.",
+    "Host/guest placement rechecked; deployment guide amended after acceptance. Current guide hash is in placement-verification.json."
+  ],
+  "ruff": {
+    "status": "PASSED",
+    "log": "ruff.txt"
+  },
+  "post_reboot_acceptance": [
+    "post-reboot-submission.json",
+    "final-cold-boot-submission.json"
+  ],
+  "source_files": [
+    "domjudge/.gitignore",
+    "domjudge/README.md",
+    "domjudge/adapters/__init__.py",
+    "domjudge/adapters/common.py",
+    "domjudge/adapters/configure.py",
+    "domjudge/adapters/export_results.py",
+    "domjudge/adapters/languages.py",
+    "domjudge/adapters/package_cf991.py",
+    "domjudge/adapters/replay.py",
+    "domjudge/adapters/validators/common.cpp",
+    "domjudge/compose/judgehost.yml",
+    "domjudge/compose/server.yml",
+    "domjudge/configuration-plan.md",
+    "domjudge/deploy/domjudge-compose.service",
+    "domjudge/deploy/wait_ready.py",
+    "domjudge/deployment.md",
+    "domjudge/fetch_upstream.py",
+    "domjudge/upstream/README.md",
+    "domjudge/upstream/domjudge-9.0.1.tar.gz.sha256sum",
+    "domjudge/upstream/source-manifest.json",
+    "tests/python/test_domjudge_adapters.py",
+    "tests/scenarios/verify_domjudge.py"
+  ],
+  "installed_verification": {
+    "python_passed": 297,
+    "python_skipped": 1,
+    "legacy_integration_deselected": 10,
+    "log": "installed-regression.txt",
+    "api": "installed-api-verification.json",
+    "source_import_root": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training_report",
+    "git_diff_check": "PASSED"
+  },
+  "placement_verification": "placement-verification.json"
+}

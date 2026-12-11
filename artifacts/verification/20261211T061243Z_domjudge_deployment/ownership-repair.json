@@ -1,0 +1,22 @@
+{
+  "before": {
+    ".": [
+      0,
+      0,
+      "0o711"
+    ],
+    "judgehost-0": [
+      0,
+      0,
+      "0o755"
+    ],
+    "judgehost-0/endpoint-default": [
+      0,
+      0,
+      "0o755"
+    ]
+  },
+  "target_uid": 1001,
+  "target_gid": 1001,
+  "content_changes": false
+}

@@ -1,0 +1,8 @@
+{
+  "internal_error_id": 2,
+  "resolve_status": 200,
+  "resolve_response": "{\"progress\":100,\"log\":\"s8\",\"message\":null}{\"progress\":100,\"log\":\"\",\"message\":\"Rejudging <a href=\\\"/jury/rejudgings/2\\\">r2</a> created for internal error <a href=\\\"/jury/internal-errors/2\\\">2</a>.\"}",
+  "package_updated": "F",
+  "official_case_count_before": 222,
+  "official_case_count_after": 222
+}

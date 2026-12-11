@@ -1,0 +1,140 @@
+{
+  "kind": "domjudge_compiler_profiles",
+  "version": 1,
+  "profiles": [
+    {
+      "language": "gnucpp98",
+      "internal_id": "a_gnucpp98",
+      "executable_id": "ac_gnucpp98",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++98",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      },
+      "archive": "gnucpp98.zip",
+      "sha256": "b96b687f4503863ddcc8ea743477a95ba65d7fddaf3a5d1ee3f80d4f5c7ab7c6"
+    },
+    {
+      "language": "gnucpp11",
+      "internal_id": "a_gnucpp11",
+      "executable_id": "ac_gnucpp11",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++11",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      },
+      "archive": "gnucpp11.zip",
+      "sha256": "72bf871426e68aef0563c2ba6c0065345ece8bff3793eb5d17cd7879aac67dfa"
+    },
+    {
+      "language": "gnucpp14",
+      "internal_id": "a_gnucpp14",
+      "executable_id": "ac_gnucpp14",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++14",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      },
+      "archive": "gnucpp14.zip",
+      "sha256": "35818fd3b852d184e7bdfdb4a165c42612df716baaba7b3b7be85e944cc44382"
+    },
+    {
+      "language": "gnucpp17",
+      "internal_id": "a_gnucpp17",
+      "executable_id": "ac_gnucpp17",
+      "compiler": "g++",
+      "flags": [
+        "-std=gnu++17",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      },
+      "archive": "gnucpp17.zip",
+      "sha256": "203801f1f8fe3e63208ea03be517101df1c76e6a302a1f7f0218c684e3038019"
+    },
+    {
+      "language": "cpp17",
+      "internal_id": "a_cpp17",
+      "executable_id": "ac_cpp17",
+      "compiler": "g++",
+      "flags": [
+        "-std=c++17",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      },
+      "archive": "cpp17.zip",
+      "sha256": "2d5f2f39a29e74157efb14312cbf3798fedb404868946d045d276bef81e8e677"
+    },
+    {
+      "language": "gnuc99",
+      "internal_id": "a_gnuc99",
+      "executable_id": "ac_gnuc99",
+      "compiler": "gcc",
+      "flags": [
+        "-std=gnu99",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      },
+      "archive": "gnuc99.zip",
+      "sha256": "e05d6f0afe058a6c98fbf8e4e95a15b09b96b55121d5f12e4861285ff6cd7cd6"
+    },
+    {
+      "language": "c17",
+      "internal_id": "a_c17",
+      "executable_id": "ac_c17",
+      "compiler": "gcc",
+      "flags": [
+        "-std=c17",
+        "-O2",
+        "-pipe"
+      ],
+      "limits": {
+        "cpu_ms": 10000,
+        "wall_ms": 30000,
+        "mem_bytes": 536870912,
+        "out_bytes": 1048576
+      },
+      "archive": "c17.zip",
+      "sha256": "e295e1830f202d3e5fee16b546a788e77fa13cbdad39d30ede555239a78eb997"
+    }
+  ],
+  "note": "Flags frozen; record and compare actual compiler/ISA/libc inside each judge chroot before formal pairs."
+}

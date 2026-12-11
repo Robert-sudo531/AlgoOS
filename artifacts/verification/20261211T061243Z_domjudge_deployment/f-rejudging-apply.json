@@ -1,0 +1,6 @@
+{
+  "action": "apply_rejudging",
+  "id": 2,
+  "http_status": 200,
+  "raw_response": "{\"progress\":95,\"log\":\"s8\",\"message\":\"\"}{\"progress\":95,\"log\":\"s8, updating scoreboard cache\",\"message\":\"\"}{\"progress\":100,\"log\":\"s8, updating scoreboard cache\",\"message\":\"\"}{\"progress\":100,\"log\":\"\",\"message\":\"Rejudging r2 applied in 0.20 seconds.\"}"
+}

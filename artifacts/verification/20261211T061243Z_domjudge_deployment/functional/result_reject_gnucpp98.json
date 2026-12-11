@@ -1,0 +1,29 @@
+{
+  "platform_id": "25",
+  "judgement_id": "29",
+  "native_verdict": "CE",
+  "verdict": "CE",
+  "reason": null,
+  "start_time": "2026-12-10T17:03:23.858+00:00",
+  "end_time": "2026-12-10T17:03:24.447+00:00",
+  "max_run_time": null,
+  "actual_runs": 0,
+  "judgements": [
+    {
+      "start_time": "2026-12-10T17:03:23.858+00:00",
+      "start_contest_time": "0:54:43.858",
+      "end_time": "2026-12-10T17:03:24.447+00:00",
+      "end_contest_time": "0:54:44.447",
+      "max_run_time": null,
+      "submission_id": "25",
+      "id": "29",
+      "valid": true,
+      "judgement_type_id": "CE"
+    }
+  ],
+  "runs": [],
+  "node_id": null,
+  "wall_ms": null,
+  "mem_bytes": null,
+  "metric_note": "Native run_time is not client turnaround; node/wall/memory absent from API remain null."
+}

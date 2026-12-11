@@ -1,0 +1,48 @@
+{
+  "platform_id": "5",
+  "judgement_id": "7",
+  "native_verdict": "RTE",
+  "verdict": "RE",
+  "reason": null,
+  "start_time": "2026-12-10T16:20:25.339+00:00",
+  "end_time": "2026-12-10T16:20:26.917+00:00",
+  "max_run_time": 0.003,
+  "actual_runs": 2,
+  "judgements": [
+    {
+      "start_time": "2026-12-10T16:20:25.339+00:00",
+      "start_contest_time": "0:11:45.338",
+      "end_time": "2026-12-10T16:20:26.917+00:00",
+      "end_contest_time": "0:11:46.917",
+      "max_run_time": 0.003,
+      "submission_id": "5",
+      "id": "7",
+      "valid": true,
+      "judgement_type_id": "RTE"
+    }
+  ],
+  "runs": [
+    {
+      "run_time": 0.003,
+      "time": "2026-12-10T16:20:26.541+00:00",
+      "contest_time": "0:11:46.541",
+      "judgement_id": "7",
+      "ordinal": 1,
+      "id": "19",
+      "judgement_type_id": "RTE"
+    },
+    {
+      "run_time": 0.002,
+      "time": "2026-12-10T16:20:26.897+00:00",
+      "contest_time": "0:11:46.897",
+      "judgement_id": "7",
+      "ordinal": 2,
+      "id": "20",
+      "judgement_type_id": "RTE"
+    }
+  ],
+  "node_id": null,
+  "wall_ms": null,
+  "mem_bytes": null,
+  "metric_note": "Native run_time is not client turnaround; node/wall/memory absent from API remain null."
+}

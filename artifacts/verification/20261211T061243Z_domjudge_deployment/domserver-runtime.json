@@ -1,0 +1,69 @@
+{
+  "hostname": "domserver",
+  "login": "domserver",
+  "uid": 1000,
+  "home": "/home/domserver",
+  "kernel": "6.12.117+deb13-amd64",
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "cpu_count": 2,
+  "machine_id_sha256": "1c9154ef5a7dcf1b1eaf490dc5df0a2dfe5aaf150e009807345ad686ff26ab1d",
+  "boot_id_sha256": "6f2354021a179582957ea686e60707522bd5c21eac26d976ce6fcfa99dfa2d10",
+  "boot_uptime_seconds": 72.73,
+  "groups": [
+    "cdrom",
+    "floppy",
+    "sudo",
+    "audio",
+    "dip",
+    "video",
+    "plugdev",
+    "users",
+    "netdev",
+    "docker"
+  ],
+  "docker": "Docker version 26.1.5+dfsg1, build a72d7cd",
+  "compose": "Docker Compose version 2.26.1-4",
+  "unit_active": "active",
+  "unit_enabled": "enabled",
+  "cgroup_version": "2",
+  "containers": [
+    {
+      "name": "/dj-baseline-domserver-1",
+      "image": "domjudge/domserver:9.0.1",
+      "image_id": "sha256:3dcfd47c1a6a01d5b116035c0f1923ec59a5d18017a6f791d9f8ea424d863297",
+      "hostname": "1ad55a6c008c",
+      "status": "running",
+      "started_at": "2026-12-11T06:29:21.366471122Z",
+      "restart_policy": "unless-stopped",
+      "cpuset": "",
+      "privileged": false,
+      "cgroupns": "private",
+      "volumes": [
+        {
+          "type": "volume",
+          "destination": "/opt/domjudge/domserver/etc",
+          "name": "dj-baseline_domserver-config"
+        }
+      ]
+    },
+    {
+      "name": "/dj-baseline-mariadb-1",
+      "image": "mariadb:11.4",
+      "image_id": "sha256:5ffa632eb4ea1a5619f9a8d31afdc7e1c7a256f9d02fc23972bd8030a923956d",
+      "hostname": "5f250c11f0c6",
+      "status": "running",
+      "started_at": "2026-12-11T06:29:15.518247274Z",
+      "restart_policy": "unless-stopped",
+      "cpuset": "",
+      "privileged": false,
+      "cgroupns": "private",
+      "volumes": [
+        {
+          "type": "volume",
+          "destination": "/var/lib/mysql",
+          "name": "dj-baseline_mariadb-data"
+        }
+      ]
+    }
+  ]
+}

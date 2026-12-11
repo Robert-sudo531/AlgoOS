@@ -1,0 +1,34 @@
+{
+  "contest": "cf991-local-20261211",
+  "official_counts": {
+    "cf991A": 76,
+    "cf991B": 61,
+    "cf991C": 69,
+    "cf991D": 72,
+    "cf991E": 61,
+    "cf991F": 222
+  },
+  "configuration": {
+    "lazy_eval_results": 2,
+    "enable_parallel_judging": true,
+    "verification_required": false
+  },
+  "judgehosts": [
+    {
+      "id": "1",
+      "hostname": "example-judgehost1",
+      "enabled": false,
+      "polltime": null,
+      "hidden": false
+    },
+    {
+      "id": "2",
+      "hostname": "judgehost-0",
+      "enabled": true,
+      "polltime": "1796921222.139900000",
+      "hidden": false
+    }
+  ],
+  "verify_only": true,
+  "note": "Existing packages are not blindly reimported. Verify frozen bytes and snapshots before formal rounds."
+}

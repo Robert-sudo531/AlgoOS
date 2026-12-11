@@ -1,0 +1,66 @@
+[
+  {
+    "case": "cpp_ac",
+    "expected": "AC",
+    "actual": "AC",
+    "runs": 2,
+    "platform_id": "1",
+    "source_sha256": "bb1e7f44979d133facf1bc9f166ea45de32899a96626d092e774842e53477a78"
+  },
+  {
+    "case": "c_ac",
+    "expected": "AC",
+    "actual": "AC",
+    "runs": 2,
+    "platform_id": "2",
+    "source_sha256": "95eb7642724101917808d8c85ce612d7b3054121c649bb45fcdc1eaed8fc7b8a"
+  },
+  {
+    "case": "wa",
+    "expected": "WA",
+    "actual": "WA",
+    "runs": 2,
+    "platform_id": "3",
+    "source_sha256": "1d47263948ac6ff82c56c23d262d9d52dbc4eadc0f3570dc4d217535ef46aa0f"
+  },
+  {
+    "case": "ce",
+    "expected": "CE",
+    "actual": "CE",
+    "runs": 0,
+    "platform_id": "4",
+    "source_sha256": "059eb6c7279e2ba2cfc7623c639588081da18bcf56a2410f12371e2006c3347b"
+  },
+  {
+    "case": "re",
+    "expected": "RE",
+    "actual": "RE",
+    "runs": 2,
+    "platform_id": "5",
+    "source_sha256": "2713b70b751caaf222592a19edbe3fea002ac968632a004adb560e267142c94e"
+  },
+  {
+    "case": "tle",
+    "expected": "TLE",
+    "actual": "TLE",
+    "runs": 2,
+    "platform_id": "6",
+    "source_sha256": "b1dccde233f5b0d7ccc4ae753ee2c3a1136f0bf398550ab749ffa7f79ce78e23"
+  },
+  {
+    "case": "cf39545154",
+    "expected": "AC",
+    "actual": "AC",
+    "runs": 76,
+    "platform_id": "7",
+    "source_sha256": "231c34cbdc91601d0e5c5fabe2ccda4d6870bd08afb3a5474a364707f64fff06"
+  },
+  {
+    "case": "cf39576800",
+    "expected": "AC",
+    "actual": "AC",
+    "runs": 222,
+    "platform_id": "8",
+    "source_sha256": "89e4e879949b58ba75a740b591ae47c9de1c6537d668ed416ab8bf2e0fbd5721"
+  }
+]

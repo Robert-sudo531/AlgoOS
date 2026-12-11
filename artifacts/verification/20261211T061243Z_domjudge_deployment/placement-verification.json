@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-11T08:12:08.335748+00:00",
+  "executed_by": "AI",
+  "host": {
+    "running_containers": [],
+    "domjudge_business_processes": [],
+    "business_port_listeners": [],
+    "active_replay_or_validation_clients": [],
+    "docker_daemon_running": true,
+    "containerd_running": true,
+    "virtualization_and_system_services_preserved": true
+  },
+  "guests": {
+    "domserver": {
+      "ip": "192.168.122.168",
+      "services": [
+        "DOMjudge Web/API",
+        "MariaDB"
+      ],
+      "containers_running": 2,
+      "healthy": true
+    },
+    "judgehost": {
+      "ip": "192.168.122.252",
+      "services": [
+        "judgedaemon",
+        "compilation/execution/validators"
+      ],
+      "containers_running": 1
+    }
+  },
+  "formal_workload_client_placement": "must run in a guest; dedicated client guest is not deployed yet",
+  "document_previous_sha256": "178eafabd7888b130c94c0c5db4ecaf656854c588f4ff561984781b5a8947fbf",
+  "document_current_sha256": "4121c9c3cca28df4cc6d30cd028969313778b3ced51253825ec7cb9047bce6d0",
+  "change_scope": "deployment documentation only; acceptance source hash snapshot retained"
+}

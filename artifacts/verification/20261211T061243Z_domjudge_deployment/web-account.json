@@ -1,0 +1,6 @@
+{
+  "username": "domserver",
+  "role": "admin",
+  "credential_source": "user-specified lab credential, kept outside repository",
+  "verified": true
+}

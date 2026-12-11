@@ -1,0 +1,126 @@
+{
+  "cpp_ac": {
+    "platform_id": "1",
+    "source_sha256": "bb1e7f44979d133facf1bc9f166ea45de32899a96626d092e774842e53477a78"
+  },
+  "c_ac": {
+    "platform_id": "2",
+    "source_sha256": "95eb7642724101917808d8c85ce612d7b3054121c649bb45fcdc1eaed8fc7b8a"
+  },
+  "wa": {
+    "platform_id": "3",
+    "source_sha256": "1d47263948ac6ff82c56c23d262d9d52dbc4eadc0f3570dc4d217535ef46aa0f"
+  },
+  "ce": {
+    "platform_id": "4",
+    "source_sha256": "059eb6c7279e2ba2cfc7623c639588081da18bcf56a2410f12371e2006c3347b"
+  },
+  "re": {
+    "platform_id": "5",
+    "source_sha256": "2713b70b751caaf222592a19edbe3fea002ac968632a004adb560e267142c94e"
+  },
+  "tle": {
+    "platform_id": "6",
+    "source_sha256": "b1dccde233f5b0d7ccc4ae753ee2c3a1136f0bf398550ab749ffa7f79ce78e23"
+  },
+  "cf39545154": {
+    "platform_id": "7",
+    "source_sha256": "231c34cbdc91601d0e5c5fabe2ccda4d6870bd08afb3a5474a364707f64fff06"
+  },
+  "cf39576800": {
+    "platform_id": "8",
+    "source_sha256": "89e4e879949b58ba75a740b591ae47c9de1c6537d668ed416ab8bf2e0fbd5721"
+  },
+  "f_power_two": {
+    "platform_id": "19",
+    "source_sha256": "002d33e290070faf5a49c787656497bbc514c740b8517a167200b5339f824ee1"
+  },
+  "f_power_four": {
+    "platform_id": "20",
+    "source_sha256": "24e8ef9ff41bf79c66880255bfea5d48718baa5af4769d611eaef9a4b89552ac"
+  },
+  "f_invalid": {
+    "platform_id": "21",
+    "source_sha256": "28149495adb6abe986b4bc67842d9343f6d02b7cfbafc0d3ca5ffef729e64c83"
+  },
+  "output_limit": {
+    "platform_id": "22",
+    "source_sha256": "e43fae24990be1bc5dc1cd085ebe2fbab1a38686dcd03a163110fbefb9631b96"
+  },
+  "memory_boundary": {
+    "platform_id": "23",
+    "source_sha256": "ad203d2f43715870ac35525a8817af4511fa747f428841cba8bf786a3b1c5226"
+  },
+  "dialect_gnucpp98": {
+    "platform_id": "24",
+    "source_sha256": "1a4850ce6f601513de338db7278d5e1aabd62bb61db79be04aa954eb6420acba"
+  },
+  "reject_gnucpp98": {
+    "platform_id": "25",
+    "source_sha256": "2b073f1ba3ee487e1a219352462e383395746d6e08335e6a4d63c7580143d441"
+  },
+  "dialect_gnucpp11": {
+    "platform_id": "26",
+    "source_sha256": "4889a3fce2f6113f2d0ccf7e8de1858470172e9c794e7261efdf081604f82b6a"
+  },
+  "reject_gnucpp11": {
+    "platform_id": "27",
+    "source_sha256": "f128dd00f4985070940561bbd309af490240bab4b54776b40dd46b22fd3248c2"
+  },
+  "dialect_gnucpp14": {
+    "platform_id": "28",
+    "source_sha256": "0c2aa6746fb8c6e2380a69c9d4775b067a6e34e7e803edf72223f28e6f12c190"
+  },
+  "reject_gnucpp14": {
+    "platform_id": "29",
+    "source_sha256": "8cc1e4dea2c942be798651582c84085368417733cb992497a348efcf95ede760"
+  },
+  "dialect_gnucpp17": {
+    "platform_id": "30",
+    "source_sha256": "e3d4ba396283a1c835d5b727807f672ffa2eaf0f3b97ce9d5a33d19a44b2a6d8"
+  },
+  "reject_gnucpp17": {
+    "platform_id": "31",
+    "source_sha256": "ed25a14028143e37bf4bbd23387030e77409427b4191c0a0453ebcd997d7eb5c"
+  },
+  "dialect_cpp17": {
+    "platform_id": "32",
+    "source_sha256": "71d08b8f10b2b142722cc3f3486356baa6c656574f568d0f0caebc6403097b78"
+  },
+  "reject_cpp17": {
+    "platform_id": "33",
+    "source_sha256": "5f9283c8b45a0ce2f4238dd2dd1c57106cfe0001d3c7b05aa3b3846180e2c9f5"
+  },
+  "dialect_gnuc99": {
+    "platform_id": "34",
+    "source_sha256": "dae51273578c83e9d1ce08d9545a70dc113e8eee150512970540dd301c36193a"
+  },
+  "reject_gnuc99": {
+    "platform_id": "35",
+    "source_sha256": "dd33eae682720942df66b132bd7efd4958a628acd66f4d5c15835452dbca2304"
+  },
+  "dialect_c17": {
+    "platform_id": "36",
+    "source_sha256": "92a19f0065139bb7cfadacbbb5c283b1180ab8e3df3e4157be0d851cd58ef1fa"
+  },
+  "reject_c17": {
+    "platform_id": "37",
+    "source_sha256": "394baeaee440af0bc6d02209b57b6e74cef262c914d7f89f7a4573c4f5d1b69d"
+  },
+  "cf39547257": {
+    "platform_id": "38",
+    "source_sha256": "b652323b306bb4d97b51c89f87279d99b2de814a2ee55f91a8e3ef3c3bfcebe5"
+  },
+  "cf39556021": {
+    "platform_id": "39",
+    "source_sha256": "50474fc99a5fd4f8f6f5b60e53858403b910365340288657387ad1517c12908f"
+  },
+  "cf39556834": {
+    "platform_id": "40",
+    "source_sha256": "0c91f892de2e6d9c2c2d28feb84f60a50b66a8ec3bf7e17b8c4cd8eb0e8937c9"
+  },
+  "cf39561151": {
+    "platform_id": "41",
+    "source_sha256": "cc9b683895581f7763c649d03a6d47358052504af1880ba76657f9a695a7eed6"
+  }
+}

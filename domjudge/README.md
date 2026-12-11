@@ -1,5 +1,7 @@
 # DOMjudge 对照组
 
+> 2026-12-11更新：当前以形成可复现的部署方案为主，入口见[domserver + N个judgehost部署指南](deployment.md)。N=1已完成实际部署和功能验证，N>1按指南扩容后补验收；下方历史记录保留。
+
 本目录保存 DOMjudge 9.0.1 对照组的部署文件和实验记录。正式实验拟在同一台宿主机的 Debian KVM 来宾中轮流运行两套系统，比较相同资源预算、相同 C/C++ 提交轨迹下的判定、吞吐和尾延迟。**截至 2026-12-10，已有 DOMjudge 单机功能记录、AlgoOS 六机回放记录，跨系统配对性能数据待采集。**
 
 | 想了解什么 | 从哪里看 |
@@ -22,3 +24,10 @@
 ## 历史文件来源
 
 `deploy/experiment/` 和 `docs/` 下的 11 个文件来自 2026-11-16 的对照组提交，沿用原有目录层级。两份专题文档中引用旧项目的链接指向该版本，单机手册的示例口令已隐去。[来源提交](https://github.com/Robert-sudo531/AlgoOS/commit/306620a3c19aee18cec029e9bde78d11b02cbb5c)
+
+## 当前交付入口（2026-12-11）
+
+- 先读[部署指南](deployment.md)：节点准备、源码/镜像、私有配置、自启动、扩容、检查与实际排障。
+- [完整官方源码](upstream/README.md)保留发行包和校验值，clone后运行fetch_upstream.py恢复展开目录。
+- 适配器位于adapters/；完整小批入口为tests/scenarios/verify_domjudge.py。原始assets/contests只读使用，所有材料保留。
+- [本批证据](../artifacts/verification/20261211T061243Z_domjudge_deployment/manifest.json)记录真实执行结果。正式跨系统配对实验继续按benchmark.md安排。
