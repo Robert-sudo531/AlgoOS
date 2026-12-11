@@ -7,4 +7,4 @@
 
 查看[五场比赛索引](contests/codeforces_archives.md)与[Debian 离线部署说明](../deploy/offline/README.md)。
 
-ISO 与压缩包属于本地实验物料，默认由 .gitignore 排除。备份与交接时应一并保存这些文件。
+`assets/` 下的 ZIP 使用普通 Git 跟踪。服务器克隆包含这些文件的分支后，即可直接读取题包和源码包，无需 Git LFS。Debian 安装 ISO 在各机单独准备，放在 `assets/os/`，由 `.gitignore` 排除。

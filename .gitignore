@@ -23,8 +23,9 @@ deploy/compose/.env
 *.exe
 *.dll
 
-# Test/package archives are generated artifacts, never committed
+# Ignore generated archives and VM images. Keep competition ZIPs under assets.
 *.zip
+!/assets/**/*.zip
 *.tar
 *.tar.gz
 *.tgz
