@@ -27,7 +27,9 @@ planning现已在部署前依据机器资源和题目／负载特征规划compil
 
 回放加速 100 倍，两台 eval 各 1 槽。整批从首条接收到末条结束耗时 1,527.601 秒，单条提交到终态的中位数为 812.330 秒。该窗口均为 C++，唯一的 CE 来自 GCC 14.2 的目标选项不匹配。同一来宾工具链的 C23 配置测试也未通过。在线策略、离线规划和 DOMjudge 的正式性能对照，以及完整的生产隔离验收仍待开展。[实验记录](artifacts/verification/20261205_kvm_cluster/README.md) · [数据汇总](artifacts/verification/20261205_kvm_cluster/replay-100-summary.json)
 
-DOMjudge 对照组位于 `domjudge/`，收录原始部署脚本、单机判定记录和 Debian 六机对照方案。六机方案将 MariaDB 放在 data，按相同执行资源预算回放 CF991 的开场和中段窗口。两端配对实测待执行。[对照组索引](domjudge/README.md) · [部署与实验步骤](domjudge/benchmark.md)
+2026-12-11，DOMjudge 9.0.1 已在两台 Debian KVM 来宾上完成部署验收。domserver 与 MariaDB 同机，另一台 judgehost 开一个判题进程。CF991 开场 10 份提交全部 AC，共执行 760 点，重启后旧数据可查且能接收新提交。[两机部署手册](domjudge/deployment.md) · [本轮验收清单](artifacts/verification/20261211T061243Z_domjudge_deployment/manifest.json)
+
+服务器阶段先在 16 vCPU / 32 GiB 试点验证 1、2、4 台 AlgoOS 执行机和强弱机混跑。80 vCPU / 198 GiB 正式实验用 5,000 份真实 C/C++ 提交比较 AlgoOS 的 1、2、4、8 台执行机以及 DOMjudge 的 1、4、8 台 judgehost，单独测量 8、16、32、56 执行 vCPU 的扩容曲线和混合规格下的规划收益。10,000 份长跑覆盖同构和异构配置。两套服务器的性能数据待采集。[80 vCPU 正式总案](docs/operations/server_experiment_80vcpu.md) · [16 vCPU 试点执行手册](docs/operations/server_pilot_16vcpu.md)
 
 ## 进入已部署集群
 
