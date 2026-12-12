@@ -1,0 +1,123 @@
+{
+  "assumptions": [],
+  "candidate_status": "resource_checks_only",
+  "deployment_ready": false,
+  "diagnostics": [
+    "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+    "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+    "Candidate resource checks do not verify prediction accuracy and never deploy services."
+  ],
+  "input_sha256": "sha256:fd187d8cae1b96811dbb9dde65aa05ecf368b2333e4c4be6be2f0aef6996dadf",
+  "kind": "role_model_inspection",
+  "machine_resources": [
+    {
+      "available_cpu_cores": 0.25,
+      "available_memory_bytes": 67108864,
+      "effective_cache_bytes": 0,
+      "machine_id": "control",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 0.25,
+      "available_memory_bytes": 67108864,
+      "effective_cache_bytes": 0,
+      "machine_id": "data",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 3.75,
+      "available_memory_bytes": 2690867200,
+      "effective_cache_bytes": 1073741824,
+      "machine_id": "p16-compile01",
+      "shared_bandwidth_mbps": 9254.888467295727
+    },
+    {
+      "available_cpu_cores": 1.75,
+      "available_memory_bytes": 2691416064,
+      "effective_cache_bytes": 1073741824,
+      "machine_id": "p16-eval01",
+      "shared_bandwidth_mbps": 10002.75601641599
+    },
+    {
+      "available_cpu_cores": 0.75,
+      "available_memory_bytes": 2691698688,
+      "effective_cache_bytes": 1073741824,
+      "machine_id": "p16-eval02",
+      "shared_bandwidth_mbps": 10224.998119626374
+    },
+    {
+      "available_cpu_cores": 0.75,
+      "available_memory_bytes": 2691698688,
+      "effective_cache_bytes": 1073741824,
+      "machine_id": "p16-special01",
+      "shared_bandwidth_mbps": 9693.12558992668
+    }
+  ],
+  "missing_fields": [],
+  "problem_workloads": [
+    {
+      "logical_io_bytes": 1824,
+      "problem_id": "cf991A",
+      "submissions": 2,
+      "test_runs": 152
+    },
+    {
+      "logical_io_bytes": 15738,
+      "problem_id": "cf991B",
+      "submissions": 2,
+      "test_runs": 122
+    },
+    {
+      "logical_io_bytes": 3174,
+      "problem_id": "cf991C",
+      "submissions": 2,
+      "test_runs": 138
+    },
+    {
+      "logical_io_bytes": 14544,
+      "problem_id": "cf991D",
+      "submissions": 2,
+      "test_runs": 144
+    },
+    {
+      "logical_io_bytes": 2562,
+      "problem_id": "cf991E",
+      "submissions": 2,
+      "test_runs": 122
+    },
+    {
+      "logical_io_bytes": 36,
+      "problem_id": "special_pair",
+      "submissions": 1,
+      "test_runs": 3
+    }
+  ],
+  "required_roles": [
+    "compile",
+    "eval",
+    "special"
+  ],
+  "role_workloads": [
+    {
+      "operations": 11,
+      "peak_memory_per_slot": 268435456,
+      "reference_cpu_work_ms": 6058.0,
+      "role": "compile"
+    },
+    {
+      "operations": 681,
+      "peak_memory_per_slot": 67108864,
+      "reference_cpu_work_ms": 681.0,
+      "role": "eval"
+    },
+    {
+      "operations": 3,
+      "peak_memory_per_slot": 33554432,
+      "reference_cpu_work_ms": 60.0,
+      "role": "special"
+    }
+  ],
+  "runtime_policy": "cache_aware",
+  "status": "model_ready",
+  "version": 2
+}

@@ -1,5 +1,11 @@
 # AlgoOS 实现状态
 
+## 2026-12-12 服务器试点
+
+CF991 开场 10 份回放在 AlgoOS A4 与 DOMjudge D1 各得到 10 AC、760 点。两组均通过独立数据机冷启动与旧源码、旧判定检查，新 C17 和 C++17 均 AC。T2 的四个 DOMjudge 配置和修补后的 AlgoOS A1、A2 均完成 W100，各轮为 99 AC、1 CE、7,509 点。A1 双槽修补还通过了 Debian KVM 来宾中的 ASan/UBSan 并发回归。原异常轮已按平台 ID 留存。A2 的 W100 已排空并归档。A4/D4 短窗逐条对账通过，四台异构机的贪心、退火、重复应用和回退均通过实机复测，两桥限速、时延、CPU 干预与撤销均已验收。两平台断点续跑各 10 AC、760 点。16 核演习于北京时间 23:18 完成。80 核上架检查后直接进入正式测量。[试点复盘](../operations/server_pilot_16vcpu_retrospective.md)
+
+重启后的 `c7i.4xlarge` 已通过 KVM 预检，并完成 1,153 项试点材料与 Debian DVD 校验。首台 Debian 13.8 KVM 来宾已从系统盘启动，SSH、串口登录与 UEFI 引导确认通过。两座试点隔离网桥已建立。[试点手册](../operations/server_pilot_16vcpu.md) · [KVM 开跑证据](../../artifacts/verification/20261212T031448Z_server16_kvm/manifest.json) · [上次 C5ad 存储记录](../../artifacts/verification/20261212T030340Z_server16_ebs/manifest.json)
+
 ## 2026-12-06 职责规划改造
 
 | 项目 | 实际状态 |

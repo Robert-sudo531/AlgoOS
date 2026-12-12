@@ -1,0 +1,28 @@
+{
+  "trace_sha256": "4fd16296b363694c962b1e6da8be9e7ad6acf60b8ff19fe534fcbf8a51c2419e",
+  "contest": "cf991-pilot16",
+  "speed": 1.0,
+  "concurrency": 8,
+  "api": "http://10.77.0.40:12345",
+  "client_host": "pilot16-loadgen",
+  "client_boot_sha256": "9a5cc3dacb8a62db802928b01136aa349131143b4956c080202064f81afdd21d",
+  "compiler_policy_sha256": "d442ed78c58f98b36ec5fd847cd11b71d6457f4ac8afbe03e9744bf961fcc5f4",
+  "kind": "domjudge_http_replay",
+  "version": 1,
+  "started_at": "2026-12-12T04:09:10.233464+00:00",
+  "start_monotonic_ns": 2041719970246,
+  "source_ids": [
+    "39545154",
+    "39545183",
+    "39545199",
+    "39545223",
+    "39545239",
+    "39545244",
+    "39545250",
+    "39545255",
+    "39545257",
+    "39545260"
+  ],
+  "data_source": "cluster",
+  "formal_pair_completed": false
+}

@@ -1,0 +1,14 @@
+pilot16-d4-02
+2
+MemTotal:        3431152 kB
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+lab0             UP             10.77.4.42/16 fe80::5054:ff:fe77:442/64 
+br-ca21962f1e7f  UP             172.18.0.1/16 fe80::42:23ff:fec6:7724/64 
+docker0          DOWN           172.17.0.1/16 
+vethb9dfa85@if5  UP             fe80::a8ea:50ff:fe87:8e12/64 
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.4.42 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-ca21962f1e7f proto kernel scope link src 172.18.0.1 
+fe80::/64 dev lab0 proto kernel metric 256 pref medium
+fe80::/64 dev vethb9dfa85 proto kernel metric 256 pref medium
+fe80::/64 dev br-ca21962f1e7f proto kernel metric 256 pref medium

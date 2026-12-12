@@ -46,3 +46,6 @@ Desktop.ini
 # Evidence directories are committed only under artifacts/verification
 # and artifacts/experiments; scratch output belongs under /work or /tmp.
 /artifacts/tmp/
+
+# Server Key
+*.pem

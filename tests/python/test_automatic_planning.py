@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import copy
+import grp
 import json
 import os
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from algoos_api.app import create_app
@@ -16,6 +18,7 @@ from fastapi.testclient import TestClient
 from deploy.offline.automatic_deployment import Coordinator, load_config
 from deploy.offline.planning_report import cell
 from deploy.offline.run_planning import run_planning
+from deploy.scripts.role_deployment import Target
 
 
 @pytest.fixture
@@ -59,6 +62,60 @@ def test_target_config_is_one_time_and_explicit(config):
     path, _ = config
     cfg = load_config(path)
     assert cfg["targets"]["host"]["control"] and cfg["targets"]["host"]["namespace"] == "test"
+
+
+def test_begin_accepts_control_target_without_worker_package(
+    config: tuple[Path, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path, _ = config
+    target = Target(load_config(path)["targets"]["host"])
+    monkeypatch.setattr(target, "render", lambda payload, _folder: payload)
+    monkeypatch.setattr(target, "probe", lambda: {"release_sha256": "release"})
+    monkeypatch.setattr(
+        target,
+        "api",
+        lambda _path: (
+            200,
+            {
+                "deployment_pause_supported": True,
+                "submission_inflight": 0,
+            },
+        ),
+    )
+    monkeypatch.setattr(target, "snapshot", lambda _desired: {})
+
+    result = target.begin(
+        {
+            "transaction_id": "a" * 32,
+            "signature": "new",
+            "release_sha256": "release",
+            "files": {},
+            "units": [],
+            "package": None,
+        }
+    )
+
+    assert result["phase"] == "prepared"
+
+
+def test_system_control_state_allows_api_to_check_pause(
+    config: tuple[Path, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path, _ = config
+    target = Target(load_config(path)["targets"]["host"])
+    target.user = False
+    ownership: list[tuple[Path, int, int]] = []
+
+    def record_owner(directory: Path, uid: int, gid: int) -> None:
+        ownership.append((directory, uid, gid))
+
+    monkeypatch.setattr(os, "chown", record_owner)
+    monkeypatch.setattr(grp, "getgrnam", lambda name: SimpleNamespace(gr_gid=123) if name == "algoos" else None)
+
+    with target.mutex():
+        assert target.state.stat().st_mode & 0o777 == 0o710
+        assert ownership == [(target.state, 0, 123)]
+        assert (target.state / ".manager.lock").stat().st_mode & 0o777 == 0o600
 
 
 @pytest.mark.parametrize("case", ["example", "duplicate", "namespace", "wrong_control", "port", "relative"])

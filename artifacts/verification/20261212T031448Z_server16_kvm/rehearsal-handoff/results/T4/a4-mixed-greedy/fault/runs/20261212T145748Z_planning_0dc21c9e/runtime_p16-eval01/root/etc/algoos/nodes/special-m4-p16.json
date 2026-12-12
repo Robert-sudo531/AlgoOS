@@ -1,0 +1,12 @@
+{
+  "cache_max_bytes": 1073741824,
+  "cache_root": "/var/cache/algoos/special-m4-p16",
+  "machine_id": "p16-eval01",
+  "max_parallel": 2,
+  "native_socket": "/run/algoos/special-m4-p16.sock",
+  "node_id": "special-m4-p16",
+  "resource_profile": "/etc/algoos/resources/special-m4-p16.json",
+  "role": "special",
+  "staging_max_bytes_per_job": 67108864,
+  "work_root": "/var/lib/algoos/special/special-m4-p16"
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=AlgoOS compile agent compile-m5-p16
+After=algoos-compile-worker@compile-m5-p16.service
+Requires=algoos-compile-worker@compile-m5-p16.service
+
+[Service]
+Type=simple
+User=algoos
+Group=algoos
+WorkingDirectory=/opt/algoos
+Slice=algoos_636f6d70696c652d6d352d703136.slice
+EnvironmentFile=-/etc/algoos/algoos.env
+EnvironmentFile=/etc/algoos/instances/compile-m5-p16.env
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+ExecStartPre=/opt/algoos/.venv/bin/python /opt/algoos/deploy/scripts/run_role_worker.py --role compile --node-id compile-m5-p16 --config /etc/algoos/nodes/compile-m5-p16.json --wait-ready
+ExecStart=/opt/algoos/.venv/bin/algoos compile-agent --config /etc/algoos/nodes/compile-m5-p16.json
+
+[Install]
+WantedBy=multi-user.target

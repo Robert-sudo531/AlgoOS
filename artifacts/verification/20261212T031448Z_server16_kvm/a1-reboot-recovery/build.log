@@ -1,0 +1,276 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'json-c'
+--   Found json-c, version 0.18
+-- Checking for module 'libseccomp'
+--   Found libseccomp, version 2.6.0
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Checking for module 'json-c'
+--   Found json-c, version 0.18
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/pilot/pilot-sandbox-validation/asan
+[1/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/protocol/digest.cpp for CXX dependencies
+[2/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/protocol/messages.cpp for CXX dependencies
+[3/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/sandbox/classify.cpp for CXX dependencies
+[4/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp for CXX dependencies
+[5/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/runner/comparator.cpp for CXX dependencies
+[6/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/worker/cancel_registry.cpp for CXX dependencies
+[7/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/sandbox/sandbox.cpp for CXX dependencies
+[8/22] Scanning /opt/algoos/nodes/workers/public/cpp/src/worker/socket_server.cpp for CXX dependencies
+[9/22] Generating CXX dyndep file cpp/CMakeFiles/algoos_core.dir/CXX.dd
+[10/22] Scanning /opt/algoos/tests/native/core_tests.cpp for CXX dependencies
+[11/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/json.cpp.o
+/opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp: In function ‘void algoos::protocol::{anonymous}::check_tokens(std::string_view)’:
+/opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp:102:35: warning: conversion from ‘long unsigned int’ to ‘unsigned int’ may change value [-Wconversion]
+  102 |         unsigned unit = std::stoul(std::string(wire.substr(i + 2, 4)), nullptr, 16);
+      |                         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp:106:36: warning: conversion from ‘long unsigned int’ to ‘unsigned int’ may change value [-Wconversion]
+  106 |           unsigned low = std::stoul(std::string(wire.substr(i + 2, 4)), nullptr, 16);
+      |                          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[12/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/messages.cpp.o
+/opt/algoos/nodes/workers/public/cpp/src/protocol/messages.cpp:29:28: warning: ‘std::optional<std::__cxx11::basic_string<char> > algoos::protocol::{anonymous}::optional_string(json_object*, const char*)’ defined but not used [-Wunused-function]
+   29 | std::optional<std::string> optional_string(json_object* object, const char* key) {
+      |                            ^~~~~~~~~~~~~~~
+[13/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/sandbox/classify.cpp.o
+[14/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/sandbox/sandbox.cpp.o
+[15/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/runner/comparator.cpp.o
+[16/22] Generating CXX dyndep file cpp/CMakeFiles/algoos_core_tests.dir/CXX.dd
+[17/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/worker/socket_server.cpp.o
+[18/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/worker/cancel_registry.cpp.o
+[19/22] Building CXX object cpp/CMakeFiles/algoos_core_tests.dir/__/__/__/__/tests/native/core_tests.cpp.o
+[20/22] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/digest.cpp.o
+In file included from /usr/include/c++/14/regex:50,
+                 from /opt/algoos/nodes/workers/public/cpp/src/protocol/digest.cpp:6:
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_begin() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:281:24:
+/usr/include/c++/14/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+In file included from /usr/include/c++/14/regex:65:
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_begin() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:279:17: note: ‘__tmp’ declared here
+  279 |         _StateT __tmp(_S_opcode_subexpr_begin);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_begin() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:281:24:
+/usr/include/c++/14/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_begin() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:279:17: note: ‘__tmp’ declared here
+  279 |         _StateT __tmp(_S_opcode_subexpr_begin);
+      |                 ^~~~~
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_end() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:290:24:
+/usr/include/c++/14/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_end() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:287:17: note: ‘__tmp’ declared here
+  287 |         _StateT __tmp(_S_opcode_subexpr_end);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_end() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:290:24:
+/usr/include/c++/14/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_subexpr_end() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:287:17: note: ‘__tmp’ declared here
+  287 |         _StateT __tmp(_S_opcode_subexpr_end);
+      |                 ^~~~~
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_repeat(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:263:24:
+/usr/include/c++/14/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_repeat(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:257:17: note: ‘__tmp’ declared here
+  257 |         _StateT __tmp(_S_opcode_repeat);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_repeat(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:263:24:
+/usr/include/c++/14/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_repeat(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:257:17: note: ‘__tmp’ declared here
+  257 |         _StateT __tmp(_S_opcode_repeat);
+      |                 ^~~~~
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/14/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/14/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/14/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/14/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/14/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/14/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/14/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+[21/22] Linking CXX static library cpp/libalgoos_core.a
+[22/22] Linking CXX executable cpp/algoos-core-tests
+Internal ctest changing into directory: /home/pilot/pilot-sandbox-validation/asan
+UpdateCTestConfiguration  from :/home/pilot/pilot-sandbox-validation/asan/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/pilot/pilot-sandbox-validation/asan/DartConfiguration.tcl
+Test project /home/pilot/pilot-sandbox-validation/asan
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: algoos_core
+
+1: Test command: /home/pilot/pilot-sandbox-validation/asan/cpp/algoos-core-tests
+1: Working Directory: /home/pilot/pilot-sandbox-validation/asan/cpp
+1: Test timeout computed to be: 10000000
+1: ok: sha256 abc
+1: ok: sha256 empty
+1: ok: hash wire format
+1: ok: json int
+1: ok: json utf-8
+1: ok: duplicate keys rejected
+1: ok: overflowing integer rejected
+1: ok: NaN rejected
+1: ok: normalize crlf + trailing blanks
+1: ok: preserve leading space
+1: ok: read bounded exact
+1: ok: read bounded truncated
+1: ok: cancel attach lower sequence
+1: ok: cancel attach higher sequence
+1: ok: cancel registry tracks two active cases
+1: ok: short circuit keeps lower sequence
+1: ok: short circuit cancels higher sequence
+1: ok: short circuit kills only higher sequence
+1: ok: short circuit reason
+1: ok: submission cancel covers lower sequence
+1: ok: submission cancel reason
+1: ok: submission cancel kills every active case
+1: ok: narrowed boundary keeps seq 2
+1: ok: narrowed boundary still cancels seq 4
+1: ok: healthy needs compare
+1: ok: OOM takes priority
+1: ok: wall timeout
+1: ok: crash signal
+1: ok: non-zero exit
+1: ok: memory peak
+1: ok: cpu time over
+1: ok: output size over
+1: ok: verdict name
+1: ok: sandbox setup succeeds
+1: ok: sandbox child exits 0
+1: ok: sandbox output captured
+1: ok: cgroup memory peak recorded
+1: ok: sandbox reports full isolation
+1: ok: crash signal observed
+1: ok: wall watchdog fires
+1: ok: watchdog classifies TLE
+1: ok: concurrent sandbox launches complete without spurious wall timeouts
+1: all unit tests passed
+1/1 Test #1: algoos_core ......................   Passed    0.77 sec
+
+The following tests passed:
+	algoos_core
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.79 sec
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'json-c'
+--   Found json-c, version 0.18
+-- Checking for module 'libseccomp'
+--   Found libseccomp, version 2.6.0
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Checking for module 'json-c'
+--   Found json-c, version 0.18
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/pilot/pilot-sandbox-validation/release
+[1/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/protocol/digest.cpp for CXX dependencies
+[2/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/protocol/messages.cpp for CXX dependencies
+[3/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp for CXX dependencies
+[4/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/sandbox/classify.cpp for CXX dependencies
+[5/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/sandbox/sandbox.cpp for CXX dependencies
+[6/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/runner/comparator.cpp for CXX dependencies
+[7/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/worker/cancel_registry.cpp for CXX dependencies
+[8/36] Scanning /opt/algoos/nodes/workers/public/cpp/src/worker/socket_server.cpp for CXX dependencies
+[9/36] Generating CXX dyndep file cpp/CMakeFiles/algoos_core.dir/CXX.dd
+[10/36] Scanning /opt/algoos/nodes/workers/compile/cpp/main.cpp for CXX dependencies
+[11/36] Scanning /opt/algoos/nodes/workers/compile/cpp/compile_service.cpp for CXX dependencies
+[12/36] Scanning /opt/algoos/nodes/workers/eval/cpp/main.cpp for CXX dependencies
+[13/36] Scanning /opt/algoos/nodes/workers/special/cpp/main.cpp for CXX dependencies
+[14/36] Scanning /opt/algoos/nodes/workers/eval/cpp/eval_service.cpp for CXX dependencies
+[15/36] Scanning /opt/algoos/nodes/workers/special/cpp/special_service.cpp for CXX dependencies
+[16/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/messages.cpp.o
+/opt/algoos/nodes/workers/public/cpp/src/protocol/messages.cpp:29:28: warning: ‘std::optional<std::__cxx11::basic_string<char> > algoos::protocol::{anonymous}::optional_string(json_object*, const char*)’ defined but not used [-Wunused-function]
+   29 | std::optional<std::string> optional_string(json_object* object, const char* key) {
+      |                            ^~~~~~~~~~~~~~~
+[17/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/json.cpp.o
+/opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp: In function ‘void algoos::protocol::{anonymous}::check_tokens(std::string_view)’:
+/opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp:102:35: warning: conversion from ‘long unsigned int’ to ‘unsigned int’ may change value [-Wconversion]
+  102 |         unsigned unit = std::stoul(std::string(wire.substr(i + 2, 4)), nullptr, 16);
+      |                         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/algoos/nodes/workers/public/cpp/src/protocol/json.cpp:106:36: warning: conversion from ‘long unsigned int’ to ‘unsigned int’ may change value [-Wconversion]
+  106 |           unsigned low = std::stoul(std::string(wire.substr(i + 2, 4)), nullptr, 16);
+      |                          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[18/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/sandbox/classify.cpp.o
+[19/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/runner/comparator.cpp.o
+[20/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/sandbox/sandbox.cpp.o
+[21/36] Generating CXX dyndep file cpp/workers/compile/CMakeFiles/algoos_compile.dir/CXX.dd
+[22/36] Generating CXX dyndep file cpp/workers/eval/CMakeFiles/algoos_eval.dir/CXX.dd
+[23/36] Generating CXX dyndep file cpp/workers/special/CMakeFiles/algoos_special.dir/CXX.dd
+[24/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/worker/socket_server.cpp.o
+[25/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/worker/cancel_registry.cpp.o
+[26/36] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/digest.cpp.o
+[27/36] Linking CXX static library cpp/libalgoos_core.a
+[28/36] Building CXX object cpp/workers/compile/CMakeFiles/algoos_compile.dir/main.cpp.o
+[29/36] Building CXX object cpp/workers/eval/CMakeFiles/algoos_eval.dir/main.cpp.o
+[30/36] Building CXX object cpp/workers/compile/CMakeFiles/algoos_compile.dir/compile_service.cpp.o
+[31/36] Linking CXX executable cpp/algoos-compile
+[32/36] Building CXX object cpp/workers/special/CMakeFiles/algoos_special.dir/main.cpp.o
+[33/36] Building CXX object cpp/workers/eval/CMakeFiles/algoos_eval.dir/eval_service.cpp.o
+[34/36] Linking CXX executable cpp/algoos-eval
+[35/36] Building CXX object cpp/workers/special/CMakeFiles/algoos_special.dir/special_service.cpp.o
+[36/36] Linking CXX executable cpp/algoos-special

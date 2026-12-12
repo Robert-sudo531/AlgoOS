@@ -1,0 +1,71 @@
+{
+  "activation_ready": true,
+  "configuration_sha256": "sha256:84bce0bfa7612d04d5f7df66f86d4a5e4f0b86d1c40090a9056dda6451b8b53a",
+  "cpu_overhead_policy": "Agent/Worker service CPU shares the assigned role CPU quota; no extra CPU added",
+  "deployment_executed": false,
+  "disk_reserve_bytes": 268435456,
+  "example_only": false,
+  "file_modes": {
+    "etc/algoos/instances/special-m4-p16.env": 416,
+    "etc/algoos/nodes/special-m4-p16.json": 416,
+    "etc/algoos/resources/special-m4-p16.json": 416,
+    "etc/systemd/system/algoos-special-agent@special-m4-p16.service": 420,
+    "etc/systemd/system/algoos-special-worker@special-m4-p16.service": 420,
+    "etc/systemd/system/algoos_7370656369616c2d6d342d703136.slice": 420
+  },
+  "files_sha256": {
+    "etc/algoos/instances/special-m4-p16.env": "sha256:4dce2de23bde13e284a5b7644f20994a0d5081f94ccb4b733e6ecea6956a554c",
+    "etc/algoos/nodes/special-m4-p16.json": "sha256:1f835ded301ec26908eb324b83902542e854118dbe02d85dd138a5c573bfed4f",
+    "etc/algoos/resources/special-m4-p16.json": "sha256:321697cfbe7184ee9b56a9f6a3dc0da31fe31cd655b2364566b0b760e2bf47bb",
+    "etc/systemd/system/algoos-special-agent@special-m4-p16.service": "sha256:2e1f932dfb06dbf1ee5dbac4ef15640e00fcd98387829c2f9b0ce589f301baf2",
+    "etc/systemd/system/algoos-special-worker@special-m4-p16.service": "sha256:d5df3c06b52a7930b2eaadeeb627f94061ae78b41ecad23c1119ce8691410d40",
+    "etc/systemd/system/algoos_7370656369616c2d6d342d703136.slice": "sha256:d1b2cb34f84dac862a876cdc6b59146cb4ab3045832598638732ccc59f4ff1dc"
+  },
+  "host": "10.77.2.1",
+  "host_required_cpu_cores": 2.0,
+  "host_required_memory_bytes": 478150656,
+  "input_sha256": "sha256:fd187d8cae1b96811dbb9dde65aa05ecf368b2333e4c4be6be2f0aef6996dadf",
+  "instances": [
+    {
+      "agent_service": "algoos-special-agent@special-m4-p16.service",
+      "cache_bytes": 1073741824,
+      "cpu_cores": 1.75,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 1750000,
+      "memory_max_bytes": 209715200,
+      "node_id": "special-m4-p16",
+      "overhead_memory_bytes": 142606336,
+      "role": "special",
+      "slice": "algoos_7370656369616c2d6d342d703136.slice",
+      "slots": 2,
+      "staging_max_bytes_per_job": 67108864,
+      "worker_service": "algoos-special-worker@special-m4-p16.service",
+      "workload_memory_bytes": 67108864
+    }
+  ],
+  "kind": "role_runtime_package",
+  "machine_id": "p16-eval01",
+  "not_run": [
+    "P4.3 control integration and business verdict smoke",
+    "P5 full cluster/recovery matrix"
+  ],
+  "outside_cpu_cores": 0.25,
+  "outside_memory_floor_bytes": 268435456,
+  "persistent_cache_bytes": 1073741824,
+  "plan_sha256": "sha256:eb6be4f8fd5bca25bbc478e659fa3b14ca4b2b52dc9f291adb368a5a1acf60b9",
+  "registration_api": 1,
+  "reservation": {
+    "instance_overhead_total_bytes": 142606336,
+    "planning_reserved_memory_bytes": 805306368,
+    "remaining_outside_instances_bytes": 662700032
+  },
+  "runtime_api": 1,
+  "runtime_policy": "cache_aware",
+  "shared_environment_file": "/etc/algoos/algoos.env",
+  "source_policy_sha256": "sha256:bb59f166c23f4b91cd5742e809d83bc84dcca6836eef78e1290c0491789061a0",
+  "source_preview_sha256": "sha256:d0d6ede554261d5a46409f5099eb96244e9e776f608b86ae2fd90fc166dee5c9",
+  "stage": "P4.2",
+  "staging_bytes": 134217728,
+  "status": "prepared",
+  "version": 1
+}

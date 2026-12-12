@@ -1,6 +1,26 @@
 # 16 vCPU / 32 GiB 服务器部署试点
 
-试点先在 AlgoOS 上演练相同资源拆成 1、2、4 台执行机，以及大小 VM 混用，再与同形 DOMjudge 核对各机的实际接单量，再验证 planning 经 SSH 切换职责与配额时的行为，以及回放和采集能够持续支撑的到达速率。交付物是可复装的镜像和清单、一组可对账的原始记录、一张已复测的问题表，以及 80 核阶段的机时和磁盘预算。两台服务器的吞吐分别测量。[80 vCPU 正式实验](server_experiment_80vcpu.md)
+这台服务器只做一次端到端演习，用真实提交检查两套系统从建网、克隆、启动、判题到对账、恢复、归档的完整流程。已启动的 A2 W100 排空并归档，后续每条未验证的路径走一个代表配置。演习交付可复装的物料和清单、原始记录、问题与修复、复测证据以及正式机放行条件。拓扑、规划策略、CPU 与网络的性能比较在 80 vCPU 主机的正式轮开展。[80 vCPU 正式实验](server_experiment_80vcpu.md) · [试点复盘](server_pilot_16vcpu_retrospective.md)
+
+## 2026-12-12 现场预检
+
+A4 与 D1 已在这台 16 核宿主完成同一窗口的回放，各 10 AC、760 点，来源 ID、源码 SHA-256 和方言相同。两组均冷启动数据来宾，验证旧 C/C++ 源码与判定，并分别取得新 C17、C++17 的 AC。T2 的 DOMjudge 四种配置均完成 W100，99 AC、1 CE、7,509 点，预期的 daemon 都实际接单。A1、A2 同窗均已排空归档，A2 两台评测机分别完成 3,720 和 3,789 点。短窗演习已于北京时间 23:18 完成，详见配对、规划、整形和恢复的归档。[试点复盘](server_pilot_16vcpu_retrospective.md)
+
+11:14（北京时间）从实例重启后的新地址连通，`vmx` 与 `/dev/kvm` 已可见。宿主安装 QEMU、libvirt 和 OVMF，KVM、vhost-net 与 cgroup 检查通过。续传后 1,153 项物料、DVD 哈希及两份大样本回放清单均校验通过。已创建服务侧 `virbr-p16-svc`、执行侧 `virbr-p16-exec` 及两桥间的 veth。已用校验后的 DVD 安装 `p16-initial`，从系统盘启动 Debian 13.8，经 SSH 和 `/dev/ttyS0` 登录并确认 UEFI 引导文件。[KVM 开跑记录](../../artifacts/verification/20261212T031448Z_server16_kvm/manifest.json)
+
+GCC 14.2 的完整 ASan/UBSan 测试为 6 项通过、1 项 C23 宏测试失败，复现此前 Debian 工具链差异。重新核对本轮使用的七种方言，C/C++ 宏和 GNU/ISO 方言探针均通过。Python 测试为 244 项通过、54 项跳过、10 项未选中。离线容器镜像分别归档于宿主 `~/algoos-pilot/images/`。基础盘实际占用约 12 GiB。回放 VM 已完整复制，后续两套系统的业务来宾采用同一冻结母盘上的独立 qcow2 写层，以在 200 GiB 根盘内保留多套对照拓扑。结果记录此磁盘模式。[来宾验收日志](../../artifacts/verification/20261212T031448Z_server16_kvm/guest-validation.log)
+
+### 启用嵌套虚拟化前
+
+11:08（北京时间）已登录新的 `c7i.4xlarge`（`ap-southeast-2b`）。实测 16 vCPU、内核可见 30.81 GiB、200 GiB 根盘约余 191 GiB。Intel CPU 的 `vmx` 和 `/dev/kvm` 仍不可见。按 AWS 的现有实例流程，在停止状态启用 Nested virtualization 后再启动。重新实测阶段先核对实际 MemTotal 和宿主余量。上一台的 EBS 位于 `ap-southeast-2a`。新机物料放在用户目录 `~/algoos-pilot`，首次传输和 DVD 下载在 SSH 断开前未完成校验，恢复连接后需续传或重新校验。[新机现场记录](../../artifacts/verification/20261212T030852Z_server16_c7i/manifest.json) · [AWS 嵌套虚拟化](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.html)
+
+### 上一台实例的记录
+
+已通过 SSH 登录 `c5ad.4xlarge`，确认 Ubuntu 26.04.1、16 vCPU 和约 31 GiB 内核可见内存。AMD EPYC 来宾未获 `svm` 标志，`/dev/kvm` 缺失。AWS 的嵌套虚拟化支持列表未包含 C5ad。试点需迁至支持嵌套虚拟化的宿主，例如同为 16 vCPU / 32 GiB 的 `c7i.4xlarge`，并启用该 CPU 选项。[AWS 嵌套虚拟化文档](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.html) · [C7i 规格](https://aws.amazon.com/ec2/instance-types/c7i/)
+
+现场根分区原有约 4.7 GiB 可用。100 GiB EBS 经 `wipefs --no-act`、`blkid -p` 和 `file -s` 检查后，按确认范围初始化为 ext4，挂载到 `/srv/algoos-pilot`。1,153 项试点材料已复核 SHA-256，存于该盘的 `staging/prep-6170d7af7df1.ITJGigCj/`。Debian DVD 从官方镜像下载并与本地校验清单匹配，保存在 `media/debian-13.8.0-amd64-DVD-1.iso`，完成后盘上还余约 94 GiB。若要将该 EBS 接到新实例，选择同一可用区 `ap-southeast-2a` 并按 UUID 重新挂载。两块 300 GB NVMe 为实例存储，停机或更换类型前应先迁出所需数据。[现场证据](../../artifacts/verification/20261212T030340Z_server16_ebs/manifest.json) · [EBS 挂载手册](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html) · [EC2 实例存储生命周期](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html)
+
+在提供嵌套虚拟化的主机上，确认 CPU 扩展可见，再安装 QEMU/KVM、libvirt、OVMF 和 virt-install。准备阶段可用 `scp` 转移 Debian DVD，也可在有外网的准备环境下载同一 ISO，完成后按发布清单核对 SHA-256。以 `virt-host-validate qemu` 和一个 KVM 来宾实际启动作为准入依据。[Ubuntu 虚拟化说明](https://documentation.ubuntu.com/core/how-to-guides/manage-ubuntu-core/test-on-qemu/)
 
 ## 1. 先把资源分清
 
@@ -17,9 +37,7 @@
 
 每轮另留宿主 **2 / 6**、负载和采集 VM **1 / 2**，合计 **16 / 32**。3.5 GiB 在 libvirt 中填写 3,584 MiB。A4 的池槽负责不同阶段，特判槽只在对应题目上参与。按角色记录已占槽时间。另测 D1 仅开 1 个 daemon 作为串行诊断。主组的 4 槽用于核实配置与归因。测试规划器时，允许其在相同执行侧 **8 / 14** 内重新分配配额，记录实际槽数。若宿主或负载 VM 先出现内存压力、steal 或持续发送迟到，先调整预算并对全部配对组同步重跑。
 
-**扩容预演。** 将 A2 的两台执行 VM 固定为每台 7 GiB，分别给每台 2、3、4 vCPU，得到执行端 **4、6、8 vCPU**，业务端合计 **9、11、13 vCPU / 24 GiB**。按 A2 固定角色，每台 2 槽，最小档给系统及 Agent 保留 CPU 时间，三档冻结相同的实例配额用于固定并发诊断。随后在 8 核档逐步开放更多 eval 槽，保存实际配额和吞吐。用相同的中段 300 份实测，报告满槽运行区间、各池等待和排空时间。
-
-**强弱机混跑。** 四台执行 VM 固定各 3.5 GiB，把 vCPU 从同构的 **2+2+2+2** 改成 **4+2+1+1**，总数仍是 8。固定参照的四台依次放 eval、compile、eval、special，每台 1 槽。先测此配置，再只交换前两台的职责，从而检验强机给评测或编译的影响。每台独立读回 vCPU、可用 RAM、cgroup 和实际任务数。一核机按资源探测值留出系统份额。用混合规格和同构四机各跑固定、贪心、退火；另配同形 DOMjudge，四台各一个 daemon。两端保留相同的 CPU 集和提交顺序。正式机再验证 14/8/3 核三档设备同池的结果。
+**强弱机混跑。** 四台 AlgoOS 执行 VM 固定各 3.5 GiB，使用 **4+2+1+1** vCPU，依次部署 eval、compile、eval、special 作为固定参照。读回 vCPU、实际 RAM、quota 与节点名册。用该形状跑通贪心、退火以及限制链路后的业务路径。执行端 vCPU 扩容、对调职责及同形 DOMjudge 的完整比较放进 80 核正式矩阵。
 
 ## 2. 从服务器到第一份可核对判题
 
@@ -40,25 +58,19 @@
 | 批次 | 数据与动作 | 过关证据 |
 |---|---|---|
 | T1 功能与持久性 | 两系统各跑功能集、F 的正反例、六题各一份归档源码，再跑开场 `offset=0,count=10`。排空后分别冷启动 data 和 domserver，再投一份 C、一份 C++。 | 留下来源 ID → 平台 ID → 最终判定/点数的映射。10 份历史参考为 760 点。重启前后同一提交和源码/结果可读，新任务有终态。 |
-| T2 集中与拆机 | D1 先开 1 个 daemon，再在同一 VM 开 4 个。D4 在四台 VM 各开一个。D2 每机两个用于辨别“拆机”和“同机多进程”交互。每个 daemon 有独立 Compose 项目名、工作卷、注册身份和绑核。在队列有积压时跑开场 100 份。A1、A2、A4 用同窗口，逐一与 D1、D2、D4 配对。 | D1:4、D2:2×2、D4:4×1 均有 4 个不同 daemon 实际接单，并用时间区间交叠/CPU 采样确认并发。按 judgehost 汇总本轮 judging/run。A4 两个 eval 均有执行点，compile 与 F 的 special 均能溯源。单 daemon 结果单列。[多机查询](../../domjudge/deployment.md) |
-| T3 配对预演 | A1/D1、A2/D2、A4/D4 分别以相同的四个工作槽跑中段 `5141/300`。首轮从已验收基线恢复，按相同 20 份预热（offset 150）排空，再对测试段计时。第二轮调换顺序，再按第 1 节完成 A2 的 4/6/8 vCPU 预演。 | 每对的来源 ID、哈希、语言与到达顺序相同。300 份含 3 份 C，最多 19,946 点。每个来源 ID 可解释接受、编译结果、执行点数和终态。异常轮保留记录。 |
-| T4 跨机 planning | 用与主测试分离的约 64 份代表负载校准，加入独立特判样例。在四机同构及 4+2+1+1 混合规格分别生成 inventory、校准各机性能，在各自配置上跑固定分池、贪心和退火。每次应用后回放同一 300 份。 | 报告、最终计划和运行时名册一一对应。至少验证一次实际职责切换、相同配置无变更、失败后恢复。实际跑普通题和 F。大窗不直接送给有操作上限的模拟评价器。[正式模型边界](server_experiment_80vcpu.md) |
-| T5 异构与受限网络 | 先在 A4、D4 同构和 4+2+1+1 两种配置配对测中段 300 份。再恢复同构规格。慢核组将两台执行机的 quota 降为一半（预先写明角色/编号），全机 75% 作等总量参照。带宽组将公共出口从 1,000 降到 100 Mbit/s，时延组恢复原带宽后每方向单增 5 ms。可另对其中一台慢机的虚拟接口单独限速，记录每机可用速率。 | 分别验证每机计算基准、执行侧到服务侧合计双向吞吐、RTT 增量、撤销后复原。半数慢机的放置固定并公布。必要时交换慢机角色检查是否只拖慢了 compile 池。所有测量在干预后复做，探针流量避开业务计时。 |
-| T6 规模和恢复彩排 | 在负载 VM 离线展开正式的 5,000、10,000 两窗，核对派生索引不含被排除的八个 ID、每窗数量充足且有序清单 SHA-256 一致。两端各用 `7800/1000` 做一次带采集的容量彩排，记录前后半段速率、最后排空与各卷增长。断点和恢复演练放在单独的 10 或 100 份轮。 | 生成选窗哈希、实测点/秒、磁盘增长和采集开销。校验同一来源 ID 无重复接受、既有结果可按 ID 补取。恢复轮单独归档。若 16 核的机时只够跑完 300 份，把 1,000 份彩排移到 80 核首轮，在校准完毕后才放行 5,000/10,000。 |
+| T2 集中与拆机 | 保留 D1 单 daemon、D1 四 daemon、D2、D4 与修补后的 A1 开场 100 份。让已在跑的 A2 W100 排空。四机 AlgoOS 用 T3 验收。 | 100 份应各有一个接受事件和终态，参考为 99 AC、1 CE、7,509 实跑点。核对每个节点的接单数和版本，保留故障轮。 |
+| T3 配对、恢复基线与采集 | A4 与 D4 分别恢复自己的独立写层，回放相同的 3 份预热段（offset 150）并排空，再走相同开场 `0/10`。A4 再查普通题及 CF991 F 的特判。 | 比对有序来源 ID、源码 SHA-256、方言、接受和终态，确认 760 个开场执行点可导出。保存节点名册、每进程接单、资源采集和轮前后盘占用。 |
+| T4 跨机 planning | 在四台 **4+2+1+1** 上收集 CPU、内存、带宽和 RTT，用 10 份赛时源码（A–E 各两份）和一份独立特判做校准。依次验固定、贪心和退火的实际部署与判题，检查同方案重放和一次候选启动失败的回退。 | 每种方法归档输入、报告、计划、部署回执和运行名册。校准只验证输入到应用的流程，正式比较使用独立校准集、大窗和重复区组。 |
+| T5 异构与受限网络 | 在同一混合规格上，对执行侧与服务侧的公共链路先测 1,000 Mbit/s 基线、再测 100 Mbit/s，再以基线带宽每方向各加 5 ms。对两台执行来宾施加 50% 的 vCPU quota，走一份普通题和一份特判。最后清除整形与 quota。 | 保留限速前、干预后、撤销后的双向带宽、RTT、qdisc 和 CPU 结果。整形流量走已登记的两桥 veth，业务测试避开 iperf3 探针。 |
+| T6 大窗和断点 | 在回放 VM 离线展开 5,000、10,000 两个正式窗口并核对索引。AlgoOS 和 DOMjudge 各跑一次开场 `0/10` 的受控断点，接受四份后退出，再用同一轮目录接着跑。 | 发布大窗有序 ID 哈希，核对派生索引排除了 8 份 GNU C11。每组断点只有一次，10 个来源各有一个接受和一个终态。 |
 
-**回放入口。** 下列示例从负载 VM 的仓库根目录、已按锁文件同步的环境运行。先由私有环境提供 AlgoOS token、DOMjudge 提交/采集账号及 `DJ_CONTEST`。两个命令分属不同开机轮次。示例目录每次更换。试点从原速和 8 个在途 POST 起步，7,200 秒是初始排空预算，按预演调整并在配对两侧一致冻结。
+**回放入口。** 从负载 VM 仓库根目录用同一个采集器。私有环境提供 AlgoOS token、DOMjudge 提交与采集账号以及 `DJ_CONTEST`。两个命令分属不同业务组，输出目录分别新建。[统一采集器](../../experiments/runner/replay_paired.py)
 
 ```bash
-mkdir -p work/pilot16/r01
-uv run --no-sync python -m experiments.runner.replay_codeforces assets/contests/codeforces991/sources.zip \
-  --api http://10.77.0.10:8080 --dialects experiments/profiles/cf991_dialects.json \
-  --strategy cache_aware --offset 5141 --count 300 --speed 1 --concurrency 8 --timeout 7200 \
-  --output work/pilot16/r01/a4.jsonl
-
-uv run --no-sync python -m domjudge.adapters.replay assets/contests/codeforces991/sources.zip \
-  --api http://10.77.0.40:12345 --contest "${DJ_CONTEST:?set the experiment contest ID}" \
-  --offset 5141 --count 300 --speed 1 --concurrency 8 --timeout 7200 \
-  --output work/pilot16/r01/d4
+uv run --offline --no-sync python -m experiments.runner.replay_paired algoos 0 10 work/pilot16/a4 \
+  --api http://10.77.0.10:8080 --speed 1 --concurrency 8 --timeout 10800
+uv run --offline --no-sync python -m experiments.runner.replay_paired domjudge 0 10 work/pilot16/d4 \
+  --api http://10.77.0.40:12345 --contest "$DJ_CONTEST" --speed 1 --concurrency 8 --timeout 10800
 ```
 
 **planning 入口。** 在管理来宾准备 `work/pilot16/input.json`（含固定 control/data、本轮所有实际执行机、实测资源/链路/题型与校准负载）和私有 `work/pilot16/deployment.json`（同一组机器 ID、SSH 指纹、实际账号、已安装的角色、旧 node_id、服务开销/预留）。各候选机预装三类 worker 与 Agent，CPU 和内存预算小于来宾可用容量。以贪心为例，先看建议，再走真实探测和部署。
@@ -86,6 +98,6 @@ uv run --no-sync python -m deploy.offline.run_planning \
 | 断连、盘满或没有终态 | 先保存意图/接受事件、队列、数据库/对象存储、JetStream/WAL/数据库日志与各卷高水位。对不确定的 POST 按 ID 对账。DOMjudge 同一负载机、同次开机和相同配置可用原目录 `--resume`。载机重启后只读补采。AlgoOS 按已接受 file_id 补查。 | 每个来源 ID 的状态、重试和恢复时间可追溯。异常批次和复测批次分别编号。 |
 | 慢网参数已设但业务无变化 | 检查服务和执行 VM 的 tap 是否在预定桥，双向 iperf3 大流量走公共链路，采集 qdisc 计数。校准主干聚合带宽及执行机到 data 的 RTT，再撤销并验证。 | 拟定容差为带宽目标的 ±10%、新增 RTT 的 ±2 ms。若裸桥达不到目标，则冻结两端都可重复达到的值，正式机重新标定。 |
 
-**机时与容量怎么估。** 在同一预热状态记录第 0、300、1,000 份之后各盘实际占用及峰值，分别统计数据库/对象、执行临时盘、宿主 qcow2、采集证据盘和备份。按实测每提交、每点的写入组成估算目标窗，避免将同一写入重复计入。留出运行高水位、快照、离线导出和至少 20% 物理余量。对两个正式窗口分别列出到达时长 5,257 s、6,819 s 除以倍率，再加实测尾部排空、快照恢复、预热和导出时间。先在 16 核做量级预算，80 核重新跑 1,000 份后按其实际服务率、盘增长和最大并发校正。每完成一个大窗更新实测与预估偏差。
+**机时与容量怎么估。** 用已完成的 W100 和短窗记录得到盘占用与排空的量级，按 5,000／10,000 窗的提交数和实跑点数做保守外推。分别核算业务卷、运行盘、快照、采集和备份，至少留 20% 物理盘余量。80 核从首批正式轮起记录占用和吞吐，以实际排空、快照恢复与导出开销更新机时预算。
 
-**交接与放行。** 结果放 `artifacts/experiments/<UTC>_server16/<T编号>/<区组>/<系统>/`。总表逐项登记版本、输入、状态、数值或差异、原始路径、修复版本和复测批次。提交与终态计数吻合，持久性、1/2/4 台执行机的三池覆盖、4/6/8 vCPU 扩容、混合机型的实际任务分布、多 daemon、跨机 planning、整形和负载采集均有证据后，将镜像/题包哈希、拓扑 XML、部署 inventory、各机实测表、统一采集配置和未结问题带到 80 核。私有配置另存，只归档脱敏副本。80 核先用同一套 10/100/300 与 1,000 份核对资源、负载和参数，再放大到正式的 5,000/10,000。任何未通过项注明会阻塞的实验行和复测条件。
+**交接与放行。** 结果在试点宿主的 `~/algoos-pilot/results/T{1..6}/`。短窗协调器日志在 `~/algoos-pilot/logs/rehearsal-20261212.log`，各阶段回执与完成标记在 `~/algoos-pilot/results/rehearsal/`。复盘登记执行版本、窗口指纹、源数据和归档路径、遇到的问题、修复及复测结果。向正式机交付镜像与题包哈希、拓扑 XML、部署 inventory、统一采集配置和通过的放行条件。私有配置单独交付。80 核上做设备、网络、服务和槽位准入检查，然后按冻结配置直接开始正式轮。

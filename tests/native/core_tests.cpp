@@ -2,12 +2,15 @@
 #include <fcntl.h>
 #include <unistd.h>
 
+#include <array>
+#include <barrier>
 #include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "algoos/protocol/digest.hpp"
@@ -244,6 +247,29 @@ void test_sandbox() {
   expect(algoos::sandbox::classify(timed.evidence, slow.limits) &&
              algoos::sandbox::classify(timed.evidence, slow.limits)->verdict == Verdict::TLE,
          "watchdog classifies TLE");
+
+  // The A1 pilot exposed false wall timeouts when two launcher threads cloned
+  // simultaneously and both child processes performed library setup before exec.
+  std::barrier start(2);
+  std::array<bool, 2> concurrent_ok{};
+  auto run_parallel = [&](std::size_t slot) {
+    auto concurrent = request;
+    concurrent.work_dir = (work / ("parallel-" + std::to_string(slot))).string();
+    start.arrive_and_wait();
+    for (int i = 0; i < 64; ++i) {
+      const auto child = algoos::sandbox::run(concurrent);
+      if (child.evidence.setup_failed || child.evidence.wall_dog_fired ||
+          !child.evidence.wifexited || child.evidence.exit_code != 0 ||
+          child.evidence.out_size != 4 || child.sandbox_mode != "full") return;
+    }
+    concurrent_ok[slot] = true;
+  };
+  std::jthread first(run_parallel, 0);
+  std::jthread second(run_parallel, 1);
+  first.join();
+  second.join();
+  expect(concurrent_ok[0] && concurrent_ok[1],
+         "concurrent sandbox launches complete without spurious wall timeouts");
   fs::remove_all(root);
 }
 

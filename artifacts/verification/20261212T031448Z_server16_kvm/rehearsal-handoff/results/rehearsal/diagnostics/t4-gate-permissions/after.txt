@@ -1,0 +1,7 @@
+f: /var/lib/algoos/auto-deployment
+drwxr-xr-x root   root   /
+drwxr-xr-x root   root   var
+drwxr-xr-x root   root   lib
+drwxr-xr-x algoos algoos algoos
+drwx--x--- root   algoos auto-deployment
+{"status":"ok","node":"control-01","planning_mode":"dynamic","role_roster_sha256":null,"deployment_pause_supported":true,"deployment_paused":false,"submission_inflight":0}

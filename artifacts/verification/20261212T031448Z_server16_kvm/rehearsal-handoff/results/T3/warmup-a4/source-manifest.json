@@ -1,0 +1,23 @@
+[
+  {
+    "submission_id": "39545956",
+    "creationTimeSeconds": 1529768361.0,
+    "target_problem": "A",
+    "language": "gnucpp11",
+    "source_hash": "sha256:b005c69d952a07649234bca1a9d97c65cf1fa262c9855bf3ac7adbbc2422feb6"
+  },
+  {
+    "submission_id": "39545957",
+    "creationTimeSeconds": 1529768361.0,
+    "target_problem": "A",
+    "language": "gnucpp14",
+    "source_hash": "sha256:5e1b1119d0bdf0c656d89b97814a31393db0013df7c26deaeb7513ff8c63c570"
+  },
+  {
+    "submission_id": "39545963",
+    "creationTimeSeconds": 1529768361.0,
+    "target_problem": "A",
+    "language": "gnucpp11",
+    "source_hash": "sha256:9e16d2262c6c787157833db78944291ae6ede1d6f8344cdcfd42f7b909956cc6"
+  }
+]

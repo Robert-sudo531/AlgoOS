@@ -37,7 +37,10 @@ def inventory_and_input(config, completed, normalization, folder, factory):
     for machine in completed["machines"]:
         target = targets[machine["machine_id"]]
         # A runtime must be preinstalled on hosts that execute roles or host control.
-        probe = factory(target).call("probe", {"runtime_required": bool(machine["allowed_roles"]) or target["control"]})
+        probe = factory(target).call(
+            "probe",
+            {"runtime_required": bool(machine["allowed_roles"] or target["adopt_node_ids"]) or target["control"]},
+        )
         require(
             type(probe.get("cpu_cores")) is int
             and type(probe.get("memory_bytes")) is int
@@ -156,7 +159,7 @@ def prepare_deployment(config, selected, folder, planner, factory):
     source = selected / "input.completed.json"
     completed = json.loads(source.read_text())
     normalized = json.loads((selected / "normalization.json").read_text())
-    _verified, adjustments, probes = inventory_and_input(config, completed, normalized, folder, factory)
+    verified, adjustments, probes = inventory_and_input(config, completed, normalized, folder, factory)
     # Replan after measured capacity/reservation changes; preserve the original user run.
     receipt = plan_roles(
         folder / "verified_input.json",
@@ -201,7 +204,12 @@ def prepare_deployment(config, selected, folder, planner, factory):
     roster = json.loads((control / "role_roster.json").read_text())
     signature = runtime_signature(metadata, roster, probes)
     payloads = {}
-    for machine in set(packages) | {config["control_machine_id"]}:
+    workers = {
+        machine["machine_id"]
+        for machine in verified["machines"]
+        if machine["allowed_roles"] or config["targets"][machine["machine_id"]]["adopt_node_ids"]
+    }
+    for machine in sorted(workers | {config["control_machine_id"]}):
         payloads[machine] = {
             "signature": signature,
             "release_sha256": probes[machine]["release_sha256"],

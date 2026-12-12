@@ -1,0 +1,6 @@
+qdisc tbf 1: root refcnt 17 rate 1Gbit burst 512Kb lat 100ms 
+ Sent 817577907 bytes 563708 pkt (dropped 18, overlimits 65116 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: parent 1:1 limit 1000 delay 5ms seed 2315799394683561020
+ Sent 384351041 bytes 263847 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

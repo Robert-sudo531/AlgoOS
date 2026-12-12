@@ -1,0 +1,7 @@
+algoos-special-01
+2
+MemTotal:        3431156 kB
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+lab0             UP             10.77.3.1/16 fe80::5054:ff:fe77:301/64 
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.3.1 
+fe80::/64 dev lab0 proto kernel metric 256 pref medium

@@ -16,6 +16,7 @@ case "$NODE_KIND" in control|compile|eval|special) ;; *) echo "unknown role: $NO
 id algoos >/dev/null 2>&1 || { echo "create the algoos service account first" >&2; exit 1; }
 install -d -o algoos -g algoos /var/lib/algoos /var/cache/algoos /etc/algoos/nodes
 if [[ "$NODE_KIND" == control ]]; then
+  install -d -o root -g algoos -m 0710 /var/lib/algoos/auto-deployment
   install -m 0644 "$ROOT"/nodes/control/systemd/*.service /etc/systemd/system/
 else
   install -m 0644 "$ROOT"/nodes/workers/"$NODE_KIND"/systemd/*.service /etc/systemd/system/

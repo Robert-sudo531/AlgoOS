@@ -1,0 +1,26 @@
+{"event": "submit_intent", "source_id": "39545956", "due_s": 0.0, "prepared_s": 0.025943207000636903}
+{"event": "submit_intent", "source_id": "39545957", "due_s": 0.0, "prepared_s": 0.04689688500002376}
+{"event": "submit_intent", "source_id": "39545963", "due_s": 0.0, "prepared_s": 0.05397407100008422}
+{"event": "accepted", "source_id": "39545963", "platform_id": "445", "accepted_s": 0.49157549500068853, "source_hash": "sha256:9e16d2262c6c787157833db78944291ae6ede1d6f8344cdcfd42f7b909956cc6", "language": "gnucpp11", "due_s": 0.0, "sent_s": 0.05986385800042626}
+{"event": "accepted", "source_id": "39545957", "platform_id": "444", "accepted_s": 0.4988081340006829, "source_hash": "sha256:5e1b1119d0bdf0c656d89b97814a31393db0013df7c26deaeb7513ff8c63c570", "language": "gnucpp14", "due_s": 0.0, "sent_s": 0.05331485900023836}
+{"event": "accepted", "source_id": "39545956", "platform_id": "446", "accepted_s": 0.5055315640001936, "source_hash": "sha256:b005c69d952a07649234bca1a9d97c65cf1fa262c9855bf3ac7adbbc2422feb6", "language": "gnucpp11", "due_s": 0.0, "sent_s": 0.0320914450003329}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111103, "duration_s": 0.10104089600008592, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111145, "duration_s": 0.06547232800039637, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.08187158300006558, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.07289839900022343, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.06883211500007747, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.06645727499926579, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.06568657799925859, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.08075704800012318, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.08820263399957184, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.09589450899966323, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111166, "duration_s": 0.06981952300066041, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111203, "duration_s": 0.08568150100018102, "pending": 3}
+{"event": "terminal", "source_id": "39545956", "platform_id": "446", "observed_s": 12.133711812000001, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T11:22:06.254+00:00", "service_submit": null}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111203, "duration_s": 0.08398366500023258, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111203, "duration_s": 0.06637620799938304, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111203, "duration_s": 0.06491177399948356, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111240, "duration_s": 0.07875871899977938, "pending": 2}
+{"event": "terminal", "source_id": "39545963", "platform_id": "445", "observed_s": 16.13147707600001, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T11:22:10.161+00:00", "service_submit": null}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111277, "duration_s": 0.07656015799966553, "pending": 1}
+{"event": "terminal", "source_id": "39545957", "platform_id": "444", "observed_s": 17.13119371799985, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T11:22:11.078+00:00", "service_submit": null}

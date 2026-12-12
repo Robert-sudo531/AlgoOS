@@ -1,0 +1,4 @@
+Dec 12 15:00:49 algoos-eval-01 systemd[1]: /etc/systemd/system/algoos_6576616c2d6d342d703136.slice:7: Invalid CPU quota '165.625%', ignoring.
+Dec 12 15:00:49 algoos-eval-01 systemd[1]: /etc/systemd/system/algoos_7370656369616c2d6d342d703136.slice:7: Invalid CPU quota '5.4687%', ignoring.
+Dec 12 15:00:49 algoos-eval-01 python[1337]: ValueError: invalid literal for int() with base 10: 'max'
+Dec 12 15:00:50 algoos-eval-01 python[1345]: ValueError: invalid literal for int() with base 10: 'max'

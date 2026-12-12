@@ -1,0 +1,157 @@
+{
+  "R2_report_and_automatic_deployment": "not implemented in this batch",
+  "attempts": [
+    {
+      "category": "completed",
+      "command": [
+        "/opt/algoos/build/planning/algoos-plan",
+        "roles-greedy",
+        "--input",
+        "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning/20261212T114246Z_auto_roles_bbd37011/inputs/baseline.json",
+        "--report",
+        "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning/20261212T114246Z_auto_roles_bbd37011/search_reports/baseline_greedy_32.json",
+        "--budget",
+        "32"
+      ],
+      "elapsed_seconds": 5.333825,
+      "logs": "attempts/000_baseline_greedy_32",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/opt/algoos/build/planning/algoos-plan",
+        "inspect",
+        "--input",
+        "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning/20261212T114246Z_auto_roles_bbd37011/inputs/baseline.json",
+        "--plan",
+        "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning/20261212T114246Z_auto_roles_bbd37011/candidates/baseline_greedy_32.json"
+      ],
+      "elapsed_seconds": 0.002585,
+      "logs": "attempts/001_baseline_greedy_32_inspect",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/opt/algoos/build/planning/algoos-plan",
+        "evaluate",
+        "--input",
+        "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning/20261212T114246Z_auto_roles_bbd37011/inputs/baseline.json",
+        "--plan",
+        "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning/20261212T114246Z_auto_roles_bbd37011/candidates/baseline_greedy_32.json"
+      ],
+      "elapsed_seconds": 0.071257,
+      "logs": "attempts/002_baseline_greedy_32_evaluate",
+      "returncode": 0
+    }
+  ],
+  "automatic_resource_verification_required": false,
+  "completed_input_sha256": "sha256:f584047df2915f58db69a4bac8de18496dbe8985a2e68ab2bf0d90aacfa920b7",
+  "configuration_input_file": "input.completed.json",
+  "deployment_executed": false,
+  "estimated_or_defaulted_fields": [
+    "/problems/0/costs/compile/memory_bytes",
+    "/problems/0/costs/eval/memory_bytes",
+    "/problems/0/artifacts",
+    "/problems/0/artifacts/source_bytes",
+    "/problems/0/artifacts/binary_bytes",
+    "/problems/0/artifacts/answer_bytes_per_case",
+    "/problems/0/artifacts/source",
+    "/problems/1/costs/compile/memory_bytes",
+    "/problems/1/costs/eval/memory_bytes",
+    "/problems/1/artifacts",
+    "/problems/1/artifacts/source_bytes",
+    "/problems/1/artifacts/binary_bytes",
+    "/problems/1/artifacts/answer_bytes_per_case",
+    "/problems/1/artifacts/source",
+    "/problems/2/costs/compile/memory_bytes",
+    "/problems/2/costs/eval/memory_bytes",
+    "/problems/2/artifacts",
+    "/problems/2/artifacts/source_bytes",
+    "/problems/2/artifacts/binary_bytes",
+    "/problems/2/artifacts/answer_bytes_per_case",
+    "/problems/2/artifacts/source",
+    "/problems/3/costs/compile/memory_bytes",
+    "/problems/3/costs/eval/memory_bytes",
+    "/problems/3/artifacts",
+    "/problems/3/artifacts/source_bytes",
+    "/problems/3/artifacts/binary_bytes",
+    "/problems/3/artifacts/answer_bytes_per_case",
+    "/problems/3/artifacts/source",
+    "/problems/4/costs/compile/memory_bytes",
+    "/problems/4/artifacts",
+    "/problems/4/artifacts/source_bytes",
+    "/problems/4/artifacts/binary_bytes",
+    "/problems/4/artifacts/answer_bytes_per_case",
+    "/problems/4/artifacts/source",
+    "/problems/5/costs/compile/memory_bytes",
+    "/problems/5/costs/eval/memory_bytes",
+    "/problems/5/costs/special/cpu_ms",
+    "/problems/5/costs/special/memory_bytes",
+    "/problems/5/artifacts",
+    "/problems/5/artifacts/source_bytes",
+    "/problems/5/artifacts/binary_bytes",
+    "/problems/5/artifacts/answer_bytes_per_case",
+    "/problems/5/artifacts/checker_bytes",
+    "/problems/5/artifacts/source"
+  ],
+  "fallbacks": [],
+  "input_profiles": [
+    {
+      "changes": "inputs/baseline.changes.json",
+      "profile": "baseline"
+    }
+  ],
+  "kind": "automatic_role_planning_run",
+  "normalization": "normalization.json",
+  "options": {
+    "algorithm": "greedy",
+    "budget": 32,
+    "iterations": 200,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "original_input_sha256": "sha256:33b805a2ed08afe26a7e71936234aa10864320bcc65c66b17daf4e8713334cfd",
+  "parameter_adjustments": [
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/seed",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/iterations",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 200
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/timeout_s",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 30.0
+    }
+  ],
+  "phase": "R1",
+  "planner": "/opt/algoos/build/planning/algoos-plan",
+  "planner_sha256": "sha256:34a02628e9832bb5e55b016bebfd301ee6a52d3e2ac9cd69cd74bef6e738dfa8",
+  "policy_id": "conservative-v1",
+  "policy_sha256": "sha256:403c43e950cf6e0d76d7d85235b1eed3ed2274c69eb958e693155920b56f499d",
+  "selected_algorithm": "greedy",
+  "selected_plan": "deployment_plan.json",
+  "status": "ready",
+  "version": 1
+}

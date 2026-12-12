@@ -1,0 +1,6 @@
+f: /var/lib/algoos/auto-deployment
+drwxr-xr-x root   root   /
+drwxr-xr-x root   root   var
+drwxr-xr-x root   root   lib
+drwxr-xr-x algoos algoos algoos
+drwxr-x--- root   root   auto-deployment

@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "forward_mbps": 969.8040976884,
+    "reverse_mbps": 956.66828508905,
+    "mean_rtt_ms": 0.86825
+  },
+  "low-bandwidth": {
+    "forward_mbps": 112.2243707654402,
+    "reverse_mbps": 97.48008105914556,
+    "mean_rtt_ms": 0.81175
+  },
+  "latency": {
+    "forward_mbps": 941.6372331760327,
+    "reverse_mbps": 945.4707939983368,
+    "mean_rtt_ms": 10.8225
+  },
+  "restored": {
+    "forward_mbps": 42657.91031716332,
+    "reverse_mbps": 51078.14284192482,
+    "mean_rtt_ms": 0.8645
+  },
+  "rtt_added_ms": 9.95425
+}

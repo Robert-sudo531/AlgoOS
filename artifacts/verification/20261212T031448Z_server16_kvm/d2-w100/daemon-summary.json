@@ -1,0 +1,10 @@
+{
+  "nodes": {
+    "pilot16-d2-02-1": 1860,
+    "pilot16-d2-02-0": 1860,
+    "pilot16-d2-01-0": 1905,
+    "pilot16-d2-01-1": 1884
+  },
+  "concurrent_daemons": 4,
+  "rows": 7509
+}

@@ -1,0 +1,1361 @@
+{
+  "summary": {
+    "classification": "interrupted_before_sandbox_fix",
+    "journal_boot_id": "9c46a6ed-1458-4868-9c3c-e261419417ec",
+    "current_boot_id": "ee2e021e-8bb3-47f8-a731-a1a3d85fe542",
+    "planned": 100,
+    "accepted": 100,
+    "journal_terminal": 83,
+    "database_terminal": 83,
+    "database_verdicts": {
+      "TLE": 75,
+      "AC": 7,
+      "CE": 1
+    },
+    "unresolved_intents": [],
+    "possibly_partial_final_line": false
+  },
+  "submissions": [
+    {
+      "source_id": "39545154",
+      "platform_id": "c70ddc88-3ac7-4788-bab5-4e5b0cd70cd2",
+      "source_hash": "sha256:231c34cbdc91601d0e5c5fabe2ccda4d6870bd08afb3a5474a364707f64fff06",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:12:45.284022+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545183",
+      "platform_id": "a4a752be-10d2-4527-83c4-12aab1a0a039",
+      "source_hash": "sha256:a69e3d4b4a409ca927366d897488cad6f178b23bb4888f00d066a465a3609579",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:13:07.020265+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545199",
+      "platform_id": "eb0d2dc4-d2dd-4dcb-9ecd-1be68026e472",
+      "source_hash": "sha256:047341848dd1799321a8a7ccecc7bc5315c30e62b7e5c4be352f819176718db1",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:13:24.299146+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545223",
+      "platform_id": "55972340-564e-447d-ad84-9e103ae6a7ef",
+      "source_hash": "sha256:908d6beb9d38dfd19748031c2b3ea74817880747e88d4e081e438336edff2a9b",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:13:47.829619+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545239",
+      "platform_id": "699f4b01-8539-4b73-b7fe-2dbce5db013c",
+      "source_hash": "sha256:803aaae4c15d1923a3d88fb5427be2c61fec85a292b1336a352c51d19cdaad12",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:14:14.299122+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545244",
+      "platform_id": "40be495f-09bf-4403-a1ac-3d3208725e12",
+      "source_hash": "sha256:855e6043abe617ed61e5dc97e48a86e640ad1d2e3e280d692df38e1af97f205b",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:14:46.365696+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545255",
+      "platform_id": "18cd08bb-9f1c-4334-95db-baef451353c0",
+      "source_hash": "sha256:4de883b6ee7796b4fca5b373e14090df29996c834729dda410ccd142c998c9de",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:15:07.513616+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545250",
+      "platform_id": "3606372e-fde1-4cd4-8fe0-84cf5e2e5018",
+      "source_hash": "sha256:4c362fc9d0d87e2a41a1f7b05b9cc8a59a5e5c6f650cbb743dd1dbee92f41e65",
+      "status": "FINAL",
+      "verdict": "AC",
+      "reason": "NONE",
+      "finalized_at": "2026-12-12T05:15:35.319851+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 76
+      }
+    },
+    {
+      "source_id": "39545260",
+      "platform_id": "fc2753b0-132d-4aa1-a254-14a5e796e0ec",
+      "source_hash": "sha256:077b5abb1027a881f94d10eba2137325e5c4c22c05584fb322a922bc79e1178a",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:16:04.437082+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545257",
+      "platform_id": "e7e7c636-4798-4a64-a06f-3986d34693c3",
+      "source_hash": "sha256:912a68747e669e0a52b50af21213ab6740a856fc0325c419103fc3a142240ae4",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:16:28.732225+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545271",
+      "platform_id": "678eeda1-4edc-4c39-958e-ddf005283b1f",
+      "source_hash": "sha256:2de3caee85e2e5fa65acf6d6ed4b4b893e5c5d47d64b849c04dbf169076e2823",
+      "status": "FINAL",
+      "verdict": "AC",
+      "reason": "NONE",
+      "finalized_at": "2026-12-12T05:16:55.142043+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 76
+      }
+    },
+    {
+      "source_id": "39545286",
+      "platform_id": "96b565c0-4667-45d1-bcd8-ce51b8d1de43",
+      "source_hash": "sha256:b7b4580eaaa1fb411808e56b6967875a32dab668eb5071390898a3f846e16fd1",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:17:20.953464+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545292",
+      "platform_id": "25348c66-4bfe-46e5-9e17-8ef655f468be",
+      "source_hash": "sha256:c1f69199eae5ae287dc9f15c701813d1f1916a7fc3db1cf6686b59e89f6a1703",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:17:45.162400+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545295",
+      "platform_id": "0a095234-5feb-4f85-93a5-b4c936bfb421",
+      "source_hash": "sha256:39b052b8fafaac7adfbe069459f5aaefc64f962a7e17423883b48db00e9b2102",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:18:12.913204+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545311",
+      "platform_id": "0593dab9-62c3-40f4-b58e-5d45f3bbc126",
+      "source_hash": "sha256:4a8c6f2383212fa45d1c6657117ac07a1c691e5c5a08f4d8b6ac4e55d84d0801",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:18:39.520740+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545316",
+      "platform_id": "12d3a94e-8e02-4b24-a64a-4ccd7b1fb35e",
+      "source_hash": "sha256:0db958ab9bed85f2297a36ba60770190bf2ca861f674099553adab59da7a7c40",
+      "status": "FINAL",
+      "verdict": "AC",
+      "reason": "NONE",
+      "finalized_at": "2026-12-12T05:19:05.305074+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 76
+      }
+    },
+    {
+      "source_id": "39545321",
+      "platform_id": "71b930b2-6369-4afa-833b-7793db1eea29",
+      "source_hash": "sha256:fc4a375c9f030d5967fd3b0388249d1e056e04807ae9f3516460839331808f11",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:19:31.518742+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545322",
+      "platform_id": "d62cb78c-3370-4556-98ab-8aed6c6a7df2",
+      "source_hash": "sha256:e602677157b391caea118e751bdd9be18fbd89245f4092e1d0a12f44d783b030",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:19:57.185656+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545331",
+      "platform_id": "d3d4af6f-1efb-4e39-8c61-b23fbe8d6e43",
+      "source_hash": "sha256:413a7573d5d5e6f3949aab49526a75126ee10a1cd572fc8283e5158c1aedc8fd",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:20:20.168730+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545341",
+      "platform_id": "83b808bb-9dfa-4633-aae6-559adfa678b3",
+      "source_hash": "sha256:f0d3f66c2fe5e62b409dd980ea6074f35ca647d7710d2c8603f4fec64248cc1c",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:20:49.574703+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 71,
+        "WALL_TIMEOUT": 5
+      }
+    },
+    {
+      "source_id": "39545340",
+      "platform_id": "385b0a62-1a51-4659-88a2-41bc83a67666",
+      "source_hash": "sha256:24b4f059d56b8385652de2d586dec32cdc621e5c037aa7bb30cc675203163abe",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:21:14.539148+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545342",
+      "platform_id": "25c1bb22-6eb0-47cd-a517-e4a11d29c59d",
+      "source_hash": "sha256:ee30c356a252f71c1d418ebb44f7040b6c95fe0903979c74e239e65416576233",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:21:41.123920+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545355",
+      "platform_id": "e0cd7508-0b0e-45bc-9759-8981fab385e1",
+      "source_hash": "sha256:65f248d21fb0933067eb81c631eb8660da8c1946c4c482fbca2c83363f23dcdc",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:22:09.543945+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545363",
+      "platform_id": "2fec9989-b633-40ff-895a-4ee1d7f0e1a1",
+      "source_hash": "sha256:b91ef168cc705451c07b70543545015874e988386b186aa658ecada84e624b0e",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:22:36.185702+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545367",
+      "platform_id": "7e8332c5-6019-48de-8ffa-6bf26ab9663f",
+      "source_hash": "sha256:e55f209d671f62e0e26e1e89d4aeb15c4d064cf4e6a121740e96c4c6232b6c1e",
+      "status": "FINAL",
+      "verdict": "AC",
+      "reason": "NONE",
+      "finalized_at": "2026-12-12T05:23:04.441569+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 76
+      }
+    },
+    {
+      "source_id": "39545378",
+      "platform_id": "7db0e559-0044-4c4b-a483-0501ee19a7e1",
+      "source_hash": "sha256:cd5ef20e9bfa09cab80bf8b3e1e40bd05a79191e3d125f865991a55ab09aa4f9",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:23:54.029620+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545374",
+      "platform_id": "617530dd-f8a8-462e-9cbc-e13f662bba15",
+      "source_hash": "sha256:c1fcc6fcb3996e8038f1c55a2b1def36c088fa2a94fa9e1d6b23e4e8e65bbfcf",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:23:26.008076+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545380",
+      "platform_id": "b75358d9-8ab3-4407-881a-b8770777d5c3",
+      "source_hash": "sha256:e20579fd0781a66c71d37e231e726890bf90d78b314d736cfc070a75c5c12626",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:24:19.496478+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545389",
+      "platform_id": "a75c5fcb-f0aa-4fc5-b405-726aee556901",
+      "source_hash": "sha256:a48c042da2770ad10173276e5f447560001c99af78777ff1028b073691336c2d",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:24:48.385230+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545400",
+      "platform_id": "35e917c3-5054-4527-8a82-50ab225f2736",
+      "source_hash": "sha256:1bfd6006fb1384ec37b06ae3857d2a42b75b8c23b0097b1663c8fd9b3c87eb75",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:25:12.291880+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545395",
+      "platform_id": "c7067086-85ec-43d8-bb7d-f1bee20dd0ad",
+      "source_hash": "sha256:439edc05f31000788f75caa49a81fe76a430d4bd844423797aa969abfdfe5765",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:25:38.668973+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545408",
+      "platform_id": "ed965ec6-c82a-4368-95b2-7f4f6accbdc2",
+      "source_hash": "sha256:985436606f8a6c13e50a355388e51e51d528e46bb13086d30e326d923b0bdd71",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:26:05.355357+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545414",
+      "platform_id": "f306c9b1-cf8d-4ede-ba0d-fd6f76415bc9",
+      "source_hash": "sha256:eb06409fcf042657a8bcb384a5ad7318616a78de87cdde4afeabe9fd46ce1709",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:26:30.581571+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545421",
+      "platform_id": "e2bac84a-e2f3-48df-8af6-68bcbaaadb8b",
+      "source_hash": "sha256:18ad353aeaca245669ac7ebb675a592f2b7a56cc1e9bc4f7f822cbb29d795325",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:26:55.427919+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545432",
+      "platform_id": "2d61967c-0cda-4477-bb61-447903cecc29",
+      "source_hash": "sha256:a887672218d4f858a54c149b35ebbcd29353f477347a7bb117361e666b802fe7",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:27:23.064123+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545439",
+      "platform_id": "4f5e1c34-4c7d-4933-917b-d34000059cc6",
+      "source_hash": "sha256:fff2aea166772671d4cbb3b91b585eae641782fb0b078dfc6d84e7d661e41f71",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:27:52.324849+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545442",
+      "platform_id": "58f6dc33-614d-4b98-ad2d-c4c70980d8ec",
+      "source_hash": "sha256:a212e9d85e2b21b5ff460c8ab055bdd0d1657fa0d7537e340e0f5447a4882a10",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:28:12.810957+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545454",
+      "platform_id": "a1d07344-24af-4cba-ad9f-21df78b164dd",
+      "source_hash": "sha256:a352132c9b4ddf3dbc24b591b6a178f9cd333c12d7597d7ccdedab82e716fa38",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:29:04.023113+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545456",
+      "platform_id": "7bb70eab-3042-4dc7-991d-82011f546ede",
+      "source_hash": "sha256:240e04241dfd97749165547b1c0534143705bfcc372dc53406387f11ad9a1695",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:28:37.064658+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545450",
+      "platform_id": "00846705-f93d-404f-9a56-bb63ff720d61",
+      "source_hash": "sha256:a29aa5776a609acd26dae2bd23ab94547e34a1a10773b4c4e05736d7704e245c",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:29:29.620736+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545460",
+      "platform_id": "889afe50-b49e-4b40-979e-eaa1ca072492",
+      "source_hash": "sha256:bb0894af801d87e2daa8a0a2b8e588ad30f36c4b6f9a89430aa7ee2b34dac421",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:30:19.717646+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545466",
+      "platform_id": "e846bb91-aeca-4912-807a-f5bafceabcca",
+      "source_hash": "sha256:219eb993ebd4e36919bb7387e8879e4a09c6ca3751ea2c0fae42c316f3b47de7",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:29:54.344916+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 72,
+        "WALL_TIMEOUT": 4
+      }
+    },
+    {
+      "source_id": "39545475",
+      "platform_id": "9a6faf16-b583-45c2-b770-b7985fa64101",
+      "source_hash": "sha256:d467ef5bdc934252919e4e1dc3e20f783c1772e369df3459ec323b67d7f1d01a",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:30:42.919930+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545489",
+      "platform_id": "76cfc6f1-635b-47b0-8c3a-729ec56e659c",
+      "source_hash": "sha256:0befda9dfabe17c3912442a12ea4587dbb9378faab1c74bcfd84b8f557634161",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:31:09.944326+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545495",
+      "platform_id": "33c65ecf-4976-4527-a657-9754aac2bfde",
+      "source_hash": "sha256:1ac40cfc69ef05ce674a4795251105f49a5395ff7fef0b62a69098e6d8d865d7",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:31:35.678137+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545492",
+      "platform_id": "69e800fa-b772-45e1-a922-df81c4866228",
+      "source_hash": "sha256:7e4627740a220663a84f387ccc9104c630ac07c823a58e1e889abb7267584852",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:31:59.331203+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545510",
+      "platform_id": "658febd3-8be1-440b-baea-8245f6318966",
+      "source_hash": "sha256:c541fcf6c5d7d691c0c9a9a6f3251e43bccb24f07fcba09011e7105254bc26e7",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:32:19.694907+00:00",
+      "points": 61,
+      "point_reasons": {
+        "NONE": 58,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545507",
+      "platform_id": "d75b6a85-8bae-4fcf-832f-89dd92f6f2dc",
+      "source_hash": "sha256:7455c1368dc973db174b0fa535157b5f8a2868c638c7540e83f44e29930fca14",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:32:47.486306+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545508",
+      "platform_id": "6dd017d1-7151-41bd-ad5d-7d999ad74d65",
+      "source_hash": "sha256:024ec83532e4d140ef0dbec750cb4c527bcb9155808961f9e411ceb10f25fa1f",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:33:35.730288+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545506",
+      "platform_id": "d2ef4db3-4b6d-4743-82b7-9ff1e1eb71b9",
+      "source_hash": "sha256:84e03f0ece624a68f3fdaa2f64d729d64d0bf6ee9ee9a87ef3f3f2544a33f4a8",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:33:12.245678+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 71,
+        "WALL_TIMEOUT": 5
+      }
+    },
+    {
+      "source_id": "39545521",
+      "platform_id": "fc479f91-a06b-4b04-aa38-942a93d14dd5",
+      "source_hash": "sha256:4c9e11261d72652fa2cf6258188da13ced030e540ff2ad8f2ec588a317916798",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:34:00.501751+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545536",
+      "platform_id": "637d5be4-7572-4805-b92c-fd163a8836a0",
+      "source_hash": "sha256:2710fe0c5aec871a06f1d5809c5030b5dbe3f0bb8d056f2709467bceed11cf9f",
+      "status": "CE",
+      "verdict": "CE",
+      "reason": "COMPILE_ERROR",
+      "finalized_at": "2026-12-12T05:13:43.721776+00:00",
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545533",
+      "platform_id": "2afec128-89b5-4c86-857e-2fb219e55b1f",
+      "source_hash": "sha256:9f9df4ba82175b82d2cf16eb8604eda2770e2956b7f49ec2c0dd93c9405a3d04",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:34:23.938517+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 72,
+        "WALL_TIMEOUT": 4
+      }
+    },
+    {
+      "source_id": "39545554",
+      "platform_id": "3135105a-4a8c-4484-b763-eab93872918a",
+      "source_hash": "sha256:4c228779a7044713b25485b6ea3f84e7da9ab644abd05ca7fed5957c373591c2",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:34:46.965724+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545558",
+      "platform_id": "3c9ddbe9-740e-4808-b239-7d753b77d91b",
+      "source_hash": "sha256:9bc4ef934e30dde791186ae974d6b17de94ec9533dfe426c02f79937720bcfc3",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:35:09.782057+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545575",
+      "platform_id": "bc75e355-98b9-438a-8ea5-5d3cfe04ab4b",
+      "source_hash": "sha256:371b4b13223df26042a51a975b32d96a86ae852194123b0aff3524439f86c6d3",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:35:32.172622+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545568",
+      "platform_id": "b67c4495-afde-44b5-9ade-baaf324f044e",
+      "source_hash": "sha256:2fbfeb67085500a99d407594ab5742a6563a57c07b17c5dd40a8a9f308eb6c92",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:36:40.484323+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545573",
+      "platform_id": "584868a4-2390-407a-b08b-45a605ca2107",
+      "source_hash": "sha256:88d8b11e8d19968e3d45ce52f8adee194f50ace244c382c39fadae0c3d806ffc",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:35:57.488707+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545570",
+      "platform_id": "e56da096-7a31-430a-aab0-5b461941a962",
+      "source_hash": "sha256:e64eb05fa6ea06f4f3d1e3d88ffbd7d808e02b5f562f4cd55862060fbe75d105",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:36:20.093046+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545580",
+      "platform_id": "6597d752-90be-4282-8684-382ee4037d7b",
+      "source_hash": "sha256:1a7ec5bf0838a14c2396621385e824652c816f9e654318ca1801f1705248d84c",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:37:00.347831+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545577",
+      "platform_id": "ffaf19b9-e285-4a79-bef5-c84a54ebcb19",
+      "source_hash": "sha256:5963cf30618bffeba142b5c192e605449cc33bca493ed0d04dd33f5f9546b36e",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:37:21.535482+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545591",
+      "platform_id": "36c1bb73-2c9b-4812-ba24-0948062b07d5",
+      "source_hash": "sha256:29e2e317bbb9b02205f1d1b69b4405328b5c2551a6c195d43b57e42271e4fefe",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:37:43.469682+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545592",
+      "platform_id": "e337a7dd-bcd1-4717-9aba-385f7830f49f",
+      "source_hash": "sha256:afeecd2a8249c87b5cc7416d1583d33fc449bc262b8864a042fcf692c488f11d",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:38:01.728224+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545593",
+      "platform_id": "e5e1f9b4-ae85-4124-b862-f157f53895c9",
+      "source_hash": "sha256:dcf3a7fc52892371d58059141c6f480355c0d8f39457e26d53a9698f5b6e27c1",
+      "status": "FINAL",
+      "verdict": "AC",
+      "reason": "NONE",
+      "finalized_at": "2026-12-12T05:38:21.589545+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 76
+      }
+    },
+    {
+      "source_id": "39545597",
+      "platform_id": "840cb2de-5999-4531-9eb3-d5862e6c90b5",
+      "source_hash": "sha256:cbc39ba04b3dc6cb078bc10544821080d9257388ceecf81ddf3a662a83917f39",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:38:44.848347+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545604",
+      "platform_id": "15542e6a-e0f5-4462-8b99-3d48abe740ad",
+      "source_hash": "sha256:ade7431203f37b16f63ce1a047ff7f9e10b56c478d13d4735131bb771e812f8b",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:39:22.412010+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545605",
+      "platform_id": "61d3c8c0-1b79-48aa-96b4-c1a4d4bb8037",
+      "source_hash": "sha256:3b0be9cfcea55bb9c293920dcf1047d00475979cdd5246f4267c42a5e0b4e982",
+      "status": "FINAL",
+      "verdict": "AC",
+      "reason": "NONE",
+      "finalized_at": "2026-12-12T05:39:00.808503+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 76
+      }
+    },
+    {
+      "source_id": "39545603",
+      "platform_id": "bbc2c0b0-7dd8-4f56-8d34-fb63cc9a23a0",
+      "source_hash": "sha256:2adeb091d66dd198c7076fa9cfa9592e1d56fc1e461964f68ce0165684f561d5",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:39:46.779083+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545606",
+      "platform_id": "365cdf0d-b207-4dbe-b782-251a770a6f0e",
+      "source_hash": "sha256:c8d4e6c39881079bff4d8b09417c908261e204d93d2de8c4f9b4dccbfcfe5e96",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:40:06.897303+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545616",
+      "platform_id": "bead3d7d-1bff-401b-a79a-88448df2ac9a",
+      "source_hash": "sha256:5580c0bd1b69682d63081d7e98815e7208d0aadb61d0b4da16d1764612482a6d",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:40:28.474225+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545628",
+      "platform_id": "669727e2-1e33-43e8-8bd1-dde4b2ba2883",
+      "source_hash": "sha256:ad2b1fd40bcb4269f519cecab2dc303f7c70bb6a4ce63e94440413fa7c1fa5c4",
+      "status": "FINAL",
+      "verdict": "AC",
+      "reason": "NONE",
+      "finalized_at": "2026-12-12T05:40:47.764182+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 76
+      }
+    },
+    {
+      "source_id": "39545622",
+      "platform_id": "01295926-a5d4-4c3d-b5ff-56260c28f191",
+      "source_hash": "sha256:1fc559d8d77610f93f03a6a4450c8635e694b8ef586f2c2a3bdf47e98bcf9f0f",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:41:07.828905+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545638",
+      "platform_id": "59ff35c3-1c17-4fd3-8e7a-5d8591867591",
+      "source_hash": "sha256:9b5dc68e61f2281dd10c0457ee0836bb33ed4b443374ddde9d5f774c8fbb2658",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:41:29.546960+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545630",
+      "platform_id": "d56b6cb2-4d4e-4f7b-a390-7b0646b81749",
+      "source_hash": "sha256:b8753ade12fbb6bd02a3f3ed5696bb7c424dce34f758d66390d1c26761e110d8",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:42:31.364872+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 73,
+        "WALL_TIMEOUT": 3
+      }
+    },
+    {
+      "source_id": "39545635",
+      "platform_id": "9a711c6b-48af-4f4b-bd07-e6d7cec23203",
+      "source_hash": "sha256:d5fe398bbbf31dc56bb6a3c0e5b15906c3f8f9e5c9f50ea59f3b14b5461d12df",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:41:51.213214+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 72,
+        "WALL_TIMEOUT": 4
+      }
+    },
+    {
+      "source_id": "39545636",
+      "platform_id": "e77fe4b7-efe5-45c1-a97c-49b821dd0200",
+      "source_hash": "sha256:c6c7bf15c900f1b2fdf21c9414b3e67039c0978bb8f4ee5f375a57e4c0348602",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:42:11.183139+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545650",
+      "platform_id": "033ae347-225a-4dda-9749-578313b810d5",
+      "source_hash": "sha256:7013c347f72c066c21e0f7f2d5e12a891982a30caacdfdc58baa13fb146f2f97",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:42:49.959795+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545651",
+      "platform_id": "1da8c928-ebd7-4349-970a-11eb9652d680",
+      "source_hash": "sha256:4cae3843db4629f980bafbb909fbdf292b03d04478941f0049dd721c1b557b26",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:43:10.164338+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545654",
+      "platform_id": "1382fa66-270f-43d2-8331-19edb6ef541c",
+      "source_hash": "sha256:5797c98c304e4ea7571559e5d7f3ea84d3c1ebcef88080ded93ff1933f63868a",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:43:29.826151+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 72,
+        "WALL_TIMEOUT": 4
+      }
+    },
+    {
+      "source_id": "39545658",
+      "platform_id": "d10d56ac-4a04-4987-98d7-e1ce426ed75d",
+      "source_hash": "sha256:872d7f9616781cc6fc19a068741a925810aa4d0da727f88872918028d10f1d9c",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:43:50.680825+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545660",
+      "platform_id": "5f4921f1-abd0-4c6d-a6d0-7d9e67b152ad",
+      "source_hash": "sha256:42273f7ca60b0963de30e8074501ee361818900d706cbfb51383e5341e3d4f79",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:44:09.734332+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545673",
+      "platform_id": "df00132f-5f95-4ad9-97b3-624986f2eb9d",
+      "source_hash": "sha256:28b95f9df670bff5e5405149c2f4c8b5d11d4eda2f9cc9fbb88d86d5879cf92b",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:44:28.722828+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 74,
+        "WALL_TIMEOUT": 2
+      }
+    },
+    {
+      "source_id": "39545675",
+      "platform_id": "1e1ff45a-deec-4706-8d31-2cd0102a09ca",
+      "source_hash": "sha256:ba2081c5b6a37c0634076746675a57891c9dd1fb462bb96a051dadb9ed0d2cb8",
+      "status": "FINAL",
+      "verdict": "TLE",
+      "reason": "WALL_TIMEOUT",
+      "finalized_at": "2026-12-12T05:44:45.544614+00:00",
+      "points": 76,
+      "point_reasons": {
+        "NONE": 75,
+        "WALL_TIMEOUT": 1
+      }
+    },
+    {
+      "source_id": "39545686",
+      "platform_id": "4f7cad76-f952-48bf-8db7-0cf8ddccd7bc",
+      "source_hash": "sha256:6ac1e4050b020c9c7af6aeba887739ed37788955b62f5305bc66885b8741de01",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 21,
+      "point_reasons": {
+        "NONE": 21
+      }
+    },
+    {
+      "source_id": "39545677",
+      "platform_id": "8de9371a-2b6e-4bc8-90dd-f56138fbd2f8",
+      "source_hash": "sha256:2c51a91ca11b862c9b76d67e0f261762a99c8ea2d08cdcbfa558e925e09559b2",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545680",
+      "platform_id": "b1139aad-6f29-4d36-8cee-53940853c65d",
+      "source_hash": "sha256:577be6b4b823ff006e6cc18157a7ab32d6887d4810e29b8d7749bb68dccfbea7",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545698",
+      "platform_id": "4ee09f78-68b0-4552-8ff8-c44dd5fdb913",
+      "source_hash": "sha256:e79f42fc62bb5fecd43737cf29e0e2d863f862457d64fc046a4ea07372f58776",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545697",
+      "platform_id": "452bd217-1ed9-4185-bf56-41b17ceff862",
+      "source_hash": "sha256:283de8cad8ea7ff2fe4399a4f23345289bec85dfa54450540c8a8f7c8c85a36c",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545693",
+      "platform_id": "17b1b1c2-0433-46c8-bf54-702ba346ca12",
+      "source_hash": "sha256:d18d0af97acf91270e462717db0f3434d385fefb0b44f1310ebdd89c83e10eef",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545708",
+      "platform_id": "86ccab19-5aa0-4808-a569-4c8d5b821f35",
+      "source_hash": "sha256:d31420b92fca30aef8deb67355db2ebc92ddd98ebd801beb593604765f19ae66",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545707",
+      "platform_id": "ac042677-160b-463f-b00e-8ce0fc06bc2c",
+      "source_hash": "sha256:46d54eac8b4b9703e29b4fc0a59aef5035d004cde20b22f6e23333bde59abeaa",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545713",
+      "platform_id": "461da75b-dbbe-478d-ab1e-cab36c6856d8",
+      "source_hash": "sha256:e87b00da146db87fba609c43c16b92f2eabcf4d46cbd8e9f0976d4b84695e25b",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545712",
+      "platform_id": "07c092de-37ae-465c-8292-bfbc0089cf11",
+      "source_hash": "sha256:6055b53e43596d2a5b7c63738f947394fea184154d8503dee4a29a4c19719269",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545723",
+      "platform_id": "e6d33b5a-05d2-49fa-87c2-424bb8910319",
+      "source_hash": "sha256:81e8cfbc9b3213dbf8c533a694ef67f72653aced1ef6ee9ad8021ee509d070bc",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545714",
+      "platform_id": "2488e3bd-031a-4f53-b3e0-4421c60464f3",
+      "source_hash": "sha256:bb3a52527adf701f0c5d0886ce824a0d94346dcb5b235b310db9b6cfdb22ce62",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545720",
+      "platform_id": "7d8e50d7-be3e-48d0-9161-ef1a409f77a8",
+      "source_hash": "sha256:cc7133622652fe5a5ec4c166ad89d5996eacb6378982f8102ee648bbb9eff085",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545732",
+      "platform_id": "4d7afb23-124b-4b19-a735-73d4428b04a9",
+      "source_hash": "sha256:48c90224bf7bf17455646041993326e14ce1039a591495d9bf1bc84f32c67463",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545731",
+      "platform_id": "1b249191-00e7-4377-8ec8-01ceec428a6f",
+      "source_hash": "sha256:040d4dbfc16d01ec90f2fc871cc2fa92bdd6ab02ebfabff8157c61bee751ec23",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545739",
+      "platform_id": "9c0580a8-2526-417e-9ce3-206b51d6b0c9",
+      "source_hash": "sha256:e4d8a8ba1a7fa1dee4b72daaaa05a0a1f442648a6252c6eeed624f109c4f54bb",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    },
+    {
+      "source_id": "39545750",
+      "platform_id": "e71bae34-64bc-4d3b-9e27-eb1b0476280b",
+      "source_hash": "sha256:cacd9ac639bc2b086ec184539e0036b6001c1bace863bdf9f81d1f81fe24fb39",
+      "status": "EVALUATING",
+      "verdict": null,
+      "reason": null,
+      "finalized_at": null,
+      "points": 0,
+      "point_reasons": {}
+    }
+  ]
+}

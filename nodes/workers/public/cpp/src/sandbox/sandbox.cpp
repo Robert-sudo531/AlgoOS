@@ -1,7 +1,9 @@
 #include "algoos/sandbox/sandbox.hpp"
 
 #include <fcntl.h>
+#include <linux/filter.h>
 #include <linux/mount.h>
+#include <linux/seccomp.h>
 #include <sys/prctl.h>
 #include <sched.h>
 #include <seccomp.h>
@@ -22,7 +24,7 @@
 #include <filesystem>
 #include <fstream>
 #include <limits>
-#include <mutex>
+#include <memory>
 #include <optional>
 #include <random>
 #include <stdexcept>
@@ -90,23 +92,20 @@ struct ChildContext {
   rlim_t cpu_seconds;
   rlim_t memory_bytes;
   rlim_t fsize_bytes;
-  bool seccomp;
+  sock_fprog seccomp;
   bool readonly_root;
-  bool mount_tmpfs;
   bool pid_namespace;
-  int64_t tmpfs_bytes;
+  const char* tmpfs_options;
   char** argv;
 };
 
-// Seccomp allow-by-exception policy.  The filter is compiled once and loaded
-// into every user process before exec.  Network, mount, namespace, ptrace and
-// kernel-module entry points are denied.
-void install_seccomp() {
-  static std::mutex mutex;
-  static scmp_filter_ctx filter = nullptr;
-  std::lock_guard guard(mutex);
-  if (filter == nullptr) {
-    filter = seccomp_init(SCMP_ACT_ALLOW);
+// Build in the worker, before cloning from a multithreaded process. The child
+// must never use allocator or library locks that may be held by a vanished thread.
+const std::vector<sock_filter>& seccomp_program() {
+  static const auto program = [] {
+    const std::unique_ptr<void, decltype(&seccomp_release)> context(
+        seccomp_init(SCMP_ACT_ALLOW), seccomp_release);
+    const auto filter = context.get();
     if (filter == nullptr) throw std::runtime_error("seccomp_init failed");
     auto deny = [&](int syscall) {
       seccomp_rule_add(filter, SCMP_ACT_ERRNO(EPERM), syscall, 0);
@@ -136,8 +135,30 @@ void install_seccomp() {
                      SCMP_A0(SCMP_CMP_MASKED_EQ, kNamespaceFlags, kNamespaceFlags));
     seccomp_rule_add(filter, SCMP_ACT_ERRNO(EPERM), SCMP_SYS(clone), 1,
                      SCMP_A0(SCMP_CMP_MASKED_EQ, CLONE_NEWUSER, CLONE_NEWUSER));
-  }
-  if (seccomp_load(filter) != 0) throw std::runtime_error("seccomp_load failed");
+
+    const int fd = memfd_create("algoos-seccomp", MFD_CLOEXEC);
+    if (fd < 0) throw std::runtime_error("cannot create seccomp program descriptor");
+    struct Descriptor {
+      int fd;
+      ~Descriptor() { close(fd); }
+    } file{fd};
+    if (seccomp_export_bpf(filter, file.fd) != 0) throw std::runtime_error("seccomp_export_bpf failed");
+    const auto size = lseek(file.fd, 0, SEEK_END);
+    if (size <= 0 || size % sizeof(sock_filter) != 0 ||
+        size / sizeof(sock_filter) > std::numeric_limits<unsigned short>::max()) {
+      throw std::runtime_error("invalid seccomp program size");
+    }
+    std::vector<sock_filter> instructions(static_cast<std::size_t>(size) / sizeof(sock_filter));
+    auto* bytes = reinterpret_cast<char*>(instructions.data());
+    for (off_t offset = 0; offset < size;) {
+      const auto n = pread(file.fd, bytes + offset, static_cast<std::size_t>(size - offset), offset);
+      if (n < 0 && errno == EINTR) continue;
+      if (n <= 0) throw std::runtime_error("cannot read seccomp program");
+      offset += n;
+    }
+    return instructions;
+  }();
+  return program;
 }
 
 [[noreturn]] void child_fail(int fd, int stage) {
@@ -173,9 +194,8 @@ int child_main(void* raw) {
     if (mount(nullptr, "/", nullptr, MS_REMOUNT | MS_BIND | MS_RDONLY, nullptr) != 0)
       child_fail(context->error_fd, 22);
   }
-  if (context->mount_tmpfs) {
-    const std::string options = "size=" + std::to_string(context->tmpfs_bytes) + ",mode=0755";
-    if (mount("tmpfs", context->scratch, "tmpfs", MS_NOSUID | MS_NODEV, options.c_str()) != 0) {
+  if (context->tmpfs_options) {
+    if (mount("tmpfs", context->scratch, "tmpfs", MS_NOSUID | MS_NODEV, context->tmpfs_options) != 0) {
       child_fail(context->error_fd, 2);
     }
   }
@@ -187,7 +207,7 @@ int child_main(void* raw) {
   // real program as PID 2 and let PID 1 only wait and report, so crash and CPU
   // limit signals retain their normal semantics.
   if (context->pid_namespace) {
-    const pid_t program = fork();
+    const pid_t program = _Fork();
     if (program < 0) child_fail(context->error_fd, 30);
     if (program > 0) {
       int status = 0;
@@ -211,16 +231,12 @@ int child_main(void* raw) {
   if (setrlimit(RLIMIT_CPU, &cpu_limit) != 0) child_fail(context->error_fd, 5);
   if (setrlimit(RLIMIT_FSIZE, &file_limit) != 0) child_fail(context->error_fd, 8);
   if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0) child_fail(context->error_fd, 9);
-  if (context->seccomp) {
+  if (context->seccomp.len != 0) {
     if (prctl(PR_SET_DUMPABLE, 0, 0, 0, 0) != 0) child_fail(context->error_fd, 10);
-    try {
-      install_seccomp();
-    } catch (...) {
+    if (prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &context->seccomp) != 0)
       child_fail(context->error_fd, 11);
-    }
   }
-  // libseccomp allocates while building the filter. Apply the address-space
-  // cap after trusted setup and before entering the submitted executable.
+  // Apply the address-space cap after trusted setup, before running user code.
   if (setrlimit(RLIMIT_AS, &memory_limit) != 0) child_fail(context->error_fd, 6);
   execv(context->executable, context->argv);
   child_fail(context->error_fd, 12);
@@ -336,6 +352,22 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
   check(limits.mem_bytes > 0, "invalid memory limit");
   check(limits.out_bytes >= 0, "invalid output limit");
 
+  sock_fprog filter{};
+  if (sandbox_user_program && request.config.use_seccomp) {
+    try {
+      const auto& instructions = seccomp_program();
+      filter = {static_cast<unsigned short>(instructions.size()), const_cast<sock_filter*>(instructions.data())};
+    } catch (const std::exception& error) {
+      result.evidence.setup_failed = true;
+      result.setup_error = error.what();
+      return result;
+    }
+  }
+  const bool namespaces = sandbox_user_program && request.config.use_namespaces;
+  const auto tmpfs_options = namespaces
+      ? "size=" + std::to_string(request.config.tmpfs_bytes) + ",mode=0755"
+      : std::string{};
+
   const auto work = fs::absolute(request.work_dir);
   const auto scratch = work / "scratch";
   fs::create_directories(scratch);
@@ -380,11 +412,10 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
       static_cast<rlim_t>((limits.cpu_ms + 999) / 1000),
       static_cast<rlim_t>(limits.mem_bytes),
       static_cast<rlim_t>(fsize),
-      sandbox_user_program && request.config.use_seccomp,
+      filter,
       sandbox_user_program && request.config.readonly_root,
-      sandbox_user_program && request.config.use_namespaces,
-      sandbox_user_program && request.config.use_namespaces,
-      request.config.tmpfs_bytes,
+      namespaces,
+      namespaces ? tmpfs_options.c_str() : nullptr,
       argv.data(),
   };
 
@@ -632,8 +663,8 @@ RunResult run_bounded_process(const std::string& executable, const std::vector<s
   ChildContext context{
       executable.c_str(), work.c_str(), input_fd, output_fd, error_fd, error_pipe[1],
       static_cast<rlim_t>((limits.cpu_ms + 999) / 1000), static_cast<rlim_t>(limits.mem_bytes),
-      static_cast<rlim_t>(std::min<int64_t>(kMaxOutBytes, limits.out_bytes + 4096)), false,
-      false, false, false, 0, argv.data(),
+      static_cast<rlim_t>(std::min<int64_t>(kMaxOutBytes, limits.out_bytes + 4096)), {},
+      false, false, nullptr, argv.data(),
   };
   void* stack = mmap(nullptr, kStackBytes, PROT_READ | PROT_WRITE,
                      MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);

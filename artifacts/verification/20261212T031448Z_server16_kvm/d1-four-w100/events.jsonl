@@ -1,0 +1,300 @@
+{"event": "submit_intent", "source_id": "39545154", "due_s": 0.0, "sent_s": 0.023428088999935426}
+{"event": "accepted", "source_id": "39545154", "platform_id": "144", "accepted_s": 0.12800068800015652, "source_hash": "sha256:231c34cbdc91601d0e5c5fabe2ccda4d6870bd08afb3a5474a364707f64fff06", "language": "gnucpp17", "due_s": 0.0, "sent_s": 0.023428088999935426}
+{"event": "terminal", "source_id": "39545154", "platform_id": "144", "observed_s": 7.091342790999988, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:40:48.414+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545183", "due_s": 13.0, "sent_s": 13.002771365000171}
+{"event": "accepted", "source_id": "39545183", "platform_id": "145", "accepted_s": 13.092547361000015, "source_hash": "sha256:a69e3d4b4a409ca927366d897488cad6f178b23bb4888f00d066a465a3609579", "language": "gnucpp11", "due_s": 13.0, "sent_s": 13.002771365000171}
+{"event": "submit_intent", "source_id": "39545199", "due_s": 19.0, "sent_s": 19.001881065999896}
+{"event": "accepted", "source_id": "39545199", "platform_id": "146", "accepted_s": 19.082881973999974, "source_hash": "sha256:047341848dd1799321a8a7ccecc7bc5315c30e62b7e5c4be352f819176718db1", "language": "gnucpp14", "due_s": 19.0, "sent_s": 19.001881065999896}
+{"event": "terminal", "source_id": "39545183", "platform_id": "145", "observed_s": 23.119939365999926, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:04.581+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545223", "due_s": 26.0, "sent_s": 26.00189047799995}
+{"event": "accepted", "source_id": "39545223", "platform_id": "147", "accepted_s": 26.080852896000124, "source_hash": "sha256:908d6beb9d38dfd19748031c2b3ea74817880747e88d4e081e438336edff2a9b", "language": "gnucpp14", "due_s": 26.0, "sent_s": 26.00189047799995}
+{"event": "terminal", "source_id": "39545199", "platform_id": "146", "observed_s": 27.122430781000276, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:08.960+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545239", "due_s": 30.0, "sent_s": 30.001447546000236}
+{"event": "accepted", "source_id": "39545239", "platform_id": "148", "accepted_s": 30.088325808000263, "source_hash": "sha256:803aaae4c15d1923a3d88fb5427be2c61fec85a292b1336a352c51d19cdaad12", "language": "gnucpp17", "due_s": 30.0, "sent_s": 30.001447546000236}
+{"event": "submit_intent", "source_id": "39545244", "due_s": 31.0, "sent_s": 31.001487604999966}
+{"event": "accepted", "source_id": "39545244", "platform_id": "149", "accepted_s": 31.085742024999945, "source_hash": "sha256:855e6043abe617ed61e5dc97e48a86e640ad1d2e3e280d692df38e1af97f205b", "language": "gnucpp14", "due_s": 31.0, "sent_s": 31.001487604999966}
+{"event": "terminal", "source_id": "39545223", "platform_id": "147", "observed_s": 31.129884471999958, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:12.919+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545255", "due_s": 32.0, "sent_s": 32.00209035099988}
+{"event": "submit_intent", "source_id": "39545250", "due_s": 32.0, "sent_s": 32.005821450999974}
+{"event": "accepted", "source_id": "39545255", "platform_id": "150", "accepted_s": 32.082820832999914, "source_hash": "sha256:4de883b6ee7796b4fca5b373e14090df29996c834729dda410ccd142c998c9de", "language": "gnucpp14", "due_s": 32.0, "sent_s": 32.00209035099988}
+{"event": "accepted", "source_id": "39545250", "platform_id": "151", "accepted_s": 32.08655660800014, "source_hash": "sha256:4c362fc9d0d87e2a41a1f7b05b9cc8a59a5e5c6f650cbb743dd1dbee92f41e65", "language": "gnucpp14", "due_s": 32.0, "sent_s": 32.005821450999974}
+{"event": "submit_intent", "source_id": "39545260", "due_s": 33.0, "sent_s": 33.00127716899988}
+{"event": "submit_intent", "source_id": "39545257", "due_s": 33.0, "sent_s": 33.005197712000154}
+{"event": "accepted", "source_id": "39545257", "platform_id": "152", "accepted_s": 33.07412562299987, "source_hash": "sha256:912a68747e669e0a52b50af21213ab6740a856fc0325c419103fc3a142240ae4", "language": "gnucpp14", "due_s": 33.0, "sent_s": 33.005197712000154}
+{"event": "accepted", "source_id": "39545260", "platform_id": "153", "accepted_s": 33.08245534000025, "source_hash": "sha256:077b5abb1027a881f94d10eba2137325e5c4c22c05584fb322a922bc79e1178a", "language": "gnucpp14", "due_s": 33.0, "sent_s": 33.00127716899988}
+{"event": "submit_intent", "source_id": "39545271", "due_s": 36.0, "sent_s": 36.001970638999865}
+{"event": "accepted", "source_id": "39545271", "platform_id": "154", "accepted_s": 36.092212459000166, "source_hash": "sha256:2de3caee85e2e5fa65acf6d6ed4b4b893e5c5d47d64b849c04dbf169076e2823", "language": "gnucpp14", "due_s": 36.0, "sent_s": 36.001970638999865}
+{"event": "submit_intent", "source_id": "39545286", "due_s": 37.0, "sent_s": 37.001538337000056}
+{"event": "accepted", "source_id": "39545286", "platform_id": "155", "accepted_s": 37.098018668999885, "source_hash": "sha256:b7b4580eaaa1fb411808e56b6967875a32dab668eb5071390898a3f846e16fd1", "language": "gnucpp14", "due_s": 37.0, "sent_s": 37.001538337000056}
+{"event": "terminal", "source_id": "39545239", "platform_id": "148", "observed_s": 37.14314126799991, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:18.686+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545295", "due_s": 38.0, "sent_s": 38.001340431000244}
+{"event": "submit_intent", "source_id": "39545292", "due_s": 38.0, "sent_s": 38.005151709000074}
+{"event": "accepted", "source_id": "39545295", "platform_id": "156", "accepted_s": 38.07622150499992, "source_hash": "sha256:39b052b8fafaac7adfbe069459f5aaefc64f962a7e17423883b48db00e9b2102", "language": "gnucpp17", "due_s": 38.0, "sent_s": 38.001340431000244}
+{"event": "accepted", "source_id": "39545292", "platform_id": "157", "accepted_s": 38.08246394800017, "source_hash": "sha256:c1f69199eae5ae287dc9f15c701813d1f1916a7fc3db1cf6686b59e89f6a1703", "language": "gnucpp14", "due_s": 38.0, "sent_s": 38.005151709000074}
+{"event": "submit_intent", "source_id": "39545311", "due_s": 41.0, "sent_s": 41.00138120600013}
+{"event": "accepted", "source_id": "39545311", "platform_id": "158", "accepted_s": 41.08822768800019, "source_hash": "sha256:4a8c6f2383212fa45d1c6657117ac07a1c691e5c5a08f4d8b6ac4e55d84d0801", "language": "gnucpp17", "due_s": 41.0, "sent_s": 41.00138120600013}
+{"event": "submit_intent", "source_id": "39545316", "due_s": 43.0, "sent_s": 43.00171795699998}
+{"event": "accepted", "source_id": "39545316", "platform_id": "159", "accepted_s": 43.06752363400028, "source_hash": "sha256:0db958ab9bed85f2297a36ba60770190bf2ca861f674099553adab59da7a7c40", "language": "gnucpp14", "due_s": 43.0, "sent_s": 43.00171795699998}
+{"event": "submit_intent", "source_id": "39545322", "due_s": 44.0, "sent_s": 44.00152587100001}
+{"event": "submit_intent", "source_id": "39545321", "due_s": 44.0, "sent_s": 44.007031089000066}
+{"event": "accepted", "source_id": "39545322", "platform_id": "160", "accepted_s": 44.0731329109999, "source_hash": "sha256:e602677157b391caea118e751bdd9be18fbd89245f4092e1d0a12f44d783b030", "language": "gnucpp17", "due_s": 44.0, "sent_s": 44.00152587100001}
+{"event": "accepted", "source_id": "39545321", "platform_id": "161", "accepted_s": 44.08388905599986, "source_hash": "sha256:fc4a375c9f030d5967fd3b0388249d1e056e04807ae9f3516460839331808f11", "language": "gnucpp17", "due_s": 44.0, "sent_s": 44.007031089000066}
+{"event": "submit_intent", "source_id": "39545331", "due_s": 47.0, "sent_s": 47.001798085000246}
+{"event": "accepted", "source_id": "39545331", "platform_id": "162", "accepted_s": 47.104932233, "source_hash": "sha256:413a7573d5d5e6f3949aab49526a75126ee10a1cd572fc8283e5158c1aedc8fd", "language": "gnucpp14", "due_s": 47.0, "sent_s": 47.001798085000246}
+{"event": "terminal", "source_id": "39545244", "platform_id": "149", "observed_s": 47.16606232000004, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:28.862+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545341", "due_s": 49.0, "sent_s": 49.001421958000265}
+{"event": "submit_intent", "source_id": "39545340", "due_s": 49.0, "sent_s": 49.00638585900015}
+{"event": "accepted", "source_id": "39545341", "platform_id": "164", "accepted_s": 49.09190825099995, "source_hash": "sha256:f0d3f66c2fe5e62b409dd980ea6074f35ca647d7710d2c8603f4fec64248cc1c", "language": "gnucpp17", "due_s": 49.0, "sent_s": 49.001421958000265}
+{"event": "accepted", "source_id": "39545340", "platform_id": "163", "accepted_s": 49.095335090999924, "source_hash": "sha256:24b4f059d56b8385652de2d586dec32cdc621e5c037aa7bb30cc675203163abe", "language": "gnucpp14", "due_s": 49.0, "sent_s": 49.00638585900015}
+{"event": "terminal", "source_id": "39545255", "platform_id": "150", "observed_s": 49.154366307000146, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:30.569+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545342", "due_s": 50.0, "sent_s": 50.00151125799994}
+{"event": "accepted", "source_id": "39545342", "platform_id": "165", "accepted_s": 50.07996130599986, "source_hash": "sha256:ee30c356a252f71c1d418ebb44f7040b6c95fe0903979c74e239e65416576233", "language": "gnucpp17", "due_s": 50.0, "sent_s": 50.00151125799994}
+{"event": "terminal", "source_id": "39545250", "platform_id": "151", "observed_s": 50.16211136699985, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:31.762+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545355", "due_s": 51.0, "sent_s": 51.001234721999936}
+{"event": "accepted", "source_id": "39545355", "platform_id": "166", "accepted_s": 51.087950787999944, "source_hash": "sha256:65f248d21fb0933067eb81c631eb8660da8c1946c4c482fbca2c83363f23dcdc", "language": "gnucpp17", "due_s": 51.0, "sent_s": 51.001234721999936}
+{"event": "terminal", "source_id": "39545257", "platform_id": "152", "observed_s": 51.16103783900007, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:32.432+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545363", "due_s": 53.0, "sent_s": 53.00162371700026}
+{"event": "submit_intent", "source_id": "39545367", "due_s": 53.0, "sent_s": 53.00405420900006}
+{"event": "accepted", "source_id": "39545363", "platform_id": "167", "accepted_s": 53.075386318000255, "source_hash": "sha256:b91ef168cc705451c07b70543545015874e988386b186aa658ecada84e624b0e", "language": "gnucpp17", "due_s": 53.0, "sent_s": 53.00162371700026}
+{"event": "accepted", "source_id": "39545367", "platform_id": "168", "accepted_s": 53.0873413029999, "source_hash": "sha256:e55f209d671f62e0e26e1e89d4aeb15c4d064cf4e6a121740e96c4c6232b6c1e", "language": "gnucpp14", "due_s": 53.0, "sent_s": 53.00405420900006}
+{"event": "submit_intent", "source_id": "39545374", "due_s": 54.0, "sent_s": 54.00152329999992}
+{"event": "submit_intent", "source_id": "39545378", "due_s": 54.0, "sent_s": 54.00517217200013}
+{"event": "accepted", "source_id": "39545374", "platform_id": "169", "accepted_s": 54.081721671000196, "source_hash": "sha256:c1fcc6fcb3996e8038f1c55a2b1def36c088fa2a94fa9e1d6b23e4e8e65bbfcf", "language": "gnucpp14", "due_s": 54.0, "sent_s": 54.00152329999992}
+{"event": "accepted", "source_id": "39545378", "platform_id": "170", "accepted_s": 54.085388904999945, "source_hash": "sha256:cd5ef20e9bfa09cab80bf8b3e1e40bd05a79191e3d125f865991a55ab09aa4f9", "language": "gnucpp14", "due_s": 54.0, "sent_s": 54.00517217200013}
+{"event": "submit_intent", "source_id": "39545380", "due_s": 55.0, "sent_s": 55.001120749000165}
+{"event": "accepted", "source_id": "39545380", "platform_id": "171", "accepted_s": 55.07384912899988, "source_hash": "sha256:e20579fd0781a66c71d37e231e726890bf90d78b314d736cfc070a75c5c12626", "language": "gnucpp14", "due_s": 55.0, "sent_s": 55.001120749000165}
+{"event": "submit_intent", "source_id": "39545389", "due_s": 57.0, "sent_s": 57.002944778000256}
+{"event": "accepted", "source_id": "39545389", "platform_id": "172", "accepted_s": 57.076987397000266, "source_hash": "sha256:a48c042da2770ad10173276e5f447560001c99af78777ff1028b073691336c2d", "language": "gnucpp14", "due_s": 57.0, "sent_s": 57.002944778000256}
+{"event": "submit_intent", "source_id": "39545395", "due_s": 58.0, "sent_s": 58.00209524999991}
+{"event": "submit_intent", "source_id": "39545400", "due_s": 58.0, "sent_s": 58.00762477499984}
+{"event": "accepted", "source_id": "39545395", "platform_id": "173", "accepted_s": 58.097275942000124, "source_hash": "sha256:439edc05f31000788f75caa49a81fe76a430d4bd844423797aa969abfdfe5765", "language": "gnucpp11", "due_s": 58.0, "sent_s": 58.00209524999991}
+{"event": "accepted", "source_id": "39545400", "platform_id": "174", "accepted_s": 58.101017003999914, "source_hash": "sha256:1bfd6006fb1384ec37b06ae3857d2a42b75b8c23b0097b1663c8fd9b3c87eb75", "language": "gnucpp11", "due_s": 58.0, "sent_s": 58.00762477499984}
+{"event": "submit_intent", "source_id": "39545408", "due_s": 60.0, "sent_s": 60.00261699900011}
+{"event": "accepted", "source_id": "39545408", "platform_id": "175", "accepted_s": 60.08105472099987, "source_hash": "sha256:985436606f8a6c13e50a355388e51e51d528e46bb13086d30e326d923b0bdd71", "language": "gnucpp14", "due_s": 60.0, "sent_s": 60.00261699900011}
+{"event": "submit_intent", "source_id": "39545414", "due_s": 61.0, "sent_s": 61.0020031009999}
+{"event": "accepted", "source_id": "39545414", "platform_id": "176", "accepted_s": 61.09102930800009, "source_hash": "sha256:eb06409fcf042657a8bcb384a5ad7318616a78de87cdde4afeabe9fd46ce1709", "language": "gnucpp98", "due_s": 61.0, "sent_s": 61.0020031009999}
+{"event": "terminal", "source_id": "39545260", "platform_id": "153", "observed_s": 61.17373403800002, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:43.199+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545421", "due_s": 62.0, "sent_s": 62.00287564700011}
+{"event": "accepted", "source_id": "39545421", "platform_id": "177", "accepted_s": 62.086149661000036, "source_hash": "sha256:18ad353aeaca245669ac7ebb675a592f2b7a56cc1e9bc4f7f822cbb29d795325", "language": "gnucpp17", "due_s": 62.0, "sent_s": 62.00287564700011}
+{"event": "terminal", "source_id": "39545271", "platform_id": "154", "observed_s": 63.17458282100006, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:44.402+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545432", "due_s": 64.0, "sent_s": 64.00271182899996}
+{"event": "accepted", "source_id": "39545432", "platform_id": "178", "accepted_s": 64.07967341899985, "source_hash": "sha256:a887672218d4f858a54c149b35ebbcd29353f477347a7bb117361e666b802fe7", "language": "gnucpp14", "due_s": 64.0, "sent_s": 64.00271182899996}
+{"event": "terminal", "source_id": "39545286", "platform_id": "155", "observed_s": 64.18340986900012, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:45.779+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545442", "due_s": 65.0, "sent_s": 65.00151743200013}
+{"event": "submit_intent", "source_id": "39545439", "due_s": 65.0, "sent_s": 65.00408995599992}
+{"event": "accepted", "source_id": "39545439", "platform_id": "179", "accepted_s": 65.07369401200003, "source_hash": "sha256:fff2aea166772671d4cbb3b91b585eae641782fb0b078dfc6d84e7d661e41f71", "language": "gnucpp14", "due_s": 65.0, "sent_s": 65.00408995599992}
+{"event": "accepted", "source_id": "39545442", "platform_id": "180", "accepted_s": 65.08287077000023, "source_hash": "sha256:a212e9d85e2b21b5ff460c8ab055bdd0d1657fa0d7537e340e0f5447a4882a10", "language": "gnucpp11", "due_s": 65.0, "sent_s": 65.00151743200013}
+{"event": "terminal", "source_id": "39545295", "platform_id": "156", "observed_s": 65.1804411359999, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:46.648+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545454", "due_s": 67.0, "sent_s": 67.00303733700002}
+{"event": "submit_intent", "source_id": "39545456", "due_s": 67.0, "sent_s": 67.00695611399988}
+{"event": "submit_intent", "source_id": "39545450", "due_s": 67.0, "sent_s": 67.009379609}
+{"event": "accepted", "source_id": "39545454", "platform_id": "182", "accepted_s": 67.07970045899992, "source_hash": "sha256:a352132c9b4ddf3dbc24b591b6a178f9cd333c12d7597d7ccdedab82e716fa38", "language": "gnucpp14", "due_s": 67.0, "sent_s": 67.00303733700002}
+{"event": "accepted", "source_id": "39545456", "platform_id": "181", "accepted_s": 67.08367068100006, "source_hash": "sha256:240e04241dfd97749165547b1c0534143705bfcc372dc53406387f11ad9a1695", "language": "gnucpp14", "due_s": 67.0, "sent_s": 67.00695611399988}
+{"event": "accepted", "source_id": "39545450", "platform_id": "183", "accepted_s": 67.08590552399983, "source_hash": "sha256:a29aa5776a609acd26dae2bd23ab94547e34a1a10773b4c4e05736d7704e245c", "language": "gnucpp17", "due_s": 67.0, "sent_s": 67.009379609}
+{"event": "submit_intent", "source_id": "39545466", "due_s": 68.0, "sent_s": 68.00198316900014}
+{"event": "submit_intent", "source_id": "39545460", "due_s": 68.0, "sent_s": 68.00573456700022}
+{"event": "accepted", "source_id": "39545466", "platform_id": "185", "accepted_s": 68.08286867800007, "source_hash": "sha256:219eb993ebd4e36919bb7387e8879e4a09c6ca3751ea2c0fae42c316f3b47de7", "language": "gnucpp14", "due_s": 68.0, "sent_s": 68.00198316900014}
+{"event": "accepted", "source_id": "39545460", "platform_id": "184", "accepted_s": 68.08639966800001, "source_hash": "sha256:bb0894af801d87e2daa8a0a2b8e588ad30f36c4b6f9a89430aa7ee2b34dac421", "language": "gnucpp14", "due_s": 68.0, "sent_s": 68.00573456700022}
+{"event": "submit_intent", "source_id": "39545475", "due_s": 70.0, "sent_s": 70.001716537}
+{"event": "accepted", "source_id": "39545475", "platform_id": "186", "accepted_s": 70.07057889299995, "source_hash": "sha256:d467ef5bdc934252919e4e1dc3e20f783c1772e369df3459ec323b67d7f1d01a", "language": "gnucpp11", "due_s": 70.0, "sent_s": 70.001716537}
+{"event": "submit_intent", "source_id": "39545489", "due_s": 72.0, "sent_s": 72.0019353040002}
+{"event": "submit_intent", "source_id": "39545492", "due_s": 72.0, "sent_s": 72.00585062400023}
+{"event": "submit_intent", "source_id": "39545495", "due_s": 72.0, "sent_s": 72.00920192100011}
+{"event": "accepted", "source_id": "39545492", "platform_id": "187", "accepted_s": 72.0979106069999, "source_hash": "sha256:7e4627740a220663a84f387ccc9104c630ac07c823a58e1e889abb7267584852", "language": "gnucpp14", "due_s": 72.0, "sent_s": 72.00585062400023}
+{"event": "accepted", "source_id": "39545495", "platform_id": "188", "accepted_s": 72.10175026700017, "source_hash": "sha256:1ac40cfc69ef05ce674a4795251105f49a5395ff7fef0b62a69098e6d8d865d7", "language": "gnucpp11", "due_s": 72.0, "sent_s": 72.00920192100011}
+{"event": "accepted", "source_id": "39545489", "platform_id": "189", "accepted_s": 72.10530658200014, "source_hash": "sha256:0befda9dfabe17c3912442a12ea4587dbb9378faab1c74bcfd84b8f557634161", "language": "gnucpp17", "due_s": 72.0, "sent_s": 72.0019353040002}
+{"event": "submit_intent", "source_id": "39545508", "due_s": 75.0, "sent_s": 75.00131769300015}
+{"event": "submit_intent", "source_id": "39545510", "due_s": 75.0, "sent_s": 75.00532374900013}
+{"event": "submit_intent", "source_id": "39545507", "due_s": 75.0, "sent_s": 75.00894380099999}
+{"event": "submit_intent", "source_id": "39545506", "due_s": 75.0, "sent_s": 75.01211237999996}
+{"event": "accepted", "source_id": "39545510", "platform_id": "193", "accepted_s": 75.10660870399988, "source_hash": "sha256:c541fcf6c5d7d691c0c9a9a6f3251e43bccb24f07fcba09011e7105254bc26e7", "language": "gnucpp14", "due_s": 75.0, "sent_s": 75.00532374900013}
+{"event": "accepted", "source_id": "39545508", "platform_id": "190", "accepted_s": 75.10998621499994, "source_hash": "sha256:024ec83532e4d140ef0dbec750cb4c527bcb9155808961f9e411ceb10f25fa1f", "language": "gnucpp11", "due_s": 75.0, "sent_s": 75.00131769300015}
+{"event": "accepted", "source_id": "39545506", "platform_id": "191", "accepted_s": 75.1143342370001, "source_hash": "sha256:84e03f0ece624a68f3fdaa2f64d729d64d0bf6ee9ee9a87ef3f3f2544a33f4a8", "language": "gnucpp17", "due_s": 75.0, "sent_s": 75.01211237999996}
+{"event": "accepted", "source_id": "39545507", "platform_id": "192", "accepted_s": 75.11714851500028, "source_hash": "sha256:7455c1368dc973db174b0fa535157b5f8a2868c638c7540e83f44e29930fca14", "language": "gnucpp17", "due_s": 75.0, "sent_s": 75.00894380099999}
+{"event": "terminal", "source_id": "39545292", "platform_id": "157", "observed_s": 75.19832743999996, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:57.033+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545521", "due_s": 77.0, "sent_s": 77.00169142799996}
+{"event": "accepted", "source_id": "39545521", "platform_id": "194", "accepted_s": 77.07750030700026, "source_hash": "sha256:4c9e11261d72652fa2cf6258188da13ced030e540ff2ad8f2ec588a317916798", "language": "gnucpp14", "due_s": 77.0, "sent_s": 77.00169142799996}
+{"event": "terminal", "source_id": "39545311", "platform_id": "158", "observed_s": 77.20493037999995, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:41:58.805+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545316", "platform_id": "159", "observed_s": 78.20435518500017, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:00.024+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545533", "due_s": 79.0, "sent_s": 79.00148507799986}
+{"event": "submit_intent", "source_id": "39545536", "due_s": 79.0, "sent_s": 79.00636549699993}
+{"event": "accepted", "source_id": "39545536", "platform_id": "195", "accepted_s": 79.09564941999997, "source_hash": "sha256:2710fe0c5aec871a06f1d5809c5030b5dbe3f0bb8d056f2709467bceed11cf9f", "language": "gnucpp11", "due_s": 79.0, "sent_s": 79.00636549699993}
+{"event": "accepted", "source_id": "39545533", "platform_id": "196", "accepted_s": 79.09975803999987, "source_hash": "sha256:9f9df4ba82175b82d2cf16eb8604eda2770e2956b7f49ec2c0dd93c9405a3d04", "language": "gnucpp14", "due_s": 79.0, "sent_s": 79.00148507799986}
+{"event": "terminal", "source_id": "39545322", "platform_id": "160", "observed_s": 79.205471537, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:01.116+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545554", "due_s": 80.0, "sent_s": 80.00156247599989}
+{"event": "accepted", "source_id": "39545554", "platform_id": "197", "accepted_s": 80.07893821400012, "source_hash": "sha256:4c228779a7044713b25485b6ea3f84e7da9ab644abd05ca7fed5957c373591c2", "language": "gnucpp17", "due_s": 80.0, "sent_s": 80.00156247599989}
+{"event": "submit_intent", "source_id": "39545558", "due_s": 81.0, "sent_s": 81.00100589900012}
+{"event": "accepted", "source_id": "39545558", "platform_id": "198", "accepted_s": 81.07645865299992, "source_hash": "sha256:9bc4ef934e30dde791186ae974d6b17de94ec9533dfe426c02f79937720bcfc3", "language": "gnucpp17", "due_s": 81.0, "sent_s": 81.00100589900012}
+{"event": "submit_intent", "source_id": "39545570", "due_s": 83.0, "sent_s": 83.0015289060002}
+{"event": "submit_intent", "source_id": "39545568", "due_s": 83.0, "sent_s": 83.00410328699991}
+{"event": "submit_intent", "source_id": "39545573", "due_s": 83.0, "sent_s": 83.00615537000022}
+{"event": "submit_intent", "source_id": "39545575", "due_s": 83.0, "sent_s": 83.0079740860001}
+{"event": "accepted", "source_id": "39545568", "platform_id": "200", "accepted_s": 83.08303022500013, "source_hash": "sha256:2fbfeb67085500a99d407594ab5742a6563a57c07b17c5dd40a8a9f308eb6c92", "language": "gnucpp11", "due_s": 83.0, "sent_s": 83.00410328699991}
+{"event": "accepted", "source_id": "39545573", "platform_id": "199", "accepted_s": 83.08539204999988, "source_hash": "sha256:88d8b11e8d19968e3d45ce52f8adee194f50ace244c382c39fadae0c3d806ffc", "language": "gnucpp17", "due_s": 83.0, "sent_s": 83.00615537000022}
+{"event": "accepted", "source_id": "39545575", "platform_id": "202", "accepted_s": 83.08737657500023, "source_hash": "sha256:371b4b13223df26042a51a975b32d96a86ae852194123b0aff3524439f86c6d3", "language": "gnucpp14", "due_s": 83.0, "sent_s": 83.0079740860001}
+{"event": "accepted", "source_id": "39545570", "platform_id": "201", "accepted_s": 83.09989411800007, "source_hash": "sha256:e64eb05fa6ea06f4f3d1e3d88ffbd7d808e02b5f562f4cd55862060fbe75d105", "language": "gnucpp14", "due_s": 83.0, "sent_s": 83.0015289060002}
+{"event": "submit_intent", "source_id": "39545580", "due_s": 84.0, "sent_s": 84.0011295180002}
+{"event": "submit_intent", "source_id": "39545577", "due_s": 84.0, "sent_s": 84.00632697299989}
+{"event": "accepted", "source_id": "39545580", "platform_id": "203", "accepted_s": 84.08330423400002, "source_hash": "sha256:1a7ec5bf0838a14c2396621385e824652c816f9e654318ca1801f1705248d84c", "language": "gnucpp11", "due_s": 84.0, "sent_s": 84.0011295180002}
+{"event": "accepted", "source_id": "39545577", "platform_id": "204", "accepted_s": 84.08694525400006, "source_hash": "sha256:5963cf30618bffeba142b5c192e605449cc33bca493ed0d04dd33f5f9546b36e", "language": "gnucpp14", "due_s": 84.0, "sent_s": 84.00632697299989}
+{"event": "submit_intent", "source_id": "39545592", "due_s": 85.0, "sent_s": 85.00150195300012}
+{"event": "submit_intent", "source_id": "39545591", "due_s": 85.0, "sent_s": 85.0054034069999}
+{"event": "submit_intent", "source_id": "39545593", "due_s": 85.0, "sent_s": 85.00876693100008}
+{"event": "accepted", "source_id": "39545593", "platform_id": "205", "accepted_s": 85.12931585000024, "source_hash": "sha256:dcf3a7fc52892371d58059141c6f480355c0d8f39457e26d53a9698f5b6e27c1", "language": "gnucpp11", "due_s": 85.0, "sent_s": 85.00876693100008}
+{"event": "accepted", "source_id": "39545591", "platform_id": "206", "accepted_s": 85.13302034100025, "source_hash": "sha256:29e2e317bbb9b02205f1d1b69b4405328b5c2551a6c195d43b57e42271e4fefe", "language": "gnucpp14", "due_s": 85.0, "sent_s": 85.0054034069999}
+{"event": "accepted", "source_id": "39545592", "platform_id": "207", "accepted_s": 85.13795201699986, "source_hash": "sha256:afeecd2a8249c87b5cc7416d1583d33fc449bc262b8864a042fcf692c488f11d", "language": "cpp17", "due_s": 85.0, "sent_s": 85.00150195300012}
+{"event": "submit_intent", "source_id": "39545597", "due_s": 86.0, "sent_s": 86.00190163300022}
+{"event": "accepted", "source_id": "39545597", "platform_id": "208", "accepted_s": 86.09582727599991, "source_hash": "sha256:cbc39ba04b3dc6cb078bc10544821080d9257388ceecf81ddf3a662a83917f39", "language": "gnucpp98", "due_s": 86.0, "sent_s": 86.00190163300022}
+{"event": "submit_intent", "source_id": "39545604", "due_s": 88.0, "sent_s": 88.00152981700012}
+{"event": "submit_intent", "source_id": "39545603", "due_s": 88.0, "sent_s": 88.00536325400026}
+{"event": "submit_intent", "source_id": "39545605", "due_s": 88.0, "sent_s": 88.00859513500018}
+{"event": "accepted", "source_id": "39545605", "platform_id": "210", "accepted_s": 88.0986864370002, "source_hash": "sha256:3b0be9cfcea55bb9c293920dcf1047d00475979cdd5246f4267c42a5e0b4e982", "language": "gnucpp11", "due_s": 88.0, "sent_s": 88.00859513500018}
+{"event": "accepted", "source_id": "39545603", "platform_id": "209", "accepted_s": 88.1046206330002, "source_hash": "sha256:2adeb091d66dd198c7076fa9cfa9592e1d56fc1e461964f68ce0165684f561d5", "language": "gnucpp14", "due_s": 88.0, "sent_s": 88.00536325400026}
+{"event": "accepted", "source_id": "39545604", "platform_id": "211", "accepted_s": 88.10822779, "source_hash": "sha256:ade7431203f37b16f63ce1a047ff7f9e10b56c478d13d4735131bb771e812f8b", "language": "gnucpp14", "due_s": 88.0, "sent_s": 88.00152981700012}
+{"event": "submit_intent", "source_id": "39545606", "due_s": 89.0, "sent_s": 89.00167769400014}
+{"event": "accepted", "source_id": "39545606", "platform_id": "212", "accepted_s": 89.07336188399995, "source_hash": "sha256:c8d4e6c39881079bff4d8b09417c908261e204d93d2de8c4f9b4dccbfcfe5e96", "language": "gnucpp14", "due_s": 89.0, "sent_s": 89.00167769400014}
+{"event": "submit_intent", "source_id": "39545616", "due_s": 90.0, "sent_s": 90.00156640200021}
+{"event": "accepted", "source_id": "39545616", "platform_id": "213", "accepted_s": 90.07279806999986, "source_hash": "sha256:5580c0bd1b69682d63081d7e98815e7208d0aadb61d0b4da16d1764612482a6d", "language": "gnucpp14", "due_s": 90.0, "sent_s": 90.00156640200021}
+{"event": "terminal", "source_id": "39545321", "platform_id": "161", "observed_s": 90.21517273800009, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:11.592+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545628", "due_s": 91.0, "sent_s": 91.00135304100013}
+{"event": "submit_intent", "source_id": "39545622", "due_s": 91.0, "sent_s": 91.00743890000012}
+{"event": "accepted", "source_id": "39545622", "platform_id": "214", "accepted_s": 91.11377874400023, "source_hash": "sha256:1fc559d8d77610f93f03a6a4450c8635e694b8ef586f2c2a3bdf47e98bcf9f0f", "language": "gnucpp14", "due_s": 91.0, "sent_s": 91.00743890000012}
+{"event": "accepted", "source_id": "39545628", "platform_id": "215", "accepted_s": 91.11785595799984, "source_hash": "sha256:ad2b1fd40bcb4269f519cecab2dc303f7c70bb6a4ce63e94440413fa7c1fa5c4", "language": "gnucpp14", "due_s": 91.0, "sent_s": 91.00135304100013}
+{"event": "terminal", "source_id": "39545331", "platform_id": "162", "observed_s": 91.23340541000016, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:13.152+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545635", "due_s": 92.0, "sent_s": 92.00146249999989}
+{"event": "submit_intent", "source_id": "39545638", "due_s": 92.0, "sent_s": 92.00529430200004}
+{"event": "submit_intent", "source_id": "39545636", "due_s": 92.0, "sent_s": 92.00856582899996}
+{"event": "submit_intent", "source_id": "39545630", "due_s": 92.0, "sent_s": 92.0116656539999}
+{"event": "accepted", "source_id": "39545635", "platform_id": "216", "accepted_s": 92.10346344500022, "source_hash": "sha256:d5fe398bbbf31dc56bb6a3c0e5b15906c3f8f9e5c9f50ea59f3b14b5461d12df", "language": "gnucpp11", "due_s": 92.0, "sent_s": 92.00146249999989}
+{"event": "accepted", "source_id": "39545636", "platform_id": "218", "accepted_s": 92.12730052100005, "source_hash": "sha256:c6c7bf15c900f1b2fdf21c9414b3e67039c0978bb8f4ee5f375a57e4c0348602", "language": "gnucpp14", "due_s": 92.0, "sent_s": 92.00856582899996}
+{"event": "accepted", "source_id": "39545638", "platform_id": "219", "accepted_s": 92.13116557000012, "source_hash": "sha256:9b5dc68e61f2281dd10c0457ee0836bb33ed4b443374ddde9d5f774c8fbb2658", "language": "gnucpp11", "due_s": 92.0, "sent_s": 92.00529430200004}
+{"event": "accepted", "source_id": "39545630", "platform_id": "217", "accepted_s": 92.13467629000024, "source_hash": "sha256:b8753ade12fbb6bd02a3f3ed5696bb7c424dce34f758d66390d1c26761e110d8", "language": "gnucpp14", "due_s": 92.0, "sent_s": 92.0116656539999}
+{"event": "submit_intent", "source_id": "39545650", "due_s": 93.0, "sent_s": 93.00172551900005}
+{"event": "submit_intent", "source_id": "39545651", "due_s": 93.0, "sent_s": 93.00609737900004}
+{"event": "accepted", "source_id": "39545651", "platform_id": "220", "accepted_s": 93.07609118800019, "source_hash": "sha256:4cae3843db4629f980bafbb909fbdf292b03d04478941f0049dd721c1b557b26", "language": "gnucpp14", "due_s": 93.0, "sent_s": 93.00609737900004}
+{"event": "accepted", "source_id": "39545650", "platform_id": "221", "accepted_s": 93.08005728199987, "source_hash": "sha256:7013c347f72c066c21e0f7f2d5e12a891982a30caacdfdc58baa13fb146f2f97", "language": "gnucpp14", "due_s": 93.0, "sent_s": 93.00172551900005}
+{"event": "terminal", "source_id": "39545340", "platform_id": "163", "observed_s": 93.22308787700013, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:14.415+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545654", "due_s": 94.0, "sent_s": 94.00114602500025}
+{"event": "submit_intent", "source_id": "39545658", "due_s": 94.0, "sent_s": 94.0058606560001}
+{"event": "accepted", "source_id": "39545654", "platform_id": "223", "accepted_s": 94.10529248400007, "source_hash": "sha256:5797c98c304e4ea7571559e5d7f3ea84d3c1ebcef88080ded93ff1933f63868a", "language": "gnucpp14", "due_s": 94.0, "sent_s": 94.00114602500025}
+{"event": "accepted", "source_id": "39545658", "platform_id": "222", "accepted_s": 94.10893222899995, "source_hash": "sha256:872d7f9616781cc6fc19a068741a925810aa4d0da727f88872918028d10f1d9c", "language": "gnucpp11", "due_s": 94.0, "sent_s": 94.0058606560001}
+{"event": "terminal", "source_id": "39545341", "platform_id": "164", "observed_s": 94.22077269700003, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:15.636+00:00", "service_submit": null}
+{"event": "submit_intent", "source_id": "39545660", "due_s": 95.0, "sent_s": 95.00187559400001}
+{"event": "accepted", "source_id": "39545660", "platform_id": "224", "accepted_s": 95.08935174499993, "source_hash": "sha256:42273f7ca60b0963de30e8074501ee361818900d706cbfb51383e5341e3d4f79", "language": "gnucpp14", "due_s": 95.0, "sent_s": 95.00187559400001}
+{"event": "submit_intent", "source_id": "39545675", "due_s": 96.0, "sent_s": 96.00098570499995}
+{"event": "submit_intent", "source_id": "39545673", "due_s": 96.0, "sent_s": 96.00466615100004}
+{"event": "accepted", "source_id": "39545673", "platform_id": "225", "accepted_s": 96.08833434999997, "source_hash": "sha256:28b95f9df670bff5e5405149c2f4c8b5d11d4eda2f9cc9fbb88d86d5879cf92b", "language": "gnucpp14", "due_s": 96.0, "sent_s": 96.00466615100004}
+{"event": "accepted", "source_id": "39545675", "platform_id": "226", "accepted_s": 96.09210695699994, "source_hash": "sha256:ba2081c5b6a37c0634076746675a57891c9dd1fb462bb96a051dadb9ed0d2cb8", "language": "gnucpp14", "due_s": 96.0, "sent_s": 96.00098570499995}
+{"event": "submit_intent", "source_id": "39545686", "due_s": 97.0, "sent_s": 97.00165308500027}
+{"event": "submit_intent", "source_id": "39545677", "due_s": 97.0, "sent_s": 97.0062280420002}
+{"event": "submit_intent", "source_id": "39545680", "due_s": 97.0, "sent_s": 97.01086635599995}
+{"event": "accepted", "source_id": "39545680", "platform_id": "227", "accepted_s": 97.09184926700027, "source_hash": "sha256:577be6b4b823ff006e6cc18157a7ab32d6887d4810e29b8d7749bb68dccfbea7", "language": "gnucpp14", "due_s": 97.0, "sent_s": 97.01086635599995}
+{"event": "accepted", "source_id": "39545677", "platform_id": "228", "accepted_s": 97.0970387440002, "source_hash": "sha256:2c51a91ca11b862c9b76d67e0f261762a99c8ea2d08cdcbfa558e925e09559b2", "language": "gnucpp11", "due_s": 97.0, "sent_s": 97.0062280420002}
+{"event": "accepted", "source_id": "39545686", "platform_id": "229", "accepted_s": 97.10029671700022, "source_hash": "sha256:6ac1e4050b020c9c7af6aeba887739ed37788955b62f5305bc66885b8741de01", "language": "gnucpp11", "due_s": 97.0, "sent_s": 97.00165308500027}
+{"event": "submit_intent", "source_id": "39545698", "due_s": 98.0, "sent_s": 98.00119738300009}
+{"event": "submit_intent", "source_id": "39545693", "due_s": 98.0, "sent_s": 98.00370547600005}
+{"event": "submit_intent", "source_id": "39545697", "due_s": 98.0, "sent_s": 98.0056872770001}
+{"event": "accepted", "source_id": "39545698", "platform_id": "232", "accepted_s": 98.08983307500012, "source_hash": "sha256:e79f42fc62bb5fecd43737cf29e0e2d863f862457d64fc046a4ea07372f58776", "language": "gnucpp14", "due_s": 98.0, "sent_s": 98.00119738300009}
+{"event": "accepted", "source_id": "39545697", "platform_id": "231", "accepted_s": 98.09277870100004, "source_hash": "sha256:283de8cad8ea7ff2fe4399a4f23345289bec85dfa54450540c8a8f7c8c85a36c", "language": "gnucpp14", "due_s": 98.0, "sent_s": 98.0056872770001}
+{"event": "accepted", "source_id": "39545693", "platform_id": "230", "accepted_s": 98.0954482850002, "source_hash": "sha256:d18d0af97acf91270e462717db0f3434d385fefb0b44f1310ebdd89c83e10eef", "language": "gnucpp14", "due_s": 98.0, "sent_s": 98.00370547600005}
+{"event": "submit_intent", "source_id": "39545707", "due_s": 99.0, "sent_s": 99.00118481500022}
+{"event": "submit_intent", "source_id": "39545713", "due_s": 99.0, "sent_s": 99.00478074900002}
+{"event": "submit_intent", "source_id": "39545712", "due_s": 99.0, "sent_s": 99.00793930999998}
+{"event": "submit_intent", "source_id": "39545708", "due_s": 99.0, "sent_s": 99.01106638700003}
+{"event": "accepted", "source_id": "39545707", "platform_id": "235", "accepted_s": 99.1133178959999, "source_hash": "sha256:46d54eac8b4b9703e29b4fc0a59aef5035d004cde20b22f6e23333bde59abeaa", "language": "gnucpp14", "due_s": 99.0, "sent_s": 99.00118481500022}
+{"event": "accepted", "source_id": "39545708", "platform_id": "234", "accepted_s": 99.11804692199985, "source_hash": "sha256:d31420b92fca30aef8deb67355db2ebc92ddd98ebd801beb593604765f19ae66", "language": "gnucpp11", "due_s": 99.0, "sent_s": 99.01106638700003}
+{"event": "accepted", "source_id": "39545712", "platform_id": "233", "accepted_s": 99.12590260000025, "source_hash": "sha256:6055b53e43596d2a5b7c63738f947394fea184154d8503dee4a29a4c19719269", "language": "gnucpp14", "due_s": 99.0, "sent_s": 99.00793930999998}
+{"event": "accepted", "source_id": "39545713", "platform_id": "236", "accepted_s": 99.12897282899985, "source_hash": "sha256:e87b00da146db87fba609c43c16b92f2eabcf4d46cbd8e9f0976d4b84695e25b", "language": "gnucpp17", "due_s": 99.0, "sent_s": 99.00478074900002}
+{"event": "submit_intent", "source_id": "39545714", "due_s": 100.0, "sent_s": 100.00182210999992}
+{"event": "submit_intent", "source_id": "39545720", "due_s": 100.0, "sent_s": 100.00718645200004}
+{"event": "submit_intent", "source_id": "39545723", "due_s": 100.0, "sent_s": 100.01316838100001}
+{"event": "accepted", "source_id": "39545723", "platform_id": "237", "accepted_s": 100.08784350499991, "source_hash": "sha256:81e8cfbc9b3213dbf8c533a694ef67f72653aced1ef6ee9ad8021ee509d070bc", "language": "gnucpp17", "due_s": 100.0, "sent_s": 100.01316838100001}
+{"event": "accepted", "source_id": "39545720", "platform_id": "238", "accepted_s": 100.10001387400007, "source_hash": "sha256:cc7133622652fe5a5ec4c166ad89d5996eacb6378982f8102ee648bbb9eff085", "language": "gnucpp14", "due_s": 100.0, "sent_s": 100.00718645200004}
+{"event": "accepted", "source_id": "39545714", "platform_id": "239", "accepted_s": 100.10369123200007, "source_hash": "sha256:bb3a52527adf701f0c5d0886ce824a0d94346dcb5b235b310db9b6cfdb22ce62", "language": "gnucpp17", "due_s": 100.0, "sent_s": 100.00182210999992}
+{"event": "submit_intent", "source_id": "39545731", "due_s": 101.0, "sent_s": 101.00112311400017}
+{"event": "submit_intent", "source_id": "39545732", "due_s": 101.0, "sent_s": 101.00484155000004}
+{"event": "accepted", "source_id": "39545732", "platform_id": "240", "accepted_s": 101.08687009000005, "source_hash": "sha256:48c90224bf7bf17455646041993326e14ce1039a591495d9bf1bc84f32c67463", "language": "gnucpp14", "due_s": 101.0, "sent_s": 101.00484155000004}
+{"event": "accepted", "source_id": "39545731", "platform_id": "241", "accepted_s": 101.09041910899987, "source_hash": "sha256:040d4dbfc16d01ec90f2fc871cc2fa92bdd6ab02ebfabff8157c61bee751ec23", "language": "gnucpp17", "due_s": 101.0, "sent_s": 101.00112311400017}
+{"event": "submit_intent", "source_id": "39545750", "due_s": 102.0, "sent_s": 102.00184822700021}
+{"event": "submit_intent", "source_id": "39545739", "due_s": 102.0, "sent_s": 102.00783960599983}
+{"event": "accepted", "source_id": "39545750", "platform_id": "242", "accepted_s": 102.07251875600014, "source_hash": "sha256:cacd9ac639bc2b086ec184539e0036b6001c1bace863bdf9f81d1f81fe24fb39", "language": "gnucpp14", "due_s": 102.0, "sent_s": 102.00184822700021}
+{"event": "accepted", "source_id": "39545739", "platform_id": "243", "accepted_s": 102.07872839499987, "source_hash": "sha256:e4d8a8ba1a7fa1dee4b72daaaa05a0a1f442648a6252c6eeed624f109c4f54bb", "language": "gnucpp17", "due_s": 102.0, "sent_s": 102.00783960599983}
+{"event": "terminal", "source_id": "39545342", "platform_id": "165", "observed_s": 104.2325529650002, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:26.017+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545355", "platform_id": "166", "observed_s": 105.23409483700016, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:27.226+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545363", "platform_id": "167", "observed_s": 107.24458151299996, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:28.610+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545367", "platform_id": "168", "observed_s": 108.23937393799997, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:29.997+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545374", "platform_id": "169", "observed_s": 118.26582399300014, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:39.977+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545378", "platform_id": "170", "observed_s": 120.277611729, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:41.556+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545380", "platform_id": "171", "observed_s": 121.27663792900012, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:42.950+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545389", "platform_id": "172", "observed_s": 122.28454680499999, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:44.359+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545395", "platform_id": "173", "observed_s": 132.30912546800027, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:54.106+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545400", "platform_id": "174", "observed_s": 134.31420880999985, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:55.723+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545408", "platform_id": "175", "observed_s": 135.31332542500013, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:57.128+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545414", "platform_id": "176", "observed_s": 136.3234443010001, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:42:58.351+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545421", "platform_id": "177", "observed_s": 147.35345913399988, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:08.628+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545432", "platform_id": "178", "observed_s": 148.35048667, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:10.039+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545439", "platform_id": "179", "observed_s": 149.34971763300018, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:11.440+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545442", "platform_id": "180", "observed_s": 151.37348212400002, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:12.685+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545456", "platform_id": "181", "observed_s": 161.3847458539999, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:22.876+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545454", "platform_id": "182", "observed_s": 162.38269826800024, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:24.287+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545450", "platform_id": "183", "observed_s": 164.39377593100016, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:25.506+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545466", "platform_id": "185", "observed_s": 165.38874572999975, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:26.577+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545460", "platform_id": "184", "observed_s": 175.42218704300012, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:36.970+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545475", "platform_id": "186", "observed_s": 176.42170402200009, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:38.508+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545492", "platform_id": "187", "observed_s": 178.42472787899987, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:39.728+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545495", "platform_id": "188", "observed_s": 179.43154831300035, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:40.768+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545510", "platform_id": "193", "observed_s": 188.45373813900005, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:49.771+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545489", "platform_id": "189", "observed_s": 189.46566958400035, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:51.341+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545508", "platform_id": "190", "observed_s": 192.46093164900049, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:53.764+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545506", "platform_id": "191", "observed_s": 193.4636347579999, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:43:55.036+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545536", "platform_id": "195", "observed_s": 193.4636347579999, "verdict": "CE", "native_verdict": "CE", "service_end": "2026-12-12T04:43:54.624+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545507", "platform_id": "192", "observed_s": 202.4927788140003, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:04.293+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545521", "platform_id": "194", "observed_s": 204.4941240119997, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:05.882+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545533", "platform_id": "196", "observed_s": 207.5000690730003, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:08.989+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545554", "platform_id": "197", "observed_s": 207.5000690730003, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:09.519+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545558", "platform_id": "198", "observed_s": 217.53821777600024, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:18.656+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545573", "platform_id": "199", "observed_s": 218.52646400699996, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:20.410+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545568", "platform_id": "200", "observed_s": 221.54460661200028, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:23.150+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545575", "platform_id": "202", "observed_s": 222.5352020219998, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:23.692+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545570", "platform_id": "201", "observed_s": 231.56084812500012, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:32.942+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545580", "platform_id": "203", "observed_s": 232.561048089, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:34.334+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545577", "platform_id": "204", "observed_s": 235.57679281400033, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:37.275+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545593", "platform_id": "205", "observed_s": 236.5773646159996, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:37.802+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545591", "platform_id": "206", "observed_s": 245.5962723949997, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:47.143+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545592", "platform_id": "207", "observed_s": 246.60442164699998, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:48.515+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545597", "platform_id": "208", "observed_s": 249.62008759499986, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:51.289+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545603", "platform_id": "209", "observed_s": 250.60793151100006, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:44:51.976+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545605", "platform_id": "210", "observed_s": 259.63438068600044, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:01.284+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545604", "platform_id": "211", "observed_s": 261.65828195999984, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:02.901+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545606", "platform_id": "212", "observed_s": 263.65878079699996, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:05.205+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545616", "platform_id": "213", "observed_s": 264.6517422019997, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:06.658+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545622", "platform_id": "214", "observed_s": 273.66182703400045, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:15.562+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545628", "platform_id": "215", "observed_s": 275.66556672800016, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:17.336+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545635", "platform_id": "216", "observed_s": 277.6752613770004, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:19.255+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545636", "platform_id": "218", "observed_s": 279.6864218849996, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:20.990+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545630", "platform_id": "217", "observed_s": 288.70374541300043, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:29.933+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545638", "platform_id": "219", "observed_s": 289.71437676000005, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:31.325+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545651", "platform_id": "220", "observed_s": 291.70983120300025, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:33.569+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545650", "platform_id": "221", "observed_s": 293.7310934679999, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:35.329+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545658", "platform_id": "222", "observed_s": 302.7460526169998, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:44.314+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545654", "platform_id": "223", "observed_s": 303.7481133459996, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:45.523+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545660", "platform_id": "224", "observed_s": 305.75291458100037, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:47.455+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545673", "platform_id": "225", "observed_s": 307.7529217950005, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:49.276+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545675", "platform_id": "226", "observed_s": 316.77792420100013, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:58.643+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545680", "platform_id": "227", "observed_s": 317.77755684299973, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:45:59.870+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545686", "platform_id": "229", "observed_s": 319.781983672, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:01.464+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545677", "platform_id": "228", "observed_s": 321.78898167399984, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:03.598+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545693", "platform_id": "230", "observed_s": 330.8162573469999, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:12.882+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545698", "platform_id": "232", "observed_s": 331.81844443499995, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:13.749+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545697", "platform_id": "231", "observed_s": 333.8161826020005, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:15.694+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545707", "platform_id": "235", "observed_s": 335.8229057039998, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:17.786+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545712", "platform_id": "233", "observed_s": 345.8466778940001, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:27.079+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545708", "platform_id": "234", "observed_s": 345.8466778940001, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:27.938+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545713", "platform_id": "236", "observed_s": 348.8566526860004, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:30.054+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545723", "platform_id": "237", "observed_s": 350.8774158570004, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:32.123+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545714", "platform_id": "239", "observed_s": 359.9010893000004, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:41.534+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545720", "platform_id": "238", "observed_s": 360.88875821500005, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:42.222+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545732", "platform_id": "240", "observed_s": 362.89418962699983, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:44.340+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545731", "platform_id": "241", "observed_s": 364.9032375380002, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:46.629+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545750", "platform_id": "242", "observed_s": 368.9153009620004, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:50.155+00:00", "service_submit": null}
+{"event": "terminal", "source_id": "39545739", "platform_id": "243", "observed_s": 371.9289974579997, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T04:46:53.406+00:00", "service_submit": null}

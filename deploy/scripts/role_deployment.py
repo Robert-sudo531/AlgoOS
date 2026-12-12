@@ -158,8 +158,15 @@ class Target:
 
     @contextmanager
     def mutex(self):
-        self.state.mkdir(parents=True, exist_ok=True)
-        self.state.chmod(0o750)
+        self.state.mkdir(parents=True, mode=0o700, exist_ok=True)
+        if not self.user and self.cfg["control"]:
+            import grp
+
+            # The API checks whether pause.json exists even before a rollout starts.
+            os.chown(self.state, 0, grp.getgrnam("algoos").gr_gid)
+            self.state.chmod(0o710)
+        else:
+            self.state.chmod(0o750)
         fd = os.open(self.state / ".manager.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
@@ -251,7 +258,10 @@ class Target:
         result = httpx.request(
             method, self.cfg["api_url"] + path, json=body, headers=headers, timeout=5, trust_env=False
         )
-        return result.status_code, result.json()
+        try:
+            return result.status_code, result.json()
+        except ValueError as error:
+            raise RuntimeError(f"{method} {path} returned HTTP {result.status_code} without JSON") from error
 
     def render(self, payload, folder):
         files = {}
@@ -410,7 +420,7 @@ class Target:
         desired = self.render(payload, folder)
         probe = self.probe()
         require(probe["release_sha256"] == desired["release_sha256"], "release changed since planning probe")
-        metadata = payload.get("package", {}).get("manifest")
+        metadata = (payload.get("package") or {}).get("manifest")
         if metadata:
             require(
                 metadata["host_required_cpu_cores"] <= probe["cpu_cores"]
@@ -482,10 +492,6 @@ class Target:
         require(self.cfg["control"], "quiesce belongs to control target")
         record, _folder, _before, _desired = self.transaction(payload["transaction_id"])
         document(self.pause, {"transaction_id": record["transaction_id"], "reason": "automatic role deployment"})
-        if not self.user:
-            import grp
-
-            os.chown(self.state, 0, grp.getgrnam("algoos").gr_gid)
         self.phase(record, "ingress_paused")
         code, _check = self.api("/api/v1/submissions", method="POST", body={})
         require(code == 503, "API does not observe its configured submission-pause file")

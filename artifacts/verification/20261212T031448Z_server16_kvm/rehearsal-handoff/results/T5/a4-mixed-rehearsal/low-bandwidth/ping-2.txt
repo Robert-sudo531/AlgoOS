@@ -1,0 +1,10 @@
+PING 10.77.0.20 (10.77.0.20) 56(84) bytes of data.
+64 bytes from 10.77.0.20: icmp_seq=1 ttl=64 time=0.995 ms
+64 bytes from 10.77.0.20: icmp_seq=2 ttl=64 time=0.936 ms
+64 bytes from 10.77.0.20: icmp_seq=3 ttl=64 time=0.785 ms
+64 bytes from 10.77.0.20: icmp_seq=4 ttl=64 time=1.13 ms
+64 bytes from 10.77.0.20: icmp_seq=5 ttl=64 time=1.05 ms
+
+--- 10.77.0.20 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 804ms
+rtt min/avg/max/mdev = 0.785/0.978/1.126/0.115 ms

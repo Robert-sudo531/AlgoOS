@@ -1,0 +1,9 @@
+{
+  "cache_max_bytes": 402653184,
+  "cache_root": "/var/cache/algoos/eval-m4-p16",
+  "max_parallel": 2,
+  "native_socket": "/run/algoos/eval-m4-p16.sock",
+  "node_id": "eval-m4-p16",
+  "role": "eval",
+  "work_root": "/var/lib/algoos/eval/eval-m4-p16"
+}

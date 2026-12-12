@@ -1,6 +1,8 @@
 # DOMjudge 部署方案：domserver + N 个 judgehost
 
-更新：2026-12-11。采用 DOMjudge 9.0.1 官方镜像和官方调度。本文用于安装、扩容、验收和交接；配置与命令来自本次实际部署。**拓扑支持一个 domserver 连接多个 judgehost；当前实测 N=1，新增节点按第7节操作。**
+采用 DOMjudge 9.0.1 官方镜像和官方调度。本文第 1–8 节保留 2026-12-11 的两机安装和单 daemon 验收流程。
+
+2026-12-12 的 16 vCPU 服务器试点已实测同一 VM 四 daemon、两台 VM 各两 daemon、四台 VM 各一 daemon。三组均从同一 W100 完成 7,509 点，SQL 确认实际有四路重叠。正式重复配对仍按实验手册执行。[试点数据与现场问题](../docs/operations/server_pilot_16vcpu_retrospective.md)
 
 ## 1. 部署结构和当前实例
 

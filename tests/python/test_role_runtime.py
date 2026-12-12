@@ -267,10 +267,19 @@ def test_cache_capacity_types_are_strict(tmp_path, value):
         LocalCache(tmp_path / "cache", value)
 
 
-@pytest.mark.parametrize("cores,quota", [(1.5, 1500000), (0.125, 125000), (0.001, 1000)])
-def test_representable_cpu_quota(cores, quota):
-    q, period, _ = cpu_quota(cores)
-    assert q == quota and period == 1000000
+@pytest.mark.parametrize(
+    "cores,quota,percentage",
+    [
+        (1.5, 1500000, "150%"),
+        (0.125, 125000, "12.5%"),
+        (0.001, 1000, "0.1%"),
+        (1.65625, 1656200, "165.62%"),
+        (0.054687, 54600, "5.46%"),
+    ],
+)
+def test_representable_cpu_quota(cores: float, quota: int, percentage: str) -> None:
+    q, period, text = cpu_quota(cores)
+    assert q == quota and period == 1000000 and text == percentage
     assert q / period <= cores
 
 

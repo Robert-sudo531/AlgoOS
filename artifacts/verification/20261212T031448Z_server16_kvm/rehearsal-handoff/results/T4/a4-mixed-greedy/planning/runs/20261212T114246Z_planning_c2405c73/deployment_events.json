@@ -1,0 +1,16 @@
+[
+  {
+    "detail": {
+      "deployment_executed": false,
+      "error": "control/begin: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "ingress_paused": false,
+      "previous_signature": null,
+      "proposed_signature": "sha256:423eb49c33052c8129aa4f4a3b1ffb7246fbc7729a1010df6e46073e52dd3d10",
+      "rollback_errors": [],
+      "status": "failed_before_change",
+      "transaction_id": "a6c36e07140d4ce898dec9dac70ccc30"
+    },
+    "machine_id": null,
+    "phase": "failed_before_change"
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "prepared"
+  },
+  {
+    "detail": {
+      "elapsed_seconds": 0.05155277599999408,
+      "samples": [
+        {
+          "busy_nodes": 0,
+          "cases": 0,
+          "inflight_submissions": 0,
+          "jobs": 0,
+          "unpublished": 0
+        }
+      ]
+    },
+    "machine_id": "control",
+    "phase": "drained"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "started"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "started"
+  },
+  {
+    "detail": {
+      "deployment_executed": true,
+      "error": "pilot16 deliberately failed candidate worker startup",
+      "ingress_paused": false,
+      "previous_signature": "sha256:423eb49c33052c8129aa4f4a3b1ffb7246fbc7729a1010df6e46073e52dd3d10",
+      "proposed_signature": "sha256:ff3cfd2009bddd889c3ee1cecf4d57b47908b176cfcb9bd12e52d73fb7e20812",
+      "rollback_errors": [],
+      "status": "rolled_back",
+      "transaction_id": "2de1ed11839c4c2e9cb76eb2c068b30b"
+    },
+    "machine_id": null,
+    "phase": "rolled_back"
+  }
+]

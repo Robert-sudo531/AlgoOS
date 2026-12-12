@@ -1,0 +1,56 @@
+{
+  "description": "automatic target probes and configured budgets",
+  "example_only": false,
+  "kind": "role_machine_inventory",
+  "machines": [
+    {
+      "cache_bytes": 0,
+      "capacity_source": "configured envelope checked against target probe",
+      "cpu_cores": 2,
+      "host": "10.77.0.10",
+      "machine_id": "control",
+      "memory_bytes": 4025208832
+    },
+    {
+      "cache_bytes": 0,
+      "capacity_source": "configured envelope checked against target probe",
+      "cpu_cores": 3,
+      "host": "10.77.0.20",
+      "machine_id": "data",
+      "memory_bytes": 6132572160
+    },
+    {
+      "cache_bytes": 1073741824,
+      "capacity_source": "configured envelope checked against target probe",
+      "cpu_cores": 4,
+      "host": "10.77.1.1",
+      "machine_id": "p16-compile01",
+      "memory_bytes": 3496173568
+    },
+    {
+      "cache_bytes": 1073741824,
+      "capacity_source": "configured envelope checked against target probe",
+      "cpu_cores": 2,
+      "host": "10.77.2.1",
+      "machine_id": "p16-eval01",
+      "memory_bytes": 3496722432
+    },
+    {
+      "cache_bytes": 1073741824,
+      "capacity_source": "configured envelope checked against target probe",
+      "cpu_cores": 1,
+      "host": "10.77.2.2",
+      "machine_id": "p16-eval02",
+      "memory_bytes": 3497005056
+    },
+    {
+      "cache_bytes": 1073741824,
+      "capacity_source": "configured envelope checked against target probe",
+      "cpu_cores": 1,
+      "host": "10.77.3.1",
+      "machine_id": "p16-special01",
+      "memory_bytes": 3497005056
+    }
+  ],
+  "version": 2
+}

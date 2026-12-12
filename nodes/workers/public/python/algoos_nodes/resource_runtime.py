@@ -18,6 +18,7 @@ from algoos_config import NodeConfig, load_node_config
 
 RESOURCE_API = 1
 CPU_PERIOD_US = 1_000_000
+CPU_QUOTA_STEP_US = CPU_PERIOD_US // 10_000
 MIN_CPU_QUOTA_US = 1_000
 PAGE_BYTES = 4096
 
@@ -192,10 +193,12 @@ def slice_name(node_id: str) -> str:
 
 
 def cpu_quota(cpu_cores: int | float) -> tuple[int, int, str]:
+    """Round down to the precision of systemd's percentage parser."""
     require(type(cpu_cores) in (int, float), "CPU quota must be a number")
     value = Decimal(str(cpu_cores))
     require(value.is_finite() and value > 0, "CPU quota must be positive and finite")
-    quota = int((value * CPU_PERIOD_US).to_integral_value(rounding=ROUND_DOWN))
+    steps = (value * CPU_PERIOD_US / CPU_QUOTA_STEP_US).to_integral_value(rounding=ROUND_DOWN)
+    quota = int(steps) * CPU_QUOTA_STEP_US
     require(
         MIN_CPU_QUOTA_US <= quota <= 2**63 - 1,
         "CPU budget is outside the representable quota range (minimum 0.001 core)",

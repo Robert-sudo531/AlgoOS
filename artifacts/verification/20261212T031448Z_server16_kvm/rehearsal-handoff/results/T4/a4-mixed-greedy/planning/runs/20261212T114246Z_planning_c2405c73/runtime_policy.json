@@ -1,0 +1,56 @@
+{
+  "description": "configured service headroom for automatic rollout",
+  "example_only": false,
+  "kind": "role_runtime_policy",
+  "machines": [
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "control",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "one-time configured headroom; actual performance calibration remains separate",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "data",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "one-time configured headroom; actual performance calibration remains separate",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "p16-compile01",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "one-time configured headroom; actual performance calibration remains separate",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "p16-eval01",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "one-time configured headroom; actual performance calibration remains separate",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "p16-eval02",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "one-time configured headroom; actual performance calibration remains separate",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "p16-special01",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "one-time configured headroom; actual performance calibration remains separate",
+      "staging_max_bytes_per_job": 67108864
+    }
+  ],
+  "version": 1
+}

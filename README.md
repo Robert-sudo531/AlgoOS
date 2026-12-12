@@ -29,7 +29,7 @@ planning现已在部署前依据机器资源和题目／负载特征规划compil
 
 2026-12-11，DOMjudge 9.0.1 已在两台 Debian KVM 来宾上完成部署验收。domserver 与 MariaDB 同机，另一台 judgehost 开一个判题进程。CF991 开场 10 份提交全部 AC，共执行 760 点，重启后旧数据可查且能接收新提交。[两机部署手册](domjudge/deployment.md) · [本轮验收清单](artifacts/verification/20261211T061243Z_domjudge_deployment/manifest.json)
 
-服务器阶段先在 16 vCPU / 32 GiB 试点验证 1、2、4 台 AlgoOS 执行机和强弱机混跑。80 vCPU / 198 GiB 正式实验用 5,000 份真实 C/C++ 提交比较 AlgoOS 的 1、2、4、8 台执行机以及 DOMjudge 的 1、4、8 台 judgehost，单独测量 8、16、32、56 执行 vCPU 的扩容曲线和混合规格下的规划收益。10,000 份长跑覆盖同构和异构配置。两套服务器的性能数据待采集。[80 vCPU 正式总案](docs/operations/server_experiment_80vcpu.md) · [16 vCPU 试点执行手册](docs/operations/server_pilot_16vcpu.md)
+16 vCPU / 32 GiB 试点做一次端到端演习，验证部署、判题、采集、混合机型、规划部署与恢复。80 vCPU / 198 GiB 正式实验用 5,000 份真实 C/C++ 提交比较 AlgoOS 的 1、2、4、8 台执行机以及 DOMjudge 的 1、4、8 台 judgehost，单独测量 8、16、32、56 执行 vCPU 的扩容曲线和混合规格下的规划收益。10,000 份长跑覆盖同构和异构配置。正式机上架检查通过后直接进入正式测量。[80 vCPU 正式总案](docs/operations/server_experiment_80vcpu.md) · [16 vCPU 演习手册](docs/operations/server_pilot_16vcpu.md) · [试点问题与复盘](docs/operations/server_pilot_16vcpu_retrospective.md)
 
 ## 进入已部署集群
 

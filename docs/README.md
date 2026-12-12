@@ -19,7 +19,7 @@
 | 实现导读 | [design/implementation_logic.md](design/implementation_logic.md) | 一次提交的完整代码路径、C++/Python 分工 |
 | 运维 | [operations/cluster_deployment.md](operations/cluster_deployment.md) | 本机、systemd、cloud-init、KVM 部署 |
 | 服务器正式实验 | [80 vCPU / 198 GiB 暂行总方案](operations/server_experiment_80vcpu.md) | AlgoOS 1/2/4/8 台执行机、8 至 56 vCPU 扩容、强弱机混跑、planning 与 DOMjudge 对照，5,000 份主窗口、10,000 份长跑 |
-| 服务器试点 | [16 vCPU / 32 GiB 执行与验收](operations/server_pilot_16vcpu.md) | 1/2/4 台执行机、4/6/8 vCPU、混合机型、跨机职责切换与大样本放行 |
+| 服务器试点 | [16 vCPU / 32 GiB 执行与验收](operations/server_pilot_16vcpu.md) | 一次端到端演习，覆盖部署、混合机型、规划部署、网络干预、断点恢复和正式选窗。见[问题与复盘](operations/server_pilot_16vcpu_retrospective.md) |
 | 模块清单 | [operations/module_file_manifest.md](operations/module_file_manifest.md) | 每个模块需要哪些文件、放哪里 |
 | 状态 | [status/implementation_status.md](status/implementation_status.md) | 当前实现状态、证据、未完成项 |
 | 交接 | [status/handoff.md](status/handoff.md) | 接手入口、快速验收、常见坑 |

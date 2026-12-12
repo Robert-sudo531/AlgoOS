@@ -1,0 +1,26 @@
+2026-12-12T04:54:11Z
+   1B-blocks        Used        Avail Mounted on
+207071854592 61394857984 145660219392 /
+               total        used        free      shared  buff/cache   available
+Mem:     33081057280  9259819008   254992384     3469312 24052793344 23821238272
+Swap:              0           0           0
+TARGET          SOURCE   FSTYPE OPTIONS
+/var/lib/docker /dev/vdb ext4   rw,relatime
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/vda2      38759989248 7774633984 28983468032  22% /
+/dev/vdb       67049664512 1421414400 62175502336   3% /var/lib/docker
+21635072	/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2
+50405376	/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2
+1279012864	/var/lib/libvirt/images/algoos-pilot/disks/p16-d2-01.qcow2
+1283534848	/var/lib/libvirt/images/algoos-pilot/disks/p16-d2-02.qcow2
+1408978944	/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2
+246882304	/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2
+2585051136	/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver-data.qcow2
+319631360	/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver.qcow2
+29892608	/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2
+29433856	/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2
+12942004224	/var/lib/libvirt/images/algoos-pilot/disks/p16-golden.qcow2
+12956688384	/var/lib/libvirt/images/algoos-pilot/disks/p16-initial.qcow2
+3176222720	/var/lib/libvirt/images/algoos-pilot/disks/p16-judge01.qcow2
+12946067456	/var/lib/libvirt/images/algoos-pilot/disks/p16-loadgen.qcow2
+26484736	/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2
