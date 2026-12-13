@@ -6,12 +6,15 @@ import contextvars
 import os
 import tempfile
 import threading
+from collections import OrderedDict
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
 
 from algoos_data.object_store import ObjectStore, hex_of
+
+from algoos_nodes.worker_trace import current, now_us
 
 CACHE_JOB_API = 1
 
@@ -125,6 +128,11 @@ class LocalCache:
         for category in CATEGORY_SUFFIX:
             (self.root / category).mkdir(parents=True, exist_ok=True)
         self.staging_root.mkdir(parents=True, exist_ok=True)
+        # Each Agent owns a separate persistent root. Recover write order once
+        # on restart, then account for replacements/evictions under the same lock.
+        self._sizes: OrderedDict[Path, int] = OrderedDict()
+        self._bytes = 0
+        self._reindex()
 
     @contextmanager
     def job(self) -> Iterator[CacheJob]:
@@ -151,12 +159,33 @@ class LocalCache:
             return path.is_file() and not path.is_symlink()
 
     def fetch(self, store: ObjectStore, category: str, digest: str, cap: int) -> Path:
+        return self._fetch(store, category, digest, cap)[0]
+
+    def fetch_many(self, store: ObjectStore, requests: dict[str, tuple[str, str, int]]) -> tuple[dict[str, str], bool]:
+        """Stage all RPC paths in one thread. A repaired or refetched object is a miss."""
+        record = current.get()
+        if record is not None:
+            started = now_us()
+        paths = {}
+        cached = True
+        for key, (category, digest, cap) in requests.items():
+            path, hit = self._fetch(store, category, digest, cap)
+            paths[key] = str(path)
+            cached &= hit
+        if record is not None:
+            record["cache_us"] = now_us() - started
+        return paths, cached
+
+    def _fetch(self, store: ObjectStore, category: str, digest: str, cap: int) -> tuple[Path, bool]:
         lease = _ACTIVE_JOB.get()
         if lease is None or lease.cache is not self:
             raise CacheError("fetch requires this cache's job() context")
         if type(cap) is not int or cap < 0:
             raise CacheError("object cap must be a nonnegative integer")
         path = self.path_for(category, digest)
+        record = current.get()
+        if record is not None:
+            started = now_us()
         data = None
         with self._lock:
             if path.is_symlink():
@@ -165,22 +194,37 @@ class LocalCache:
                 if path.stat().st_size > cap:
                     raise CacheError("cached object exceeds request cap")
                 data = path.read_bytes()
+                if len(data) > cap:
+                    raise CacheError("cached object exceeds request cap")
                 if digest_bytes(data) != digest:
                     path.unlink()
                     data = None
+            if data is None:
+                self._forget(path)
         # Do not hold a cache/job lock over network IO: cancellation can close
         # the lease immediately, and a late response cannot recreate snapshots.
+        if record is not None:
+            checked = now_us()
+        hit = data is not None
         if data is None:
             data = store.fetch_verified(CATEGORY_PREFIX[category], digest, suffix=CATEGORY_SUFFIX[category], cap=cap)
             if len(data) > cap or digest_bytes(data) != digest:
                 raise CacheError("fetched object violates size/hash contract")
-            snapshot = lease.snapshot(category, digest, data)
-            if self.max_bytes > 0 and len(data) <= self.max_bytes:
-                with self._lock:
-                    self._write_atomic(path, data)
-                    self.evict()
-            return snapshot
-        return lease.snapshot(category, digest, data)
+        if record is not None:
+            ready = now_us()
+        snapshot = lease.snapshot(category, digest, data)
+        if record is not None:
+            record.setdefault("objects", {})[category] = {
+                "hit": hit,
+                "bytes": len(data),
+                "read_verify_us": checked - started,
+                "miss_us": ready - checked,
+                "snapshot_us": now_us() - ready,
+            }
+        if not hit and self.max_bytes > 0 and len(data) <= self.max_bytes:
+            with self._lock:
+                self._write_atomic(path, data)
+        return snapshot, hit
 
     def put(self, category: str, digest: str, data: bytes) -> Path:
         if digest_bytes(data) != digest:
@@ -190,7 +234,6 @@ class LocalCache:
         path = self.path_for(category, digest)
         with self._lock:
             self._write_atomic(path, data)
-            self.evict()
         return path
 
     def _write_atomic(self, path: Path, data: bytes) -> None:
@@ -200,6 +243,10 @@ class LocalCache:
                 stream.write(data)
                 os.fchmod(stream.fileno(), 0o500 if path.parent.name in {"bin", "checker"} else 0o400)
             os.replace(temporary, path)
+            self._forget(path)
+            self._sizes[path] = len(data)
+            self._bytes += len(data)
+            self._trim()
         finally:
             if os.path.exists(temporary):
                 os.unlink(temporary)
@@ -210,20 +257,36 @@ class LocalCache:
                 if path.is_file() and not path.is_symlink() and not path.name.startswith(".part-"):
                     yield path
 
-    def evict(self) -> None:
-        with self._lock:
-            entries = [(p.stat().st_mtime_ns, p.stat().st_size, p) for p in self._entries()]
-            total = sum(size for _, size, _ in entries)
-            for _, size, path in sorted(entries):
-                if total <= self.max_bytes:
-                    break
-                path.unlink()
-                total -= size
+    def _forget(self, path: Path) -> None:
+        self._bytes -= self._sizes.pop(path, 0)
 
-    def hashes(self) -> list[str]:
+    def _reindex(self) -> None:
+        entries = []
+        for path in self._entries():
+            stat = path.stat()
+            entries.append((stat.st_mtime_ns, stat.st_size, path))
+        self._sizes = OrderedDict((path, size) for _, size, path in sorted(entries))
+        self._bytes = sum(self._sizes.values())
+
+    def _trim(self) -> None:
+        while self._bytes > self.max_bytes:
+            oldest = next(iter(self._sizes))
+            oldest.unlink(missing_ok=True)
+            self._forget(oldest)
+
+    def evict(self) -> None:
+        """Reconcile a manually changed cache with the current budget."""
+        with self._lock:
+            self._reindex()
+            self._trim()
+
+    def hashes(self, limit: int | None = None) -> list[str]:
+        """Advertise recent objects first when the heartbeat cannot fit the whole cache."""
         with self._lock:
             result = []
-            for path in self._entries():
+            for path in reversed(self._sizes):
+                if limit is not None and len(result) >= limit:
+                    break
                 name = path.stem if path.suffix else path.name
                 if len(name) == 64 and all(c in "0123456789abcdef" for c in name):
                     result.append(f"sha256:{name}")

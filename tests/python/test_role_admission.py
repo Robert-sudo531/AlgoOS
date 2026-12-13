@@ -135,7 +135,7 @@ def test_valid_heartbeat_and_producer_proof(roster):
 
 def test_scheduler_uses_only_admitted_eval_rows(roster):
     n = roster.nodes["eval-m2"]
-    good = ("eval-m2", 2, 0, 0.0, [], "eval", "worker-a", n["profile_sha256"], 1, 500000, 1000000, 256 << 20)
+    good = ("eval-m2", 2, 0, 0.0, "eval", "worker-a", n["profile_sha256"], 1, 500000, 1000000, 256 << 20)
     bad = list(good)
     bad[0] = "eval-old"
     altered = list(good)

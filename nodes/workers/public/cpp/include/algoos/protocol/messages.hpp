@@ -63,6 +63,10 @@ struct CompileSpec {
 [[nodiscard]] SpecialTask parse_special_task(json_object* task);
 [[nodiscard]] CompileSpec parse_compile_spec(json_object* spec);
 
+/// Add local-only timing to an opt-in Unix socket reply. The Agent consumes
+/// this field before validating or publishing any protocol message.
+void add_local_timing(Json& reply, json_object* request, const sandbox::RunTiming& timing);
+
 /// Serialize an eval_result for ``eval-topic``.  ``workdir`` is not part of the
 /// wire message; paths stay on the node.
 Json make_eval_result(const EvalTask& task, const std::string& node_id,

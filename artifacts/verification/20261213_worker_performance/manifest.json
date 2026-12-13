@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "executed_by": "Codex",
+  "baseline": "fc5dcef87a9396f576ebaf06a350b71eaad0e676",
+  "scope": "Local single-host role deployment on WSL2. No cloud, KVM or DOMjudge run. No replay of all 100 submissions.",
+  "inputs": "sources.json",
+  "output": "results.json",
+  "verification": "verify.py",
+  "checksums": "SHA256SUMS",
+  "environment": {
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "python": "3.14.10",
+    "compiler": "g++ (GCC) 16.2.1 20260810",
+    "timing_flags": "-O2 -DNDEBUG -std=c++23 -pipe -march=native",
+    "ctest_flags": "-fsanitize=address,undefined, ASAN_OPTIONS=detect_leaks=0, UBSAN_OPTIONS=halt_on_error=1",
+    "services": [
+      "PostgreSQL 17",
+      "NATS 2.11 JetStream",
+      "Redis 7.4",
+      "cgr.dev/chainguard/minio@sha256:9158c67aa441627c366442e84656f689e16bec4809851ec64318561a365b69e4"
+    ]
+  },
+  "timing": {
+    "submission_span_s": "PostgreSQL max(finalized_at) - min(submitted_at) for the six normal submissions only, using database transaction timestamps.",
+    "eval_span_s": "Same host monotonic time from first normal eval handler start to last handler end.",
+    "agent_busy_fraction": "Sum of normal eval handler durations divided by eval_span times total eval slots.",
+    "cache_hits": "Cases with hits for every object requested by the normal eval task.",
+    "median": "Median of three independent batches in each paired arm. Only the batch medians are divided."
+  },
+  "workload": {
+    "normal": "6 submissions in a burst per run, 76 points each, all_cases/cache_aware, 456 AC points. Fresh cluster per run. OS page cache uncontrolled.",
+    "special": "Separate special_pair test after normal submissions with AC and WA, three points each. Excluded from batch times.",
+    "baseline_checkout": "Exported baseline runtime sources and separately built baseline Worker binaries. Only the measurement harness and role_cluster test helper are taken from the new test tree. Same baseline planner in all arms.",
+    "budgets": "Each run records systemd cgroup CPU and RAM limits and configured cache limits. Control, data and client share the host."
+  },
+  "groups": {
+    "versions": {
+      "order": [
+        "base-a",
+        "final-a",
+        "final-b",
+        "base-b",
+        "base-c",
+        "final-c"
+      ],
+      "source": "Repeated a_plus_b.cpp, two fixture cases cycled. Full sandbox settings, two eval slots, tracing off."
+    },
+    "cf991": {
+      "order": [
+        "final-a",
+        "base-a",
+        "base-b",
+        "final-b",
+        "final-c",
+        "base-c"
+      ],
+      "source": "First six distinct original submissions from the pilot W100 manifest, CF991A with 76 verified tests. Full sandbox settings, two eval slots, tracing off.",
+      "diagnostic": "One extra traced final run, excluded from paired comparisons."
+    },
+    "slots": {
+      "order": [
+        "2a",
+        "4a",
+        "4b",
+        "2b",
+        "2c",
+        "4c"
+      ],
+      "source": "Final implementation, repeated A+B with tracing, full sandbox settings, same resource limits except eval concurrency."
+    },
+    "stages": {
+      "order": [
+        "before",
+        "chunked",
+        "cache",
+        "pidfd",
+        "control"
+      ],
+      "source": "Single cumulative exploratory trials, trusted A+B fixtures only, two slots with cgroup, no namespaces or seccomp. Before uses the original native worker and diagnostic Python agent. Not part of matched comparisons."
+    }
+  },
+  "tests": {
+    "python": {
+      "passed": 315,
+      "skipped": 1,
+      "reason": "standalone heartbeat excluded from message codec test",
+      "log": "tests/python-final.log"
+    },
+    "integration": {
+      "passed_in_initial_suite": 24,
+      "additional_postgres_tests_passed": 2,
+      "logs": [
+        "tests/integration-all.log",
+        "tests/integration-prefix.log",
+        "tests/special/manifest.json",
+        "tests/reliability/manifest.json"
+      ]
+    },
+    "asan_ubsan_ctest": {
+      "passed": 7,
+      "log": "tests/asan-details.log"
+    },
+    "ruff": "tests/ruff.log"
+  },
+  "excluded_attempts": [
+    "Initial baseline export lacked planning/schemas. Startup failed before the measurement. Re-exported schemas before running all matched trials.",
+    "Early pytest invocation lacked explicit planner and worker paths. Rerun with both binaries configured. Only the last complete non-integration suite is counted."
+  ]
+}

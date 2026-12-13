@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import json
+import os
 import signal
 from contextlib import suppress
 from pathlib import Path
@@ -15,10 +16,12 @@ import redis.asyncio as redis
 from algoos_config import NodeConfig, Settings, load_policy
 from algoos_data.broker import Broker
 from algoos_data.object_store import ObjectStore
+from algoos_protocol.models import HEARTBEAT_HASH_LIMIT
 
 from algoos_nodes.cache import LocalCache
 from algoos_nodes.native_client import NativeClient, NodeHealth
 from algoos_nodes.resource_runtime import runtime_identity
+from algoos_nodes.worker_trace import WorkerTrace, current, now_us
 
 HEARTBEAT_INTERVAL_S = 2.0
 HEARTBEAT_TTL_S = 6
@@ -26,6 +29,7 @@ HEARTBEAT_TTL_S = 6
 
 class NodeAgentBase:
     role: str = "eval"
+    trace: WorkerTrace | None = None
 
     def __init__(self, config: NodeConfig, settings: Settings | None = None):
         self.config = config
@@ -39,6 +43,8 @@ class NodeAgentBase:
             staging_max_bytes_per_job=config.staging_max_bytes_per_job,
             max_jobs=config.max_parallel,
         )
+        if os.environ.get("ALGOOS_WORKER_TRACE") == "1":
+            self.trace = WorkerTrace(Path(config.work_root), self.node_id, self.role, config.max_parallel)
         self.native = NativeClient(config.native_socket)
         runtime_identity(config)
         self.broker = Broker(self.settings, self.policy)
@@ -132,6 +138,7 @@ class NodeAgentBase:
         assert self.redis is not None
         transport = self.policy["transport"]
         while not self.stop.is_set():
+            sampled = now_us()
             payload = {
                 "node_id": self.node_id,
                 "role": self.role,
@@ -139,7 +146,7 @@ class NodeAgentBase:
                 "slots_total": self.config.max_parallel,
                 "slots_used": self.health.running,
                 "load_score": self.health.load_ms,
-                "cached_hashes": self.cache.hashes(),
+                "cached_hashes": await asyncio.to_thread(self.cache.hashes, HEARTBEAT_HASH_LIMIT),
                 "sent_at_ms": int(asyncio.get_running_loop().time() * 1000),
                 "endpoint": self.native.socket_path,
             }
@@ -154,6 +161,15 @@ class NodeAgentBase:
                 await self.broker.client.publish(
                     transport["heartbeat_subject"], json.dumps(payload, separators=(",", ":")).encode("utf-8")
                 )
+                if self.trace:
+                    self.trace.write(
+                        {
+                            "event": "heartbeat",
+                            "at_us": sampled,
+                            "running": payload["slots_used"],
+                            "send_us": now_us() - sampled,
+                        }
+                    )
             except Exception as error:
                 print(f"[{self.node_id}] heartbeat failed: {error}", flush=True)
             with contextlib.suppress(TimeoutError):
@@ -163,7 +179,13 @@ class NodeAgentBase:
     async def publish(self, subject: str, message: dict) -> None:
         if self.config.resource_profile is not None:
             message = message | {"runtime_identity": runtime_identity(self.config)}
+        record = current.get()
+        if record is not None:
+            started = now_us()
+            record.update(file_id=message["file_id"], judge_id=message.get("judge_id"), kind=message["type"])
         await self.broker.publish(subject, message, message["msg_id"])
+        if record is not None:
+            record["publish_us"] = now_us() - started
 
     def install_signals(self) -> None:
         loop = asyncio.get_running_loop()
@@ -190,7 +212,11 @@ class NodeAgentBase:
             await asyncio.gather(*self._tasks, return_exceptions=True)
 
     async def _run_handler(self, message, handler) -> None:
+        arrived = now_us() if self.trace else 0
         async with self.semaphore:
+            if self.trace:
+                record = {"event": "task", "received_us": arrived, "start_us": now_us(), "completed": False}
+                token = current.set(record)
             estimate = 1500.0
             self.health.start(estimate)
             try:
@@ -207,9 +233,15 @@ class NodeAgentBase:
                     work.result()
                     if cancelled:
                         raise asyncio.CancelledError
+                if self.trace:
+                    record["completed"] = True
             except Exception as error:
                 print(f"[{self.node_id}] message failed: {error}", flush=True)
                 with contextlib.suppress(Exception):
                     await message.nak()
             finally:
                 self.health.finish(estimate)
+                if self.trace:
+                    current.reset(token)
+                    record["end_us"] = now_us()
+                    self.trace.write(record)

@@ -14,7 +14,9 @@ planning现已在部署前依据机器资源和题目／负载特征规划compil
 
 ## 当前验收状态
 
-本节保留2026-12-05的改造前六机基线；其中“离线计划派单”对应旧逐测试点位置计划。
+**2026-12-13 性能进度**　已完成控制面和 Worker 两轮优化。本机按同预算双槽重放 CF991A 开场六份真实提交，每份 76 点，新旧版本各跑三轮。从首份入库至末份终态，耗时中位数从 23.730 秒降至 4.472 秒，下降 81.15%。本轮未复跑云端 W100 或 DOMjudge。[优化记录与复现命令](性能改进进度.md) · [逐轮数据](artifacts/verification/20261213_worker_performance/results.json) · [16 vCPU 试点复盘](docs/operations/server_pilot_16vcpu_retrospective.md)
+
+以下保留 2026-12-05 的改造前六机基线，其中“离线计划派单”对应旧逐测试点位置计划。
 
 截至 2026-12-05，已从 Debian 基础机 `initial` 制作五类角色模板，并在 `algoos-lab` 隔离网络上运行六台 KVM 来宾。data 具有独立持久盘，两个 eval 节点均执行过实际测试点。[现阶段成果](docs/status/implementation_status.md) · [离线部署手册](deploy/offline/README.md)
 

@@ -47,6 +47,17 @@ struct RunRequest {
   std::vector<std::string> arguments;
 };
 
+/// Local monotonic diagnostics. Cgroup durations are subsets of prepare/cleanup.
+/// Only run_us contributes to the existing wall deadline and wall_ms evidence.
+struct RunTiming {
+  int64_t prepare_us{0};
+  int64_t run_us{0};
+  int64_t cleanup_us{0};
+  int64_t cgroup_prepare_us{0};
+  int64_t cgroup_cleanup_us{0};
+  bool cgroup_attached{false};
+};
+
 /// Raw measurements collected from wait4 and cgroup v2.  This is evidence, not
 /// a verdict; the single ``classify`` function maps it to verdict + reason.
 struct Evidence {
@@ -64,6 +75,7 @@ struct Evidence {
   int64_t cpu_ms{0};
   int64_t wall_ms{0};
   int64_t out_size{0};
+  RunTiming timing;
 };
 
 struct RunResult {

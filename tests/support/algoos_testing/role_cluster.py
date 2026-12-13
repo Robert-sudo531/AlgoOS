@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 from uuid import uuid4
 
 from deploy.offline.prepare_role_control import prepare_control
@@ -20,7 +21,13 @@ from .local_cluster import BUILD, ROOT, LocalCluster, _wait_until
 class RoleCluster(LocalCluster):
     """Logical machine placement on one host; no claim of six-VM deployment."""
 
-    def __init__(self, *, planner: Path, **kwargs):
+    def __init__(
+        self, *, planner: Path, full_sandbox: bool = False, eval_slots_per_node: int | None = None, **kwargs: Any
+    ) -> None:
+        if eval_slots_per_node not in (None, 1, 2):
+            raise ValueError("the paired scenario uses one or two slots per eval node")
+        self.full_sandbox = full_sandbox
+        self.eval_slots_per_node = eval_slots_per_node
         super().__init__(problems=("a_plus_b", "special_pair"), strategy="cache_aware", **kwargs)
         self.planner = planner.resolve(strict=True)
         self.unit_paths: list[Path] = []
@@ -52,6 +59,10 @@ class RoleCluster(LocalCluster):
         for m in candidate["machines"]:
             for a in m["allocations"]:
                 a["node_id"] += "-" + self.nonce
+                if a["role"] == "eval" and self.eval_slots_per_node is not None:
+                    # Fixed memory in both arms for two 256 MiB fixture processes.
+                    a["memory_bytes"] = 512 << 20
+                    a["slots"] = self.eval_slots_per_node
         candidate["variant"] = "integration-greedy-identities"
         plan.write_bytes(json_bytes(candidate))
         prediction = json.loads(
@@ -87,7 +98,7 @@ class RoleCluster(LocalCluster):
             "ALGOOS_ROLE_MANIFEST": str(self.roster_file),
             "ALGOOS_CONTROL_NODE_ID": "control-p43-" + self.nonce,
             "ALGOOS_PLACEMENT_PLAN": "",
-            "ALGOOS_FULL_SANDBOX": "0",
+            "ALGOOS_FULL_SANDBOX": "1" if self.full_sandbox else "0",
         }
         self.compile_node_ids = tuple(n for n, r in self.records.items() if r["role"] == "compile")
         self.eval_node_ids = tuple(n for n, r in self.records.items() if r["role"] == "eval")
@@ -124,7 +135,7 @@ class RoleCluster(LocalCluster):
                     "ALGOOS_ROOT": str(release),
                     "ALGOOS_WORKERS": str(item["slots"]),
                     "PYTHONDONTWRITEBYTECODE": "1",
-                    "ALGOOS_FULL_SANDBOX": "0",
+                    "ALGOOS_FULL_SANDBOX": "1" if self.full_sandbox else "0",
                 }
                 # Values originate from fixed test endpoints/paths and contain no newlines.
                 env_path.write_text("".join(f'{k}="{v}"\n' for k, v in values.items()))

@@ -355,6 +355,9 @@ class Fallback(MessageBase):
         return self
 
 
+HEARTBEAT_HASH_LIMIT = 4096
+
+
 class Heartbeat(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -364,7 +367,7 @@ class Heartbeat(BaseModel):
     slots_total: int = Field(ge=1, le=1024)
     slots_used: int = Field(ge=0, le=1024)
     load_score: float = Field(ge=0)
-    cached_hashes: list[str] = Field(default_factory=list, max_length=4096)
+    cached_hashes: list[str] = Field(default_factory=list, max_length=HEARTBEAT_HASH_LIMIT)
     sent_at_ms: int = Field(gt=0)
     endpoint: str | None = None
 

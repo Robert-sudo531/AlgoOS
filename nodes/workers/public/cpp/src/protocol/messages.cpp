@@ -119,6 +119,18 @@ CompileSpec parse_compile_spec(json_object* spec) {
   return result;
 }
 
+void add_local_timing(Json& reply, json_object* request, const sandbox::RunTiming& timing) {
+  if (!has(request, "trace") || !bool_field(request, "trace")) return;
+  Json fields = Json::object();
+  fields.add_int("prepare_us", timing.prepare_us);
+  fields.add_int("run_us", timing.run_us);
+  fields.add_int("cleanup_us", timing.cleanup_us);
+  fields.add_int("cgroup_prepare_us", timing.cgroup_prepare_us);
+  fields.add_int("cgroup_cleanup_us", timing.cgroup_cleanup_us);
+  fields.add_bool("cgroup_attached", timing.cgroup_attached);
+  reply.add("_timing", std::move(fields));
+}
+
 Json make_eval_result(const EvalTask& task, const std::string& node_id, std::string_view verdict,
                       std::string_view reason, const sandbox::Evidence& evidence,
                       int64_t out_bytes, std::string_view memory_source,

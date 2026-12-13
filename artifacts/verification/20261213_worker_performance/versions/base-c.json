@@ -1,0 +1,114 @@
+{
+  "slots": {
+    "eval-m3-340d426a": 1,
+    "eval-m4-340d426a": 1
+  },
+  "budgets": {
+    "compile-m3-340d426a": {
+      "role": "compile",
+      "cpu_max": [
+        1500000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 0,
+      "slots": 2
+    },
+    "eval-m3-340d426a": {
+      "role": "eval",
+      "cpu_max": [
+        1000000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 2147483648,
+      "slots": 1
+    },
+    "eval-m4-340d426a": {
+      "role": "eval",
+      "cpu_max": [
+        1000000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 1514173881,
+      "slots": 1
+    },
+    "special-m4-340d426a": {
+      "role": "special",
+      "cpu_max": [
+        500000,
+        1000000
+      ],
+      "memory_max": 167772160,
+      "cache_max": 633309767,
+      "slots": 1
+    }
+  },
+  "full_sandbox": true,
+  "trace": false,
+  "submissions": [
+    {
+      "id": "a54f7d53-ef9a-408d-9b50-413e431620ba",
+      "hash": "sha256:54306d07a3d65375822f39408810826d8737dde3eb9d68b6964a06e9cb67150e",
+      "language": "cpp17",
+      "submitted_at": "2026-12-13 06:53:51.738247+00",
+      "finalized_at": "2026-12-13 06:53:59.196847+00",
+      "verdict": "AC"
+    },
+    {
+      "id": "963a9b6b-c400-41f7-9d6a-e6b9028b5343",
+      "hash": "sha256:54306d07a3d65375822f39408810826d8737dde3eb9d68b6964a06e9cb67150e",
+      "language": "cpp17",
+      "submitted_at": "2026-12-13 06:53:51.767729+00",
+      "finalized_at": "2026-12-13 06:53:59.485355+00",
+      "verdict": "AC"
+    },
+    {
+      "id": "1da2da1e-e331-4c30-bf08-eaa849c46810",
+      "hash": "sha256:54306d07a3d65375822f39408810826d8737dde3eb9d68b6964a06e9cb67150e",
+      "language": "cpp17",
+      "submitted_at": "2026-12-13 06:53:51.789065+00",
+      "finalized_at": "2026-12-13 06:54:05.886557+00",
+      "verdict": "AC"
+    },
+    {
+      "id": "a83a9080-3963-475d-aa8e-b4f74917963f",
+      "hash": "sha256:54306d07a3d65375822f39408810826d8737dde3eb9d68b6964a06e9cb67150e",
+      "language": "cpp17",
+      "submitted_at": "2026-12-13 06:53:51.807034+00",
+      "finalized_at": "2026-12-13 06:54:06.179369+00",
+      "verdict": "AC"
+    },
+    {
+      "id": "dc78af87-27d7-4e3d-a4ad-468e3b3a87ab",
+      "hash": "sha256:54306d07a3d65375822f39408810826d8737dde3eb9d68b6964a06e9cb67150e",
+      "language": "cpp17",
+      "submitted_at": "2026-12-13 06:53:51.823885+00",
+      "finalized_at": "2026-12-13 06:54:12.620228+00",
+      "verdict": "AC"
+    },
+    {
+      "id": "6f7bd2fc-8545-46d7-9205-1bbe8bccf0bf",
+      "hash": "sha256:54306d07a3d65375822f39408810826d8737dde3eb9d68b6964a06e9cb67150e",
+      "language": "cpp17",
+      "submitted_at": "2026-12-13 06:53:51.839446+00",
+      "finalized_at": "2026-12-13 06:54:12.769816+00",
+      "verdict": "AC"
+    }
+  ],
+  "normal_points": 456,
+  "submission_span_s": 21.031569,
+  "normal_submissions": [
+    "a54f7d53-ef9a-408d-9b50-413e431620ba",
+    "963a9b6b-c400-41f7-9d6a-e6b9028b5343",
+    "1da2da1e-e331-4c30-bf08-eaa849c46810",
+    "a83a9080-3963-475d-aa8e-b4f74917963f",
+    "dc78af87-27d7-4e3d-a4ad-468e3b3a87ab",
+    "6f7bd2fc-8545-46d7-9205-1bbe8bccf0bf"
+  ],
+  "special_verdicts": [
+    "AC",
+    "WA"
+  ]
+}

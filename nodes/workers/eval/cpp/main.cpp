@@ -98,12 +98,14 @@ int main(int argc, char** argv) {
             task, options.node_id, outcome.verdict, outcome.reason, outcome.evidence,
             outcome.out_bytes, outcome.memory_source, outcome.stderr_tail, outcome.detail,
             outcome.short_circuited);
+        algoos::protocol::add_local_timing(result, request.get(), outcome.evidence.timing);
         return result;
       }
       if (cmd != "run_raw") throw std::runtime_error("expected cmd=run|run_raw");
       const auto outcome = service.run_raw(task, paths);
       Json response = Json::object();
       response.add("ok", json_object_new_boolean(true));
+      algoos::protocol::add_local_timing(response, request.get(), outcome.evidence.timing);
       if (outcome.cancelled) {
         response.add_string("kind", "cancelled");
         response.add_string("verdict", outcome.verdict.empty() ? "CANCELLED" : outcome.verdict);

@@ -84,6 +84,7 @@ int main(int argc, char** argv) {
       const auto outcome = service.judge(task, paths);
       Json response = Json::object();
       response.add("ok", json_object_new_boolean(true));
+      algoos::protocol::add_local_timing(response, request.get(), outcome.timing);
       response.add_string("verdict", outcome.verdict);
       response.add_string("reason", outcome.reason);
       response.add_string("detail", outcome.detail);

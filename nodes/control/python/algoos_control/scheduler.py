@@ -22,7 +22,6 @@ def _alive_nodes(connection, alive_seconds: float = 15.0, roster: RoleRoster | N
             "slots_total",
             "slots_used",
             "load_score",
-            "cached_hashes",
             "role",
             "machine_id",
             "resource_profile_sha256",
@@ -44,29 +43,26 @@ def _alive_nodes(connection, alive_seconds: float = 15.0, roster: RoleRoster | N
                 slots=r["slots_total"],
                 running=r["slots_used"],
                 load_score=float(r["load_score"]),
-                cached_hashes=tuple(r["cached_hashes"] or []),
             )
             for r in accepted
             if roster.matches_row(r)
         ]
         return _reserved_nodes(connection, nodes)
     rows = connection.execute(
-        "SELECT node_id, slots_total, slots_used, load_score, cached_hashes "
+        "SELECT node_id, slots_total, slots_used, load_score "
         "FROM eval_nodes WHERE role='eval' AND status='ALIVE' "
         "AND last_heartbeat > now() - make_interval(secs => %s) ORDER BY node_id "
         "FOR UPDATE SKIP LOCKED",
         (alive_seconds,),
     ).fetchall()
     nodes = []
-    for node_id, total, used, load, cached in rows:
-        hashes = cached if isinstance(cached, list) else []
+    for node_id, total, used, load in rows:
         nodes.append(
             NodeState(
                 node_id=node_id,
                 slots=max(1, total),
                 running=min(total, used),
                 load_score=float(load or 0.0),
-                cached_hashes=tuple(str(item) for item in hashes),
             )
         )
     return _reserved_nodes(connection, nodes)
@@ -81,16 +77,27 @@ def _reserved_nodes(connection, nodes: list[NodeState]) -> list[NodeState]:
     """
     if not nodes:
         return []
-    counts = dict(connection.execute(
-        "SELECT sc.target_node_id, count(*) FROM submission_cases sc "
-        "WHERE sc.target_node_id = ANY(%s) AND "
-        "(sc.state IN ('DISPATCHED','PENDING_SPECIAL') OR "
-        "(sc.state='CANCELLED' AND NOT EXISTS "
-        "(SELECT 1 FROM eval_results er WHERE er.judge_id=sc.judge_id))) "
-        "GROUP BY sc.target_node_id", ([node.node_id for node in nodes],),
-    ).fetchall())
-    return [NodeState(node_id=n.node_id, slots=n.slots, running=int(counts.get(n.node_id, 0)),
-                      load_score=n.load_score, cached_hashes=n.cached_hashes) for n in nodes]
+    counts = dict(
+        connection.execute(
+            "SELECT sc.target_node_id, count(*) FROM submission_cases sc "
+            "WHERE sc.target_node_id = ANY(%s) AND "
+            "(sc.state IN ('DISPATCHED','PENDING_SPECIAL') OR "
+            "(sc.state='CANCELLED' AND NOT EXISTS "
+            "(SELECT 1 FROM eval_results er WHERE er.judge_id=sc.judge_id))) "
+            "GROUP BY sc.target_node_id",
+            ([node.node_id for node in nodes],),
+        ).fetchall()
+    )
+    return [
+        NodeState(
+            node_id=n.node_id,
+            slots=n.slots,
+            running=int(counts.get(n.node_id, 0)),
+            load_score=n.load_score,
+            cached_hashes=n.cached_hashes,
+        )
+        for n in nodes
+    ]
 
 
 def _estimate_ms(case: dict) -> float:
@@ -125,77 +132,94 @@ def dispatch_once(
             "WHERE s.status IN ('EVALUATING','PENDING_SPECIAL') "
             "AND EXISTS (SELECT 1 FROM submission_cases sc "
             "WHERE sc.file_id=s.file_id AND sc.state='READY') "
-            "ORDER BY s.submitted_at LIMIT %s", (DISPATCH_BATCH,),
+            "ORDER BY s.submitted_at LIMIT %s",
+            (DISPATCH_BATCH,),
         ).fetchall()
         for (candidate_id,) in candidates:
             if dispatched >= DISPATCH_BATCH or not any(node.free_slots for node in nodes):
                 break
+            # All points of this submission use the same binary and bundle.
+            # Ask PostgreSQL for the matching nodes only. A full heartbeat
+            # inventory can contain thousands of digests per node.
+            available = [n.node_id for n in nodes if n.free_slots]
             row = connection.execute(
                 "SELECT s.file_id,s.problem_id,s.scheduling_strategy,s.evaluation_mode,"
-                "s.short_circuit_window,s.submitted_at,c.result,c.task,p.bundle_hash,p.config "
+                "s.short_circuit_window,s.submitted_at,c.result,c.task,p.bundle_hash,p.config->>'compare_mode', "
+                "ARRAY(SELECT n.node_id FROM eval_nodes n WHERE n.node_id=ANY(%s) "
+                "AND n.cached_hashes ?| ARRAY[c.result->>'bin_hash',p.bundle_hash]) "
                 "FROM submissions s JOIN compile_jobs c ON c.file_id=s.file_id "
                 "JOIN problems p ON p.problem_id=s.problem_id WHERE s.file_id=%s "
                 "AND s.status IN ('EVALUATING','PENDING_SPECIAL') FOR UPDATE OF s SKIP LOCKED",
-                (candidate_id,),
+                (available, candidate_id),
             ).fetchone()
             if row is None:
                 continue
-            (file_id, problem_id, strategy, mode, window, submitted_at,
-             compile_result, compile_task, bundle_hash, config) = row
+            (
+                file_id,
+                problem_id,
+                strategy,
+                mode,
+                window,
+                submitted_at,
+                compile_result,
+                compile_task,
+                bundle_hash,
+                compare_mode,
+                cached_on,
+            ) = row
             if not compile_result or compile_result.get("status") != "COMPILED":
                 continue
-            cases = connection.execute(
+            effective_strategy = "cache_aware" if roster else strategy or "cache_aware"
+            case_sql = (
                 "SELECT test_id, sequence, judge_id, state, judge_mode, limits, "
                 "dispatch_generation FROM submission_cases WHERE file_id=%s "
-                "AND state NOT IN ('DONE','CANCELLED') ORDER BY sequence",
-                (file_id,),
-            ).fetchall()
-            if not cases:
-                continue
-            non_terminal = [case for case in cases if case[3] not in ("DONE", "CANCELLED")]
-            if not non_terminal:
-                continue
-            lowest = min(case[1] for case in non_terminal)
-            ready = [case for case in cases if case[3] == "READY"]
-            if mode == "ordered_short_circuit":
-                ready = [case for case in ready if case[1] <= lowest + max(1, window) - 1]
-            elif mode == "all_cases":
-                pass
+            )
+            if mode == "all_cases" and effective_strategy in ("cache_aware", "fcfs"):
+                # Affinity and arrival are identical within a file. For every
+                # free node the same cheapest (or FIFO) prefix wins, including
+                # ties. A planned node override happens after selecting a case.
+                capacity = min(DISPATCH_BATCH - dispatched, sum(n.free_slots for n in nodes))
+                order = "(limits->>'cpu_ms')::bigint, sequence" if effective_strategy == "cache_aware" else "sequence"
+                ready = connection.execute(
+                    case_sql + "AND state='READY' ORDER BY " + order + " LIMIT %s",
+                    (file_id, capacity),
+                ).fetchall()
             else:
-                continue
+                cases = connection.execute(
+                    case_sql + "AND state NOT IN ('DONE','CANCELLED') ORDER BY sequence",
+                    (file_id,),
+                ).fetchall()
+                if not cases:
+                    continue
+                ready = [case for case in cases if case[3] == "READY"]
+                if mode == "ordered_short_circuit":
+                    boundary = cases[0][1] + max(1, window) - 1
+                    ready = [case for case in ready if case[1] <= boundary]
+                elif mode != "all_cases":
+                    continue
             if not ready:
                 continue
-            remaining = ready
             # Use one absolute epoch clock for aging.  SQL timestamps are timezone
             # aware, so this stays comparable across processes and restarts.
             now_ms = time.time() * 1000
             arrival_ms = submitted_at.timestamp() * 1000
-            working_nodes = [
-                NodeState(
-                    node_id=node.node_id,
-                    slots=node.slots,
-                    running=node.running,
-                    load_score=node.load_score,
-                    cached_hashes=node.cached_hashes,
+            working_nodes = list(nodes)
+            ready_models = [
+                ReadyCase(
+                    file_id=str(file_id),
+                    test_id=case[0],
+                    sequence=case[1],
+                    enqueue_seq=int(compile_task["enqueue_seq"]),
+                    estimate_ms=_estimate_ms({"limits": case[5]}),
+                    arrival_ms=arrival_ms,
+                    cached_on=tuple(cached_on),
+                    bin_hash=compile_result["bin_hash"],
+                    bundle_hash=bundle_hash,
                 )
-                for node in nodes
+                for case in ready
             ]
-            while remaining and any(node.free_slots for node in working_nodes):
-                ready_models = [
-                    ReadyCase(
-                        file_id=str(file_id),
-                        test_id=case[0],
-                        sequence=case[1],
-                        enqueue_seq=int(compile_task["enqueue_seq"]),
-                        attempt=1,
-                        estimate_ms=_estimate_ms({"limits": case[5]}),
-                        arrival_ms=arrival_ms,
-                        bin_hash=compile_result.get("bin_hash", ""),
-                        bundle_hash=bundle_hash,
-                    )
-                    for case in remaining
-                ]
-                effective_strategy = "cache_aware" if roster else strategy or "cache_aware"
+            pending = []
+            while ready_models and any(node.free_slots for node in working_nodes):
                 assignment = assign(ready_models, working_nodes, effective_strategy, now_ms=now_ms)
                 key = (problem_id, assignment.case.test_id)
                 preferred = (plan or {}).get((*key, compile_task["source_hash"]), (plan or {}).get(key))
@@ -210,7 +234,7 @@ def dispatch_once(
                             if any(node.node_id == preferred for node in working_nodes)
                             else "node_unavailable"
                         )
-                case = next(case for case in remaining if case[0] == assignment.case.test_id)
+                case = next(case for case in ready if case[0] == assignment.case.test_id)
                 case_limits = case[5]
                 generation = case[6] + 1
                 judge_id = f"{file_id}:{case[0]}:1"
@@ -230,7 +254,7 @@ def dispatch_once(
                         "bin_hash": compile_result["bin_hash"],
                         "test_bundle_hash": bundle_hash,
                         "judge_mode": case[4],
-                        "compare_mode": config["compare_mode"],
+                        "compare_mode": compare_mode,
                         "evaluation_mode": mode,
                         "target_node_id": assignment.node_id,
                         **(
@@ -258,14 +282,8 @@ def dispatch_once(
                     policy,
                 )
                 subject = policy["transport"]["eval_task_subject_template"].format(target_node_id=assignment.node_id)
-                add_event(connection, str(file_id), subject, message, policy)
-                connection.execute(
-                    "UPDATE submission_cases SET state='DISPATCHED', target_node_id=%s, "
-                    "dispatch_generation=%s, dispatched_at=now() "
-                    "WHERE file_id=%s AND test_id=%s",
-                    (assignment.node_id, generation, file_id, case[0]),
-                )
-                remaining = [item for item in remaining if item[0] != case[0]]
+                pending.append((subject, message))
+                ready_models.remove(assignment.case)
                 for index, node in enumerate(working_nodes):
                     if node.node_id == assignment.node_id:
                         working_nodes[index] = NodeState(
@@ -279,9 +297,18 @@ def dispatch_once(
                 if dispatched >= DISPATCH_BATCH:
                     break
             nodes = working_nodes
-            if any(case[4] == "special" for case in cases):
-                connection.execute(
-                    "UPDATE submissions SET status='PENDING_SPECIAL' WHERE file_id=%s AND status <> 'CANCELLED'",
-                    (file_id,),
-                )
+            # All reservations and outbox rows still commit together.
+            with connection.pipeline():
+                for subject, message in pending:
+                    add_event(connection, str(file_id), subject, message, policy)
+                    connection.execute(
+                        "UPDATE submission_cases SET state='DISPATCHED', target_node_id=%s, "
+                        "dispatch_generation=%s, dispatched_at=now() WHERE file_id=%s AND test_id=%s",
+                        (message["target_node_id"], message["dispatch_generation"], file_id, message["test_id"]),
+                    )
+                if any(message["judge_mode"] == "special" for _, message in pending):
+                    connection.execute(
+                        "UPDATE submissions SET status='PENDING_SPECIAL' WHERE file_id=%s AND status='EVALUATING'",
+                        (file_id,),
+                    )
     return dispatched

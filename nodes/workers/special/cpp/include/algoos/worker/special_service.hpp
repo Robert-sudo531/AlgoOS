@@ -23,6 +23,7 @@ struct SpecialOutcome {
   int64_t cpu_ms{0};
   int64_t wall_ms{0};
   bool short_circuited{false};
+  sandbox::RunTiming timing;
 };
 
 /// Runs an external checker under the same sandbox.  The checker contract is

@@ -25,24 +25,13 @@ class SpecialAgent(NodeAgentBase):
             raise ValueError("special agent received a non-special message")
         reply_to = task["reply_to"]
         try:
-            input_file = await asyncio.to_thread(
-                self.cache.fetch, self.store, "input", task["input_hash"], MAX_CASE_BYTES
-            )
-            output_file = await asyncio.to_thread(
-                self.cache.fetch, self.store, "output", task["out_hash"], MAX_CASE_BYTES
-            )
-            answer_file = await asyncio.to_thread(
-                self.cache.fetch, self.store, "answer", task["ans_hash"], MAX_CASE_BYTES
-            )
-            checker = await asyncio.to_thread(
-                self.cache.fetch, self.store, "checker", task["checker_hash"], MAX_CHECKER_BYTES
-            )
-            paths = {
-                "input": str(input_file),
-                "output": str(output_file),
-                "answer": str(answer_file),
-                "checker": str(checker),
+            objects = {
+                "input": ("input", task["input_hash"], MAX_CASE_BYTES),
+                "output": ("output", task["out_hash"], MAX_CASE_BYTES),
+                "answer": ("answer", task["ans_hash"], MAX_CASE_BYTES),
+                "checker": ("checker", task["checker_hash"], MAX_CHECKER_BYTES),
             }
+            paths, _ = await asyncio.to_thread(self.cache.fetch_many, self.store, objects)
             response = await asyncio.to_thread(self.native.call, {"cmd": "judge", "task": task, "paths": paths})
             verdict = response.get("verdict", "SE")
             reason = response.get("reason", "SYSTEM_ERROR")

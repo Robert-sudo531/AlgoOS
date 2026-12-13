@@ -8,6 +8,7 @@ import struct
 from typing import Any
 
 from algoos_nodes.cache import native_job_files
+from algoos_nodes.worker_trace import current, now_us
 
 
 class NativeError(RuntimeError):
@@ -21,7 +22,16 @@ class NativeClient:
 
     def call(self, payload: dict[str, Any]) -> dict[str, Any]:
         with native_job_files():
-            return self._call(payload)
+            record = current.get()
+            if record is None:
+                return self._call(payload)
+            started = now_us()
+            response = self._call(payload | {"trace": True})
+            record.update(cmd=payload["cmd"], rpc_us=now_us() - started, wall_ms=response.get("wall_ms"))
+            timing = response.pop("_timing", None)
+            if timing is not None:
+                record["sandbox"] = timing
+            return response
 
     def _call(self, payload: dict[str, Any]) -> dict[str, Any]:
         data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

@@ -1,5 +1,7 @@
 # 测试与回归资料
 
+[短任务性能测量](scenarios/measure_worker.py)可运行重复 A+B 或 CF991A 开场六份真实提交，支持同配额双槽、四槽和本地逐点诊断。运行条件、复测命令和原始记录见[性能改进进度](../性能改进进度.md#复现与验证)。
+
 2026-12-06职责规划验收：Python可重复测试位于`tests/python/`；离线入口为`scenarios/verify_role_offline.py`，本机恢复入口为`scenarios/verify_role_recovery.py`。依赖、命令和证据口径统一见[planning说明](../planning/README.md)。恢复验收使用独立Docker服务和随机用户systemd实例，结束时只清理本批资源。
 
 | 目录 | 内容 |

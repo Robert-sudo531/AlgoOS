@@ -1,9 +1,12 @@
 # AlgoOS 实现状态
 
+## 2026-12-13 Worker 与调度性能改进
 
-## 2026-12-13 控制面性能改进
+F5–F7 已完成本机验证。按需分块读取答案、批量取件、pidfd 唤醒、按空槽返回候选点，并增加默认关闭的逐任务计时。CF991A 前六份不同源码各跑 76 点，双槽三轮耗时中位数由 23.730 秒降至 4.472 秒。另用 A+B 固定预算比较 2／4 槽，数据库整批时间分别为 4.002 和 2.667 秒。Python 315 通过、1 跳过，真实服务集成 26 项、ASan／UBSan CTest 7 项通过。尚无新的云端 W100 与 DOMjudge 结论。[进度和复算方法](../../性能改进进度.md) · [验证清单](../../artifacts/verification/20261213_worker_performance/manifest.json)
 
-F1–F4完成代码与本机验证：同预算2／4槽配置预览、提交后通知与容量预留、提前结束满槽扫描、连接池及有界发布／批量落库。补修Agent断线触发Worker SIGPIPE的问题。Python 306通过、集成16通过、CTest 7通过，新职责准入与配额链路通过。云端W100收益与F5细测、F6–F7仍待验证。详见[性能改进进度](../../性能改进进度.md)和[证据](../../artifacts/verification/20261213_control_performance/manifest.json)。
+## 2026-12-13 控制面性能改进（第一轮）
+
+F1–F4 完成同预算 2／4 槽配置预览、提交后通知与容量预留、满槽提前结束扫描、连接池及有界发布和批量落库。补修 Agent 断线触发 Worker SIGPIPE 的问题。该轮 Python 306 通过、集成 16 通过、CTest 7 通过，新职责准入与配额链路通过。[第一轮证据](../../artifacts/verification/20261213_control_performance/manifest.json)
 
 ## 2026-12-12 服务器试点
 

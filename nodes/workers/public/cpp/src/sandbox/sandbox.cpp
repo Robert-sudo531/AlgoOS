@@ -4,6 +4,8 @@
 #include <linux/filter.h>
 #include <linux/mount.h>
 #include <linux/seccomp.h>
+#include <poll.h>
+#include <sys/syscall.h>
 #include <sys/prctl.h>
 #include <sched.h>
 #include <seccomp.h>
@@ -43,6 +45,10 @@ constexpr off_t kStderrTailBytes = 4096;
 
 void check(bool condition, const std::string& message) {
   if (!condition) throw std::runtime_error(message);
+}
+
+int64_t micros(Clock::time_point start, Clock::time_point stop) {
+  return std::chrono::duration_cast<std::chrono::microseconds>(stop - start).count();
 }
 
 int64_t elapsed_ms(Clock::time_point start) {
@@ -345,7 +351,9 @@ bool kill_group(pid_t pid) {
 }
 
 RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
+  const auto entered = Clock::now();
   RunResult result;
+  auto& timing = result.evidence.timing;
   const Limits& limits = request.limits;
   check(limits.cpu_ms > 0 && limits.wall_ms >= limits.cpu_ms,
         "invalid CPU/wall limits");
@@ -436,11 +444,20 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
   std::vector<std::string> warnings;
   CgroupHandle cgroup;
   if (sandbox_user_program && request.config.use_cgroup) {
+    const auto begin = Clock::now();
     cgroup = create_cgroup(request.config, warnings);
     apply_cgroup_limits(cgroup, limits, warnings);
+    timing.cgroup_prepare_us = micros(begin, Clock::now());
   }
 
+  const auto cleanup = [&] {
+    if (!cgroup.active) return;
+    const auto begin = Clock::now();
+    cleanup_cgroup(cgroup);
+    timing.cgroup_cleanup_us = micros(begin, Clock::now());
+  };
   const Clock::time_point started = Clock::now();
+  timing.prepare_us = micros(entered, started);
   int flags = SIGCHLD;
   if (sandbox_user_program && request.config.use_namespaces) {
     flags |= CLONE_NEWNS | CLONE_NEWPID | CLONE_NEWNET | CLONE_NEWUTS | CLONE_NEWIPC;
@@ -455,7 +472,7 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
   if (pid < 0) {
     result.evidence.setup_failed = true;
     result.setup_error = std::string("clone: ") + std::strerror(errno);
-    cleanup_cgroup(cgroup);
+    cleanup();
     munmap(stack, kStackBytes);
     close(input_fd);
     close(stdout_fd);
@@ -477,6 +494,10 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
   rusage usage{};
   bool deadline_kill = false;
   bool cancel_kill = false;
+  // Wake as soon as this child exits. Keep wait4 as the only reaper and
+  // retain the watchdog cadence even when pidfds are unavailable.
+  const int pid_fd = static_cast<int>(syscall(SYS_pidfd_open, pid, 0));
+  pollfd child{pid_fd, POLLIN, 0};
   for (;;) {
     pid_t waited = wait4(pid, &status, WNOHANG, &usage);
     if (waited == pid) break;
@@ -500,7 +521,8 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
       }
       break;
     }
-    if (elapsed_ms(started) >= limits.wall_ms) {
+    const auto remaining_ms = limits.wall_ms - elapsed_ms(started);
+    if (remaining_ms <= 0) {
       deadline_kill = true;
       kill_cgroup(cgroup);
       kill_group(pid);
@@ -508,9 +530,16 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
       }
       break;
     }
-    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    const int timeout = static_cast<int>(std::min<int64_t>(2, remaining_ms));
+    if (pid_fd < 0 || (poll(&child, 1, timeout) < 0 && errno != EINTR)) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(timeout));
+    }
   }
-  const int64_t wall_ms = elapsed_ms(started);
+  const auto finished = Clock::now();
+  if (pid_fd >= 0) close(pid_fd);
+  timing.run_us = micros(started, finished);
+  timing.cgroup_attached = cgroup_attached;
+  const int64_t wall_ms = timing.run_us / 1000;
 
   int report_kind = -1;
   int report_size = 0;
@@ -583,7 +612,7 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
     evidence.out_size = 0;
   }
   result.stderr_tail = read_tail(stderr_path, kStderrTailBytes);
-  cleanup_cgroup(cgroup);
+  cleanup();
 
   std::vector<std::string> applied;
   applied.emplace_back("rlimit");
@@ -598,6 +627,7 @@ RunResult run_common(const RunRequest& request, bool sandbox_user_program) {
     warnings.push_back("cgroup limits were not applied");
   }
   result.warnings = std::move(warnings);
+  timing.cleanup_us = micros(finished, Clock::now());
   return result;
 }
 

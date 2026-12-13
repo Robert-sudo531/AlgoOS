@@ -4,7 +4,6 @@
 #include <array>
 #include <fstream>
 #include <string>
-#include <vector>
 
 namespace algoos::runner {
 
@@ -41,12 +40,21 @@ std::optional<std::string> read_bounded(const std::string& path, int64_t cap, bo
     error = "invalid read cap";
     return std::nullopt;
   }
-  std::string bytes(static_cast<std::size_t>(cap), '\0');
-  input.read(bytes.data(), cap);
-  bytes.resize(static_cast<std::size_t>(input.gcount()));
-  char extra = '\0';
-  if (input.get(extra)) truncated = true;
-  if (input.bad()) {
+  // The cap is a safety bound, not a size hint. Most answers are a few
+  // bytes even when the caller allows up to 64 MiB.
+  std::array<char, 16 * 1024> chunk;
+  std::string bytes;
+  int64_t remaining = cap;
+  while (remaining > 0) {
+    const auto count = std::min<int64_t>(remaining, chunk.size());
+    input.read(chunk.data(), count);
+    const auto got = input.gcount();
+    bytes.append(chunk.data(), static_cast<std::size_t>(got));
+    remaining -= got;
+    if (got != count) break;
+  }
+  if (remaining == 0) truncated = input.peek() != std::char_traits<char>::eof();
+  if (input.bad() || (input.fail() && !input.eof())) {
     error = "cannot read: " + path;
     return std::nullopt;
   }

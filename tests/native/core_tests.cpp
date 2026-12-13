@@ -99,7 +99,24 @@ void test_compare() {
   truncated = false;
   const auto capped = algoos::runner::read_bounded((temporary / "out").string(), 3, truncated, error);
   expect(capped.has_value() && capped->size() == 3 && truncated, "read bounded truncated");
+  const auto path = (temporary / "out").string();
+  const auto small = algoos::runner::read_bounded(path, 64LL << 20, truncated, error);
+  expect(small && *small == "hello\n" && !truncated && small->capacity() < 1024,
+         "a large cap does not preallocate for a small answer");
+  std::string binary(32768, 'x');
+  binary[16383] = '\0';
+  binary[16384] = '\r';
+  std::ofstream(path, std::ios::binary).write(binary.data(), 32768);
+  const auto exact = algoos::runner::read_bounded(path, 32768, truncated, error);
+  expect(exact && *exact == binary && !truncated, "exact multi-chunk cap preserves binary data");
+  const auto over = algoos::runner::read_bounded(path, 16384, truncated, error);
+  expect(over && *over == binary.substr(0, 16384) && truncated, "truncated at chunk boundary");
+  std::ofstream(path, std::ios::trunc).close();
+  const auto empty = algoos::runner::read_bounded(path, 1, truncated, error);
+  expect(empty && empty->empty() && !truncated, "empty answer");
+  expect(!algoos::runner::read_bounded(path, 0, truncated, error), "invalid read cap");
   fs::remove_all(temporary);
+  expect(!algoos::runner::read_bounded(path, 4, truncated, error), "missing answer");
 }
 
 Evidence base_evidence() {
@@ -229,6 +246,12 @@ void test_sandbox() {
   expect(result.evidence.out_size == 4, "sandbox output captured");
   expect(result.evidence.cgroup_memory_peak.has_value(), "cgroup memory peak recorded");
   expect(result.sandbox_mode == "full", "sandbox reports full isolation");
+  const auto& timing = result.evidence.timing;
+  expect(timing.run_us / 1000 == result.evidence.wall_ms && timing.run_us > 0,
+         "diagnostics preserve verdict wall time");
+  expect(timing.cgroup_attached && timing.prepare_us >= timing.cgroup_prepare_us &&
+             timing.cleanup_us >= timing.cgroup_cleanup_us,
+         "per-run cgroup times nested in prepare and cleanup");
 
   algoos::sandbox::RunRequest failing;
   failing.executable = "/bin/sh";

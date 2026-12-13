@@ -6,6 +6,7 @@ import asyncio
 import json
 import threading
 from collections import Counter
+from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -47,11 +48,16 @@ class SchedulerDB:
     def transaction(self):
         yield self
 
+    @contextmanager
+    def pipeline(self) -> Iterator[None]:
+        yield
+
     def execute(self, sql, params=()):
         if sql.startswith("SELECT node_id,"):
             self.reads["nodes"] += 1
             assert "FOR UPDATE SKIP LOCKED" in sql
-            return Rows([("eval-01", 2, self.heartbeat_used, 0.0, [])])
+            assert "cached_hashes" not in sql
+            return Rows([("eval-01", 2, self.heartbeat_used, 0.0)])
         if sql.startswith("SELECT sc.target_node_id,"):
             self.reads["reserved"] += 1
             assert "CANCELLED" in sql and "eval_results" in sql
@@ -63,18 +69,42 @@ class SchedulerDB:
         if sql.startswith("SELECT s.file_id,s.problem_id"):
             self.reads["submission"] += 1
             assert "FOR UPDATE OF s SKIP LOCKED" in sql
-            return Rows([(params[0], "a_plus_b", "cache_aware", self.mode, self.window,
-                          datetime(2026, 12, 13, tzinfo=UTC),
-                          {"status": "COMPILED", "bin_hash": "sha256:" + "a" * 64},
-                          {"enqueue_seq": 1, "source_hash": "sha256:" + "b" * 64},
-                          "sha256:" + "c" * 64, {"compare_mode": "common"})])
+            assert params[0] == ["eval-01"] and "cached_hashes ?|" in sql
+            return Rows(
+                [
+                    (
+                        params[1],
+                        "a_plus_b",
+                        "cache_aware",
+                        self.mode,
+                        self.window,
+                        datetime(2026, 12, 13, tzinfo=UTC),
+                        {"status": "COMPILED", "bin_hash": "sha256:" + "a" * 64},
+                        {"enqueue_seq": 1, "source_hash": "sha256:" + "b" * 64},
+                        "sha256:" + "c" * 64,
+                        "common",
+                        [],
+                    )
+                ]
+            )
         if sql.startswith("SELECT test_id,"):
             self.reads["cases"] += 1
-            limits = {"cpu_ms": 1000, "wall_ms": 2000, "mem_bytes": 256 << 20,
-                      "out_bytes": 100, "input_hash": "sha256:" + "d" * 64,
-                      "answer_hash": "sha256:" + "e" * 64}
-            rows = [(f"{i:03}", i, f"{params[0]}:{i:03}:1", state, "normal", limits, 0)
-                    for i, state in self.states.items() if state not in {"DONE", "CANCELLED"}]
+            limits = {
+                "cpu_ms": 1000,
+                "wall_ms": 2000,
+                "mem_bytes": 256 << 20,
+                "out_bytes": 100,
+                "input_hash": "sha256:" + "d" * 64,
+                "answer_hash": "sha256:" + "e" * 64,
+            }
+            rows = [
+                (f"{i:03}", i, f"{params[0]}:{i:03}:1", state, "normal", limits, 0)
+                for i, state in self.states.items()
+                if state not in {"DONE", "CANCELLED"}
+            ]
+            if "LIMIT %s" in sql:
+                assert "state='READY'" in sql and "cpu_ms" in sql
+                rows = [r for r in rows if r[3] == "READY"][: params[1]]
             self.case_rows += len(rows)
             return Rows(rows)
         if sql.startswith("INSERT INTO outbox"):
@@ -98,7 +128,7 @@ def test_dispatch_stops_when_two_slots_fill():
     database = SchedulerDB()
     assert dispatch_once(database, POLICY) == 2
     assert sum(database.reads.values()) == 5
-    assert database.reads["submission"] == 1 and database.case_rows == 76
+    assert database.reads["submission"] == 1 and database.case_rows == 2
     assert len({m["judge_id"] for m in database.messages}) == 2
     assert dispatch_once(database, POLICY) == 0
     assert len(database.messages) == 2
@@ -207,7 +237,7 @@ async def test_dispatch_event_during_work_is_not_lost(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_dispatch_polling_backstop_without_notifications(monkeypatch):
-    service = ControlService(Settings(control_poll_seconds=.05))
+    service = ControlService(Settings(control_poll_seconds=0.05))
     calls = 0
 
     def dispatch(*_args, **_kwargs):
@@ -218,7 +248,7 @@ async def test_dispatch_polling_backstop_without_notifications(monkeypatch):
     monkeypatch.setattr("algoos_control.control_service.dispatch_once", dispatch)
     task = asyncio.create_task(service._dispatch_loop())
     try:
-        await asyncio.sleep(.13)
+        await asyncio.sleep(0.13)
         assert 2 <= calls <= 4
     finally:
         task.cancel()
@@ -234,8 +264,9 @@ def test_eval_slot_pair_preserves_quota_and_roles(tmp_path):
         pytest.skip("build planner for offline role validation")
     source = ROOT / "experiments/profiles/eval_slot_pair"
     output = tmp_path / "pair"
-    result = prepare_profiles(source / "input.json", source / "baseline_plan.json",
-                              source / "inventory.json", planner, output)
+    result = prepare_profiles(
+        source / "input.json", source / "baseline_plan.json", source / "inventory.json", planner, output
+    )
     assert result["performance_measured"] is False
     plans = [json.loads((output / f"eval{s}/sources/deployment_plan.json").read_bytes()) for s in (2, 4)]
     before, after = plans
@@ -244,5 +275,6 @@ def test_eval_slot_pair_preserves_quota_and_roles(tmp_path):
             expected = {**a, "slots": a["slots"] * 2} if a["role"] == "eval" else a
             assert b == expected
     with pytest.raises(FileExistsError):
-        prepare_profiles(source / "input.json", source / "baseline_plan.json",
-                         source / "inventory.json", planner, output)
+        prepare_profiles(
+            source / "input.json", source / "baseline_plan.json", source / "inventory.json", planner, output
+        )

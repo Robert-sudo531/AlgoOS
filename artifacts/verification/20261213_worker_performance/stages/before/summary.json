@@ -1,0 +1,76 @@
+{
+  "normal_points": 456,
+  "by_node": {
+    "eval-m3-89c8704e": 228,
+    "eval-m4-89c8704e": 228
+  },
+  "eval_span_s": 21.740796,
+  "agent_busy_fraction": 0.7404582150533955,
+  "cache_hits": 452,
+  "heartbeat_samples": 22,
+  "heartbeat_running": 17,
+  "heartbeat_interval_us": {
+    "median": 2002521.0,
+    "p95": 2004345
+  },
+  "idle_us": {
+    "median": 24988.5,
+    "p95": 31985
+  },
+  "same_submission_idle_us": {
+    "median": 24988.5,
+    "p95": 31985
+  },
+  "slot_wait_us": {
+    "median": 7.0,
+    "p95": 9
+  },
+  "hit_rpc_us": {
+    "median": 67953.0,
+    "p95": 87222
+  },
+  "publish_us": {
+    "median": 1213.5,
+    "p95": 1766
+  },
+  "hit_cache_us": {
+    "read_verify_us": {
+      "median": 256.0,
+      "p95": 430
+    },
+    "snapshot_us": {
+      "median": 278.5,
+      "p95": 414
+    }
+  },
+  "sandbox": {},
+  "special": {
+    "run_raw": {
+      "points": 6,
+      "rpc_us": {
+        "median": 35084.5,
+        "p95": 40115
+      }
+    },
+    "judge": {
+      "points": 6,
+      "rpc_us": {
+        "median": 3599.5,
+        "p95": 29371
+      }
+    }
+  },
+  "submission_span_s": 22.089139,
+  "normal_submissions": [
+    "dbeecb8f-797c-4894-a568-be083478eace",
+    "24fb6cd3-e540-41c4-aa59-9e532629522b",
+    "1dce597d-06d1-4d9d-af21-2354c7661a49",
+    "4d149f71-b50b-42c9-ad62-7bf8b63b4798",
+    "437be384-b6c9-4981-aac1-c32bc9f1214e",
+    "0144c10c-7c94-4ee1-a083-58eeb542539c"
+  ],
+  "special_verdicts": [
+    "AC",
+    "WA"
+  ]
+}

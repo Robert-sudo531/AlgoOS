@@ -40,6 +40,7 @@ SpecialOutcome SpecialService::judge(const protocol::SpecialTask& task,
   request.arguments = {paths.input, paths.output, paths.answer};
 
   const auto run = sandbox::run(request);
+  outcome.timing = run.evidence.timing;
   outcome.cpu_ms = run.evidence.cpu_ms;
   outcome.wall_ms = run.evidence.wall_ms;
   outcome.stderr_tail = run.stderr_tail;

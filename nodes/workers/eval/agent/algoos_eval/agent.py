@@ -45,19 +45,15 @@ class EvalAgent(NodeAgentBase):
         await message.ack()
 
     async def _paths(self, task: dict) -> tuple[dict[str, str], bool]:
-        cached = self.cache.has("bin", task["bin_hash"]) and self.cache.has("input", task.get("input_hash") or "")
-        binary = await asyncio.to_thread(self.cache.fetch, self.store, "bin", task["bin_hash"], MAX_BIN_BYTES)
-        input_file = await asyncio.to_thread(
-            self.cache.fetch, self.store, "input", task.get("input_hash"), MAX_CASE_BYTES
-        )
-        paths = {"binary": str(binary), "input": str(input_file)}
-        if task.get("answer_hash"):
-            cached = cached and self.cache.has("answer", task["answer_hash"])
-            answer = await asyncio.to_thread(
-                self.cache.fetch, self.store, "answer", task["answer_hash"], MAX_CASE_BYTES
-            )
-            paths["answer"] = str(answer)
-        return paths, cached
+        objects = {
+            "binary": ("bin", task["bin_hash"], MAX_BIN_BYTES),
+            "input": ("input", task["input_hash"], MAX_CASE_BYTES),
+        }
+        # run_raw only produces the contestant output. The checker stages and
+        # verifies the answer on its own node, using the original answer hash.
+        if task["judge_mode"] != "special" and task.get("answer_hash"):
+            objects["answer"] = ("answer", task["answer_hash"], MAX_CASE_BYTES)
+        return await asyncio.to_thread(self.cache.fetch_many, self.store, objects)
 
     async def _run_normal(self, task: dict) -> None:
         try:
@@ -75,10 +71,6 @@ class EvalAgent(NodeAgentBase):
                 self.policy["transport"]["eval_result_subject"],
                 eval_result(task, self.node_id, verdict="SE", reason="SYSTEM_ERROR", detail=str(error)),
             )
-        finally:
-            # A response from run_raw can leave a temporary native work dir;
-            # normal runs are cleaned inside the native service.
-            pass
 
     async def _run_special(self, task: dict) -> None:
         if not task.get("answer_hash") or not task.get("checker_hash"):
