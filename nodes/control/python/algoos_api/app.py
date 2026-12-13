@@ -178,7 +178,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         else:
             raise HTTPException(status_code=400, detail="source or source_base64 is required")
         try:
-            file_id = submit(
+            return submit(
                 database,
                 store,
                 policy,
@@ -188,13 +188,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 language=request.language,
                 evaluation_mode=request.evaluation_mode,
                 strategy=request.strategy,
+                receipt=True,
             )
         except KeyError as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
         except ValueError as error:
             raise HTTPException(status_code=400, detail=str(error)) from error
-        view = lookup(database, file_id)
-        return {"ver": 1, "file_id": str(file_id), "status": view["status"], "submitted_at": view["submitted_at"]}
+
+    @app.post("/api/v1/submissions/terminal")
+    def terminal_submissions(ids: list[UUID], user: str = Depends(authorize)) -> dict:
+        if not 1 <= len(ids) <= 1000:
+            raise HTTPException(status_code=422, detail="expected 1..1000 submission IDs")
+        with database.transaction(row_factory=dict_row) as connection:
+            rows = connection.execute(
+                "SELECT file_id,status,verdict,submitted_at,finalized_at FROM submissions "
+                "WHERE file_id=ANY(%s::uuid[]) AND status IN ('FINAL','CE','CANCELLED')",
+                (ids,),
+            ).fetchall()
+        return {"ver": 1, "items": rows}
 
     @app.get("/api/v1/submissions")
     def list_submissions(limit: int = 50, offset: int = 0, user: str = Depends(authorize)) -> dict:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import signal
 import time
 from contextlib import suppress
@@ -55,6 +56,7 @@ class ControlService:
         self.db = Database(self.settings, pool_size=self.settings.db_pool_size)
         self.store = ObjectStore(self.settings)
         self.stop = asyncio.Event()
+        self.trace_dispatch = os.getenv("ALGOOS_TRACE_DISPATCH") == "1"
         self.dispatch_ready = asyncio.Event()
         self.outbox_ready = asyncio.Event()
 
@@ -89,30 +91,39 @@ class ControlService:
         async def read_results():
             while not self.stop.is_set():
                 try:
-                    message = await wait_for_message(subscription, 1.0)
+                    # An outstanding backlog permits a short bounded pull.
+                    # When idle, deliver the first result immediately.
+                    if not queue.empty() and self.settings.result_batch_size > 1:
+                        messages = await subscription.fetch(self.settings.result_batch_size, timeout=0.005)
+                    else:
+                        message = await wait_for_message(subscription, 1.0)
+                        messages = [message] if message is not None else []
+                except TimeoutError:
+                    continue
                 except Exception as error:
                     print(f"[control] eval subscription retry: {error}", flush=True)
                     await self._wait_for_work(self.stop)
                     continue
-                if message is None:
-                    continue
-                try:
-                    payload = loads(message.data, self.policy)
-                    if self.role_roster:
-                        self.role_roster.validate_identity(
-                            payload.get("runtime_identity"), node_id=payload["node_id"], role="eval"
-                        )
-                        if payload.get("source") == "special":
-                            self.role_roster.validate_identity(payload.get("special_runtime_identity"), role="special")
-                    await queue.put((message, payload))
-                except RoleBindingError as error:
-                    print(f"[control] rejected eval producer: {error}", flush=True)
-                    with suppress(Exception):
-                        await message.ack()
-                except Exception as error:
-                    print(f"[control] eval result error: {error}", flush=True)
-                    with suppress(Exception):
-                        await message.nak()
+                for message in messages:
+                    try:
+                        payload = loads(message.data, self.policy)
+                        if self.role_roster:
+                            self.role_roster.validate_identity(
+                                payload.get("runtime_identity"), node_id=payload["node_id"], role="eval"
+                            )
+                            if payload.get("source") == "special":
+                                self.role_roster.validate_identity(
+                                    payload.get("special_runtime_identity"), role="special"
+                                )
+                        await queue.put((message, payload))
+                    except RoleBindingError as error:
+                        print(f"[control] rejected eval producer: {error}", flush=True)
+                        with suppress(Exception):
+                            await message.ack()
+                    except Exception as error:
+                        print(f"[control] eval result error: {error}", flush=True)
+                        with suppress(Exception):
+                            await message.nak()
 
         reader = asyncio.create_task(read_results(), name="eval-reader")
         try:
@@ -223,7 +234,9 @@ class ControlService:
         while not self.stop.is_set():
             try:
                 connection = await psycopg.AsyncConnection.connect(
-                    self.settings.db_dsn, autocommit=True, connect_timeout=5,
+                    self.settings.db_dsn,
+                    autocommit=True,
+                    connect_timeout=5,
                 )
                 async with connection:
                     await connection.execute("LISTEN algoos_work")
@@ -269,6 +282,8 @@ class ControlService:
                 )
             except Exception as error:
                 print(f"[control] dispatch error: {error}", flush=True)
+            if self.trace_dispatch:
+                print(f"dispatch_count={dispatched}", flush=True)
             if dispatched >= 64:
                 await asyncio.sleep(0)
                 continue

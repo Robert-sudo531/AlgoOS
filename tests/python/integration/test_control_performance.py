@@ -269,3 +269,37 @@ def test_dispatch_prefix_and_cache_affinity_in_postgres(
         )
         assert recompute_status(conn, file_id, locked_status="EVALUATING") == "FINAL"
         assert conn.execute("SELECT verdict FROM submissions WHERE file_id=%s", (file_id,)).fetchone() == ("WA",)
+
+
+def test_compact_receipt_terminal_ids_and_fresh_batch(cluster, monkeypatch):
+    response = cluster.client.post(
+        "/api/v1/submissions",
+        json={"problem_id": "a_plus_b", "source": code("a_plus_b.cpp"), "evaluation_mode": "all_cases"},
+    )
+    assert response.status_code == 202
+    receipt = response.json()
+    assert set(receipt) == {"ver", "file_id", "status", "submitted_at"} and receipt["status"] == "QUEUED"
+    key = receipt["file_id"]
+    view = cluster.wait_cases_terminal(key)
+    assert view["submitted_at"] == receipt["submitted_at"]
+    url = "/api/v1/submissions/terminal"
+    assert cluster.client.post(url, json=[key] * 1001).status_code == 422
+    assert cluster.client.post(url, json=[]).status_code == 422
+    items = cluster.client.post(url, json=[key, key, str(uuid4())]).json()["items"]
+    assert len(items) == 1 and items[0]["file_id"] == key and items[0]["verdict"] == "AC"
+    database = Database(settings(cluster))
+    with database.connect() as conn, conn.transaction(force_rollback=True):
+        monkeypatch.setattr(database, "transaction", lambda: nullcontext(conn))
+        pair = [
+            row[0]
+            for row in conn.execute("SELECT result FROM eval_results WHERE file_id=%s ORDER BY sequence DESC", (key,))
+        ]
+        assert len(pair) == 2
+        conn.execute("DELETE FROM eval_results WHERE file_id=%s", (key,))
+        conn.execute("UPDATE submission_cases SET state='DISPATCHED' WHERE file_id=%s", (key,))
+        conn.execute("UPDATE submissions SET status='EVALUATING' WHERE file_id=%s", (key,))
+        for result in pair:
+            result["msg_id"] += ":fresh"
+        assert handle_eval_results(database, load_policy(), pair) == [True, True]
+        assert handle_eval_results(database, load_policy(), pair) == [False, False]
+        assert conn.execute("SELECT count(*) FROM eval_results WHERE file_id=%s", (key,)).fetchone() == (2,)

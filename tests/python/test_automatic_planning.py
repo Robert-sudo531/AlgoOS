@@ -327,7 +327,7 @@ def test_inflight_counter_covers_requests_before_database_write(tmp_path, monkey
     def pending_submit(*_args, **_kwargs):
         entered.set()
         assert release.wait(5)
-        return "00000000-0000-0000-0000-000000000001"
+        return {"file_id": "00000000-0000-0000-0000-000000000001", "status": "QUEUED"}
 
     monkeypatch.setattr("algoos_api.app.submit", pending_submit)
     monkeypatch.setattr("algoos_api.app.lookup", lambda *_a: {"status": "QUEUED", "submitted_at": "2026-12-08"})

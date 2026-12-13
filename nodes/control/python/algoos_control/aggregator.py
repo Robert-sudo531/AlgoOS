@@ -44,25 +44,78 @@ def handle_eval_results(database: Database, policy: dict, payloads: list[dict]) 
     if any(result["type"] != "eval_result" or result["stage"] != "eval" for result in results):
         raise ValueError("expected eval-stage results")
     with database.transaction() as connection:
-        submissions = {}
-        for file_id in sorted({result["file_id"] for result in results}):
-            row = connection.execute(
-                "SELECT status, evaluation_mode FROM submissions WHERE file_id=%s FOR UPDATE",
-                (file_id,),
-            ).fetchone()
-            if row is None:
-                raise ValueError("result for an unknown submission")
-            submissions[file_id] = row
-        changed = []
-        touched = set()
-        for result in results:
-            accepted = _persist_eval_result(connection, policy, result, submissions[result["file_id"]])
-            changed.append(accepted)
-            if accepted:
-                touched.add(result["file_id"])
+        identifiers = sorted({result["file_id"] for result in results})
+        rows = connection.execute(
+            "SELECT file_id,status,evaluation_mode FROM submissions WHERE file_id=ANY(%s::uuid[]) "
+            "ORDER BY file_id FOR UPDATE",
+            (identifiers,),
+        ).fetchall()
+        submissions = {str(key): (status, mode) for key, status, mode in rows}
+        if len(submissions) != len(identifiers):
+            raise ValueError("result for an unknown submission")
+        if len(results) > 1 and _persist_fresh_batch(connection, results, submissions):
+            touched = set(identifiers)
+            changed = [True] * len(results)
+        else:
+            changed = []
+            touched = set()
+            for result in results:
+                accepted = _persist_eval_result(connection, policy, result, submissions[result["file_id"]])
+                changed.append(accepted)
+                if accepted:
+                    touched.add(result["file_id"])
         for file_id in sorted(touched):
             recompute_status(connection, file_id, locked_status=submissions[file_id][0])
     return changed
+
+
+def _persist_fresh_batch(connection, results, submissions):
+    """Batch only distinct first deliveries. Replay and short-circuit keep ordered semantics."""
+    if any(mode != "all_cases" or status == "CANCELLED" for status, mode in submissions.values()):
+        return False
+    judges = [r["judge_id"] for r in results]
+    messages = [r["msg_id"] for r in results]
+    if len(set(judges)) != len(results) or len(set(messages)) != len(results):
+        return False
+    with connection.pipeline():
+        duplicate = connection.execute("SELECT 1 FROM processed_messages WHERE msg_id=ANY(%s) LIMIT 1", (messages,))
+        cases = connection.execute(
+            "SELECT c.judge_id,c.file_id,c.sequence,c.judge_mode FROM submission_cases c "
+            "WHERE c.judge_id=ANY(%s) AND c.file_id=ANY(%s::uuid[]) "
+            "AND NOT EXISTS (SELECT 1 FROM eval_results e WHERE e.judge_id=c.judge_id) "
+            "ORDER BY c.judge_id FOR UPDATE OF c",
+            (judges, list(submissions)),
+        )
+    if duplicate.fetchone():
+        return False
+    known = {judge: (str(file_id), seq, mode) for judge, file_id, seq, mode in cases.fetchall()}
+    for r in results:
+        case = known.get(r["judge_id"])
+        if not case or case[:2] != (r["file_id"], r["sequence"]) or (r["source"] == "special" and case[2] != "special"):
+            return False
+    with connection.pipeline(), connection.cursor() as cursor:
+        cursor.executemany(
+            "INSERT INTO eval_results(judge_id,file_id,test_id,sequence,judge_mode,result) VALUES (%s,%s,%s,%s,%s,%s)",
+            [
+                (r["judge_id"], r["file_id"], r["test_id"], r["sequence"], known[r["judge_id"]][2], Jsonb(r))
+                for r in results
+            ],
+        )
+        cursor.executemany(
+            "UPDATE submission_cases SET state=%s,verdict=%s,reason=%s WHERE judge_id=%s",
+            [
+                ("CANCELLED" if r["verdict"] == "CANCELLED" else "DONE", r["verdict"], r["reason"], r["judge_id"])
+                for r in results
+            ],
+        )
+        cursor.executemany(
+            "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'eval')", [(key,) for key in messages]
+        )
+        cursor.executemany(
+            "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'aggregate') ON CONFLICT (msg_id) DO NOTHING",
+            [(key + ":agg",) for key in messages],
+        )
+    return True
 
 
 def _persist_eval_result(connection: psycopg.Connection, policy: dict, result: dict, submission: tuple) -> bool:

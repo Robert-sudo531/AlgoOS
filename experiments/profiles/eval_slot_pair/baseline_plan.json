@@ -57,7 +57,7 @@
   ],
   "estimated_metrics": {
     "estimated_makespan_ms": 21264.113535999997,
-    "estimated_download_bytes": 1075456
+    "estimated_download_bytes": 1063168
   },
   "assumptions": [
     {

@@ -69,7 +69,7 @@ def _problem_row(connection: psycopg.Connection, problem_id: str) -> dict:
 
 def submit(database: Database, store: ObjectStore, policy: dict, *, problem_id: str,
            source: bytes, user_id: str = "anonymous", language: str = "cpp17",
-           evaluation_mode: str | None = None, strategy: str | None = None) -> UUID:
+           evaluation_mode: str | None = None, strategy: str | None = None, receipt: bool = False) -> UUID | dict:
     if not 0 < len(source) <= MAX_SOURCE_BYTES:
         raise ValueError("invalid source length")
     try:
@@ -94,34 +94,22 @@ def submit(database: Database, store: ObjectStore, policy: dict, *, problem_id: 
 
     with database.transaction() as connection:
         problem = _problem_row(connection, problem_id)
-        row = connection.execute("SELECT config FROM problems WHERE problem_id=%s",
-                                 (problem_id,)).fetchone()
-        config = row[0]
-        # The importer wrote per-case derived lengths next to case hashes.
-        out_bytes = config.get("out_bytes")
-        if not out_bytes:
+        config = problem["config"]
+        lengths = config.get("out_bytes")
+        hashes = config.get("case_hashes", {})
+        if not lengths or not config.get("tests"):
             raise ValueError("problem is missing derived out_bytes; re-import it")
-        plan = []
-        for sequence, case in enumerate(config["tests"], 1):
-            input_hash, answer_hash = config["case_hashes"][case["case_id"]]
-            plan.append({
-                "test_id": case["case_id"], "sequence": sequence,
-                "judge_mode": problem["judge_mode"], "compare_mode": problem["compare_mode"],
-                "input_hash": input_hash, "answer_hash": answer_hash,
-                "checker_hash": problem["checker_hash"],
-                "limits": {
-                    "cpu_ms": problem["time_limit_ms"],
-                    "wall_ms": problem["time_limit_ms"] + 1000,
-                    "mem_bytes": problem["memory_limit_mib"] << 20,
-                    "out_bytes": int(out_bytes[case["case_id"]]),
-                },
-            })
-        connection.execute(
+        for case in config["tests"]:
+            key = case["case_id"]
+            if key not in lengths or key not in hashes or len(hashes[key]) != 2:
+                raise ValueError("incomplete test metadata; re-import problem")
+            int(lengths[key])
+        status, submitted_at = connection.execute(
             "INSERT INTO submissions(file_id,problem_id,user_id,language,source_hash,status,"
             "evaluation_mode,short_circuit_window,scheduling_strategy) "
-            "VALUES (%s,%s,%s,%s,%s,'QUEUED',%s,%s,%s)",
+            "VALUES (%s,%s,%s,%s,%s,'QUEUED',%s,%s,%s) RETURNING status, submitted_at",
             (file_id, problem_id, user_id, language, digest, mode,
-             policy["result"]["short_circuit"]["window"], selected_strategy))
+             policy["result"]["short_circuit"]["window"], selected_strategy)).fetchone()
         seq = connection.execute(
             "INSERT INTO compile_jobs(file_id, task) VALUES (%s,%s) RETURNING enqueue_seq",
             (file_id, Jsonb({}))).fetchone()[0]
@@ -137,8 +125,8 @@ def submit(database: Database, store: ObjectStore, policy: dict, *, problem_id: 
                            (Jsonb(task), file_id))
         add_event(connection, str(file_id), policy["transport"]["compile_task_subject"],
                   task, policy)
-        connection.execute("UPDATE submissions SET status='QUEUED' WHERE file_id=%s",
-                           (file_id,))
+    if receipt:
+        return {"ver": 1, "file_id": str(file_id), "status": status, "submitted_at": submitted_at.isoformat()}
     return file_id
 
 

@@ -6,6 +6,7 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <map>
 #include <numeric>
 #include <set>
 #include <tuple>
@@ -116,17 +117,24 @@ class Simulator {
     std::sort(workers_.begin(), workers_.end(), [](const auto& a, const auto& b) { return a.allocation.node_id < b.allocation.node_id; });
     for (const auto& name : ROLE_NAMES) out.roles.push_back(RoleMetrics{name});
     generate();
+    for (const auto& j : jobs_) if (!j.dependency) arrivals_.emplace(j.ready_at, j.id);
   }
 
   void run() {
     size_t done = 0;
     while (done < jobs_.size()) {
       // Complete all events at this timestamp before any new dispatch.
+      while (!arrivals_.empty() && arrivals_.begin()->first <= now_) {
+        enqueue(jobs_[arrivals_.begin()->second]);
+        arrivals_.erase(arrivals_.begin());
+      }
       bool changed;
       do {
         changed = false;
-        for (auto& j : jobs_) {
-          if (j.phase == Phase::pending && j.ready_at <= now_) { j.phase = Phase::ready; changed = true; }
+        // Only running jobs can complete. Preserve the original job-ID
+        // order for simultaneous transfers sharing a network calendar.
+        for (auto it = active_.begin(); it != active_.end();) {
+          auto& j = jobs_[*it++];
           if (j.phase == Phase::downloading && j.event_at <= now_) {
             workers_[*j.node].cache.put(j.objects[j.object_index]); ++j.object_index; fetch(j); changed = true;
           }
@@ -134,27 +142,31 @@ class Simulator {
             j.cpu_end = now_; begin_upload(j); changed = true;
           }
           if (j.phase == Phase::uploading && j.event_at <= now_) {
-            finish(j); ++done; changed = true;
+            finish(j); active_.erase(j.id); ++done; changed = true;
           }
         }
       } while (changed);
       dispatch();
       if (done == jobs_.size()) break;
-      if (std::any_of(jobs_.begin(), jobs_.end(), [&](const auto& j) {
+      if (std::any_of(active_.begin(), active_.end(), [&](size_t id) {
+        const auto& j = jobs_[id];
         return (j.phase == Phase::downloading || j.phase == Phase::uploading) && j.event_at <= now_;
       })) continue;
-      double next = INF;
+      double next = arrivals_.empty() ? INF : arrivals_.begin()->first;
       auto rates = cpu_rates();
-      for (const auto& j : jobs_) {
-        if (j.phase == Phase::pending || j.phase == Phase::downloading || j.phase == Phase::uploading)
-          next = std::min(next, j.phase == Phase::pending ? j.ready_at : j.event_at);
+      for (auto id : active_) {
+        const auto& j = jobs_[id];
+        if (j.phase == Phase::downloading || j.phase == Phase::uploading)
+          next = std::min(next, j.event_at);
         if (j.phase == Phase::computing) next = std::min(next, now_ + j.remaining / rates[*j.node]);
       }
       ensure(std::isfinite(next) && next >= now_, "simulation cannot advance: invalid dependency, resource or overflowing time");
       // A CPU event smaller than the representable clock quantum completes at
       // the next representable instant; never spin or silently skip work.
       if (next == now_) next = std::nextafter(now_, INF);
-      for (auto& j : jobs_) if (j.phase == Phase::computing) {
+      for (auto id : active_) {
+        auto& j = jobs_[id];
+        if (j.phase != Phase::computing) continue;
         double dt = next - now_; double rate = rates[*j.node];
         if (dt >= j.remaining / rate) j.remaining = 0;
         else j.remaining -= dt * rate;
@@ -190,7 +202,10 @@ class Simulator {
         auto eval = add_job(p, enqueue, t, 1, compile, INF);
         auto case_id = q.id + "/t" + std::to_string(t);
         jobs_[eval].objects = {{prefix + "/bin", q.artifacts->binary_bytes.value()},
-          {case_id + "/input", q.input_bytes_per_case.value()}, {case_id + "/answer", q.artifacts->answer_bytes_per_case.value()}};
+          {case_id + "/input", q.input_bytes_per_case.value()}};
+        // run_raw needs only the input and executable. The checker fetches the answer.
+        if (q.judge_mode != "special")
+          jobs_[eval].objects.push_back({case_id + "/answer", q.artifacts->answer_bytes_per_case.value()});
         if (q.judge_mode == "special") {
           jobs_[eval].output = {prefix + "/t" + std::to_string(t) + "/output", q.output_bytes_per_case.value(), false};
           auto special = add_job(p, enqueue, t, 2, eval, INF);
@@ -211,20 +226,22 @@ class Simulator {
     if (nodes && cases > (options_.max_dispatch_comparisons - comparisons_) / nodes) throw std::length_error("dispatch comparison limit reached");
     comparisons_ += cases * nodes;
   }
+  void enqueue(Job& j) {
+    j.phase = Phase::ready;
+    if (j.role == 1) eval_ready_[j.submission].insert(j.id);
+    else shared_ready_[j.role].emplace(j.ready_at, j.submission, j.sequence, j.id);
+  }
   void dispatch() {
     // Shared compile/special consumers: deterministic FCFS + free-node ID tie.
     // This is a modelling convention, not a new online routing algorithm.
     for (int role : {0, 2}) {
-      std::vector<size_t> ready;
-      for (const auto& j : jobs_) if (j.role == role && j.phase == Phase::ready) ready.push_back(j.id);
-      std::sort(ready.begin(), ready.end(), [&](size_t a, size_t b) {
-        const auto& x = jobs_[a]; const auto& y = jobs_[b];
-        return std::tie(x.ready_at, x.submission, x.sequence) < std::tie(y.ready_at, y.submission, y.sequence);
-      });
-      for (auto id : ready) {
+      auto& queue = shared_ready_[role];
+      while (!queue.empty()) {
+        auto id = std::get<3>(*queue.begin());
         comparison(1, workers_.size());
         auto w = std::find_if(workers_.begin(), workers_.end(), [&](const auto& n) { return role_index(n.allocation.role) == role && n.busy < n.allocation.slots; });
         if (w == workers_.end()) break;
+        queue.erase(queue.begin());
         start(jobs_[id], static_cast<size_t>(w - workers_.begin()));
       }
     }
@@ -233,26 +250,31 @@ class Simulator {
       const auto& w = workers_[n]; if (w.allocation.role != "eval") continue;
       nodes.push_back({n, w.allocation.node_id, w.allocation.slots, w.busy, HEARTBEAT_LOAD * static_cast<double>(w.busy), w.cache.ids()});
     }
-    std::set<size_t> submissions;
-    for (const auto& j : jobs_) if (j.role == 1 && j.phase == Phase::ready) submissions.insert(j.submission);
-    // control dispatch_once loops submissions in enqueue order, then chooses
-    // a case/node inside that submission using policies.assign(cache_aware).
-    for (auto s : submissions) {
+    const auto available = [&] {
+      return std::any_of(nodes.begin(), nodes.end(), [](const auto& n) { return n.running < n.slots; });
+    };
+    if (!available()) return;
+    while (available() && !eval_ready_.empty()) {
+      auto& [s, ids] = *eval_ready_.begin();
       std::vector<ReadyEval> ready;
-      for (const auto& j : jobs_) if (j.submission == s && j.role == 1 && j.phase == Phase::ready) {
+      for (auto id : ids) {
+        const auto& j = jobs_[id];
         const auto& q = input_.problems[j.problem];
         ready.push_back({j.id, static_cast<int64_t>(s), j.sequence, std::max(500.0, q.time_limit_ms.value() + 500.0), j.objects.front().id, ""});
       }
-      while (!ready.empty() && std::any_of(nodes.begin(), nodes.end(), [](const auto& n) { return n.running < n.slots; })) {
+      while (!ready.empty() && available()) {
         comparison(ready.size(), nodes.size()); auto choice = choose_eval(ready, nodes);
-        if (!choice) break;
+        if (!choice) return;
         start(jobs_[choice->job], choice->node);
         for (auto& n : nodes) if (n.key == choice->node) { ++n.running; n.load_score += choice->estimate_ms; }
+        ids.erase(choice->job);
         std::erase_if(ready, [&](const auto& c) { return c.key == choice->job; });
       }
+      if (ids.empty()) eval_ready_.erase(eval_ready_.begin());
     }
   }
   void start(Job& j, size_t node) {
+    active_.insert(j.id);
     auto& w = workers_[node]; ++w.busy; j.node = node; j.dispatch_at = now_;
     const auto& q = input_.problems[j.problem];
     const auto& c = j.role == 0 ? q.compile : j.role == 1 ? q.eval : q.special.value();
@@ -285,11 +307,11 @@ class Simulator {
   }
   void finish(Job& j) {
     j.phase = Phase::done; j.finish = now_; j.event_at = INF; --workers_[*j.node].busy;
-    for (auto child : j.children) jobs_[child].ready_at = now_;
+    for (auto child : j.children) { jobs_[child].ready_at = now_; enqueue(jobs_[child]); }
   }
   std::vector<double> cpu_rates() const {
     std::vector<int64_t> computing(workers_.size(), 0);
-    for (const auto& j : jobs_) if (j.phase == Phase::computing) ++computing[*j.node];
+    for (auto id : active_) if (jobs_[id].phase == Phase::computing) ++computing[*jobs_[id].node];
     std::vector<double> rates(workers_.size(), 0);
     for (size_t i = 0; i < workers_.size(); ++i) if (computing[i]) {
       rates[i] = workers_[i].speed * std::min(1.0, workers_[i].allocation.cpu_cores / static_cast<double>(computing[i]));
@@ -299,6 +321,10 @@ class Simulator {
   }
   const Input& input_; Evaluation& out_; EvaluationOptions options_; NetworkCalendar network_;
   std::string data_id_; std::vector<Worker> workers_; std::vector<Job> jobs_;
+  std::set<std::pair<double, size_t>> arrivals_;
+  std::set<size_t> active_;
+  std::set<std::tuple<double, size_t, int64_t, size_t>> shared_ready_[3];
+  std::map<size_t, std::set<size_t>> eval_ready_;
   double now_{0}; size_t comparisons_{0};
 };
 }  // namespace

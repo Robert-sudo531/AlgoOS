@@ -53,7 +53,7 @@ def percentile(values: list[float], q: float) -> float:
 
 
 async def snapshot(
-    client: httpx.AsyncClient, system: str, contest: str, pending: set[str], pages: int
+    client: httpx.AsyncClient, system: str, contest: str, pending: set[str], pages: int, *, by_id: bool = True
 ) -> tuple[dict[str, Any], int, int]:
     if system == "domjudge":
         response = await client.get(endpoint(contest, "judgements"))
@@ -73,6 +73,20 @@ async def snapshot(
         return finished, 1, len(response.content)
     finished = {}
     body_bytes = 0
+    if by_id:
+        ids = sorted(pending)
+        requests = 0
+        for start in range(0, len(ids), 1000):
+            batch = ids[start : start + 1000]
+            response = await client.post("/api/v1/submissions/terminal", json=batch)
+            requests += 1
+            body_bytes += len(response.content)
+            response.raise_for_status()
+            requested = set(batch)
+            for row in response.json()["items"]:
+                if row["file_id"] in requested and row["status"] in FINAL:
+                    finished[row["file_id"]] = row
+        return finished, requests, body_bytes
     remaining = pending.copy()
     for page in range(pages):
         response = await client.get("/api/v1/submissions", params={"limit": 200, "offset": page * 200})
@@ -105,8 +119,11 @@ async def replay(args: argparse.Namespace, rows: list[dict[str, Any]]) -> None:
         "poll_interval_s": 1,
     }
     ident = directory / "run.json"
+    if args.system == "algoos":
+        spec["poll_mode"] = args.poll_mode
     if args.resume:
         old = json.loads(ident.read_text())
+        old.setdefault("poll_mode", "pages")
         if any(old.get(key) != value for key, value in spec.items()):
             raise ValueError("resume requires the same boot, window and parameters")
         spec = old
@@ -238,7 +255,12 @@ async def replay(args: argparse.Namespace, rows: list[dict[str, Any]]) -> None:
                     if pending:
                         try:
                             views, requests, size = await snapshot(
-                                reader, args.system, args.contest, set(pending), pages
+                                reader,
+                                args.system,
+                                args.contest,
+                                set(pending),
+                                pages,
+                                by_id=spec.get("poll_mode") == "ids",
                             )
                             event(
                                 log,
@@ -353,6 +375,7 @@ def main() -> None:
     parser.add_argument("--strategy", default="cache_aware")
     parser.add_argument("--speed", type=float, default=1)
     parser.add_argument("--timeout", type=float, default=10800)
+    parser.add_argument("--poll-mode", choices=("ids", "pages"), default="ids")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--interrupt-after", type=int, default=0)
     parser.add_argument("--archive", type=Path, default=ROOT / "assets/contests/codeforces991/sources.zip")

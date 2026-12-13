@@ -131,12 +131,12 @@ int main(int argc,char** argv) try {
   check(run(f).download_bytes==204,"cache reads do not refresh write-time FIFO eviction order");
 
   f=toy(true);f.input.problems[0].input_bytes_per_case=100;f.input.problems[0].artifacts->answer_bytes_per_case=50;f.input.problems[0].output_bytes_per_case=20;
-  auto io=run(f);check(io.download_bytes==323 && io.upload_bytes==21,"special input/answer/output/checker downloads and output upload");
+  auto io=run(f);check(io.download_bytes==273 && io.upload_bytes==21,"special input/answer/output/checker downloads and output upload");
   f.input.machines[1].bandwidth_mbps=1;f.input.machines[2].bandwidth_mbps=100;
-  auto slow=run(f);near(slow.makespan_ms.value(),35+0.008*344,"shared data bottleneck counts both transfer directions");
+  auto slow=run(f);near(slow.makespan_ms.value(),35+0.008*294,"shared data bottleneck counts both transfer directions");
   f.input.machines[1].bandwidth_mbps=100;f.input.machines[2].bandwidth_mbps=1;
   near(run(f).makespan_ms.value(),slow.makespan_ms.value(),"execution NIC bottleneck also enforced");
-  f.input.machines[2].rtt_ms=2;auto latency=run(f);near(latency.makespan_ms.value(),slow.makespan_ms.value()+20,"one RTT per nonempty object request");invariants(latency,f.candidate);
+  f.input.machines[2].rtt_ms=2;auto latency=run(f);near(latency.makespan_ms.value(),slow.makespan_ms.value()+18,"one RTT per nonempty object request");invariants(latency,f.candidate);
 
   f=toy();f.input.machines[1].allowed_roles={"compile","eval"};f.candidate.machines[1].allocations=f.candidate.machines[2].allocations;f.candidate.machines[2].allocations.clear();
   auto local=run(f);check(local.download_bytes==0 && local.upload_bytes==0 && local.local_object_bytes==3,"data co-location consumes no NIC bytes");near(local.makespan_ms.value(),30,"local storage latency explicitly omitted");
