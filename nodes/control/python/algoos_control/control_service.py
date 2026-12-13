@@ -8,13 +8,14 @@ import time
 from contextlib import suppress
 from pathlib import Path
 
+import psycopg
 from algoos_config import Settings, load_policy
 from algoos_data.broker import Broker, wait_for_message
 from algoos_data.database import Database
 from algoos_data.object_store import ObjectStore
 from algoos_protocol import loads
 
-from .aggregator import fallback_to_eval_result, handle_eval_result
+from .aggregator import fallback_to_eval_result, handle_eval_result, handle_eval_results
 from .compile_flow import handle_compile_result
 from .deployment_mode import DeploymentMode
 from .heartbeat import mark_stale, record_heartbeat
@@ -43,9 +44,19 @@ class ControlService:
         self.placement_plan = self.deployment.placement
         self.role_roster = self.deployment.roster
         self.policy = load_policy(self.settings)
-        self.db = Database(self.settings)
+        if not 0 <= self.settings.db_pool_size <= 64:
+            raise ValueError("ALGOOS_DB_POOL_SIZE must be in 0..64")
+        if not 0.05 <= self.settings.control_poll_seconds <= 60:
+            raise ValueError("ALGOOS_CONTROL_POLL_SECONDS must be in 0.05..60")
+        if not 1 <= self.settings.result_batch_size <= 128:
+            raise ValueError("ALGOOS_RESULT_BATCH_SIZE must be in 1..128")
+        if not 1 <= self.settings.outbox_parallel <= 64:
+            raise ValueError("ALGOOS_OUTBOX_PARALLEL must be in 1..64")
+        self.db = Database(self.settings, pool_size=self.settings.db_pool_size)
         self.store = ObjectStore(self.settings)
         self.stop = asyncio.Event()
+        self.dispatch_ready = asyncio.Event()
+        self.outbox_ready = asyncio.Event()
 
     async def _consume_compile(self, broker: Broker) -> None:
         subject = self.policy["transport"]["compile_result_subject"]
@@ -61,6 +72,7 @@ class ControlService:
                         payload.get("runtime_identity"), node_id=payload["node_id"], role="compile"
                     )
                 await asyncio.to_thread(handle_compile_result, self.db, self.policy, payload)
+                self.dispatch_ready.set()
                 await message.ack()
             except RoleBindingError as error:
                 print(f"[control] rejected compile producer: {error}", flush=True)
@@ -72,26 +84,71 @@ class ControlService:
     async def _consume_eval(self, broker: Broker) -> None:
         subject = self.policy["transport"]["eval_result_subject"]
         subscription = await broker.pull(subject, f"control-eval-{self.settings.control_node_id}")
-        while not self.stop.is_set():
-            message = await wait_for_message(subscription, 1.0)
-            if message is None:
-                continue
-            try:
-                payload = loads(message.data, self.policy)
-                if self.role_roster:
-                    self.role_roster.validate_identity(
-                        payload.get("runtime_identity"), node_id=payload["node_id"], role="eval"
-                    )
-                    if payload.get("source") == "special":
-                        self.role_roster.validate_identity(payload.get("special_runtime_identity"), role="special")
-                await asyncio.to_thread(handle_eval_result, self.db, self.policy, payload)
-                await message.ack()
-            except RoleBindingError as error:
-                print(f"[control] rejected eval producer: {error}", flush=True)
-                await message.ack()
-            except Exception as error:
-                print(f"[control] eval result error: {error}", flush=True)
-                await message.nak()
+        queue = asyncio.Queue(maxsize=self.settings.result_batch_size * 2)
+
+        async def read_results():
+            while not self.stop.is_set():
+                try:
+                    message = await wait_for_message(subscription, 1.0)
+                except Exception as error:
+                    print(f"[control] eval subscription retry: {error}", flush=True)
+                    await self._wait_for_work(self.stop)
+                    continue
+                if message is None:
+                    continue
+                try:
+                    payload = loads(message.data, self.policy)
+                    if self.role_roster:
+                        self.role_roster.validate_identity(
+                            payload.get("runtime_identity"), node_id=payload["node_id"], role="eval"
+                        )
+                        if payload.get("source") == "special":
+                            self.role_roster.validate_identity(payload.get("special_runtime_identity"), role="special")
+                    await queue.put((message, payload))
+                except RoleBindingError as error:
+                    print(f"[control] rejected eval producer: {error}", flush=True)
+                    with suppress(Exception):
+                        await message.ack()
+                except Exception as error:
+                    print(f"[control] eval result error: {error}", flush=True)
+                    with suppress(Exception):
+                        await message.nak()
+
+        reader = asyncio.create_task(read_results(), name="eval-reader")
+        try:
+            while not self.stop.is_set():
+                batch = [await queue.get()]
+                # Drain only messages already waiting. Never delay a lone
+                # short task just to fill a batch.
+                while len(batch) < self.settings.result_batch_size and not queue.empty():
+                    batch.append(queue.get_nowait())
+                try:
+                    await asyncio.to_thread(handle_eval_results, self.db, self.policy, [p for _, p in batch])
+                    self.dispatch_ready.set()
+                except Exception as error:
+                    print(f"[control] eval batch retry individually: {error}", flush=True)
+                    for message, payload in batch:
+                        try:
+                            await asyncio.to_thread(handle_eval_result, self.db, self.policy, payload)
+                            self.dispatch_ready.set()
+                            await message.ack()
+                        except Exception as individual:
+                            print(f"[control] eval result error: {individual}", flush=True)
+                            with suppress(Exception):
+                                await message.nak()
+                else:
+                    for message, _payload in batch:
+                        try:
+                            await message.ack()
+                        except Exception as error:
+                            # Persisted results are safe to redeliver after a
+                            # lost acknowledgement. Keep the reader running.
+                            print(f"[control] eval ack retry: {error}", flush=True)
+                            with suppress(Exception):
+                                await message.nak()
+        finally:
+            reader.cancel()
+            await asyncio.gather(reader, return_exceptions=True)
 
     async def _consume_fallback(self, broker: Broker) -> None:
         subject = self.policy["transport"]["fallback_subject"]
@@ -108,6 +165,7 @@ class ControlService:
                 if fallback.get("runtime_identity") is not None:
                     result["special_runtime_identity"] = fallback["runtime_identity"]
                 await asyncio.to_thread(handle_eval_result, self.db, self.policy, result)
+                self.dispatch_ready.set()
                 await message.ack()
             except RoleBindingError as error:
                 print(f"[control] rejected fallback producer: {error}", flush=True)
@@ -126,6 +184,7 @@ class ControlService:
             try:
                 payload = decode_json(message.data)
                 await asyncio.to_thread(record_heartbeat, self.db, payload, self.role_roster)
+                self.dispatch_ready.set()
                 await message.ack()
             except Exception as error:
                 print(f"[control] heartbeat error: {error}", flush=True)
@@ -151,19 +210,55 @@ class ControlService:
             with suppress(TimeoutError):
                 await asyncio.wait_for(self.stop.wait(), timeout=5.0)
 
-    async def _publish_loop(self, broker: Broker) -> None:
+    async def _wait_for_work(self, event: asyncio.Event) -> None:
+        with suppress(TimeoutError):
+            await asyncio.wait_for(event.wait(), timeout=self.settings.control_poll_seconds)
+
+    async def _notification_loop(self) -> None:
+        """Cross-process wakeups arrive only after the writer commits.
+
+        Dedicated autocommit LISTEN connection; reconnect plus a periodic
+        inspection makes notification loss safe.
+        """
         while not self.stop.is_set():
             try:
-                published = await publish_pending(self.db, broker, self.policy)
+                connection = await psycopg.AsyncConnection.connect(
+                    self.settings.db_dsn, autocommit=True, connect_timeout=5,
+                )
+                async with connection:
+                    await connection.execute("LISTEN algoos_work")
+                    self.dispatch_ready.set()
+                    self.outbox_ready.set()
+                    while not self.stop.is_set():
+                        async for notification in connection.notifies(timeout=1.0):
+                            if notification.payload == "outbox":
+                                self.outbox_ready.set()
+                            else:
+                                self.dispatch_ready.set()
+            except Exception as error:
+                print(f"[control] work notifications reconnecting: {error}", flush=True)
+                with suppress(TimeoutError):
+                    await asyncio.wait_for(self.stop.wait(), timeout=self.settings.control_poll_seconds)
+
+    async def _publish_loop(self, broker: Broker) -> None:
+        while not self.stop.is_set():
+            self.outbox_ready.clear()
+            try:
+                published = await publish_pending(self.db, broker, self.policy, parallel=self.settings.outbox_parallel)
             except Exception as error:
                 print(f"[control] outbox error: {error}", flush=True)
                 published = 0
-            await asyncio.sleep(0.1 if published else 0.3)
+            if published >= 128:
+                await asyncio.sleep(0)
+                continue
+            await self._wait_for_work(self.outbox_ready)
 
     async def _dispatch_loop(self) -> None:
         while not self.stop.is_set():
+            self.dispatch_ready.clear()
+            dispatched = 0
             try:
-                await asyncio.to_thread(
+                dispatched = await asyncio.to_thread(
                     dispatch_once,
                     self.db,
                     self.policy,
@@ -174,7 +269,10 @@ class ControlService:
                 )
             except Exception as error:
                 print(f"[control] dispatch error: {error}", flush=True)
-            await asyncio.sleep(0.3)
+            if dispatched >= 64:
+                await asyncio.sleep(0)
+                continue
+            await self._wait_for_work(self.dispatch_ready)
 
     async def _stale_loop(self) -> None:
         while not self.stop.is_set():
@@ -182,6 +280,7 @@ class ControlService:
                 await asyncio.to_thread(mark_stale, self.db, self.settings.stale_seconds)
                 reaped = await asyncio.to_thread(reap_once, self.db, stale_seconds=self.settings.stale_seconds)
                 if reaped:
+                    self.dispatch_ready.set()
                     print(f"[control] re-queued {reaped} stranded case(s)", flush=True)
             except Exception as error:
                 print(f"[control] stale/reaper error: {error}", flush=True)
@@ -197,6 +296,7 @@ class ControlService:
         await broker.connect()
         print(f"[control] connected to {self.settings.nats_url}", flush=True)
         tasks = [
+            asyncio.create_task(self._notification_loop(), name="notifications"),
             asyncio.create_task(self._publish_loop(broker), name="outbox"),
             asyncio.create_task(self._dispatch_loop(), name="dispatch"),
             asyncio.create_task(self._consume_compile(broker), name="compile"),
@@ -215,6 +315,7 @@ class ControlService:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
         await broker.close()
+        self.db.close()
         print("[control] stopped", flush=True)
 
     def request_stop(self) -> None:

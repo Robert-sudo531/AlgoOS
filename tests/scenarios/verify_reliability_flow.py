@@ -180,7 +180,7 @@ def main() -> int:
         # 3. Agent restart: kill an eval agent while a case is unacked, restart it and
         #    let the per-node durable redeliver the same judge_id.
         file_id = cluster.submit("a_plus_b", source("sleepy.cpp"),
-                                 evaluation_mode="all_cases", strategy="fcfs")
+                                 evaluation_mode="all_cases", strategy="cache_aware")
 
         in_flight = cluster.wait_for(
             file_id,
@@ -205,7 +205,7 @@ def main() -> int:
         # 4. Dead-node reaper: kill one eval node's agent and native worker, then
         #    verify the stranded case is re-queued on another live eval node.
         file_id = cluster.submit("a_plus_b", source("sleepy.cpp"),
-                                 evaluation_mode="all_cases", strategy="fcfs")
+                                 evaluation_mode="all_cases", strategy="cache_aware")
 
         view = cluster.wait_for(
             file_id,
@@ -258,7 +258,7 @@ def main() -> int:
                        "checker_hash": checker_hash, "out_bytes": 65536})
         cluster.execute(
             "INSERT INTO submissions(file_id,problem_id,source_hash,status,evaluation_mode,"
-            "scheduling_strategy) VALUES (%s,'special_pair',%s,'EVALUATING','all_cases','fcfs')",
+            "scheduling_strategy) VALUES (%s,'special_pair',%s,'EVALUATING','all_cases','cache_aware')",
             (file_id, "sha256:" + "a" * 64))
         cluster.execute(
             "INSERT INTO submission_cases(file_id,test_id,sequence,attempt,judge_id,"

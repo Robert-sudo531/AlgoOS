@@ -1,0 +1,59 @@
+{
+  "status": "PASSED",
+  "executed_by": "AI",
+  "date": "2026-12-13",
+  "base_commit": "2413d3c871dbf9b419f986f269734d496ca2b6c4",
+  "scope": "F1 offline profiles; F2-F4 local runtime; additional SIGPIPE recovery fix",
+  "python": {
+    "passed": 306,
+    "skipped": 5,
+    "integration_deselected": 24
+  },
+  "integration_passed": 16,
+  "ctest_passed": 7,
+  "ruff": "PASSED",
+  "role_mode": "real user-systemd admission and cgroups; namespaces/seccomp disabled",
+  "query_counts": {
+    "scope": "synthetic SQL responses, not cloud timing",
+    "before": {
+      "select_count": 194,
+      "case_rows_read": 4864,
+      "baseline_commit": "2413d3c"
+    },
+    "after": [
+      {
+        "reserved": 2,
+        "dispatched": 0,
+        "select_count": 2,
+        "select_breakdown": {
+          "nodes": 1,
+          "reserved": 1
+        },
+        "case_rows_read": 0
+      },
+      {
+        "reserved": 0,
+        "dispatched": 2,
+        "select_count": 5,
+        "select_breakdown": {
+          "nodes": 1,
+          "reserved": 1,
+          "candidates": 1,
+          "submission": 1,
+          "cases": 1
+        },
+        "case_rows_read": 76
+      }
+    ]
+  },
+  "cloud_runs": "NOT_RUN",
+  "measured_cloud_speedup": null,
+  "pending": [
+    "same-W100 cloud 2/4 slot comparisons",
+    "F5 utilization/heartbeat measurements",
+    "F6",
+    "F7"
+  ],
+  "git_mutation": false,
+  "protected_assets_and_domjudge_unchanged": true
+}

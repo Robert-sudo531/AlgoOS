@@ -118,3 +118,41 @@ A1 的 7,509 个实际执行点均为 AC，单点沙箱 wall 中位数为 13 ms�
 | 短窗和最终 VM 状态 | `~/algoos-pilot/results/T{3..6}/`、`~/algoos-pilot/results/rehearsal/` | [最终 VM 状态](../../artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/results/rehearsal/final-vm-state.txt) · [T6 与最终证据哈希](../../artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/t6-final-SHA256SUMS) · [完整演习日志](../../artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/logs/rehearsal-20261212.log) |
 
 表中 `~` 指宿主用户 `ubuntu` 的家目录。结束时负载 VM、domserver 和四台 D4 judgehost 运行，AlgoOS 组和模板关机。两份 gzip 解压后与服务器原始 JSON 字节相同。W10 原文件 SHA-256 为 `63dfe6b41d73859844a38bf215bdb25dc03f68ec7d23e962e447f42c63c0fe97`，功能集为 `d00a2f04a0f93df572a080684202e97ce6a2008088e7cc906a7b0836621b6d07`。
+
+
+## 12月13日W100性能只读排查
+
+基于 `Maybe-Final / 2413d3c` 和已归档W100。本次只分析文件与代码，未连接云服务器、启动服务或修改运行参数。执行者为AI；[复核脚本](../../artifacts/verification/20261213_w100_performance_review/analyze.py)与[机器结果](../../artifacts/verification/20261213_w100_performance_review/analysis.json)记录数据哈希及合成检查范围。
+
+### 数据先核对
+
+- 六组有序来源清单相同，接受的来源／源码哈希／方言相同，均100个终态、99 AC/1 CE、7,509点。并发POST中同一due时间的事件顺序可互换，原始事件仍保留。
+- A1/D1四daemon全批耗时比 **5.656**，A2/D2为 **5.271**。两系统业务总预算相同；AlgoOS只有2个eval槽，DOMjudge为4个daemon。W100为99份A、1份B，special池在该窗口无F题任务。
+- A1点内wall中位数13 ms、p95为32 ms，合计96.488 s；整批2,103.543 s。wall计时在cgroup准备之后开始，Agent文件准备、控制面流转及部分本地资源准备不在其内，需各自计时。并行点的时间和不能直接从整批时间扣除。
+- A1终态观察相对服务端finalized_at的最大延迟约1.35 s，1 s客户端轮询解释不了数百至上千秒的差距。A1对象缓存命中96.9%，命中仍有哈希校验和任务快照；它与CPU缓存、编译缓存分别统计。
+
+### 已确认的代码行为与待测影响
+
+| 位置 | 已核实的行为 | 应补的测量与优先动作 |
+| --- | --- | --- |
+| [control循环](../../nodes/control/python/algoos_control/control_service.py) | 每轮dispatch结束固定sleep(0.3)，outbox轮询另sleep(0.1或0.3)。 | 先记录READY→派发→发布→Agent收到的时间。以事件唤醒／合并派发作单变量候选，保持槽位核算、背压与重试语义。 |
+| [scheduler](../../nodes/control/python/algoos_control/scheduler.py) | 无空槽或填满后，仍遍历后续提交、读编译结果／题目／全部点；提交行锁保持到事务结束。真实函数加内存数据库替身复现：64份×76点时，派0或2点均执行194次SELECT，读回4,864行点记录。 | 这是合成查询计数，尚无云端耗时归因。优先检查无容量提前返回／填满即结束、缩小锁范围，测SQL次数、事务时长与锁等待。 |
+| [outbox](../../nodes/control/python/algoos_control/outbox.py)与[Database](../../nodes/data/python/algoos_data/database.py) | 逐条等待JetStream确认，逐条同步事务更新；每个事务新建并关闭连接，且数据库调用直接运行在async发布循环内。 | 记录建连、查询、发布确认耗时及事件循环延迟；分别评估连接复用、异步／线程移出和批量确认。保留幂等发布。 |
+| [结果消费](../../nodes/control/python/algoos_control/control_service.py)与[聚合](../../nodes/control/python/algoos_control/aggregator.py) | 结果逐条处理；每点独立事务，重读提交全部点并更新提交状态。与scheduler访问同一提交行。 | 记录结果到达→持久化、事务／锁等待时间；再评估批量聚合或减少重复读取。 |
+| [Agent](../../nodes/workers/public/python/algoos_nodes/agent_base.py)、[缓存](../../nodes/workers/public/python/algoos_nodes/cache.py)及[沙箱](../../nodes/workers/public/cpp/src/sandbox/sandbox.cpp) | 容量随2 s心跳更新；每点读取校验对象并制作快照；本地cgroup准备在wall计时前。 | 增加Agent、RPC、沙箱准备／回收计时；检查有积压时的空槽时间。心跳反映存活与容量的职责需结合在途任务一同核对。 |
+
+目前证据把优先排查方向指向短任务下的派发、数据库／消息开销及资源配置，尚不能给各段分摊5.66倍，也尚未排除沙箱计时外的资源准备开销。planning离线预测和已修复的旧futex异常，分别按其实际运行阶段分析。
+
+### 下一轮最小定位批次
+
+1. 冻结同一W100、总预算、槽位、语言标准、缓存初态和到达轨迹；用同一时钟记录各阶段耗时，跨机用关联ID和校时结果对齐。先原样复跑，保存CPU、磁盘、网络、空槽、SQL和锁等待采样。
+2. 按测得长段，依次只改变派发策略／扫描范围、数据库连接与发布路径、结果处理方式；每次完整核对来源、判定、点数、去重和恢复，再比较整批与p95。批量化与事件唤醒需保留容量预留及失败重投。
+3. 并发配置另设独立对照：在相同总资源内比较2／4个eval槽，同时记录compile/special配额。DOMjudge主对照仍保留4个daemon，增加并发配置说明。单变量结果取得后再决定大窗排期。
+
+复算命令（已安装项目Python依赖的环境，从仓库根目录运行）：
+
+```bash
+python artifacts/verification/20261213_w100_performance_review/analyze.py . /tmp/w100-review.json
+```
+
+脚本读归档、导入当前scheduler，数据库全部为内存替身；输出路径由调用者指定。它验证资料一致性和代码路径，不进行云端性能实验。

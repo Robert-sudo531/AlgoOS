@@ -1,0 +1,368 @@
+{
+  "review_date": "2026-12-13",
+  "reviewed_commit": "2413d3c871dbf9b419f986f269734d496ca2b6c4",
+  "scope": "archived data and synthetic SQL counts; no live service",
+  "groups": {
+    "A1": {
+      "accepted": 100,
+      "terminal": 100,
+      "actual_points": 7509,
+      "verdicts": {
+        "AC": 99,
+        "CE": 1
+      },
+      "points_by_eval_node": {
+        "eval-11": 7509
+      },
+      "algoos_point_cache_hits": {
+        "False": 234,
+        "True": 7275
+      },
+      "first_send_to_last_observed_s": 2103.542654048,
+      "drain_s": 2001.5586529039997,
+      "points_s": 3.5696922929277837,
+      "first_half_points_s": 3.151289893717076,
+      "second_half_points_s": 4.101172482152928,
+      "send_lateness_p95_s": 0.014848574999973607,
+      "turnaround_p50_s": 1126.0240606129998,
+      "turnaround_p95_s": 1923.4182367989997,
+      "turnaround_p99_s": 1988.543394027,
+      "post_drain_export_s": 2.5162895660000686,
+      "unique_sources": 100,
+      "server_turnaround_p50_s": 1113.3689205,
+      "observation_delay_p50_s": 0.6860626935958862,
+      "observation_delay_max_s": 1.3503015041351318,
+      "native_point_stats": {
+        "count": 7509,
+        "wall_sum_s": 96.488,
+        "wall_p50_ms": 13.0,
+        "wall_p95_ms": 32.0,
+        "wall_max_ms": 59,
+        "cpu_sum_s": 9.533,
+        "cache_counts": {
+          "False": 234,
+          "True": 7275
+        },
+        "cache_hit_fraction": 0.968837395125849,
+        "verdicts": {
+          "AC": 7509
+        },
+        "point_keys": [
+          "cache_hit",
+          "cpu_ms",
+          "judge_mode",
+          "limits",
+          "mem_bytes",
+          "memory_source",
+          "node_id",
+          "out_bytes",
+          "reason",
+          "sequence",
+          "short_circuited",
+          "source",
+          "state",
+          "test_id",
+          "verdict",
+          "wall_ms"
+        ],
+        "result_keys": [
+          "cancel_reason",
+          "compile_log",
+          "evaluation_mode",
+          "file_id",
+          "finalized_at",
+          "language",
+          "per_test",
+          "problem_id",
+          "reason",
+          "short_circuit_window",
+          "source_hash",
+          "status",
+          "submitted_at",
+          "user_id",
+          "ver",
+          "verdict"
+        ],
+        "interpretation": "native sandbox wall excludes Agent/control stages; sums overlap in parallel"
+      }
+    },
+    "A2": {
+      "accepted": 100,
+      "terminal": 100,
+      "actual_points": 7509,
+      "verdicts": {
+        "AC": 99,
+        "CE": 1
+      },
+      "points_by_eval_node": {
+        "eval-21": 3720,
+        "eval-22": 3789
+      },
+      "algoos_point_cache_hits": {
+        "False": 405,
+        "True": 7104
+      },
+      "first_send_to_last_observed_s": 2007.3345480039998,
+      "drain_s": 1905.3501815929994,
+      "points_s": 3.740781529150983,
+      "first_half_points_s": 3.335933578600507,
+      "second_half_points_s": 4.243430608762744,
+      "send_lateness_p95_s": 0.013025250999817217,
+      "turnaround_p50_s": 1056.865991739,
+      "turnaround_p95_s": 1839.2312090779997,
+      "turnaround_p99_s": 1891.3300659339998,
+      "post_drain_export_s": 2.957014878999871,
+      "unique_sources": 100,
+      "native_point_stats": {
+        "count": 7509,
+        "wall_sum_s": 144.542,
+        "wall_p50_ms": 17.0,
+        "wall_p95_ms": 32.0,
+        "wall_max_ms": 55,
+        "cpu_sum_s": 8.487,
+        "cache_counts": {
+          "False": 405,
+          "True": 7104
+        },
+        "cache_hit_fraction": 0.9460647223332002,
+        "verdicts": {
+          "AC": 7509
+        },
+        "point_keys": [
+          "cache_hit",
+          "cpu_ms",
+          "judge_mode",
+          "limits",
+          "mem_bytes",
+          "memory_source",
+          "node_id",
+          "out_bytes",
+          "reason",
+          "sequence",
+          "short_circuited",
+          "source",
+          "state",
+          "test_id",
+          "verdict",
+          "wall_ms"
+        ],
+        "result_keys": [
+          "cancel_reason",
+          "compile_log",
+          "evaluation_mode",
+          "file_id",
+          "finalized_at",
+          "language",
+          "per_test",
+          "problem_id",
+          "reason",
+          "short_circuit_window",
+          "source_hash",
+          "status",
+          "submitted_at",
+          "user_id",
+          "ver",
+          "verdict"
+        ],
+        "interpretation": "native sandbox wall excludes Agent/control stages; sums overlap in parallel"
+      }
+    },
+    "D1_single": {
+      "accepted": 100,
+      "terminal": 100,
+      "actual_points": 7509,
+      "verdicts": {
+        "AC": 99,
+        "CE": 1
+      },
+      "points_by_eval_node": {},
+      "algoos_point_cache_hits": {},
+      "first_send_to_last_observed_s": 1580.354261762,
+      "drain_s": 1478.3691098990003,
+      "points_s": 4.751466289354588,
+      "first_half_points_s": 4.744809572548288,
+      "second_half_points_s": 4.758251211560593,
+      "send_lateness_p95_s": 0.015466388999811898,
+      "turnaround_p50_s": 736.764554116,
+      "turnaround_p95_s": 1400.2131150250002,
+      "turnaround_p99_s": 1462.3363770610003,
+      "post_drain_export_s": 6.046832563999942,
+      "unique_sources": 100
+    },
+    "D1_four": {
+      "accepted": 100,
+      "terminal": 100,
+      "actual_points": 7509,
+      "verdicts": {
+        "AC": 99,
+        "CE": 1
+      },
+      "points_by_eval_node": {},
+      "algoos_point_cache_hits": {},
+      "first_send_to_last_observed_s": 371.90556936899975,
+      "drain_s": 269.92115785199985,
+      "points_s": 20.190609171947276,
+      "first_half_points_s": 19.173883567786692,
+      "second_half_points_s": 21.292647169791703,
+      "send_lateness_p95_s": 0.010866355999951338,
+      "turnaround_p50_s": 127.48383501300032,
+      "turnaround_p95_s": 259.8992671900005,
+      "turnaround_p99_s": 266.9134527350002,
+      "post_drain_export_s": 6.214734760000283,
+      "unique_sources": 100
+    },
+    "D2": {
+      "accepted": 100,
+      "terminal": 100,
+      "actual_points": 7509,
+      "verdicts": {
+        "AC": 99,
+        "CE": 1
+      },
+      "points_by_eval_node": {},
+      "algoos_point_cache_hits": {},
+      "first_send_to_last_observed_s": 380.8313367159999,
+      "drain_s": 278.8500738849998,
+      "points_s": 19.717390025600075,
+      "first_half_points_s": 18.423465368526784,
+      "second_half_points_s": 21.233066831654227,
+      "send_lateness_p95_s": 0.01215523300015775,
+      "turnaround_p50_s": 130.46155404,
+      "turnaround_p95_s": 264.80357175300014,
+      "turnaround_p99_s": 276.84093018600015,
+      "post_drain_export_s": 5.835127225999713,
+      "unique_sources": 100
+    },
+    "D4": {
+      "accepted": 100,
+      "terminal": 100,
+      "actual_points": 7509,
+      "verdicts": {
+        "AC": 99,
+        "CE": 1
+      },
+      "points_by_eval_node": {},
+      "algoos_point_cache_hits": {},
+      "first_send_to_last_observed_s": 405.71412581999994,
+      "drain_s": 303.73030996000034,
+      "points_s": 18.5081058856981,
+      "first_half_points_s": 17.29968071016925,
+      "second_half_points_s": 19.862311808465584,
+      "send_lateness_p95_s": 0.013663566000104765,
+      "turnaround_p50_s": 142.41501031999996,
+      "turnaround_p95_s": 291.7112967379999,
+      "turnaround_p99_s": 302.71870667300027,
+      "post_drain_export_s": 6.102414513999975,
+      "unique_sources": 100
+    }
+  },
+  "inputs_sha256": {
+    "artifacts/verification/20261212T031448Z_server16_kvm/a1-patched-w100/summary.json": "b040772ba8b4de70751f34d335214039b1cfa1553d6a980619bfb3ca19899ffb",
+    "artifacts/verification/20261212T031448Z_server16_kvm/a1-patched-w100/run.json": "01c6ff8879090ae38611804437a348b34ef6bea49c783da0ea43716543569713",
+    "artifacts/verification/20261212T031448Z_server16_kvm/a1-patched-w100/events.jsonl": "260e670b6a26bd6e7d3d8a1fd9fd2d413b53a97efc1a17ed12900e9b1001dde7",
+    "artifacts/verification/20261212T031448Z_server16_kvm/a1-patched-w100/source-manifest.json": "b0c83b8c0aabf19055b37367c5dc60c33ade843212a96eac72d335765561a312",
+    "artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/results/T2/a2/summary.json": "ca64b56c2ddeb3c05d5bf9947f9bddc5feb09524941c750d560dd819e07fa9d7",
+    "artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/results/T2/a2/run.json": "a812849ca33b10d54433e4417a3472c6b687a2d319d3ea625a12165d5cee72e8",
+    "artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/results/T2/a2/events.jsonl": "22ce0c5160e97188f2873890d4bb6b3bd225f083b75a98a0701dd5a547bb92c6",
+    "artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/results/T2/a2/source-manifest.json": "b0c83b8c0aabf19055b37367c5dc60c33ade843212a96eac72d335765561a312",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-single-w100/summary.json": "03a5b74a63eeb51071bf8ebe2ca1e62fea6a08b063ea9b883d556c34e9a2c06d",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-single-w100/run.json": "4866fe8bb0330e15102d06a6e8b1054c8c2d2170b90aa11816073f748b5a88ae",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-single-w100/events.jsonl": "c81aee0a47289090ac42e0492b2494ca7021f0e570cdb7f3d659cddedc2e573e",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-single-w100/source-manifest.json": "b0c83b8c0aabf19055b37367c5dc60c33ade843212a96eac72d335765561a312",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-four-w100/summary.json": "81ce6a46445ca9045f65f72293f753339beedd0d399dd92d1fa78116ca82d746",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-four-w100/run.json": "69f7c70fa132a1f4a6431cbb9c455fd8320fcd4a7979590e8f302ea25b203e48",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-four-w100/events.jsonl": "1fd2a3a25395dfb4a565f84f1246c69977d1575c0faa39f4c70f511d69cd5969",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d1-four-w100/source-manifest.json": "b0c83b8c0aabf19055b37367c5dc60c33ade843212a96eac72d335765561a312",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d2-w100/summary.json": "bc7e883df070fc35211b65b47560c3b76dbf5e69ba302fd92799d828cc06c7e2",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d2-w100/events.jsonl": "aeb0b11d51ea858fa87ebb14cf8b4118fcd58614a30bc3f9f7068b8080b1fd67",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d2-w100/source-manifest.json": "b0c83b8c0aabf19055b37367c5dc60c33ade843212a96eac72d335765561a312",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d4-w100/summary.json": "730f34342ebae31bad881461992c781ca2c3e6fe54442299ecd3d29f8510ca81",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d4-w100/events.jsonl": "46a98bbc288bcb8b5abd573fc5ba96bd69fc9d4c0a9a974100e9b5d52a1fa8f7",
+    "artifacts/verification/20261212T031448Z_server16_kvm/d4-w100/source-manifest.json": "b0c83b8c0aabf19055b37367c5dc60c33ade843212a96eac72d335765561a312",
+    "artifacts/verification/20261212T031448Z_server16_kvm/a1-patched-w100/details.jsonl.gz": "b8562cd8e474fb1f1f148fb598c4df0d377bc091e0fccc5999e5e736f7f9f0c6",
+    "artifacts/verification/20261212T031448Z_server16_kvm/rehearsal-handoff/results/T2/a2/details.jsonl.gz": "9e72993ff33d6869fdd0f819e3b57c1810b1069c6c4c50c2ba4562ac37f1a2a2",
+    "nodes/control/python/algoos_control/scheduler.py": "09d50e25f4030410d5b4890ec7cc8095ee23d2e7d64fa550fe5b967b497cc411",
+    "nodes/control/python/algoos_control/outbox.py": "b2477f99b81d037284cb9bd62c68e3e19124f83420b00eb8cd7a0b49b7db6e04",
+    "nodes/control/python/algoos_control/control_service.py": "e615279c345725c9a66f77d3aaee04767a241913117387b1448cb442303e6667",
+    "nodes/control/python/algoos_control/aggregator.py": "8ae50a1a0f9e1dcd052a08f0e5c0da4f155b7d3f8d61ce1030a4bef8cb931239",
+    "nodes/control/python/algoos_control/submission_state.py": "8ee67666c291ef5ef475d0925f3230fbd30d166e1f98ed38f98764c49e6b0a77",
+    "nodes/data/python/algoos_data/database.py": "b57c9394f350ede690e8337b4ea6c0d5e5e68170b6235c352113a9f54282e0d5",
+    "nodes/workers/public/python/algoos_nodes/agent_base.py": "4dec59eda012cce3642057f4988a6d28bdccb0ed160b13ceb565beb7c0e7ad83",
+    "nodes/workers/public/python/algoos_nodes/cache.py": "0375a109a95181360e2f61d1e10aa707a39f9a9885a7c74f7a4762cbfd8afe59",
+    "nodes/workers/public/cpp/src/sandbox/sandbox.cpp": "ce68f54b75c57e4494fd5c57dfc2af0aaceb8f9afd0ca81615523b8a6ef36c9b"
+  },
+  "ratios": {
+    "A1_over_D1four_batch_time": 5.65612033618376,
+    "A2_over_D2_batch_time": 5.270927979072646,
+    "D1_four_over_single_point_rate": 4.249342822274311
+  },
+  "same_accepted_source_hash_language": {
+    "A1": true,
+    "A2": true,
+    "D1_single": true,
+    "D1_four": true,
+    "D2": true,
+    "D4": true
+  },
+  "same_ordered_manifest": {
+    "A1": true,
+    "A2": true,
+    "D1_single": true,
+    "D1_four": true,
+    "D2": true,
+    "D4": true
+  },
+  "same_event_file_intent_order": {
+    "A1": true,
+    "A2": false,
+    "D1_single": false,
+    "D1_four": false,
+    "D2": false,
+    "D4": false
+  },
+  "target_problem_counts": {
+    "A": 99,
+    "B": 1
+  },
+  "synthetic_scheduler_probes": [
+    {
+      "mode": "roles",
+      "submissions": 64,
+      "cases_per_submission": 76,
+      "initial_free_eval_slots": 0,
+      "dispatched": 0,
+      "selects": 194,
+      "select_counts": {
+        "select_submissions": 1,
+        "select_nodes": 1,
+        "select_compile_jobs": 64,
+        "select_problems": 64,
+        "select_cases": 64
+      },
+      "case_rows_returned": 4864,
+      "write_counts": {},
+      "scope": "synthetic SQL responses; counts only, no network timings or measured speedup"
+    },
+    {
+      "mode": "roles",
+      "submissions": 64,
+      "cases_per_submission": 76,
+      "initial_free_eval_slots": 2,
+      "dispatched": 2,
+      "selects": 194,
+      "select_counts": {
+        "select_submissions": 1,
+        "select_nodes": 1,
+        "select_compile_jobs": 64,
+        "select_problems": 64,
+        "select_cases": 64
+      },
+      "case_rows_returned": 4864,
+      "write_counts": {
+        "insert_outbox": 2,
+        "update_submission_cases": 2
+      },
+      "scope": "synthetic SQL responses; counts only, no network timings or measured speedup"
+    }
+  ]
+}

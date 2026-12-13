@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/scenarios/verify_role_flow.py", line 175, in <module>
+    main()
+    ~~~~^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/scenarios/verify_role_flow.py", line 38, in main
+    with RoleCluster(planner=args.planner, log_dir=args.output / "logs", startup_timeout=60) as cluster:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/support/algoos_testing/local_cluster.py", line 163, in __enter__
+    self.start()
+    ~~~~~~~~~~^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/support/algoos_testing/local_cluster.py", line 178, in start
+    self._start_workers()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/support/algoos_testing/role_cluster.py", line 165, in _start_workers
+    self._wait_socket(Path(json.loads(self.node_configs[node].read_text())["native_socket"]), node)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/support/algoos_testing/local_cluster.py", line 386, in _wait_socket
+    _wait_until(probe, self.startup_timeout, label)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/support/algoos_testing/local_cluster.py", line 65, in _wait_until
+    raise TimeoutError(f"{label} did not become ready within {timeout:.0f}s{detail}")
+TimeoutError: compile-m3-d5dcdb07 did not become ready within 60s ([Errno 2] No such file or directory)

@@ -1,0 +1,40 @@
+{
+  "description": "Explicit local-integration service headroom; not a production calibration",
+  "example_only": true,
+  "kind": "role_runtime_policy",
+  "machines": [
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 67108864,
+      "machine_id": "control-host",
+      "outside_instances_memory_bytes": 1073741824,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 67108864,
+      "machine_id": "data-host",
+      "outside_instances_memory_bytes": 2147483648,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "worker-a",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测",
+      "staging_max_bytes_per_job": 67108864
+    },
+    {
+      "disk_reserve_bytes": 268435456,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "worker-b",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测",
+      "staging_max_bytes_per_job": 67108864
+    }
+  ],
+  "version": 1
+}

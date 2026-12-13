@@ -322,7 +322,7 @@ def test_inflight_counter_covers_requests_before_database_write(tmp_path, monkey
         def execute(self, *_args):
             return None
 
-    monkeypatch.setattr("algoos_api.app.Database", lambda _settings: Database())
+    monkeypatch.setattr("algoos_api.app.Database", lambda _settings, **_kwargs: Database())
 
     def pending_submit(*_args, **_kwargs):
         entered.set()

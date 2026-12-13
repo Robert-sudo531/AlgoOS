@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 
 import psycopg
@@ -28,19 +29,36 @@ def pending_events(database: Database, limit: int = 128) -> list[dict[str, Any]]
     return [{"event_id": row[0], "subject": row[1], "payload": row[2]} for row in rows]
 
 
+def mark_published(database: Database, event_ids: list[int]) -> None:
+    if event_ids:
+        with database.transaction() as connection:
+            connection.execute("UPDATE outbox SET published_at=now() WHERE event_id = ANY(%s)", (event_ids,))
+
+
 async def publish_pending(database: Database, broker: Broker, policy: dict,
-                          limit: int = 128) -> int:
+                          limit: int = 128, *, parallel: int = 8) -> int:
     """Publish at most ``limit`` pending events; return the number published.
 
     A crash between publish and the ``published_at`` update can re-publish an
     event.  ``msg_id`` is stable, so JetStream de-duplicates within its
     duplicate window and consumers remain idempotent beyond it.
     """
-    published = 0
-    for event in pending_events(database, limit):
-        await broker.publish(event["subject"], event["payload"], event["payload"]["msg_id"])
-        with database.transaction() as connection:
-            connection.execute("UPDATE outbox SET published_at=now() WHERE event_id=%s",
-                               (event["event_id"],))
-        published += 1
-    return published
+    if not 1 <= parallel <= 64 or not 1 <= limit <= 1024:
+        raise ValueError("outbox parallel/limit out of range")
+    events = await asyncio.to_thread(pending_events, database, limit)
+    semaphore = asyncio.Semaphore(parallel)
+
+    async def publish(event):
+        async with semaphore:
+            await broker.publish(event["subject"], event["payload"], event["payload"]["msg_id"])
+
+    results = await asyncio.gather(*(publish(event) for event in events), return_exceptions=True)
+    succeeded = [event["event_id"] for event, result in zip(events, results, strict=True)
+                 if not isinstance(result, BaseException)]
+    # Confirm only acknowledged publishes. A crash before this commit safely
+    # republishes stable msg_ids; failed publishes stay pending for retry.
+    await asyncio.to_thread(mark_published, database, succeeded)
+    for result in results:
+        if isinstance(result, BaseException):
+            raise result
+    return len(succeeded)

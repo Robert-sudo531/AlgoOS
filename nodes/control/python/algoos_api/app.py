@@ -82,7 +82,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     deployment = DeploymentMode.load(settings)
     policy = load_policy(settings)
-    database = Database(settings)
+    database = Database(settings, pool_size=settings.db_pool_size)
     store = ObjectStore(settings)
     if settings.submit_rate_limit < 0:
         raise ValueError("ALGOOS_SUBMIT_RATE_LIMIT must be nonnegative")
@@ -96,7 +96,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         for path in sorted(Path(settings.problems_dir).glob("*/problem.json")):
             problem = load_problem(path)
             upsert_problem(database, import_problem(problem, store))
-        yield
+        try:
+            yield
+        finally:
+            database.close()
 
     app = FastAPI(title="AlgoOS", version="1.0.0", lifespan=lifespan)
     app.state.settings = settings

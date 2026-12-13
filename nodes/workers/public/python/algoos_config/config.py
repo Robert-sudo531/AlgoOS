@@ -56,6 +56,10 @@ class Settings:
     reaper_interval: float = field(default_factory=lambda: float(_env("ALGOOS_REAPER_INTERVAL", "2")))
     eval_ack_wait: int = field(default_factory=lambda: int(_env("ALGOOS_EVAL_ACK_WAIT", "60")))
     control_ack_wait: int = field(default_factory=lambda: int(_env("ALGOOS_CONTROL_ACK_WAIT", "60")))
+    db_pool_size: int = field(default_factory=lambda: int(_env("ALGOOS_DB_POOL_SIZE", "8")))
+    control_poll_seconds: float = field(default_factory=lambda: float(_env("ALGOOS_CONTROL_POLL_SECONDS", "1")))
+    outbox_parallel: int = field(default_factory=lambda: int(_env("ALGOOS_OUTBOX_PARALLEL", "8")))
+    result_batch_size: int = field(default_factory=lambda: int(_env("ALGOOS_RESULT_BATCH_SIZE", "16")))
     planning_mode: str = field(default_factory=lambda: _env("ALGOOS_PLANNING_MODE", "dynamic"))
     role_manifest_path: Path | None = field(
         default_factory=lambda: Path(v) if (v := _env("ALGOOS_ROLE_MANIFEST", "")) else None

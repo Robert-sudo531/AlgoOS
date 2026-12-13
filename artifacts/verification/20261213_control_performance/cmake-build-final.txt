@@ -1,0 +1,12 @@
+[1/19] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/nodes/workers/public/cpp/src/worker/socket_server.cpp for CXX dependencies
+[2/19] Generating CXX dyndep file cpp/CMakeFiles/algoos_core.dir/CXX.dd
+[3/12] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/native/core_tests.cpp for CXX dependencies
+[4/12] Generating CXX dyndep file cpp/CMakeFiles/algoos_core_tests.dir/CXX.dd
+[5/12] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/worker/socket_server.cpp.o
+[6/12] Linking CXX static library cpp/libalgoos_core.a
+[7/12] Linking CXX executable cpp/workers/compile/algoos-profile-tests
+[8/12] Linking CXX executable cpp/algoos-eval
+[9/12] Linking CXX executable cpp/algoos-compile
+[10/12] Linking CXX executable cpp/algoos-special
+[11/12] Building CXX object cpp/CMakeFiles/algoos_core_tests.dir/__/__/__/__/tests/native/core_tests.cpp.o
+[12/12] Linking CXX executable cpp/algoos-core-tests

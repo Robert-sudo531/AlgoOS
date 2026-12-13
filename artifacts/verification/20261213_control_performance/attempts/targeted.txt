@@ -1,0 +1,46 @@
+........F                                                                [100%]
+=================================== FAILURES ===================================
+________________ test_eval_slot_pair_preserves_quota_and_roles _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-robert/pytest-1/test_eval_slot_pair_preserves_0')
+
+    def test_eval_slot_pair_preserves_quota_and_roles(tmp_path):
+        from experiments.runner.eval_slot_profiles import prepare_profiles
+    
+        planner = ROOT / "build/planning/algoos-plan"
+        if not planner.is_file():
+            pytest.skip("build planner for offline role validation")
+        source = ROOT / "experiments/profiles/eval_slot_pair"
+        output = tmp_path / "pair"
+        result = prepare_profiles(source / "input.json", source / "baseline_plan.json",
+                                  source / "inventory.json", planner, output)
+        assert result["performance_measured"] is False
+>       plans = [json.loads((output / f"eval{s}/sources/role_plan.json").read_bytes()) for s in (2, 4)]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/python/test_control_performance.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/pathlib/__init__.py:778: in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-robert/pytest-1/test_eval_slot_pair_preserves_0/pair/eval2/sources/role_plan.json')
+mode = 'rb', buffering = 0, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-robert/pytest-1/test_eval_slot_pair_preserves_0/pair/eval2/sources/role_plan.json'
+
+/usr/lib/python3.14/pathlib/__init__.py:772: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/python/test_control_performance.py::test_eval_slot_pair_preserves_quota_and_roles
+1 failed, 8 passed in 2.79s

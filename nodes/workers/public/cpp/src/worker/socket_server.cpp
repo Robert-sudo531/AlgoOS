@@ -97,7 +97,9 @@ bool JsonServer::write_frame(int fd, const std::string& payload) {
   frame += payload;
   std::size_t written = 0;
   while (written < frame.size()) {
-    const auto got = write(fd, frame.data() + written, frame.size() - written);
+    // An Agent can disappear while a job runs. Suppress SIGPIPE for this
+    // socket send only, preserving the signal disposition of judged programs.
+    const auto got = send(fd, frame.data() + written, frame.size() - written, MSG_NOSIGNAL);
     if (got < 0 && errno == EINTR) continue;
     if (got <= 0) return false;
     written += static_cast<std::size_t>(got);

@@ -1,0 +1,6 @@
+[control] migrations: []
+[control] problems ready: a_plus_b, special_pair
+[control] connected to nats://127.0.0.1:32818
+[aggregator] conflicting duplicate ignored: 7b424919-5a8f-4bd3-a6bb-8debe6deac51:01:1
+[control] re-queued 1 stranded case(s)
+[control] stopped

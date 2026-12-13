@@ -29,70 +29,95 @@ def _equivalent(left: dict, right: dict) -> bool:
 
 
 def handle_eval_result(database: Database, policy: dict, payload: dict) -> bool:
-    """Persist one eval result; return False for an exact duplicate."""
-    result = normalize(payload, policy)
-    if result["type"] != "eval_result" or result["stage"] != "eval":
-        raise ValueError("expected an eval-stage result")
-    file_id = result["file_id"]
-    judge_id = result["judge_id"]
+    """Persist one result, using the same idempotency rules as batch intake."""
+    return handle_eval_results(database, policy, [payload])[0]
+
+
+def handle_eval_results(database: Database, policy: dict, payloads: list[dict]) -> list[bool]:
+    """Commit a bounded result batch and recompute each touched file once.
+
+    All-or-nothing: callers acknowledge only after return. Sorted parent locks
+    match cancellation/dispatch ordering and serialize duplicates safely.
+    """
+    if not 1 <= len(payloads) <= 128:
+        raise ValueError("eval result batch must contain 1..128 messages")
+    results = [normalize(payload, policy) for payload in payloads]
+    if any(result["type"] != "eval_result" or result["stage"] != "eval" for result in results):
+        raise ValueError("expected eval-stage results")
     with database.transaction() as connection:
-        duplicate = connection.execute(
-            "SELECT 1 FROM processed_messages WHERE msg_id=%s", (result["msg_id"],)).fetchone()
-        if duplicate:
-            return False
-        case = connection.execute(
-            "SELECT sequence, judge_mode, state FROM submission_cases WHERE judge_id=%s "
-            "AND file_id=%s FOR UPDATE", (judge_id, file_id)).fetchone()
-        if case is None:
-            raise ValueError(f"result for an unknown case: {judge_id}")
-        prior = connection.execute(
-            "SELECT result FROM eval_results WHERE judge_id=%s", (judge_id,)).fetchone()
-        if prior is not None:
-            if not _equivalent(prior[0], result):
-                # A late/duplicate result that disagrees with the committed one
-                # must not poison the durable consumer.  Keep the first result,
-                # record the message as processed, and surface the conflict.
-                print(f"[aggregator] conflicting duplicate ignored: {judge_id}", flush=True)
-            connection.execute(
-                "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'eval') "
-                "ON CONFLICT (msg_id) DO NOTHING", (result["msg_id"],))
-            return False
-        sequence, judge_mode, _state = case
-        if result["sequence"] != sequence:
-            raise ValueError("result sequence does not match the frozen plan")
-        if result["source"] == "special" and judge_mode != "special":
-            raise ValueError("special result for a normal case")
-        connection.execute(
-            "INSERT INTO eval_results(judge_id,file_id,test_id,sequence,judge_mode,result) "
-            "VALUES (%s,%s,%s,%s,%s,%s)",
-            (judge_id, file_id, result["test_id"], sequence, judge_mode, Jsonb(result)))
-        connection.execute(
-            "UPDATE submission_cases SET state=%s, verdict=%s, reason=%s WHERE judge_id=%s",
-            ("CANCELLED" if result["verdict"] == "CANCELLED" else "DONE",
-             result["verdict"], result["reason"], judge_id))
-        connection.execute("INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'eval')",
-                           (result["msg_id"],))
+        submissions = {}
+        for file_id in sorted({result["file_id"] for result in results}):
+            row = connection.execute(
+                "SELECT status, evaluation_mode FROM submissions WHERE file_id=%s FOR UPDATE",
+                (file_id,),
+            ).fetchone()
+            if row is None:
+                raise ValueError("result for an unknown submission")
+            submissions[file_id] = row
+        changed = []
+        touched = set()
+        for result in results:
+            accepted = _persist_eval_result(connection, policy, result, submissions[result["file_id"]])
+            changed.append(accepted)
+            if accepted:
+                touched.add(result["file_id"])
+        for file_id in sorted(touched):
+            recompute_status(connection, file_id, policy)
+    return changed
 
-        submission = connection.execute(
-            "SELECT status, evaluation_mode FROM submissions WHERE file_id=%s",
-            (file_id,)).fetchone()
-        if submission is None:
-            raise ValueError("result for an unknown submission")
-        status, mode = submission
-        if status == "CANCELLED":
-            pass
-        elif mode == "ordered_short_circuit" and result["verdict"] not in ("AC", "CANCELLED"):
-            boundary = _existing_cancel_boundary(connection, file_id)
-            if boundary is None or sequence < boundary:
-                publish_cancel(connection, policy, file_id=file_id, origin=result["node_id"],
-                               scope="submission", reason="SHORT_CIRCUITED",
-                               sequence_boundary=sequence)
-        recompute_status(connection, file_id, policy)
+
+def _persist_eval_result(connection, policy: dict, result: dict, submission: tuple) -> bool:
+    file_id, judge_id = result["file_id"], result["judge_id"]
+    duplicate = connection.execute(
+        "SELECT 1 FROM processed_messages WHERE msg_id=%s", (result["msg_id"],)).fetchone()
+    if duplicate:
+        return False
+    case = connection.execute(
+        "SELECT sequence, judge_mode, state FROM submission_cases WHERE judge_id=%s "
+        "AND file_id=%s FOR UPDATE", (judge_id, file_id)).fetchone()
+    if case is None:
+        raise ValueError(f"result for an unknown case: {judge_id}")
+    prior = connection.execute(
+        "SELECT result FROM eval_results WHERE judge_id=%s", (judge_id,)).fetchone()
+    if prior is not None:
+        if not _equivalent(prior[0], result):
+            # A late/duplicate result that disagrees with the committed one
+            # must not poison the durable consumer.  Keep the first result,
+            # record the message as processed, and surface the conflict.
+            print(f"[aggregator] conflicting duplicate ignored: {judge_id}", flush=True)
         connection.execute(
-            "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'aggregate') "
-            "ON CONFLICT (msg_id) DO NOTHING", (result["msg_id"] + ":agg",))
+            "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'eval') "
+            "ON CONFLICT (msg_id) DO NOTHING", (result["msg_id"],))
+        return False
+    sequence, judge_mode, _state = case
+    if result["sequence"] != sequence:
+        raise ValueError("result sequence does not match the frozen plan")
+    if result["source"] == "special" and judge_mode != "special":
+        raise ValueError("special result for a normal case")
+    connection.execute(
+        "INSERT INTO eval_results(judge_id,file_id,test_id,sequence,judge_mode,result) "
+        "VALUES (%s,%s,%s,%s,%s,%s)",
+        (judge_id, file_id, result["test_id"], sequence, judge_mode, Jsonb(result)))
+    connection.execute(
+        "UPDATE submission_cases SET state=%s, verdict=%s, reason=%s WHERE judge_id=%s",
+        ("CANCELLED" if result["verdict"] == "CANCELLED" else "DONE",
+         result["verdict"], result["reason"], judge_id))
+    connection.execute("INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'eval')",
+                       (result["msg_id"],))
+
+    status, mode = submission
+    if status == "CANCELLED":
+        pass
+    elif mode == "ordered_short_circuit" and result["verdict"] not in ("AC", "CANCELLED"):
+        boundary = _existing_cancel_boundary(connection, file_id)
+        if boundary is None or sequence < boundary:
+            publish_cancel(connection, policy, file_id=file_id, origin=result["node_id"],
+                           scope="submission", reason="SHORT_CIRCUITED",
+                           sequence_boundary=sequence)
+    connection.execute(
+        "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'aggregate') "
+        "ON CONFLICT (msg_id) DO NOTHING", (result["msg_id"] + ":agg",))
     return True
-
 
 def fallback_to_eval_result(policy: dict, fallback: dict) -> dict:
     """Translate a fallback event into an eval result handled by the aggregator."""

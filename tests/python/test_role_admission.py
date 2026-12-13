@@ -142,14 +142,18 @@ def test_scheduler_uses_only_admitted_eval_rows(roster):
     altered[1] = 3
 
     class Connection:
-        def execute(self, *_args):
+        def execute(self, sql, *_args):
+            self.reservations = sql.startswith("SELECT sc.target_node_id,")
             return self
 
         def fetchall(self):
+            if self.reservations:
+                return [("eval-m2", 1)]
             return [good, tuple(bad), tuple(altered)]
 
     nodes = _alive_nodes(Connection(), roster=roster)
     assert [n.node_id for n in nodes] == ["eval-m2"]
+    assert nodes[0].running == 1
 
 
 @pytest.mark.parametrize(

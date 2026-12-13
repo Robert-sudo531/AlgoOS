@@ -33,11 +33,12 @@ def _alive_nodes(connection, alive_seconds: float = 15.0, roster: RoleRoster | N
         ]
         rows = connection.execute(
             "SELECT " + ",".join(columns) + " FROM eval_nodes WHERE role='eval' AND status='ALIVE' "
-            "AND last_heartbeat > now() - make_interval(secs => %s) ORDER BY node_id",
+            "AND last_heartbeat > now() - make_interval(secs => %s) ORDER BY node_id "
+            "FOR UPDATE SKIP LOCKED",
             (alive_seconds,),
         ).fetchall()
         accepted = [dict(zip(columns, row, strict=True)) for row in rows]
-        return [
+        nodes = [
             NodeState(
                 node_id=r["node_id"],
                 slots=r["slots_total"],
@@ -48,10 +49,12 @@ def _alive_nodes(connection, alive_seconds: float = 15.0, roster: RoleRoster | N
             for r in accepted
             if roster.matches_row(r)
         ]
+        return _reserved_nodes(connection, nodes)
     rows = connection.execute(
         "SELECT node_id, slots_total, slots_used, load_score, cached_hashes "
         "FROM eval_nodes WHERE role='eval' AND status='ALIVE' "
-        "AND last_heartbeat > now() - make_interval(secs => %s) ORDER BY node_id",
+        "AND last_heartbeat > now() - make_interval(secs => %s) ORDER BY node_id "
+        "FOR UPDATE SKIP LOCKED",
         (alive_seconds,),
     ).fetchall()
     nodes = []
@@ -66,7 +69,28 @@ def _alive_nodes(connection, alive_seconds: float = 15.0, roster: RoleRoster | N
                 cached_hashes=tuple(str(item) for item in hashes),
             )
         )
-    return nodes
+    return _reserved_nodes(connection, nodes)
+
+
+def _reserved_nodes(connection, nodes: list[NodeState]) -> list[NodeState]:
+    """Account committed assignments, not the last sampled heartbeat load.
+
+    Node row locks serialize reservations across dispatchers. Results release
+    a reservation after persistence; cancelled deliveries keep theirs until a
+    result arrives. The Agent semaphore remains the local execution bound.
+    """
+    if not nodes:
+        return []
+    counts = dict(connection.execute(
+        "SELECT sc.target_node_id, count(*) FROM submission_cases sc "
+        "WHERE sc.target_node_id = ANY(%s) AND "
+        "(sc.state IN ('DISPATCHED','PENDING_SPECIAL') OR "
+        "(sc.state='CANCELLED' AND NOT EXISTS "
+        "(SELECT 1 FROM eval_results er WHERE er.judge_id=sc.judge_id))) "
+        "GROUP BY sc.target_node_id", ([node.node_id for node in nodes],),
+    ).fetchall())
+    return [NodeState(node_id=n.node_id, slots=n.slots, running=int(counts.get(n.node_id, 0)),
+                      load_score=n.load_score, cached_hashes=n.cached_hashes) for n in nodes]
 
 
 def _estimate_ms(case: dict) -> float:
@@ -91,32 +115,39 @@ def dispatch_once(
     if roster is not None and (plan or plan_id):
         raise ValueError("roles mode cannot dispatch by legacy task placement")
     with database.transaction() as connection:
-        submissions = connection.execute(
-            "SELECT file_id, problem_id, scheduling_strategy, evaluation_mode, "
-            "short_circuit_window, submitted_at FROM submissions "
-            "WHERE status IN ('EVALUATING','PENDING_SPECIAL') ORDER BY submitted_at LIMIT 64 "
-            "FOR UPDATE SKIP LOCKED"
-        ).fetchall()
         nodes = _alive_nodes(connection, alive_seconds, roster)
-        if not nodes:
+        if not any(node.free_slots for node in nodes):
             return 0
-        for file_id, problem_id, strategy, mode, window, submitted_at in submissions:
-            result_row = connection.execute(
-                "SELECT result, task FROM compile_jobs WHERE file_id=%s", (file_id,)
+        # Find candidates without locking the full backlog. Lock only the
+        # submission currently considered, with the same order as aggregation.
+        candidates = connection.execute(
+            "SELECT s.file_id FROM submissions s "
+            "WHERE s.status IN ('EVALUATING','PENDING_SPECIAL') "
+            "AND EXISTS (SELECT 1 FROM submission_cases sc "
+            "WHERE sc.file_id=s.file_id AND sc.state='READY') "
+            "ORDER BY s.submitted_at LIMIT %s", (DISPATCH_BATCH,),
+        ).fetchall()
+        for (candidate_id,) in candidates:
+            if dispatched >= DISPATCH_BATCH or not any(node.free_slots for node in nodes):
+                break
+            row = connection.execute(
+                "SELECT s.file_id,s.problem_id,s.scheduling_strategy,s.evaluation_mode,"
+                "s.short_circuit_window,s.submitted_at,c.result,c.task,p.bundle_hash,p.config "
+                "FROM submissions s JOIN compile_jobs c ON c.file_id=s.file_id "
+                "JOIN problems p ON p.problem_id=s.problem_id WHERE s.file_id=%s "
+                "AND s.status IN ('EVALUATING','PENDING_SPECIAL') FOR UPDATE OF s SKIP LOCKED",
+                (candidate_id,),
             ).fetchone()
-            if not result_row or not result_row[0] or result_row[0].get("status") != "COMPILED":
+            if row is None:
                 continue
-            compile_result, compile_task = result_row
-            problem = connection.execute(
-                "SELECT bundle_hash, config FROM problems WHERE problem_id=%s", (problem_id,)
-            ).fetchone()
-            if problem is None:
+            (file_id, problem_id, strategy, mode, window, submitted_at,
+             compile_result, compile_task, bundle_hash, config) = row
+            if not compile_result or compile_result.get("status") != "COMPILED":
                 continue
-            bundle_hash, config = problem
             cases = connection.execute(
                 "SELECT test_id, sequence, judge_id, state, judge_mode, limits, "
                 "dispatch_generation FROM submission_cases WHERE file_id=%s "
-                "ORDER BY sequence",
+                "AND state NOT IN ('DONE','CANCELLED') ORDER BY sequence",
                 (file_id,),
             ).fetchall()
             if not cases:
@@ -248,18 +279,9 @@ def dispatch_once(
                 if dispatched >= DISPATCH_BATCH:
                     break
             nodes = working_nodes
-            if remaining:
-                continue
-            has_special = connection.execute(
-                "SELECT 1 FROM submission_cases WHERE file_id=%s AND judge_mode='special' "
-                "AND state IN ('READY','DISPATCHED','PENDING_SPECIAL') LIMIT 1",
-                (file_id,),
-            ).fetchone()
-            if has_special:
+            if any(case[4] == "special" for case in cases):
                 connection.execute(
                     "UPDATE submissions SET status='PENDING_SPECIAL' WHERE file_id=%s AND status <> 'CANCELLED'",
                     (file_id,),
                 )
-            if dispatched >= DISPATCH_BATCH:
-                break
     return dispatched

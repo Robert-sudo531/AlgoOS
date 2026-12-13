@@ -1,0 +1,33 @@
+{
+  "scope": "synthetic SQL responses, not cloud timing",
+  "before": {
+    "select_count": 194,
+    "case_rows_read": 4864,
+    "baseline_commit": "2413d3c"
+  },
+  "after": [
+    {
+      "reserved": 2,
+      "dispatched": 0,
+      "select_count": 2,
+      "select_breakdown": {
+        "nodes": 1,
+        "reserved": 1
+      },
+      "case_rows_read": 0
+    },
+    {
+      "reserved": 0,
+      "dispatched": 2,
+      "select_count": 5,
+      "select_breakdown": {
+        "nodes": 1,
+        "reserved": 1,
+        "candidates": 1,
+        "submission": 1,
+        "cases": 1
+      },
+      "case_rows_read": 76
+    }
+  ]
+}

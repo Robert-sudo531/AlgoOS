@@ -1,13 +1,18 @@
+#include <arpa/inet.h>
 #include <csignal>
 #include <fcntl.h>
+#include <sys/socket.h>
+#include <sys/un.h>
 #include <unistd.h>
 
 #include <array>
 #include <barrier>
 #include <chrono>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <latch>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -19,6 +24,7 @@
 #include "algoos/sandbox/classify.hpp"
 #include "algoos/sandbox/sandbox.hpp"
 #include "algoos/worker/cancel_registry.hpp"
+#include "algoos/worker/socket_server.hpp"
 
 namespace {
 namespace fs = std::filesystem;
@@ -273,6 +279,39 @@ void test_sandbox() {
   fs::remove_all(root);
 }
 
+void test_disconnected_rpc_client() {
+  const auto path = "/tmp/algoos-rpc-" + std::to_string(getpid()) + ".sock";
+  std::latch entered(1), released(1);
+  auto handler = [&](algoos::protocol::Json) {
+    entered.count_down();
+    released.wait();
+    return algoos::protocol::Json::parse(R"({"ok":true})");
+  };
+  algoos::worker::JsonServer server({path, 4, 1, 4}, handler, handler);
+  const auto previous = std::signal(SIGPIPE, SIG_DFL);
+  server.start();
+  const int client = socket(AF_UNIX, SOCK_STREAM, 0);
+  sockaddr_un address{};
+  address.sun_family = AF_UNIX;
+  std::strncpy(address.sun_path, path.c_str(), sizeof(address.sun_path) - 1);
+  if (client < 0 || connect(client, reinterpret_cast<sockaddr*>(&address), sizeof(address)) != 0)
+    throw std::runtime_error("RPC regression client setup failed");
+  const std::string payload = R"({"cmd":"test"})";
+  const auto length = htonl(static_cast<uint32_t>(payload.size()));
+  const std::string frame = std::string(reinterpret_cast<const char*>(&length), sizeof(length)) + payload;
+  if (send(client, frame.data(), frame.size(), MSG_NOSIGNAL) != static_cast<ssize_t>(frame.size()))
+    throw std::runtime_error("RPC regression client send failed");
+  entered.wait();
+  // The handler cannot return until after its peer has closed. The original
+  // write() kills this test with SIGPIPE when the worker sends its response.
+  shutdown(client, SHUT_RDWR);
+  close(client);
+  released.count_down();
+  server.stop();
+  std::signal(SIGPIPE, previous);
+  expect(true, "disconnected RPC client leaves worker alive");
+}
+
 }  // namespace
 
 int main() {
@@ -282,6 +321,7 @@ int main() {
     test_compare();
     test_cancel_registry();
     test_classify();
+    test_disconnected_rpc_client();
     test_sandbox();
     if (failures == 0) std::cout << "all unit tests passed\n";
     return failures == 0 ? 0 : 1;
