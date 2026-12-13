@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-13",
+  "actor": "AI",
+  "baseline": "73b9592fbd30b7f0480295b096f3b9e1ad286ff7",
+  "variant": "F16 / F17 / F18, working tree, default settings",
+  "scope": "Local systemd user roles on one host. No AWS, KVM or DOMjudge rerun.",
+  "environment": {
+    "python": "3.14.10",
+    "g++": "16.2.1",
+    "performance_build": "C++23 Release -O2 -march=native -pipe, sanitizers off",
+    "data": "Docker PostgreSQL 17, NATS 2.11, Redis 7.4 and MinIO",
+    "sandbox": "Full namespace, seccomp and cgroup for contest submissions",
+    "cache": "New local role cluster and data services per run. Host page cache not purged.",
+    "timing": "PostgreSQL submitted_at to finalized_at. No per-point tracing in timing runs."
+  },
+  "runs": {
+    "burst": "CF991A 6 opening pilot submissions in a burst. Each slot count ran base-a, new-a, new-b, base-b.",
+    "diagnostic": "Separate 2-slot runs, base-trace2 and new-trace2. end_us marks slot release, finished_us marks end of result delivery on new.",
+    "w100": "Original spacing over 102 s with two total eval slots. First base-w100 then new-w100. Reversed order for new-w100b then base-w100b.",
+    "revision_detail": "After the first W100 pair, sorted all_cases prefixes score only their head per assignment and nonpositive leases are rejected. The second pair includes both checks.",
+    "acceptance": "The first two W100 commands saved complete reports then exited with a pilot discrepancy on 39545536. Both were rechecked against the contest archive. The reverse pair used --reference contest. No source or verdict edits.",
+    "aggregation": "Median across two per-version measurements, not a pooled percentile. Per-run p95 uses nearest rank."
+  },
+  "tests": {
+    "ctest": "7 passed (ASan and UBSan)",
+    "pytest": "331 passed, 1 skipped (standalone heartbeat model), 29 integration deselected",
+    "integration": "29 passed",
+    "flows": {
+      "20261213T115553Z_special_flow": [
+        "special_checker_exit_0",
+        "special_checker_exit_1",
+        "special_checker_exit_2",
+        "special_checker_timeout",
+        "user_cancel",
+        "ordered_short_circuit"
+      ],
+      "20261213T115620Z_reliability_flow": [
+        "cache_hit_after_warmup",
+        "duplicate_and_conflict_result",
+        "agent_restart_redelivery",
+        "dead_node_reaper",
+        "special_fallback_dead_target"
+      ]
+    },
+    "ruff": "check and format --check on changed Python files"
+  },
+  "runtime_source_sha256": {
+    "nodes/control/python/algoos_control/control_service.py": "bb0ee18df1bb8c5f5d86b3e2fc64f9f4ad2c02d699095494abd4d15976159969",
+    "nodes/control/python/algoos_control/scheduler.py": "ed4aa41998458f5d1fc0255a7ccadee79d7542f17b829c10d76d4727712d1507",
+    "nodes/workers/public/python/algoos_nodes/agent_base.py": "7aa02b34ada9d6efb80d7a882f88b6610bfe34ff97c254b9f567adc4608783c5",
+    "nodes/workers/public/python/algoos_config/config.py": "7d9303fd953fa011d35bed3807331bae8e29ffcf230f64effb971810a38e8ca1",
+    "nodes/workers/eval/agent/algoos_eval/agent.py": "b0a9c957c3357c2176de417ca560dd3fa7c530aa27db4a3005953b1bcbef21ff",
+    "tests/scenarios/measure_w100.py": "b99da1b728783b4ac43a3bbfa356924a004ec268b3836b1448810e2139ee42ef"
+  }
+}

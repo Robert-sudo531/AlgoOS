@@ -1,6 +1,10 @@
 # 测试与回归资料
 
+[控制面扩展测试](scenarios/measure_control_scale.py)使用可信 A+B 夹具对比固定预取、自适应预取和多路写库。默认 8 个本地 eval 实例、16 槽，支持 `--adaptive`、`--writers` 和 `--trace`。每轮都会核对判定、结果去重和参与节点，并输出派发及入库批次分布。见[第五轮部署与复跑](../性能改进进度.md#第五轮部署与复跑)。
+
 [短任务性能测量](scenarios/measure_worker.py)可运行重复 A+B 或 CF991A 开场六份真实提交，支持同配额双槽、四槽和本地逐点诊断。运行条件、复测命令和原始记录见[性能改进进度](../性能改进进度.md#复现与验证)。
+
+[W100 本机回放](scenarios/measure_w100.py)按 16 vCPU 试点的原始提交间隔重放 100 份 C++ 源码，要求完整沙箱。默认核对试点判定，`--reference contest` 按比赛归档核对，并保留与试点的差异。参见[第四轮复算与复跑](../性能改进进度.md#第四轮复算与复跑)。
 
 2026-12-06职责规划验收：Python可重复测试位于`tests/python/`；离线入口为`scenarios/verify_role_offline.py`，本机恢复入口为`scenarios/verify_role_recovery.py`。依赖、命令和证据口径统一见[planning说明](../planning/README.md)。恢复验收使用独立Docker服务和随机用户systemd实例，结束时只清理本批资源。
 

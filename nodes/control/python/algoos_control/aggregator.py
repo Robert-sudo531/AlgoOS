@@ -93,27 +93,29 @@ def _persist_fresh_batch(connection, results, submissions):
         case = known.get(r["judge_id"])
         if not case or case[:2] != (r["file_id"], r["sequence"]) or (r["source"] == "special" and case[2] != "special"):
             return False
-    with connection.pipeline(), connection.cursor() as cursor:
-        cursor.executemany(
-            "INSERT INTO eval_results(judge_id,file_id,test_id,sequence,judge_mode,result) VALUES (%s,%s,%s,%s,%s,%s)",
-            [
-                (r["judge_id"], r["file_id"], r["test_id"], r["sequence"], known[r["judge_id"]][2], Jsonb(r))
-                for r in results
-            ],
+    # Each writer holds all parent and case locks for this batch. Four
+    # set-based statements, independent of the number of distinct points.
+    with connection.pipeline():
+        connection.execute(
+            "INSERT INTO eval_results(judge_id,file_id,test_id,sequence,judge_mode,result) "
+            "SELECT item->1->>'judge_id', (item->1->>'file_id')::uuid, item->1->>'test_id', "
+            "(item->1->>'sequence')::integer, item->>0, item->1 FROM jsonb_array_elements(%s) AS batch(item)",
+            (Jsonb([(known[r["judge_id"]][2], r) for r in results]),),
         )
-        cursor.executemany(
-            "UPDATE submission_cases SET state=%s,verdict=%s,reason=%s WHERE judge_id=%s",
-            [
-                ("CANCELLED" if r["verdict"] == "CANCELLED" else "DONE", r["verdict"], r["reason"], r["judge_id"])
-                for r in results
-            ],
+        connection.execute(
+            "UPDATE submission_cases AS c SET state=CASE WHEN b.verdict='CANCELLED' THEN 'CANCELLED' ELSE 'DONE' END,"
+            " verdict=b.verdict,reason=b.reason FROM unnest(%s::text[],%s::text[],%s::text[]) "
+            "AS b(judge_id,verdict,reason) WHERE c.judge_id=b.judge_id",
+            (judges, [r["verdict"] for r in results], [r["reason"] for r in results]),
         )
-        cursor.executemany(
-            "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'eval')", [(key,) for key in messages]
+        connection.execute(
+            "INSERT INTO processed_messages(msg_id,consumer) SELECT id,'eval' FROM unnest(%s::text[]) AS t(id)",
+            (messages,),
         )
-        cursor.executemany(
-            "INSERT INTO processed_messages(msg_id,consumer) VALUES (%s,'aggregate') ON CONFLICT (msg_id) DO NOTHING",
-            [(key + ":agg",) for key in messages],
+        connection.execute(
+            "INSERT INTO processed_messages(msg_id,consumer) SELECT id || ':agg','aggregate' "
+            "FROM unnest(%s::text[]) AS t(id) ON CONFLICT (msg_id) DO NOTHING",
+            (messages,),
         )
     return True
 

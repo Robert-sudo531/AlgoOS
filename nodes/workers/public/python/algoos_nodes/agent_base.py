@@ -7,6 +7,7 @@ import contextlib
 import json
 import os
 import signal
+from collections.abc import Awaitable, Callable
 from contextlib import suppress
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,7 @@ from algoos_nodes.worker_trace import WorkerTrace, current, now_us
 
 HEARTBEAT_INTERVAL_S = 2.0
 HEARTBEAT_TTL_S = 6
+Handler = Callable[[Any], Awaitable[tuple[str, dict] | None]]
 
 
 class NodeAgentBase:
@@ -196,52 +198,78 @@ class NodeAgentBase:
     async def run(self) -> None:  # pragma: no cover - abstract
         raise NotImplementedError
 
-    async def _consume(self, subject: str, durable: str, handler, ack_wait: int | None = None) -> None:
-        subscription = await self.broker.pull(subject, durable, ack_wait=ack_wait or self.settings.eval_ack_wait)
-        while not self.stop.is_set():
-            from algoos_data.broker import wait_for_message
+    async def _consume(self, subject: str, durable: str, handler: Handler, ack_wait: int | None = None) -> None:
+        from algoos_data.broker import wait_for_message
 
-            message = await wait_for_message(subscription, 1.0)
-            if message is None:
-                continue
-            task = asyncio.create_task(self._run_handler(message, handler))
-            self._tasks.add(task)
-            task.add_done_callback(self._tasks.discard)
-            await asyncio.sleep(0)
-        if self._tasks:
-            await asyncio.gather(*self._tasks, return_exceptions=True)
+        lease = ack_wait or self.settings.eval_ack_wait
+        if lease <= 0:
+            raise ValueError("task acknowledgement timeout must be positive")
+        subscription = await self.broker.pull(subject, durable, ack_wait=lease)
+        # Eval has a dedicated subject. Shared compile/checker consumers must
+        # leave queued work in JetStream for other idle agents to pull.
+        limit = self.config.max_parallel * (2 if self.role == "eval" else 1)
+        try:
+            while not self.stop.is_set():
+                if len(self._tasks) >= limit:
+                    await asyncio.wait(self._tasks, return_when=asyncio.FIRST_COMPLETED)
+                    continue
+                message = await wait_for_message(subscription, 1.0)
+                if message is None:
+                    continue
+                task = asyncio.create_task(self._run_handler(message, handler, ack_wait=lease))
+                self._tasks.add(task)
+                task.add_done_callback(self._tasks.discard)
+        finally:
+            if self._tasks:
+                await asyncio.gather(*self._tasks, return_exceptions=True)
 
-    async def _run_handler(self, message, handler) -> None:
-        arrived = now_us() if self.trace else 0
-        async with self.semaphore:
-            if self.trace:
-                record = {"event": "task", "received_us": arrived, "start_us": now_us(), "completed": False}
-                token = current.set(record)
-            estimate = 1500.0
-            self.health.start(estimate)
+    async def _run_handler(self, message: Any, handler: Handler, *, ack_wait: int = 60) -> None:
+        # asyncio.wait leaves work alive if this wrapper is cancelled. Keep
+        # snapshots until native calls finish and renew queued deliveries too.
+        work = asyncio.create_task(self._execute(message, handler))
+        cancelled = False
+        while not work.done():
             try:
-                with self.cache.job():
-                    # Cancelling the consumer must not delete snapshots while
-                    # a NativeClient/to_thread operation still uses them.
-                    work = asyncio.create_task(handler(message))
-                    cancelled = False
-                    while not work.done():
-                        try:
-                            await asyncio.shield(work)
-                        except asyncio.CancelledError:
-                            cancelled = True
-                    work.result()
-                    if cancelled:
-                        raise asyncio.CancelledError
+                await asyncio.wait({work}, timeout=ack_wait / 3)
+                if not work.done():
+                    with suppress(Exception):
+                        await message.in_progress()
+            except asyncio.CancelledError:
+                cancelled = True
+        work.result()
+        if cancelled:
+            raise asyncio.CancelledError
+
+    async def _execute(self, message: Any, handler: Handler) -> None:
+        arrived = now_us() if self.trace else 0
+        token = None
+        try:
+            async with self.semaphore:
                 if self.trace:
-                    record["completed"] = True
-            except Exception as error:
-                print(f"[{self.node_id}] message failed: {error}", flush=True)
-                with contextlib.suppress(Exception):
-                    await message.nak()
-            finally:
-                self.health.finish(estimate)
-                if self.trace:
-                    current.reset(token)
-                    record["end_us"] = now_us()
-                    self.trace.write(record)
+                    record = {"event": "task", "received_us": arrived, "start_us": now_us(), "completed": False}
+                    token = current.set(record)
+                estimate = 1500.0
+                self.health.start(estimate)
+                try:
+                    with self.cache.job():
+                        deferred = await handler(message)
+                finally:
+                    self.health.finish(estimate)
+                    if self.trace:
+                        record["end_us"] = now_us()
+            # The handler may return a self-contained result. Its publish
+            # still counts against the pull limit, but needs no native slot.
+            if deferred is not None:
+                await self.publish(*deferred)
+                await message.ack()
+            if self.trace:
+                record["completed"] = True
+        except Exception as error:
+            print(f"[{self.node_id}] message failed: {error}", flush=True)
+            with suppress(Exception):
+                await message.nak()
+        finally:
+            if self.trace and token is not None:
+                current.reset(token)
+                record["finished_us"] = now_us()
+                self.trace.write(record)

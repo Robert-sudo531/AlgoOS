@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-13",
+  "actor": "AI",
+  "scope": "Local only. No KVM, AWS or DOMjudge rerun.",
+  "baseline": "F18 worktree captured before F19, verified against prior manifest. Apply f18.patch.gz to a separate 73b9592 archive to restore the five changed runtime files.",
+  "revision": "Working tree after F19 and F20",
+  "scale": {
+    "order": [
+      "old-c01",
+      "final-c01",
+      "final-c11",
+      "final-c12",
+      "final-d12",
+      "final-d11",
+      "final-d01",
+      "old-d01"
+    ],
+    "modes": {
+      "old-?01": "F18, switches ignored",
+      "final-?01": "fixed + set-based SQL",
+      "final-?11": "adaptive, one writer",
+      "final-?12": "adaptive, two writers"
+    },
+    "workload": "12 submitted copies of trusted A+B, 76 repeated fixture inputs per file. Simplified sandbox, not historical code.",
+    "environment": "Local disposable Docker services. Two compile, eight eval, one special; two slots each. Same Release native workers for all.",
+    "rounds": "One new cluster per report. Each has one cold round followed by two warm rounds. 24 rounds in total. No tracing.",
+    "units": "PostgreSQL span in seconds from first submitted_at to last finalized_at. Dispatch and result batch counts estimated by distinct transaction timestamps, not counted broker requests.",
+    "exploratory": "The early runs before set-based result writes are excluded. One of these used ALGOOS_TRACE_DISPATCH to inspect queue activity."
+  },
+  "w100": {
+    "order": [
+      "f18-w100",
+      "adaptive-w100"
+    ],
+    "environment": "Same W100 script, original spacing, GCC 16.2.1, full sandbox, 2 eval slots under systemd. Each run starts new data services. Reference contest.",
+    "check": "100 AC / 7585 points. 39545536 differs from GCC 14 pilot, unchanged across both measured versions. Descriptive pair only."
+  },
+  "checks": {
+    "pytest": "342 passed, 1 skipped (standalone heartbeat), 31 deselected",
+    "integration": "31 passed, including two simultaneous writers with one PostgreSQL row blocked and two schedulers at adaptive capacity.",
+    "ctest": "7 passed, ASan and UBSan",
+    "ruff": "check and format --check"
+  },
+  "source_sha256": {
+    "nodes/control/python/algoos_control/control_service.py": "c3cc38bf63a0b72289c903609b3782419e0b6dc8bdf64b37a47a56740bdd4f9f",
+    "nodes/control/python/algoos_control/scheduler.py": "57105068f2e7d0aa30d29131fad02d54e2f25e3ab7f1effc7b7f6f501f08d13d",
+    "nodes/workers/public/python/algoos_nodes/agent_base.py": "7aa02b34ada9d6efb80d7a882f88b6610bfe34ff97c254b9f567adc4608783c5",
+    "nodes/workers/public/python/algoos_config/config.py": "6bcb9f77659f0ee4dc291a8df149f01d09e1befcba0eae984b4e354dfb43b252",
+    "nodes/workers/eval/agent/algoos_eval/agent.py": "b0a9c957c3357c2176de417ca560dd3fa7c530aa27db4a3005953b1bcbef21ff",
+    "tests/scenarios/measure_w100.py": "b99da1b728783b4ac43a3bbfa356924a004ec268b3836b1448810e2139ee42ef",
+    "nodes/control/python/algoos_control/aggregator.py": "75d7972f758b7ad9cfebc39ccd32126112ff46c3a69ce91039e99239712ef76a",
+    "nodes/control/python/algoos_control/adaptive.py": "95e34e54cd487c01353084b0fc957308d1023c81a367a86527e9ae6f62bf3d70",
+    "tests/scenarios/measure_control_scale.py": "ffcf48696e21bd619a964f28d040adc4912f61720242b3817906302f45867a1c"
+  }
+}

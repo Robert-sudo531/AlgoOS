@@ -1,0 +1,122 @@
+{
+  "slots": {
+    "eval-m3-4d6b2d98": 2,
+    "eval-m4-4d6b2d98": 2
+  },
+  "budgets": {
+    "compile-m3-4d6b2d98": {
+      "role": "compile",
+      "cpu_max": [
+        1500000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 0,
+      "slots": 2
+    },
+    "eval-m3-4d6b2d98": {
+      "role": "eval",
+      "cpu_max": [
+        1000000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 2147483648,
+      "slots": 2
+    },
+    "eval-m4-4d6b2d98": {
+      "role": "eval",
+      "cpu_max": [
+        1000000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 1514173881,
+      "slots": 2
+    },
+    "special-m4-4d6b2d98": {
+      "role": "special",
+      "cpu_max": [
+        500000,
+        1000000
+      ],
+      "memory_max": 167772160,
+      "cache_max": 633309767,
+      "slots": 1
+    }
+  },
+  "full_sandbox": true,
+  "trace": false,
+  "submissions": [
+    {
+      "id": "79b39b88-cc39-4c5d-b5d0-3cd342791680",
+      "hash": "sha256:231c34cbdc91601d0e5c5fabe2ccda4d6870bd08afb3a5474a364707f64fff06",
+      "language": "gnucpp17",
+      "submitted_at": "2026-12-13 11:46:32.8628+00",
+      "finalized_at": "2026-12-13 11:46:33.804673+00",
+      "verdict": "AC",
+      "source_id": "39545154"
+    },
+    {
+      "id": "2d0caa5a-84b5-4b5c-931a-d2e162451886",
+      "hash": "sha256:a69e3d4b4a409ca927366d897488cad6f178b23bb4888f00d066a465a3609579",
+      "language": "gnucpp11",
+      "submitted_at": "2026-12-13 11:46:32.892071+00",
+      "finalized_at": "2026-12-13 11:46:34.040906+00",
+      "verdict": "AC",
+      "source_id": "39545183"
+    },
+    {
+      "id": "12d74d69-155f-4842-98e9-e30b5b19da16",
+      "hash": "sha256:047341848dd1799321a8a7ccecc7bc5315c30e62b7e5c4be352f819176718db1",
+      "language": "gnucpp14",
+      "submitted_at": "2026-12-13 11:46:32.912167+00",
+      "finalized_at": "2026-12-13 11:46:34.56014+00",
+      "verdict": "AC",
+      "source_id": "39545199"
+    },
+    {
+      "id": "d7be3539-9395-4285-85dc-327a457c6d62",
+      "hash": "sha256:908d6beb9d38dfd19748031c2b3ea74817880747e88d4e081e438336edff2a9b",
+      "language": "gnucpp14",
+      "submitted_at": "2026-12-13 11:46:32.931024+00",
+      "finalized_at": "2026-12-13 11:46:34.898948+00",
+      "verdict": "AC",
+      "source_id": "39545223"
+    },
+    {
+      "id": "be5abdee-e089-4868-a124-b3f387debcaf",
+      "hash": "sha256:803aaae4c15d1923a3d88fb5427be2c61fec85a292b1336a352c51d19cdaad12",
+      "language": "gnucpp17",
+      "submitted_at": "2026-12-13 11:46:32.947602+00",
+      "finalized_at": "2026-12-13 11:46:35.46568+00",
+      "verdict": "AC",
+      "source_id": "39545239"
+    },
+    {
+      "id": "a996fc83-f7dc-4c92-8c52-7571acac83d7",
+      "hash": "sha256:855e6043abe617ed61e5dc97e48a86e640ad1d2e3e280d692df38e1af97f205b",
+      "language": "gnucpp14",
+      "submitted_at": "2026-12-13 11:46:32.964194+00",
+      "finalized_at": "2026-12-13 11:46:35.15565+00",
+      "verdict": "AC",
+      "source_id": "39545244"
+    }
+  ],
+  "problem_id": "cf991A",
+  "problem_archive_sha256": "11a87e01f33eea9bf6c5a4f3e82d8f9fffcd1f72d8e1f75fc52f867930fdc82c",
+  "normal_points": 456,
+  "submission_span_s": 2.60288,
+  "normal_submissions": [
+    "79b39b88-cc39-4c5d-b5d0-3cd342791680",
+    "2d0caa5a-84b5-4b5c-931a-d2e162451886",
+    "12d74d69-155f-4842-98e9-e30b5b19da16",
+    "d7be3539-9395-4285-85dc-327a457c6d62",
+    "be5abdee-e089-4868-a124-b3f387debcaf",
+    "a996fc83-f7dc-4c92-8c52-7571acac83d7"
+  ],
+  "special_verdicts": [
+    "AC",
+    "WA"
+  ]
+}

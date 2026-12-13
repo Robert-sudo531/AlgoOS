@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import shutil
 from pathlib import Path
+from typing import Any
 
 from algoos_config import NodeConfig, Settings
 from algoos_data.broker import wait_for_message
@@ -22,8 +23,10 @@ class EvalAgent(NodeAgentBase):
 
     def __init__(self, config: NodeConfig, settings: Settings | None = None):
         super().__init__(config, settings)
+        if self.settings.eval_async_results not in (0, 1):
+            raise ValueError("ALGOOS_EVAL_ASYNC_RESULTS must be 0 or 1")
 
-    async def _handle(self, message) -> None:
+    async def _handle(self, message: Any) -> tuple[str, dict] | None:
         task = loads(message.data, self.policy)
         if task["type"] != "eval_task":
             raise ValueError("eval agent received a non-eval message")
@@ -37,12 +40,17 @@ class EvalAgent(NodeAgentBase):
                 ),
             )
             await message.ack()
-            return
+            return None
         if task["judge_mode"] == "special":
             await self._run_special(task)
         else:
-            await self._run_normal(task)
+            response = await self._run_normal(task)
+            subject = self.policy["transport"]["eval_result_subject"]
+            if task["evaluation_mode"] == "all_cases" and self.settings.eval_async_results:
+                return subject, response
+            await self.publish(subject, response)
         await message.ack()
+        return None
 
     async def _paths(self, task: dict) -> tuple[dict[str, str], bool]:
         objects = {
@@ -55,7 +63,7 @@ class EvalAgent(NodeAgentBase):
             objects["answer"] = ("answer", task["answer_hash"], MAX_CASE_BYTES)
         return await asyncio.to_thread(self.cache.fetch_many, self.store, objects)
 
-    async def _run_normal(self, task: dict) -> None:
+    async def _run_normal(self, task: dict) -> dict:
         try:
             paths, cache_hit = await self._paths(task)
             response = await asyncio.to_thread(self.native.call, {"cmd": "run", "task": task, "paths": paths})
@@ -65,12 +73,11 @@ class EvalAgent(NodeAgentBase):
                 {key: task[key] for key in ("plan_id", "planned_node", "plan_fallback_reason") if key in task}
             )
             response["cache_hit"] = cache_hit
-            await self.publish(self.policy["transport"]["eval_result_subject"], response)
+            return response
         except Exception as error:
-            await self.publish(
-                self.policy["transport"]["eval_result_subject"],
-                eval_result(task, self.node_id, verdict="SE", reason="SYSTEM_ERROR", detail=str(error)),
-            )
+            # Only execution errors become SE. A failed publish must retry the
+            # original task instead of overwriting its verdict with SE.
+            return eval_result(task, self.node_id, verdict="SE", reason="SYSTEM_ERROR", detail=str(error))
 
     async def _run_special(self, task: dict) -> None:
         if not task.get("answer_hash") or not task.get("checker_hash"):

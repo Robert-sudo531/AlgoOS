@@ -8,6 +8,8 @@ import signal
 import time
 from contextlib import suppress
 from pathlib import Path
+from typing import Any
+from zlib import crc32
 
 import psycopg
 from algoos_config import Settings, load_policy
@@ -16,6 +18,7 @@ from algoos_data.database import Database
 from algoos_data.object_store import ObjectStore
 from algoos_protocol import loads
 
+from .adaptive import AdaptiveWindow
 from .aggregator import fallback_to_eval_result, handle_eval_result, handle_eval_results
 from .compile_flow import handle_compile_result
 from .deployment_mode import DeploymentMode
@@ -24,7 +27,7 @@ from .outbox import publish_pending
 from .problem import import_problem, load_problem
 from .reaper import reap_once
 from .role_binding import RoleBindingError, decode_json
-from .scheduler import dispatch_once
+from .scheduler import DISPATCH_BATCH, dispatch_once
 from .submissions import upsert_problem
 
 
@@ -53,6 +56,13 @@ class ControlService:
             raise ValueError("ALGOOS_RESULT_BATCH_SIZE must be in 1..128")
         if not 1 <= self.settings.outbox_parallel <= 64:
             raise ValueError("ALGOOS_OUTBOX_PARALLEL must be in 1..64")
+        if self.settings.eval_prefetch not in (0, 1):
+            raise ValueError("ALGOOS_EVAL_PREFETCH must be 0 or 1")
+        if self.settings.eval_adaptive not in (0, 1):
+            raise ValueError("ALGOOS_EVAL_ADAPTIVE must be 0 or 1")
+        if not 1 <= self.settings.result_workers <= 8:
+            raise ValueError("ALGOOS_RESULT_WORKERS must be in 1..8")
+        self.adaptive = AdaptiveWindow() if self.settings.eval_adaptive and self.settings.eval_prefetch else None
         self.db = Database(self.settings, pool_size=self.settings.db_pool_size)
         self.store = ObjectStore(self.settings)
         self.stop = asyncio.Event()
@@ -86,14 +96,18 @@ class ControlService:
     async def _consume_eval(self, broker: Broker) -> None:
         subject = self.policy["transport"]["eval_result_subject"]
         subscription = await broker.pull(subject, f"control-eval-{self.settings.control_node_id}")
-        queue = asyncio.Queue(maxsize=self.settings.result_batch_size * 2)
+        # One durable reader avoids duplicate deliveries to independent
+        # consumers. Keep the order of *every* result for a given submission.
+        queues = [
+            asyncio.Queue(maxsize=self.settings.result_batch_size * 2) for _ in range(self.settings.result_workers)
+        ]
 
-        async def read_results():
+        async def read_results() -> None:
             while not self.stop.is_set():
                 try:
                     # An outstanding backlog permits a short bounded pull.
                     # When idle, deliver the first result immediately.
-                    if not queue.empty() and self.settings.result_batch_size > 1:
+                    if self.settings.result_batch_size > 1 and any(not q.empty() for q in queues):
                         messages = await subscription.fetch(self.settings.result_batch_size, timeout=0.005)
                     else:
                         message = await wait_for_message(subscription, 1.0)
@@ -115,7 +129,8 @@ class ControlService:
                                 self.role_roster.validate_identity(
                                     payload.get("special_runtime_identity"), role="special"
                                 )
-                        await queue.put((message, payload))
+                        lane = crc32(payload["file_id"].encode()) % len(queues) if len(queues) > 1 else 0
+                        await queues[lane].put((message, payload))
                     except RoleBindingError as error:
                         print(f"[control] rejected eval producer: {error}", flush=True)
                         with suppress(Exception):
@@ -125,41 +140,50 @@ class ControlService:
                         with suppress(Exception):
                             await message.nak()
 
-        reader = asyncio.create_task(read_results(), name="eval-reader")
+        async with asyncio.TaskGroup() as group:
+            group.create_task(read_results(), name="eval-reader")
+            for lane, queue in enumerate(queues):
+                group.create_task(self._write_results(queue, lane), name=f"eval-writer-{lane}")
+
+    async def _write_results(self, queue: asyncio.Queue[tuple[Any, dict]], lane: int) -> None:
+        while not self.stop.is_set():
+            batch = [await queue.get()]
+            # Never wait for more messages to fill a batch.
+            while len(batch) < self.settings.result_batch_size and not queue.empty():
+                batch.append(queue.get_nowait())
+            started = time.monotonic_ns() if self.trace_dispatch else 0
+            try:
+                accepted = await asyncio.to_thread(handle_eval_results, self.db, self.policy, [p for _, p in batch])
+            except Exception as error:
+                print(f"[control] eval batch retry individually: {error}", flush=True)
+                for message, payload in batch:
+                    try:
+                        fresh = await asyncio.to_thread(handle_eval_result, self.db, self.policy, payload)
+                    except Exception as individual:
+                        print(f"[control] eval result error: {individual}", flush=True)
+                        with suppress(Exception):
+                            await message.nak()
+                    else:
+                        await self._confirm_result(message, payload, fresh)
+            else:
+                for (message, payload), fresh in zip(batch, accepted, strict=True):
+                    await self._confirm_result(message, payload, fresh)
+            if self.trace_dispatch:
+                elapsed = (time.monotonic_ns() - started) // 1000
+                print(f"result_lane={lane} batch={len(batch)} elapsed_us={elapsed} queued={queue.qsize()}", flush=True)
+
+    async def _confirm_result(self, message: Any, payload: dict, fresh: bool) -> None:
+        # A redelivery after a lost ACK must not train the estimator twice.
+        if fresh:
+            if self.adaptive is not None:
+                self.adaptive.observe(payload)
+            self.dispatch_ready.set()
         try:
-            while not self.stop.is_set():
-                batch = [await queue.get()]
-                # Drain only messages already waiting. Never delay a lone
-                # short task just to fill a batch.
-                while len(batch) < self.settings.result_batch_size and not queue.empty():
-                    batch.append(queue.get_nowait())
-                try:
-                    await asyncio.to_thread(handle_eval_results, self.db, self.policy, [p for _, p in batch])
-                    self.dispatch_ready.set()
-                except Exception as error:
-                    print(f"[control] eval batch retry individually: {error}", flush=True)
-                    for message, payload in batch:
-                        try:
-                            await asyncio.to_thread(handle_eval_result, self.db, self.policy, payload)
-                            self.dispatch_ready.set()
-                            await message.ack()
-                        except Exception as individual:
-                            print(f"[control] eval result error: {individual}", flush=True)
-                            with suppress(Exception):
-                                await message.nak()
-                else:
-                    for message, _payload in batch:
-                        try:
-                            await message.ack()
-                        except Exception as error:
-                            # Persisted results are safe to redeliver after a
-                            # lost acknowledgement. Keep the reader running.
-                            print(f"[control] eval ack retry: {error}", flush=True)
-                            with suppress(Exception):
-                                await message.nak()
-        finally:
-            reader.cancel()
-            await asyncio.gather(reader, return_exceptions=True)
+            await message.ack()
+        except Exception as error:
+            print(f"[control] eval ack retry: {error}", flush=True)
+            with suppress(Exception):
+                await message.nak()
 
     async def _consume_fallback(self, broker: Broker) -> None:
         subject = self.policy["transport"]["fallback_subject"]
@@ -279,12 +303,14 @@ class ControlService:
                     plan=self.placement_plan,
                     plan_id=self.placement_plan_id,
                     roster=self.role_roster,
+                    prefetch=self.settings.eval_prefetch,
+                    adaptive=self.adaptive,
                 )
             except Exception as error:
                 print(f"[control] dispatch error: {error}", flush=True)
             if self.trace_dispatch:
                 print(f"dispatch_count={dispatched}", flush=True)
-            if dispatched >= 64:
+            if dispatched >= DISPATCH_BATCH:
                 await asyncio.sleep(0)
                 continue
             await self._wait_for_work(self.dispatch_ready)

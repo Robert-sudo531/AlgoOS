@@ -10,13 +10,16 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+from unittest.mock import patch
 from uuid import UUID
 
 import pytest
+from algoos_algorithms import assign
 from algoos_config import Settings
+from algoos_control.adaptive import AdaptiveWindow
 from algoos_control.control_service import ControlService
 from algoos_control.outbox import publish_pending
-from algoos_control.scheduler import dispatch_once
+from algoos_control.scheduler import DISPATCH_BATCH, dispatch_once
 from algoos_protocol import load_policy
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,8 +27,9 @@ POLICY = load_policy()
 
 
 class Rows:
-    def __init__(self, values):
+    def __init__(self, values: list, rowcount: int = 0) -> None:
         self.values = values
+        self.rowcount = rowcount
 
     def fetchall(self):
         return self.values
@@ -35,7 +39,19 @@ class Rows:
 
 
 class SchedulerDB:
-    def __init__(self, reserved=0, heartbeat_used=0, mode="all_cases", window=4):
+    slots = 2
+    candidates = 64
+
+    def __init__(
+        self,
+        reserved: int = 0,
+        heartbeat_used: int = 0,
+        mode: str = "all_cases",
+        window: int = 4,
+        judge: str = "normal",
+    ) -> None:
+        self.judge = judge
+        self.writes = 0
         self.reserved = reserved
         self.heartbeat_used = heartbeat_used
         self.mode, self.window = mode, window
@@ -57,7 +73,7 @@ class SchedulerDB:
             self.reads["nodes"] += 1
             assert "FOR UPDATE SKIP LOCKED" in sql
             assert "cached_hashes" not in sql
-            return Rows([("eval-01", 2, self.heartbeat_used, 0.0)])
+            return Rows([("eval-01", self.slots, self.heartbeat_used, 0.0)])
         if sql.startswith("SELECT sc.target_node_id,"):
             self.reads["reserved"] += 1
             assert "CANCELLED" in sql and "eval_results" in sql
@@ -65,7 +81,7 @@ class SchedulerDB:
         if sql.startswith("SELECT s.file_id FROM"):
             self.reads["candidates"] += 1
             assert "FOR UPDATE" not in sql
-            return Rows([(UUID(int=i),) for i in range(1, 65)])
+            return Rows([(UUID(int=i),) for i in range(1, self.candidates + 1)])
         if sql.startswith("SELECT s.file_id,s.problem_id"):
             self.reads["submission"] += 1
             assert "FOR UPDATE OF s SKIP LOCKED" in sql
@@ -82,7 +98,7 @@ class SchedulerDB:
                         {"status": "COMPILED", "bin_hash": "sha256:" + "a" * 64},
                         {"enqueue_seq": 1, "source_hash": "sha256:" + "b" * 64},
                         "sha256:" + "c" * 64,
-                        "common",
+                        "special" if self.judge == "special" else "common",
                         [],
                     )
                 ]
@@ -96,9 +112,10 @@ class SchedulerDB:
                 "out_bytes": 100,
                 "input_hash": "sha256:" + "d" * 64,
                 "answer_hash": "sha256:" + "e" * 64,
+                "checker_hash": "sha256:" + "f" * 64 if self.judge == "special" else None,
             }
             rows = [
-                (f"{i:03}", i, f"{params[0]}:{i:03}:1", state, "normal", limits, 0)
+                (f"{i:03}", i, f"{params[0]}:{i:03}:1", state, self.judge, limits, 0)
                 for i, state in self.states.items()
                 if state not in {"DONE", "CANCELLED"}
             ]
@@ -108,11 +125,20 @@ class SchedulerDB:
             self.case_rows += len(rows)
             return Rows(rows)
         if sql.startswith("INSERT INTO outbox"):
-            self.messages.append(params[-1].obj)
+            self.writes += 1
+            if "jsonb_array_elements" in sql:
+                self.messages.extend(message for _, message in params[-1].obj)
+            else:
+                self.messages.append(params[-1].obj)
             return Rows([])
         if sql.startswith("UPDATE submission_cases"):
-            self.reserved += 1
-            self.states[int(params[-1])] = "DISPATCHED"
+            self.writes += 1
+            ids = params[0] if "unnest" in sql else [params[-1]]
+            self.reserved += len(ids)
+            for key in ids:
+                self.states[int(key)] = "DISPATCHED"
+            return Rows([], len(ids))
+        if sql.startswith("UPDATE submissions SET status='PENDING_SPECIAL'"):
             return Rows([])
         raise AssertionError(sql)
 
@@ -122,6 +148,82 @@ def test_saturated_dispatch_does_not_read_backlog():
     assert dispatch_once(database, POLICY) == 0
     assert database.reads == {"nodes": 1, "reserved": 1}
     assert database.case_rows == 0
+
+
+def test_prefetch_uses_one_bounded_batch_then_refills_one_point() -> None:
+    database = SchedulerDB()
+    assert dispatch_once(database, POLICY, prefetch=1) == 4
+    assert database.writes == 2 and database.case_rows == 4
+    assert dispatch_once(database, POLICY, prefetch=1) == 0
+    assert database.reads["candidates"] == 1
+    database.states[1] = "DONE"
+    database.reserved -= 1
+    assert dispatch_once(database, POLICY, prefetch=1) == 1
+    assert [m["sequence"] for m in database.messages] == [1, 2, 3, 4, 5]
+    assert len({m["msg_id"] for m in database.messages}) == 5
+
+
+@pytest.mark.parametrize(
+    ("mode", "judge", "window", "expected"),
+    [
+        ("ordered_short_circuit", "normal", 1, 1),
+        ("ordered_short_circuit", "normal", 4, 2),
+        ("all_cases", "special", 4, 2),
+    ],
+)
+def test_prefetch_respects_window_and_special_capacity(mode: str, judge: str, window: int, expected: int) -> None:
+    database = SchedulerDB(mode=mode, judge=judge, window=window)
+    assert dispatch_once(database, POLICY, prefetch=1) == expected
+    assert dispatch_once(database, POLICY, prefetch=1) == 0
+    assert len(database.messages) == expected
+
+
+def test_prefetch_rejects_excessive_depth() -> None:
+    with pytest.raises(ValueError, match="PREFETCH"):
+        ControlService(Settings(eval_prefetch=2))
+    with pytest.raises(ValueError, match="prefetch"):
+        dispatch_once(SchedulerDB(), POLICY, prefetch=-1)
+
+
+@pytest.mark.parametrize(
+    ("wall", "prefetch", "mode", "judge", "expected"),
+    [
+        (1, 1, "all_cases", "normal", 8),
+        (6, 1, "all_cases", "normal", 6),
+        (100, 1, "all_cases", "normal", 2),
+        (1, 0, "all_cases", "normal", 2),
+        (1, 1, "ordered_short_circuit", "normal", 2),
+        (1, 1, "all_cases", "special", 2),
+    ],
+)
+def test_adaptive_dispatch_respects_modes(wall: int, prefetch: int, mode: str, judge: str, expected: int) -> None:
+    database = SchedulerDB(mode=mode, judge=judge)
+    database.candidates = 1
+    adaptive = AdaptiveWindow()
+    for i in range(2):
+        adaptive.observe(
+            {
+                "source": "runner",
+                "file_id": str(UUID(int=1)),
+                "node_id": "eval-01",
+                "verdict": "AC",
+                "wall_ms": wall,
+                "sequence": i + 1,
+            }
+        )
+    assert dispatch_once(database, POLICY, prefetch=prefetch, adaptive=adaptive) == expected
+    assert dispatch_once(database, POLICY, prefetch=prefetch, adaptive=adaptive) == 0
+    assert len(database.messages) == expected
+
+
+def test_large_sorted_batch_scores_only_one_point_per_assignment() -> None:
+    database = SchedulerDB()
+    database.slots = 40
+    with patch("algoos_control.scheduler.assign", wraps=assign) as score:
+        assert dispatch_once(database, POLICY, prefetch=1) == DISPATCH_BATCH
+    assert [len(call.args[0]) for call in score.call_args_list] == [1] * DISPATCH_BATCH
+    assert [m["sequence"] for m in database.messages] == list(range(1, DISPATCH_BATCH + 1))
+    assert database.writes == 2
 
 
 def test_dispatch_stops_when_two_slots_fill():

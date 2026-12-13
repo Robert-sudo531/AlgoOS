@@ -3,18 +3,22 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from dataclasses import replace
 from uuid import uuid4
+from zlib import crc32
 
 import psycopg
 import pytest
 from algoos_config import Settings
+from algoos_control.adaptive import AdaptiveWindow
 from algoos_control.aggregator import handle_eval_results
 from algoos_control.control_service import ControlService
-from algoos_control.scheduler import dispatch_once
+from algoos_control.scheduler import _reserve_batch, dispatch_once
 from algoos_control.submission_state import recompute_status
 from algoos_data.database import Database
 from algoos_protocol import load_policy
@@ -32,6 +36,7 @@ def cluster(tmp_path_factory):
         eval_nodes=1,
         special_nodes=1,
         strategy="cache_aware",
+        extra_env={"ALGOOS_RESULT_WORKERS": "2", "ALGOOS_EVAL_ADAPTIVE": "1"},
         log_dir=tmp_path_factory.mktemp("performance-logs"),
     ) as running:
         yield running
@@ -43,6 +48,55 @@ def settings(cluster):
 
 def code(name):
     return (ROOT / "tests/fixtures/submissions" / name).read_text()
+
+
+def test_independent_result_writes_survive_blocked_submission(cluster: LocalCluster) -> None:
+    """Hold one real parent lock. Another lane must commit before it is released."""
+    keys = [str(uuid4())]
+    while len(keys) == 1:
+        candidate = str(uuid4())
+        if crc32(candidate.encode()) % 2 != crc32(keys[0].encode()) % 2:
+            keys.append(candidate)
+    db = Database(settings(cluster))
+    template = json.loads((ROOT / "protocol/golden/eval_result.json").read_bytes())
+    results = []
+    with db.transaction() as conn:
+        for key in keys:
+            judge = f"{key}:01:1"
+            conn.execute(
+                "INSERT INTO submissions(file_id,problem_id,source_hash,status,evaluation_mode) "
+                "VALUES (%s,'a_plus_b',%s,'EVALUATING','all_cases')",
+                (key, "sha256:" + "a" * 64),
+            )
+            conn.execute(
+                "INSERT INTO submission_cases(file_id,test_id,sequence,judge_id,state,limits) "
+                "VALUES (%s,'01',1,%s,'DISPATCHED','{}')",
+                (key, judge),
+            )
+            results.append(
+                template | {"file_id": key, "correlation_id": key, "judge_id": judge, "msg_id": judge + ":runner:eval"}
+            )
+
+    def wait_for_row(sql: str, value: int | str) -> None:
+        deadline = time.monotonic() + 5
+        while not cluster.query(sql, (value,)):
+            if time.monotonic() >= deadline:
+                pytest.fail(f"timed out: {sql}")
+            time.sleep(0.025)
+
+    complete = "SELECT file_id FROM submissions WHERE file_id=%s AND status='FINAL' AND verdict='AC'"
+    subject = load_policy()["transport"]["eval_result_subject"]
+    with db.transaction() as conn:
+        pid = conn.execute(
+            "SELECT pg_backend_pid() FROM submissions WHERE file_id=%s FOR UPDATE", (keys[0],)
+        ).fetchone()[0]
+        cluster.publish(subject, results[0])
+        wait_for_row("SELECT pid FROM pg_stat_activity WHERE %s=ANY(pg_blocking_pids(pid))", pid)
+        cluster.publish(subject, results[1])
+        wait_for_row(complete, keys[1])
+        assert not cluster.query("SELECT 1 FROM eval_results WHERE file_id=%s", (keys[0],))
+    wait_for_row(complete, keys[0])
+    assert cluster.query("SELECT count(*) FROM eval_results WHERE file_id=ANY(%s::uuid[])", (keys,)) == [(2,)]
 
 
 def test_pool_reuses_connection_and_resets_failed_transaction_and_row_factory(cluster):
@@ -170,7 +224,10 @@ def test_special_results_keep_forwarding_and_aggregation(cluster, name, expected
     assert all(point["source"] == "special" for point in view["per_test"])
 
 
-def test_two_dispatchers_reserve_at_most_capacity_and_release_without_heartbeat(cluster):
+@pytest.mark.parametrize(("prefetch", "adaptive_on", "capacity"), [(0, False, 2), (1, False, 4), (1, True, 8)])
+def test_two_dispatchers_reserve_at_most_capacity_and_release_without_heartbeat(
+    cluster: LocalCluster, prefetch: int, adaptive_on: bool, capacity: int
+) -> None:
     # Isolated synthetic rows in the real test database; no messages published.
     cluster.stop_process("control")
     database = Database(settings(cluster), pool_size=4)
@@ -199,21 +256,45 @@ def test_two_dispatchers_reserve_at_most_capacity_and_release_without_heartbeat(
                         (file_id, str(seq), seq, f"{file_id}:{seq}:1", Jsonb(limits)),
                     )
             conn.execute("UPDATE eval_nodes SET slots_used=0,last_heartbeat=now() WHERE role='eval'")
+        adaptive = AdaptiveWindow() if adaptive_on else None
+        if adaptive:
+            for key in ids:
+                for i in range(2):
+                    adaptive.observe(
+                        {
+                            "file_id": key,
+                            "node_id": cluster.eval_node_ids[0],
+                            "source": "runner",
+                            "wall_ms": 2,
+                            "verdict": "AC",
+                            "sequence": i + 1,
+                        }
+                    )
+
+        def dispatch() -> int:
+            return dispatch_once(database, load_policy(), prefetch=prefetch, adaptive=adaptive)
+
         with ThreadPoolExecutor(max_workers=2) as threads:
-            counts = list(threads.map(lambda _: dispatch_once(database, load_policy()), range(2)))
-        assert sum(counts) == 2
+            counts = list(threads.map(lambda _: dispatch(), range(2)))
+        assert sum(counts) == capacity
+        assert dispatch() == 0
+        assert cluster.query(
+            "SELECT count(*),count(DISTINCT payload->>'judge_id') FROM outbox "
+            "WHERE file_id=ANY(%s::uuid[]) AND published_at IS NULL",
+            (ids,),
+        ) == [(capacity, capacity)]
         assert (
             cluster.query(
                 "SELECT count(*) FROM submission_cases WHERE file_id=ANY(%s::uuid[]) AND state='DISPATCHED'", (ids,)
             )[0][0]
-            == 2
+            == capacity
         )
         with database.transaction() as conn:
             conn.execute(
                 "UPDATE submission_cases SET state='DONE' WHERE file_id=ANY(%s::uuid[]) AND state='DISPATCHED'", (ids,)
             )
             conn.execute("UPDATE eval_nodes SET slots_used=2,last_heartbeat=now() WHERE role='eval'")
-        assert dispatch_once(database, load_policy()) == 2
+        assert dispatch() == capacity
     finally:
         with database.transaction() as conn:
             conn.execute("DELETE FROM outbox WHERE file_id=ANY(%s::uuid[])", (ids,))
@@ -222,9 +303,12 @@ def test_two_dispatchers_reserve_at_most_capacity_and_release_without_heartbeat(
         cluster.start_process("control", [sys.executable, "-m", "algoos_cli.main", "control"])
 
 
-@pytest.mark.parametrize(("strategy", "order"), [("cache_aware", [2, 3]), ("fcfs", [1, 2])])
+@pytest.mark.parametrize(
+    ("strategy", "order", "prefetch"),
+    [("cache_aware", [2, 3], 0), ("fcfs", [1, 2], 0), ("cache_aware", [2, 3, 4, 1], 1)],
+)
 def test_dispatch_prefix_and_cache_affinity_in_postgres(
-    cluster: LocalCluster, monkeypatch: pytest.MonkeyPatch, strategy: str, order: list[int]
+    cluster: LocalCluster, monkeypatch: pytest.MonkeyPatch, strategy: str, order: list[int], prefetch: int
 ) -> None:
     """Exercise real SQL in an uncommitted fixture, including cost ties and cache location."""
     database = Database(settings(cluster))
@@ -257,10 +341,20 @@ def test_dispatch_prefix_and_cache_affinity_in_postgres(
                 "INSERT INTO submission_cases(file_id,test_id,sequence,judge_id,limits) VALUES (%s,%s,%s,%s,%s)",
                 (file_id, str(seq), seq, f"{file_id}:{seq}:1", Jsonb(limits)),
             )
-        assert dispatch_once(database, load_policy()) == 2
+        assert dispatch_once(database, load_policy(), prefetch=prefetch) == len(order)
         events = conn.execute("SELECT payload FROM outbox WHERE file_id=%s ORDER BY event_id", (file_id,)).fetchall()
         assert [e["sequence"] for (e,) in events] == order
-        assert [e["target_node_id"] for (e,) in events] == ["eval-warm", "eval-cold"]
+        assert [e["target_node_id"] for (e,) in events] == ["eval-warm", "eval-cold"] * (1 + prefetch)
+        # Simulate a stale reservation. The outbox insert preceding the
+        # rejected update must roll back with it, including any valid points.
+        retry = [("tasks", payload | {"msg_id": payload["msg_id"] + ":retry"}) for (payload,) in events]
+        with pytest.raises(RuntimeError, match="reservation"), conn.transaction():
+            conn.execute("UPDATE submission_cases SET state='READY' WHERE judge_id=%s", (events[0][0]["judge_id"],))
+            _reserve_batch(conn, events[0][0]["file_id"], retry)
+        assert conn.execute("SELECT count(*) FROM outbox WHERE file_id=%s", (file_id,)).fetchone() == (len(order),)
+        assert conn.execute(
+            "SELECT count(*) FROM submission_cases WHERE file_id=%s AND state='DISPATCHED'", (file_id,)
+        ).fetchone() == (len(order),)
         assert recompute_status(conn, file_id, locked_status="EVALUATING") == "EVALUATING"
         conn.execute(
             "UPDATE submission_cases SET state='DONE',verdict=CASE sequence WHEN 1 THEN 'WA' "

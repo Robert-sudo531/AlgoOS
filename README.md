@@ -14,7 +14,7 @@ planning现已在部署前依据机器资源和题目／负载特征规划compil
 
 ## 当前验收状态
 
-**2026-12-13 性能进度**　已完成控制面和 Worker 两轮优化。本机按同预算双槽重放 CF991A 开场六份真实提交，每份 76 点，新旧版本各跑三轮。从首份入库至末份终态，耗时中位数从 23.730 秒降至 4.472 秒，下降 81.15%。本轮未复跑云端 W100 或 DOMjudge。[优化记录与复现命令](性能改进进度.md) · [逐轮数据](artifacts/verification/20261213_worker_performance/results.json) · [16 vCPU 试点复盘](docs/operations/server_pilot_16vcpu_retrospective.md)
+**2026-12-13 性能进度**　本轮完成自适应预取和 control 进程内并行写库。16 槽本机 A+B 对照每轮 912 点，默认配置耗时中位数从 F18 的 1.673 秒降至 1.431 秒，下降 14.47%。双写入在该负载下较慢，默认保持单写入。双槽完整沙箱 CF991 W100 单对实测，周转 p95 从 3.615 秒变为 2.435 秒。两版均为 100 AC、7,585 点。云端和 DOMjudge 仍待同环境对照。[优化与部署](性能改进进度.md#第五轮自适应预取与并行写库2026-12-13) · [实测汇总](artifacts/verification/20261213_adaptive_control/results.json) · [16 vCPU 试点复盘](docs/operations/server_pilot_16vcpu_retrospective.md)
 
 以下保留 2026-12-05 的改造前六机基线，其中“离线计划派单”对应旧逐测试点位置计划。
 
@@ -31,7 +31,7 @@ planning现已在部署前依据机器资源和题目／负载特征规划compil
 
 2026-12-11，DOMjudge 9.0.1 已在两台 Debian KVM 来宾上完成部署验收。domserver 与 MariaDB 同机，另一台 judgehost 开一个判题进程。CF991 开场 10 份提交全部 AC，共执行 760 点，重启后旧数据可查且能接收新提交。[两机部署手册](domjudge/deployment.md) · [本轮验收清单](artifacts/verification/20261211T061243Z_domjudge_deployment/manifest.json)
 
-16 vCPU / 32 GiB 试点做一次端到端演习，验证部署、判题、采集、混合机型、规划部署与恢复。80 vCPU / 198 GiB 正式实验用 5,000 份真实 C/C++ 提交比较 AlgoOS 的 1、2、4、8 台执行机以及 DOMjudge 的 1、4、8 台 judgehost，单独测量 8、16、32、56 执行 vCPU 的扩容曲线和混合规格下的规划收益。10,000 份长跑覆盖同构和异构配置。正式机上架检查通过后直接进入正式测量。[80 vCPU 正式总案](docs/operations/server_experiment_80vcpu.md) · [16 vCPU 演习手册](docs/operations/server_pilot_16vcpu.md) · [试点问题与复盘](docs/operations/server_pilot_16vcpu_retrospective.md)
+16 vCPU / 32 GiB 试点已完成端到端演习，验证部署、判题、采集、混合机型、规划部署与恢复。80 vCPU / 198 GiB 正式实验用 5,000 份真实 C/C++ 提交比较 AlgoOS 的 1、2、4、8 台执行机以及 DOMjudge 的 1、4、8 台 judgehost，单独测量 8、16、32、56 执行 vCPU 的扩容曲线和混合规格下的规划收益。10,000 份长跑覆盖同构和异构配置。正式机地址待提供，上架后直接执行 main-01-A1。已准备[正式矩阵](experiments/profiles/server80.json)与[单轮入口](experiments/runner/server80.py)。[80 vCPU 正式总案](docs/operations/server_experiment_80vcpu.md) · [16 vCPU 演习手册](docs/operations/server_pilot_16vcpu.md) · [试点问题与复盘](docs/operations/server_pilot_16vcpu_retrospective.md)
 
 ## 进入已部署集群
 

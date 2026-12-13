@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import time
+from dataclasses import replace
+from uuid import UUID
 
+import psycopg
 from algoos_algorithms import NodeState, ReadyCase, assign
 from algoos_data.database import Database
 from algoos_protocol import normalize, utc_now
+from psycopg.types.json import Jsonb
 
-from .outbox import add_event
+from .adaptive import MAX_EXTRA, AdaptiveWindow
 from .placement_plan import Plan
 from .role_binding import RoleRoster
 
@@ -107,6 +111,52 @@ def _estimate_ms(case: dict) -> float:
     return max(500.0, float(limits["cpu_ms"]) + 500.0)
 
 
+def _reserve_batch(connection: psycopg.Connection, file_id: UUID, pending: list[tuple[str, dict]]) -> None:
+    """Reserve a file's points and enqueue normalized messages in the same transaction."""
+    if not pending:
+        return
+    # A single message is common when slots finish at different times. Avoid
+    # JSON array expansion for it. Both paths preserve one outbox ID per point.
+    with connection.pipeline():
+        if len(pending) == 1:
+            subject, message = pending[0]
+            connection.execute(
+                "INSERT INTO outbox(msg_id,file_id,subject,payload) VALUES (%s,%s,%s,%s)",
+                (message["msg_id"], file_id, subject, Jsonb(message)),
+            )
+            updated = connection.execute(
+                "UPDATE submission_cases SET state='DISPATCHED', target_node_id=%s, "
+                "dispatch_generation=%s, dispatched_at=now() WHERE file_id=%s AND test_id=%s AND state='READY'",
+                (message["target_node_id"], message["dispatch_generation"], file_id, message["test_id"]),
+            )
+        else:
+            connection.execute(
+                "INSERT INTO outbox(msg_id,file_id,subject,payload) "
+                "SELECT item->1->>'msg_id',%s,item->>0,item->1 "
+                "FROM jsonb_array_elements(%s) WITH ORDINALITY AS batch(item,seq) ORDER BY seq",
+                (file_id, Jsonb(pending)),
+            )
+            updated = connection.execute(
+                "UPDATE submission_cases AS sc SET state='DISPATCHED', target_node_id=b.node, "
+                "dispatch_generation=b.generation, dispatched_at=now() "
+                "FROM unnest(%s::text[],%s::text[],%s::int[]) AS b(test_id,node,generation) "
+                "WHERE sc.file_id=%s AND sc.test_id=b.test_id AND sc.state='READY'",
+                (
+                    [m["test_id"] for _, m in pending],
+                    [m["target_node_id"] for _, m in pending],
+                    [m["dispatch_generation"] for _, m in pending],
+                    file_id,
+                ),
+            )
+        if any(message["judge_mode"] == "special" for _, message in pending):
+            connection.execute(
+                "UPDATE submissions SET status='PENDING_SPECIAL' WHERE file_id=%s AND status='EVALUATING'",
+                (file_id,),
+            )
+    if updated.rowcount != len(pending):
+        raise RuntimeError("dispatch reservation changed, rolling back the outbox batch")
+
+
 def dispatch_once(
     database: Database,
     policy: dict,
@@ -116,14 +166,21 @@ def dispatch_once(
     plan: Plan | None = None,
     plan_id: str | None = None,
     roster: RoleRoster | None = None,
+    prefetch: int = 0,
+    adaptive: AdaptiveWindow | None = None,
 ) -> int:
-    """Publish at most ``DISPATCH_BATCH`` eval tasks; return the number sent."""
+    """Reserve up to DISPATCH_BATCH tasks. Only normal all_cases can queue ahead."""
     dispatched = 0
+    if prefetch not in (0, 1):
+        raise ValueError("prefetch must be 0 or 1")
     if roster is not None and (plan or plan_id):
         raise ValueError("roles mode cannot dispatch by legacy task placement")
     with database.transaction() as connection:
         nodes = _alive_nodes(connection, alive_seconds, roster)
-        if not any(node.free_slots for node in nodes):
+        # Running here counts durable reservations, including deliveries still
+        # waiting for a result. Keep physical slots separate from queue depth.
+        max_extra = MAX_EXTRA if prefetch and adaptive is not None else prefetch
+        if not any(n.running < n.slots * (1 + max_extra) for n in nodes):
             return 0
         # Find candidates without locking the full backlog. Lock only the
         # submission currently considered, with the same order as aggregation.
@@ -131,17 +188,22 @@ def dispatch_once(
             "SELECT s.file_id FROM submissions s "
             "WHERE s.status IN ('EVALUATING','PENDING_SPECIAL') "
             "AND EXISTS (SELECT 1 FROM submission_cases sc "
-            "WHERE sc.file_id=s.file_id AND sc.state='READY') "
+            "WHERE sc.file_id=s.file_id AND sc.state='READY' "
+            "AND (%s OR (s.evaluation_mode='all_cases' AND sc.judge_mode='normal'))) "
             "ORDER BY s.submitted_at LIMIT %s",
-            (DISPATCH_BATCH,),
+            (any(n.free_slots for n in nodes), DISPATCH_BATCH),
         ).fetchall()
         for (candidate_id,) in candidates:
-            if dispatched >= DISPATCH_BATCH or not any(node.free_slots for node in nodes):
+            if dispatched >= DISPATCH_BATCH or not any(n.running < n.slots * (1 + max_extra) for n in nodes):
                 break
+            extras = adaptive.extras(str(candidate_id)) if adaptive is not None and prefetch else {}
+            limits = {n.node_id: n.slots * (1 + extras.get(n.node_id, prefetch)) for n in nodes}
+            available = [n.node_id for n in nodes if n.running < limits[n.node_id]]
+            if not available:
+                continue
             # All points of this submission use the same binary and bundle.
             # Ask PostgreSQL for the matching nodes only. A full heartbeat
             # inventory can contain thousands of digests per node.
-            available = [n.node_id for n in nodes if n.free_slots]
             row = connection.execute(
                 "SELECT s.file_id,s.problem_id,s.scheduling_strategy,s.evaluation_mode,"
                 "s.short_circuit_window,s.submitted_at,c.result,c.task,p.bundle_hash,p.config->>'compare_mode', "
@@ -174,11 +236,12 @@ def dispatch_once(
                 "SELECT test_id, sequence, judge_id, state, judge_mode, limits, "
                 "dispatch_generation FROM submission_cases WHERE file_id=%s "
             )
-            if mode == "all_cases" and effective_strategy in ("cache_aware", "fcfs"):
+            presorted = mode == "all_cases" and effective_strategy in ("cache_aware", "fcfs")
+            if presorted:
                 # Affinity and arrival are identical within a file. For every
                 # free node the same cheapest (or FIFO) prefix wins, including
                 # ties. A planned node override happens after selecting a case.
-                capacity = min(DISPATCH_BATCH - dispatched, sum(n.free_slots for n in nodes))
+                capacity = min(DISPATCH_BATCH - dispatched, sum(max(0, limits[n.node_id] - n.running) for n in nodes))
                 order = "(limits->>'cpu_ms')::bigint, sequence" if effective_strategy == "cache_aware" else "sequence"
                 ready = connection.execute(
                     case_sql + "AND state='READY' ORDER BY " + order + " LIMIT %s",
@@ -203,7 +266,6 @@ def dispatch_once(
             # aware, so this stays comparable across processes and restarts.
             now_ms = time.time() * 1000
             arrival_ms = submitted_at.timestamp() * 1000
-            working_nodes = list(nodes)
             ready_models = [
                 ReadyCase(
                     file_id=str(file_id),
@@ -219,8 +281,22 @@ def dispatch_once(
                 for case in ready
             ]
             pending = []
-            while ready_models and any(node.free_slots for node in working_nodes):
-                assignment = assign(ready_models, working_nodes, effective_strategy, now_ms=now_ms)
+            # Case mode is frozen by compile_flow for the whole submission.
+            # Always use actual free slots across the cluster before queuing
+            # on a busy node, even if its heartbeat reports a cache hit.
+            can_queue = prefetch and mode == "all_cases" and all(case[4] == "normal" for case in ready)
+            while ready_models:
+                working_nodes = nodes
+                if not any(n.free_slots for n in nodes):
+                    if not can_queue:
+                        break
+                    working_nodes = [replace(n, slots=limits[n.node_id]) for n in nodes]
+                    if not any(n.free_slots for n in working_nodes):
+                        break
+                # Changing node load never changes the order of a sorted
+                # single-file prefix. Only rescore its head against the nodes.
+                choices = ready_models[:1] if presorted else ready_models
+                assignment = assign(choices, working_nodes, effective_strategy, now_ms=now_ms)
                 key = (problem_id, assignment.case.test_id)
                 preferred = (plan or {}).get((*key, compile_task["source_hash"]), (plan or {}).get(key))
                 fallback_reason = None
@@ -284,31 +360,16 @@ def dispatch_once(
                 subject = policy["transport"]["eval_task_subject_template"].format(target_node_id=assignment.node_id)
                 pending.append((subject, message))
                 ready_models.remove(assignment.case)
-                for index, node in enumerate(working_nodes):
+                for index, node in enumerate(nodes):
                     if node.node_id == assignment.node_id:
-                        working_nodes[index] = NodeState(
-                            node_id=node.node_id,
-                            slots=node.slots,
+                        nodes[index] = replace(
+                            node,
                             running=node.running + 1,
                             load_score=node.load_score + assignment.estimate_ms,
-                            cached_hashes=node.cached_hashes,
                         )
+                        break
                 dispatched += 1
                 if dispatched >= DISPATCH_BATCH:
                     break
-            nodes = working_nodes
-            # All reservations and outbox rows still commit together.
-            with connection.pipeline():
-                for subject, message in pending:
-                    add_event(connection, str(file_id), subject, message, policy)
-                    connection.execute(
-                        "UPDATE submission_cases SET state='DISPATCHED', target_node_id=%s, "
-                        "dispatch_generation=%s, dispatched_at=now() WHERE file_id=%s AND test_id=%s",
-                        (message["target_node_id"], message["dispatch_generation"], file_id, message["test_id"]),
-                    )
-                if any(message["judge_mode"] == "special" for _, message in pending):
-                    connection.execute(
-                        "UPDATE submissions SET status='PENDING_SPECIAL' WHERE file_id=%s AND status='EVALUATING'",
-                        (file_id,),
-                    )
+            _reserve_batch(connection, file_id, pending)
     return dispatched
