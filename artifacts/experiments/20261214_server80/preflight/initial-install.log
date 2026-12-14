@@ -1,0 +1,9 @@
+
+Starting install...
+Retrieving 'vmlinuz'                                        |  12 MB  00:00     
+Retrieving 'initrd.gz'                                      |  24 MB  00:00     
+Allocating 'initial.qcow2' 100% [================]  83 GB/s |  28 GB  00:00 ETA Allocating 'initial.qcow2'                                  |  28 GB  00:00     
+Creating domain...                                          |         00:00     
+
+Domain is still running. Installation may be in progress.
+You can reconnect to the console to complete the installation process.

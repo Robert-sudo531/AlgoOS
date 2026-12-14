@@ -1,0 +1,20 @@
+{
+  "contest": "cf991-d1-01",
+  "remaining_window_s": 86192.3,
+  "languages_count": 7,
+  "problems": {
+    "cf991A": 76,
+    "cf991B": 61,
+    "cf991C": 69,
+    "cf991D": 72,
+    "cf991E": 61,
+    "cf991F": 222
+  },
+  "submissions": 0,
+  "active_judgehosts": 48,
+  "config": {
+    "lazy_eval_results": 2,
+    "enable_parallel_judging": true,
+    "verification_required": false
+  }
+}

@@ -1,0 +1,23 @@
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     3
+ FINAL  | WA      |    11
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |    34.037 |     31.273 |        15.761 |        29.914
+(1 row)
+

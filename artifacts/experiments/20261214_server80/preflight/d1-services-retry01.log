@@ -1,0 +1,296 @@
+=== 1. VERIFY D1 VMs RUNNING & ADD HOST KEYS ===
+Domain 'a80-domserver' started
+
+Domain 'a80-d1-judge01' started
+
+a80-domserver
+12
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+lab0             UP             10.77.0.21/16 fe80::5054:ff:fe80:215/64 
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.0.21 
+a80-d1-judge01
+56
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+lab0             UP             10.77.0.61/16 fe80::5054:ff:fe80:23d/64 
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.0.61 
+=== 2. GENERATE D1 CREDENTIALS IF ABSENT ===
+=== 3. DEPLOY DOMSERVER (10.77.0.21) ===
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/26214400                 done                            
+Creating filesystem with 26214400 4k blocks and 6553600 inodes
+Filesystem UUID: 8ae7b722-8ca3-4e30-8756-47d2882aaeca
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424, 20480000, 23887872
+
+Allocating group tables:   0/800       done                            
+Writing inode tables:   0/800       done                            
+Creating journal (131072 blocks): done
+Writing superblocks and filesystem accounting information:   0/800       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: mariadb:11.4
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/judgehost:9.0.1
+REPOSITORY           TAG       DIGEST    IMAGE ID       CREATED       SIZE
+domjudge/judgehost   9.0.1     <none>    92dc1022530e   7 days ago    2.43GB
+domjudge/domserver   9.0.1     <none>    3dcfd47c1a6a   7 days ago    664MB
+mariadb              11.4      <none>    5ffa632eb4ea   11 days ago   334MB
+ Network dj-baseline_default  Creating
+ Network dj-baseline_default  Created
+ Volume "dj-baseline_domserver-config"  Creating
+ Volume "dj-baseline_domserver-config"  Created
+ Volume "dj-baseline_mariadb-data"  Creating
+ Volume "dj-baseline_mariadb-data"  Created
+ Container dj-baseline-mariadb-1  Creating
+ Container dj-baseline-mariadb-1  Created
+ Container dj-baseline-domserver-1  Creating
+ Container dj-baseline-domserver-1  Created
+ Container dj-baseline-mariadb-1  Starting
+ Container dj-baseline-mariadb-1  Started
+ Container dj-baseline-mariadb-1  Waiting
+ Container dj-baseline-mariadb-1  Healthy
+ Container dj-baseline-domserver-1  Starting
+ Container dj-baseline-domserver-1  Started
+Waiting for domserver initialization...
+DB imported AlgoOS languages: 7
+NAME                      IMAGE                      COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+dj-baseline-domserver-1   domjudge/domserver:9.0.1   "/scripts/start.sh"      domserver   33 seconds ago   Up 21 seconds (healthy)   10.77.0.21:12345->80/tcp
+dj-baseline-mariadb-1     mariadb:11.4               "docker-entrypoint.s…"   mariadb     45 seconds ago   Up 32 seconds (healthy)   3306/tcp
+=== 4. BUILD PRIVATE ACCESS JSON & CONFIGURE CONTEST FROM LOAD VM ===
+CF991 baseline verified: 561 official cases
+CF991 baseline verified: 561 official cases
+=== 5. DEPLOY D1 JUDGEHOST WITH 48 INDEPENDENT DAEMONS (10.77.0.61) ===
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/20971520                 done                            
+Creating filesystem with 20971520 4k blocks and 5242880 inodes
+Filesystem UUID: c400d6e4-2aa3-4f52-ace0-9b6c8a5f6b17
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424, 20480000
+
+Allocating group tables:   0/640       done                            
+Writing inode tables:   0/640       done                            
+Creating journal (131072 blocks): done
+Writing superblocks and filesystem accounting information:   0/640       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: mariadb:11.4
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/judgehost:9.0.1
+REPOSITORY           TAG       DIGEST    IMAGE ID       CREATED       SIZE
+domjudge/judgehost   9.0.1     <none>    92dc1022530e   7 days ago    2.43GB
+domjudge/domserver   9.0.1     <none>    3dcfd47c1a6a   7 days ago    664MB
+mariadb              11.4      <none>    5ffa632eb4ea   11 days ago   334MB
+d9bd4ab565e5e2f6364bc4df2d7ae2dde2272758b22865c2334392536b41ea2f
+judgehost domjudge uid:gid = 1001:1001
+ Container dj-d1-00-judgehost-1  Creating
+ Container dj-d1-00-judgehost-1  Created
+ Container dj-d1-00-judgehost-1  Starting
+ Container dj-d1-00-judgehost-1  Started
+ Container dj-d1-03-judgehost-1  Creating
+ Container dj-d1-05-judgehost-1  Creating
+ Container dj-d1-01-judgehost-1  Creating
+ Container dj-d1-04-judgehost-1  Creating
+ Container dj-d1-06-judgehost-1  Creating
+ Container dj-d1-02-judgehost-1  Creating
+ Container dj-d1-08-judgehost-1  Creating
+ Container dj-d1-07-judgehost-1  Creating
+ Container dj-d1-03-judgehost-1  Created
+ Container dj-d1-03-judgehost-1  Starting
+ Container dj-d1-02-judgehost-1  Created
+ Container dj-d1-01-judgehost-1  Created
+ Container dj-d1-05-judgehost-1  Created
+ Container dj-d1-04-judgehost-1  Created
+ Container dj-d1-06-judgehost-1  Created
+ Container dj-d1-06-judgehost-1  Starting
+ Container dj-d1-05-judgehost-1  Starting
+ Container dj-d1-02-judgehost-1  Starting
+ Container dj-d1-01-judgehost-1  Starting
+ Container dj-d1-04-judgehost-1  Starting
+ Container dj-d1-07-judgehost-1  Created
+ Container dj-d1-08-judgehost-1  Created
+ Container dj-d1-07-judgehost-1  Starting
+ Container dj-d1-08-judgehost-1  Starting
+ Container dj-d1-02-judgehost-1  Started
+ Container dj-d1-03-judgehost-1  Started
+ Container dj-d1-01-judgehost-1  Started
+ Container dj-d1-06-judgehost-1  Started
+ Container dj-d1-04-judgehost-1  Started
+ Container dj-d1-07-judgehost-1  Started
+ Container dj-d1-05-judgehost-1  Started
+ Container dj-d1-08-judgehost-1  Started
+ Container dj-d1-14-judgehost-1  Creating
+ Container dj-d1-11-judgehost-1  Creating
+ Container dj-d1-13-judgehost-1  Creating
+ Container dj-d1-12-judgehost-1  Creating
+ Container dj-d1-15-judgehost-1  Creating
+ Container dj-d1-09-judgehost-1  Creating
+ Container dj-d1-16-judgehost-1  Creating
+ Container dj-d1-10-judgehost-1  Creating
+ Container dj-d1-13-judgehost-1  Created
+ Container dj-d1-12-judgehost-1  Created
+ Container dj-d1-14-judgehost-1  Created
+ Container dj-d1-11-judgehost-1  Created
+ Container dj-d1-09-judgehost-1  Created
+ Container dj-d1-15-judgehost-1  Created
+ Container dj-d1-13-judgehost-1  Starting
+ Container dj-d1-09-judgehost-1  Starting
+ Container dj-d1-15-judgehost-1  Starting
+ Container dj-d1-11-judgehost-1  Starting
+ Container dj-d1-14-judgehost-1  Starting
+ Container dj-d1-12-judgehost-1  Starting
+ Container dj-d1-10-judgehost-1  Created
+ Container dj-d1-16-judgehost-1  Created
+ Container dj-d1-10-judgehost-1  Starting
+ Container dj-d1-16-judgehost-1  Starting
+ Container dj-d1-13-judgehost-1  Started
+ Container dj-d1-15-judgehost-1  Started
+ Container dj-d1-12-judgehost-1  Started
+ Container dj-d1-10-judgehost-1  Started
+ Container dj-d1-11-judgehost-1  Started
+ Container dj-d1-09-judgehost-1  Started
+ Container dj-d1-14-judgehost-1  Started
+ Container dj-d1-16-judgehost-1  Started
+ Container dj-d1-20-judgehost-1  Creating
+ Container dj-d1-23-judgehost-1  Creating
+ Container dj-d1-17-judgehost-1  Creating
+ Container dj-d1-18-judgehost-1  Creating
+ Container dj-d1-21-judgehost-1  Creating
+ Container dj-d1-19-judgehost-1  Creating
+ Container dj-d1-22-judgehost-1  Creating
+ Container dj-d1-24-judgehost-1  Creating
+ Container dj-d1-20-judgehost-1  Created
+ Container dj-d1-20-judgehost-1  Starting
+ Container dj-d1-17-judgehost-1  Created
+ Container dj-d1-18-judgehost-1  Created
+ Container dj-d1-21-judgehost-1  Created
+ Container dj-d1-23-judgehost-1  Created
+ Container dj-d1-18-judgehost-1  Starting
+ Container dj-d1-21-judgehost-1  Starting
+ Container dj-d1-17-judgehost-1  Starting
+ Container dj-d1-23-judgehost-1  Starting
+ Container dj-d1-19-judgehost-1  Created
+ Container dj-d1-22-judgehost-1  Created
+ Container dj-d1-22-judgehost-1  Starting
+ Container dj-d1-19-judgehost-1  Starting
+ Container dj-d1-24-judgehost-1  Created
+ Container dj-d1-24-judgehost-1  Starting
+ Container dj-d1-20-judgehost-1  Started
+ Container dj-d1-18-judgehost-1  Started
+ Container dj-d1-21-judgehost-1  Started
+ Container dj-d1-23-judgehost-1  Started
+ Container dj-d1-17-judgehost-1  Started
+ Container dj-d1-22-judgehost-1  Started
+ Container dj-d1-19-judgehost-1  Started
+ Container dj-d1-24-judgehost-1  Started
+ Container dj-d1-29-judgehost-1  Creating
+ Container dj-d1-27-judgehost-1  Creating
+ Container dj-d1-28-judgehost-1  Creating
+ Container dj-d1-26-judgehost-1  Creating
+ Container dj-d1-31-judgehost-1  Creating
+ Container dj-d1-32-judgehost-1  Creating
+ Container dj-d1-25-judgehost-1  Creating
+ Container dj-d1-30-judgehost-1  Creating
+ Container dj-d1-31-judgehost-1  Created
+ Container dj-d1-25-judgehost-1  Created
+ Container dj-d1-27-judgehost-1  Created
+ Container dj-d1-28-judgehost-1  Created
+ Container dj-d1-26-judgehost-1  Created
+ Container dj-d1-32-judgehost-1  Created
+ Container dj-d1-29-judgehost-1  Created
+ Container dj-d1-31-judgehost-1  Starting
+ Container dj-d1-25-judgehost-1  Starting
+ Container dj-d1-27-judgehost-1  Starting
+ Container dj-d1-28-judgehost-1  Starting
+ Container dj-d1-29-judgehost-1  Starting
+ Container dj-d1-26-judgehost-1  Starting
+ Container dj-d1-32-judgehost-1  Starting
+ Container dj-d1-30-judgehost-1  Created
+ Container dj-d1-30-judgehost-1  Starting
+ Container dj-d1-31-judgehost-1  Started
+ Container dj-d1-25-judgehost-1  Started
+ Container dj-d1-28-judgehost-1  Started
+ Container dj-d1-27-judgehost-1  Started
+ Container dj-d1-26-judgehost-1  Started
+ Container dj-d1-30-judgehost-1  Started
+ Container dj-d1-29-judgehost-1  Started
+ Container dj-d1-32-judgehost-1  Started
+ Container dj-d1-36-judgehost-1  Creating
+ Container dj-d1-39-judgehost-1  Creating
+ Container dj-d1-33-judgehost-1  Creating
+ Container dj-d1-35-judgehost-1  Creating
+ Container dj-d1-40-judgehost-1  Creating
+ Container dj-d1-34-judgehost-1  Creating
+ Container dj-d1-37-judgehost-1  Creating
+ Container dj-d1-38-judgehost-1  Creating
+ Container dj-d1-39-judgehost-1  Created
+ Container dj-d1-39-judgehost-1  Starting
+ Container dj-d1-35-judgehost-1  Created
+ Container dj-d1-35-judgehost-1  Starting
+ Container dj-d1-34-judgehost-1  Created
+ Container dj-d1-36-judgehost-1  Created
+ Container dj-d1-40-judgehost-1  Created
+ Container dj-d1-33-judgehost-1  Created
+ Container dj-d1-36-judgehost-1  Starting
+ Container dj-d1-40-judgehost-1  Starting
+ Container dj-d1-34-judgehost-1  Starting
+ Container dj-d1-37-judgehost-1  Created
+ Container dj-d1-33-judgehost-1  Starting
+ Container dj-d1-37-judgehost-1  Starting
+ Container dj-d1-38-judgehost-1  Created
+ Container dj-d1-38-judgehost-1  Starting
+ Container dj-d1-39-judgehost-1  Started
+ Container dj-d1-35-judgehost-1  Started
+ Container dj-d1-34-judgehost-1  Started
+ Container dj-d1-40-judgehost-1  Started
+ Container dj-d1-36-judgehost-1  Started
+ Container dj-d1-33-judgehost-1  Started
+ Container dj-d1-37-judgehost-1  Started
+ Container dj-d1-38-judgehost-1  Started
+ Container dj-d1-44-judgehost-1  Creating
+ Container dj-d1-45-judgehost-1  Creating
+ Container dj-d1-41-judgehost-1  Creating
+ Container dj-d1-42-judgehost-1  Creating
+ Container dj-d1-43-judgehost-1  Creating
+ Container dj-d1-46-judgehost-1  Creating
+ Container dj-d1-47-judgehost-1  Creating
+ Container dj-d1-43-judgehost-1  Created
+ Container dj-d1-41-judgehost-1  Created
+ Container dj-d1-47-judgehost-1  Created
+ Container dj-d1-42-judgehost-1  Created
+ Container dj-d1-46-judgehost-1  Created
+ Container dj-d1-45-judgehost-1  Created
+ Container dj-d1-44-judgehost-1  Created
+ Container dj-d1-43-judgehost-1  Starting
+ Container dj-d1-47-judgehost-1  Starting
+ Container dj-d1-46-judgehost-1  Starting
+ Container dj-d1-42-judgehost-1  Starting
+ Container dj-d1-41-judgehost-1  Starting
+ Container dj-d1-45-judgehost-1  Starting
+ Container dj-d1-44-judgehost-1  Starting
+ Container dj-d1-43-judgehost-1  Started
+ Container dj-d1-46-judgehost-1  Started
+ Container dj-d1-41-judgehost-1  Started
+ Container dj-d1-47-judgehost-1  Started
+ Container dj-d1-45-judgehost-1  Started
+ Container dj-d1-44-judgehost-1  Started
+ Container dj-d1-42-judgehost-1  Started
+Running judgehost containers on a80-d1-judge01: 48
+Distinct domjudge-run UIDs across 48 containers: 48
+=== 6. SYNC CLOCKS FOR D1 GUESTS (21, 30, 61) ===
+D1_SERVICES_DONE

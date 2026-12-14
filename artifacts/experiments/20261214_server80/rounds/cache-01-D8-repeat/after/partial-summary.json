@@ -1,0 +1,14 @@
+{
+  "exit_code": 124,
+  "accepted": 300,
+  "terminal": 0,
+  "pending_undrained": 300,
+  "submit_errors": 0,
+  "sample_errors": [],
+  "verdicts": {},
+  "first_send_to_last_observed_s": -0.037,
+  "drain_s": -131.003,
+  "turnaround_p50_s": null,
+  "turnaround_p95_s": null,
+  "turnaround_p99_s": null
+}

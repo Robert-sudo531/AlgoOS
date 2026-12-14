@@ -1,0 +1,7 @@
+table inet algoos80 {
+	chain isolate {
+		type filter hook forward priority -20; policy accept;
+		iifname { "br80-svc", "br80-exec" } oifname != { "br80-svc", "br80-exec" } drop
+		oifname { "br80-svc", "br80-exec" } iifname != { "br80-svc", "br80-exec" } drop
+	}
+}

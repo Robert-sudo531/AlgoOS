@@ -1,0 +1,84 @@
+=== /proc/stat ===
+cpu  512155 0 321486 50573622 1872 0 10336 366 0 0
+cpu0 7071 0 6285 904164 15 0 2189 4 0 0
+cpu1 7620 0 6585 903477 171 0 1130 4 0 0
+cpu2 7246 0 6389 904162 143 0 894 5 0 0
+cpu3 10935 0 6627 900202 106 0 641 5 0 0
+=== /proc/pressure ===
+==> /proc/pressure/cpu <==
+some avg10=0.00 avg60=0.00 avg300=0.00 total=16093917
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+==> /proc/pressure/memory <==
+some avg10=0.00 avg60=0.00 avg300=0.00 total=1410
+full avg10=0.00 avg60=0.00 avg300=0.00 total=1392
+
+==> /proc/pressure/io <==
+some avg10=0.00 avg60=0.00 avg300=0.00 total=1263410
+full avg10=0.00 avg60=0.00 avg300=0.00 total=1215506
+=== df ===
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/vda2      26868903936 2151014400 23327059968   9% /
+/dev/vda4      20956790784  105517056 19760758784   1% /var/cache/algoos
+=== du cache ===
+0	/var/cache/algoos/compile-80-a1
+83902119	/var/cache/algoos/eval-80-a1
+0	/var/cache/algoos/lost+found
+28693	/var/cache/algoos/special-80-a1
+=== cgroups ===
+--- algoos_636f6d70696c652d38302d6131.slice (/algoos_636f6d70696c652d38302d6131.slice) ---
+usage_usec 3851483491
+user_usec 3497822022
+system_usec 353661468
+nice_usec 0
+nr_periods 5786
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.current=189071360
+memory.peak=1063923712
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+--- algoos_6576616c2d38302d6131.slice (/algoos_6576616c2d38302d6131.slice) ---
+usage_usec 4466272002
+user_usec 1639030976
+system_usec 2827241026
+nice_usec 0
+nr_periods 5918
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.current=650190848
+memory.peak=5126995968
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+--- algoos_7370656369616c2d38302d6131.slice (/algoos_7370656369616c2d38302d6131.slice) ---
+usage_usec 10256300
+user_usec 7902911
+system_usec 2353388
+nice_usec 0
+nr_periods 5872
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.current=88145920
+memory.peak=99635200
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+=== cache files ===
+6259

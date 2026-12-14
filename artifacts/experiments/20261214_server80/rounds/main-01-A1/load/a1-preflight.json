@@ -1,0 +1,116 @@
+{
+  "health": {
+    "status": "ok",
+    "node": "control-80",
+    "planning_mode": "roles",
+    "role_roster_sha256": "sha256:2f135be9870fbf6062e8d36856d786af7efe58b04770a1617e006f3c0a1a00ec",
+    "deployment_pause_supported": true,
+    "deployment_paused": false,
+    "submission_inflight": 0
+  },
+  "nodes": [
+    {
+      "node_id": "compile-80-a1",
+      "role": "compile",
+      "version": "1.0.0",
+      "slots_total": 12,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "machine_id": "exec80",
+      "resource_profile_sha256": "sha256:a255abbb146b87f5ecb5c025b45f9497d256e18d0d8c2fe6359a065c751119ce",
+      "runtime_api": 1,
+      "runtime_cpu_quota_us": 12000000,
+      "runtime_cpu_period_us": 1000000,
+      "runtime_memory_max_bytes": 26038239232,
+      "admission_error": null,
+      "admitted": true,
+      "last_heartbeat": "2026-12-13T15:04:41.442675+00:00"
+    },
+    {
+      "node_id": "control-80",
+      "role": "control",
+      "version": "1.0.0",
+      "slots_total": 1,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "machine_id": null,
+      "resource_profile_sha256": null,
+      "runtime_api": null,
+      "runtime_cpu_quota_us": null,
+      "runtime_cpu_period_us": null,
+      "runtime_memory_max_bytes": null,
+      "admission_error": null,
+      "admitted": true,
+      "last_heartbeat": "2026-12-13T15:04:40.882398+00:00"
+    },
+    {
+      "node_id": "eval-80-a1",
+      "role": "eval",
+      "version": "1.0.0",
+      "slots_total": 30,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "machine_id": "exec80",
+      "resource_profile_sha256": "sha256:5bcd40c64c38c7822f96b258b6e0ff807fc80168d2cd67a290146ee2bd490df3",
+      "runtime_api": 1,
+      "runtime_cpu_quota_us": 30000000,
+      "runtime_cpu_period_us": 1000000,
+      "runtime_memory_max_bytes": 77577846784,
+      "admission_error": null,
+      "admitted": true,
+      "last_heartbeat": "2026-12-13T15:04:41.789959+00:00"
+    },
+    {
+      "node_id": "special-80-a1",
+      "role": "special",
+      "version": "1.0.0",
+      "slots_total": 6,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "machine_id": "exec80",
+      "resource_profile_sha256": "sha256:5f87806588cd243cfb677e97ae6b71e418a8e882b0e90cb161cd930ad71e51d8",
+      "runtime_api": 1,
+      "runtime_cpu_quota_us": 6000000,
+      "runtime_cpu_period_us": 1000000,
+      "runtime_memory_max_bytes": 13153337344,
+      "admission_error": null,
+      "admitted": true,
+      "last_heartbeat": "2026-12-13T15:04:41.723225+00:00"
+    }
+  ],
+  "problems": {
+    "cf991A": 76,
+    "cf991B": 61,
+    "cf991C": 69,
+    "cf991D": 72,
+    "cf991E": 61,
+    "cf991F": 222
+  },
+  "counts": {
+    "submissions": 0,
+    "compile_jobs": 0,
+    "submission_cases": 0,
+    "eval_results": 0,
+    "outbox": 0
+  },
+  "migrations": [
+    "001_init.sql",
+    "002_dispatch_generation.sql",
+    "003_reaper_and_sessions.sql",
+    "004_role_admission.sql",
+    "005_control_wakeup.sql",
+    "006_dispatch_notifications.sql"
+  ],
+  "stream": {
+    "messages": 585,
+    "bytes": 296790
+  }
+}

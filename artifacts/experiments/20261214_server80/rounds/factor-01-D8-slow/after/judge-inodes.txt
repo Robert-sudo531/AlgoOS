@@ -1,0 +1,72 @@
+=== judge01 ===
+/dev/vdb         6.0M  183K  5.9M    3% /var/lib/docker
+/dev/vdb         23G  3.7G   18G  18% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0
+=== judge02 ===
+/dev/vdb         6.0M  268K  5.8M    5% /var/lib/docker
+/dev/vdb         23G  4.4G   17G  21% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0
+=== judge03 ===
+/dev/vdb         6.0M  167K  5.9M    3% /var/lib/docker
+/dev/vdb         23G  3.6G   18G  17% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0
+=== judge04 ===
+/dev/vdb         6.0M  262K  5.8M    5% /var/lib/docker
+/dev/vdb         23G  4.5G   17G  21% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0
+=== judge05 ===
+/dev/vdb         6.0M  177K  5.9M    3% /var/lib/docker
+/dev/vdb         23G  3.8G   18G  18% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0
+=== judge06 ===
+/dev/vdb         6.0M  265K  5.8M    5% /var/lib/docker
+/dev/vdb         23G  3.9G   18G  19% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0
+=== judge07 ===
+/dev/vdb         6.0M  249K  5.8M    5% /var/lib/docker
+/dev/vdb         23G  4.3G   17G  20% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0
+=== judge08 ===
+/dev/vdb         6.0M  184K  5.9M    3% /var/lib/docker
+/dev/vdb         23G  3.6G   18G  18% /var/lib/docker
+/dj-d8-05-judgehost-1 restarts=0
+/dj-d8-04-judgehost-1 restarts=0
+/dj-d8-03-judgehost-1 restarts=0
+/dj-d8-02-judgehost-1 restarts=0
+/dj-d8-01-judgehost-1 restarts=0
+/dj-d8-00-judgehost-1 restarts=0

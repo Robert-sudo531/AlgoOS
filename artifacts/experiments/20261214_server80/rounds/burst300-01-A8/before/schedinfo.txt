@@ -1,0 +1,132 @@
+=== a80-load ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-control ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-data ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec01 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec02 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec03 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec04 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec05 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec06 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec07 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-a8-exec08 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+

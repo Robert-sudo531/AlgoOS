@@ -1,0 +1,50 @@
+{
+  "telemetry": {
+    "sample_count": 185,
+    "t_start": null,
+    "t_end": null,
+    "host_mem_used_gib_avg": 16688.32,
+    "host_mem_used_gib_peak": 20241.03
+  },
+  "domstats_delta": {
+    "vm_count": 3,
+    "total_vm_cpu_s": 13961.99,
+    "exec_cpu_s": 10602.86,
+    "data_or_domserver_cpu_s": 2108.98,
+    "control_cpu_s": 1250.15,
+    "exec_wr_mib": 1198.31,
+    "exec_rd_mib": 69.17,
+    "exec_flushes": 3685,
+    "data_or_domserver_wr_mib": 16656.07,
+    "data_or_domserver_rd_mib": 4.73,
+    "data_or_domserver_flushes": 300330,
+    "per_vm": {
+      "a80-control": {
+        "cpu_s": 1250.15,
+        "wr_mib": 129.32,
+        "rd_mib": 1.18,
+        "flushes": 1885,
+        "rx_mib": 2672.67,
+        "tx_mib": 2623.02
+      },
+      "a80-exec": {
+        "cpu_s": 10602.86,
+        "wr_mib": 1198.31,
+        "rd_mib": 69.17,
+        "flushes": 3685,
+        "rx_mib": 1012.96,
+        "tx_mib": 1890.24
+      },
+      "a80-data": {
+        "cpu_s": 2108.98,
+        "wr_mib": 16656.07,
+        "rd_mib": 4.73,
+        "flushes": 300330,
+        "rx_mib": 4332.46,
+        "tx_mib": 3670.35
+      }
+    }
+  },
+  "db_reconcile": {},
+  "dj_reconcile": {}
+}

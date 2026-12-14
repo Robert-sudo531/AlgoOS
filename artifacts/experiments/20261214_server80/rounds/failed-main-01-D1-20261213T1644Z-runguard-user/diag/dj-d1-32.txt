@@ -1,0 +1,78 @@
+=== PASSWD ===
+domjudge:x:1001:1001::/home/domjudge:/bin/sh
+domjudge-run-32:x:62860:65534::/nonexistent:/bin/false
+=== START.SH ===
+#!/bin/bash -e
+
+function file_or_env {
+    file=${1}_FILE
+    if [ -n "${!file}" ]; then
+        cat "${!file}"
+    else
+        echo -n "${!1}"
+    fi
+}
+
+echo "[..] Setting timezone"
+ln -snf "/usr/share/zoneinfo/${CONTAINER_TIMEZONE}" /etc/localtime
+echo "${CONTAINER_TIMEZONE}" > /etc/timezone
+dpkg-reconfigure -f noninteractive tzdata
+echo "[ok] Container timezone set to: ${CONTAINER_TIMEZONE}"; echo
+
+cd /opt/domjudge/judgehost
+
+JUDGEDAEMON_PASSWORD=$(file_or_env JUDGEDAEMON_PASSWORD)
+
+echo "[..] Setting up restapi file"
+if [[ -f /opt/domjudge/judgehost/legacy ]]
+then
+  echo "default	${DOMSERVER_BASEURL}api	${JUDGEDAEMON_USERNAME}	${JUDGEDAEMON_PASSWORD}" > etc/restapi.secret
+else
+  echo "default	${DOMSERVER_BASEURL}api/v4	${JUDGEDAEMON_USERNAME}	${JUDGEDAEMON_PASSWORD}" > etc/restapi.secret
+fi
+echo "[ok] Restapi file set up"; echo
+
+echo "[..] Setting up cgroups"
+bin/create_cgroups
+echo "[ok] cgroups set up"; echo
+
+echo "[..] Copying resolv.conf to chroot"
+cp /etc/resolv.conf /chroot/domjudge/etc/resolv.conf
+echo "[ok] resolv.conf copied"; echo
+
+if ! id "domjudge-run-${DAEMON_ID}" > /dev/null 2>&1; then
+  groupadd -g "${RUN_USER_UID_GID}" domjudge-run
+  useradd -u "${RUN_USER_UID_GID}" -N -d /nonexistent -g nogroup -s /bin/false "domjudge-run-${DAEMON_ID}"
+fi
+exec sudo -u domjudge DOMJUDGE_CREATE_WRITABLE_TEMP_DIR="${DOMJUDGE_CREATE_WRITABLE_TEMP_DIR}" /opt/domjudge/judgehost/bin/judgedaemon -n "${DAEMON_ID}"
+=== JUDGEHOST LOGS ===
+[Dec 13 16:47:02.584] judgedaemon[54]:   💾 Fetched new testcase 19.
+[Dec 13 16:47:02.807] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.006s (CPU: 0.002s), result: correct
+[Dec 13 16:47:02.807] judgedaemon[54]:   🏃 Running testcase 20...
+[Dec 13 16:47:02.834] judgedaemon[54]:   💾 Fetched new testcase 20.
+[Dec 13 16:47:03.093] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 16:47:03.093] judgedaemon[54]:   🏃 Running testcase 21...
+[Dec 13 16:47:03.120] judgedaemon[54]:   💾 Fetched new testcase 21.
+[Dec 13 16:47:03.421] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 16:47:03.421] judgedaemon[54]:   🏃 Running testcase 22...
+[Dec 13 16:47:03.445] judgedaemon[54]:   💾 Fetched new testcase 22.
+[Dec 13 16:47:03.678] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 16:47:03.678] judgedaemon[54]:   🏃 Running testcase 23...
+[Dec 13 16:47:03.705] judgedaemon[54]:   💾 Fetched new testcase 23.
+[Dec 13 16:47:03.953] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.003s (CPU: 0.002s), result: correct
+[Dec 13 16:47:03.953] judgedaemon[54]:   🏃 Running testcase 24...
+[Dec 13 16:47:03.982] judgedaemon[54]:   💾 Fetched new testcase 24.
+[Dec 13 16:47:04.210] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 16:47:04.210] judgedaemon[54]:   🏃 Running testcase 25...
+[Dec 13 16:47:04.237] judgedaemon[54]:   💾 Fetched new testcase 25.
+[Dec 13 16:47:04.473] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.003s (CPU: 0.002s), result: correct
+[Dec 13 16:47:04.473] judgedaemon[54]:   🏃 Running testcase 26...
+[Dec 13 16:47:04.515] judgedaemon[54]:   💾 Fetched new testcase 26.
+[Dec 13 16:47:04.750] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.006s (CPU: 0.004s), result: correct
+[Dec 13 16:47:04.781] judgedaemon[54]: ⇝ Received 10 'judging_run' judge tasks (endpoint default)
+[Dec 13 16:47:04.781] judgedaemon[54]:   Working directory: /opt/domjudge/judgehost/judgings/a80-d1-judge01-32/endpoint-default/278/278
+[Dec 13 16:47:04.790] judgedaemon[54]:   🏃 Running testcase 27...
+[Dec 13 16:47:04.819] judgedaemon[54]:   💾 Fetched new testcase 27.
+[Dec 13 16:47:05.064] judgedaemon[54]:   [0;32m✔[0m  ...done in 0.004s (CPU: 0.002s), result: correct
+[Dec 13 16:47:05.064] judgedaemon[54]:   🏃 Running testcase 28...
+[Dec 13 16:47:05.096] judgedaemon[54]:   💾 Fetched new testcase 28.

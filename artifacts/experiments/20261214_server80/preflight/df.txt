@@ -1,0 +1,12 @@
+Filesystem     Type   Size  Used Avail Use% Mounted on
+tmpfs          tmpfs   38G  2.8M   38G   1% /run
+/dev/vda3      ext4   319G  2.4G  304G   1% /
+tmpfs          tmpfs   94G     0   94G   0% /dev/shm
+tmpfs          tmpfs   94G     0   94G   0% /tmp
+none           tmpfs  1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none           tmpfs  1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+/dev/vda2      vfat   197M  6.3M  191M   4% /boot/efi
+none           tmpfs  1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none           tmpfs  1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+none           tmpfs  1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyS0.service
+tmpfs          tmpfs   19G  8.0K   19G   1% /run/user/0

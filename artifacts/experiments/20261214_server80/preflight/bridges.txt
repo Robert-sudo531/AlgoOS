@@ -1,0 +1,7 @@
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             00:16:3e:37:28:1c <BROADCAST,MULTICAST,UP,LOWER_UP> 
+virbr0           DOWN           52:54:00:e1:66:52 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br80-svc         UP             0a:52:77:b8:4c:06 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br80-exec        UP             5e:9d:f1:0b:f2:e7 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+v80exec@v80svc   UP             8e:c4:95:f4:a6:41 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+v80svc@v80exec   UP             ca:c2:15:32:22:20 <BROADCAST,MULTICAST,UP,LOWER_UP> 

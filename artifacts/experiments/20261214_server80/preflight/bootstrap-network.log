@@ -1,0 +1,25 @@
+nic=$(ls /sys/class/net | grep -v '^lo$' | head -1); printf 'auto %s
+[?2004l[?2004h> iface %s inet dhcp
+[?2004l[?2004h> ' "$nic" "$nic" >/etc/network/interfaces.d/prep; ifup "$nic"; ip -br a; systemctl enable --now ssh; echo NET_READY
+[?2004ldhcpcd-10.1.0 starting
+enp6s0: waiting for carrier
+enp6s0: carrier acquired
+DUID 00:01:00:01:32:b1:61:69:52:54:00:80:fa:01
+enp6s0: IAID 00:80:fa:01
+enp6s0: adding address fe80::5a4:c490:775b:e49
+enp6s0: soliciting a DHCP lease
+enp6s0: soliciting an IPv6 router
+enp6s0: offered 192.168.122.2 from 192.168.122.1
+enp6s0: probing address 192.168.122.2/24
+enp6s0: leased 192.168.122.2 for 3600 seconds
+enp6s0: adding route to 192.168.122.0/24
+enp6s0: adding default route via 192.168.122.1
+[36mlo               [0mUNKNOWN        [35m127.0.0.1[0m/8 [34m::1[0m/128 
+[36menp6s0           [0m[32mUP             [0m[35m192.168.122.2[0m/24 [34mfe80::5a4:c490:775b:e49[0m/64 
+Synchronizing state of ssh.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable ssh
+[   16.150694] systemd-ssh-generator[938]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[   16.305378] systemd-ssh-generator[962]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[   16.464803] systemd-ssh-generator[984]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+NET_READY
+[?2004hroot@initial:~# 

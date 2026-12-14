@@ -1,0 +1,193 @@
+=== 1. STAGE EXEC PACKAGE ===
+=== 2. EXEC CACHE PARTITION & RUNTIME ACTIVATION ===
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/5242880               done                            
+Creating filesystem with 5242880 4k blocks and 1313280 inodes
+Filesystem UUID: 989bc62e-7c4b-4603-834a-a308d16b60cc
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/160       done                            
+Writing inode tables:   0/160       done                            
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information:   0/160       done
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        26G  2.0G   22G   9% /
+/dev/vda4        20G  2.1M   19G   1% /var/cache/algoos
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-a1.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-a1.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-a1.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-a1.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-a1.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-a1.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-a1.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-a1.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-a1.service' → '/etc/systemd/system/algoos-special-worker@special-80-a1.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-a1.service' → '/etc/systemd/system/algoos-special-agent@special-80-a1.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:6667b9654e377482e6c0caabe709bfc20fc9b71a79bea4821eef3690c8725f4b", "machine_id": "exec80", "node_ids": ["compile-80-a1", "eval-80-a1", "special-80-a1"], "deployment_executed": true}
+=== 3. LOAD INPUTS & RESULTS VOLUME ===
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/11534336                 done                            
+Creating filesystem with 11534336 4k blocks and 2883584 inodes
+Filesystem UUID: 69536c1b-2c05-4faa-b14e-d120541985ea
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424
+
+Allocating group tables:   0/352       done                            
+Writing inode tables:   0/352       done                            
+Creating journal (65536 blocks): done
+Writing superblocks and filesystem accounting information:   0/352       done
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        26G  2.1G   22G   9% /
+/dev/vdb         44G  2.1M   41G   1% /srv/algoos-results
+LOAD_INPUTS_OK
+=== 4. CLOCK SYNC & BEFORE/AFTER MEASUREMENT ===
+--- Clocks BEFORE sync ---
+guest	host_mid_ns	guest_ns	offset_ms	rtt_ms
+10.77.0.10	1797173894531825725	1797173893947000672	-584.825	142.820
+10.77.0.20	1797173894773728135	1797173894365152474	-408.576	293.252
+10.77.0.30	1797173895014618272	1797173894127131873	-887.486	140.637
+10.77.0.51	1797173895177869683	1797173893552973032	-1624.897	138.653
+--- Clocks AFTER sync ---
+guest	host_mid_ns	guest_ns	offset_ms	rtt_ms
+10.77.0.10	1797173895904088829	1797173895839568569	-64.520	150.037
+10.77.0.20	1797173896078253323	1797173896013031979	-65.221	149.140
+10.77.0.30	1797173896247696237	1797173896174797560	-72.899	140.241
+10.77.0.51	1797173896422716969	1797173896363436023	-59.281	161.862
+=== 5. VERIFY WHITELISTED PROCESS ENV ===
+--- 10.77.0.10 algoos-api.service ---
+ALGOOS_CONTROL_ACK_WAIT=60
+ALGOOS_CONTROL_NODE_ID=control-80
+ALGOOS_CONTROL_POLL_SECONDS=1
+ALGOOS_DB_POOL_SIZE=8
+ALGOOS_EVAL_ACK_WAIT=60
+ALGOOS_EVAL_ADAPTIVE=1
+ALGOOS_EVAL_ASYNC_RESULTS=1
+ALGOOS_EVAL_PREFETCH=1
+ALGOOS_OUTBOX_PARALLEL=8
+ALGOOS_PLANNING_MODE=roles
+ALGOOS_PROBLEMS_DIR=/opt/formal-problems
+ALGOOS_RESULT_BATCH_SIZE=16
+ALGOOS_RESULT_WORKERS=1
+ALGOOS_ROLE_MANIFEST=/etc/algoos/role_roster.json
+ALGOOS_SCHEDULING_STRATEGY=cache_aware
+ALGOOS_SUBMIT_RATE_LIMIT=600
+ALGOOS_TRACE_DISPATCH=0
+ALGOOS_WORKER_TRACE=0
+--- 10.77.0.10 algoos-control.service ---
+ALGOOS_CONTROL_ACK_WAIT=60
+ALGOOS_CONTROL_NODE_ID=control-80
+ALGOOS_CONTROL_POLL_SECONDS=1
+ALGOOS_DB_POOL_SIZE=8
+ALGOOS_EVAL_ACK_WAIT=60
+ALGOOS_EVAL_ADAPTIVE=1
+ALGOOS_EVAL_ASYNC_RESULTS=1
+ALGOOS_EVAL_PREFETCH=1
+ALGOOS_OUTBOX_PARALLEL=8
+ALGOOS_PLANNING_MODE=roles
+ALGOOS_PROBLEMS_DIR=/opt/formal-problems
+ALGOOS_RESULT_BATCH_SIZE=16
+ALGOOS_RESULT_WORKERS=1
+ALGOOS_ROLE_MANIFEST=/etc/algoos/role_roster.json
+ALGOOS_SCHEDULING_STRATEGY=cache_aware
+ALGOOS_SUBMIT_RATE_LIMIT=600
+ALGOOS_TRACE_DISPATCH=0
+ALGOOS_WORKER_TRACE=0
+--- 10.77.0.51 algoos-eval-agent@eval-80-a1.service ---
+ALGOOS_CONTROL_ACK_WAIT=60
+ALGOOS_CONTROL_POLL_SECONDS=1
+ALGOOS_DB_POOL_SIZE=8
+ALGOOS_EVAL_ACK_WAIT=60
+ALGOOS_EVAL_ADAPTIVE=1
+ALGOOS_EVAL_ASYNC_RESULTS=1
+ALGOOS_EVAL_PREFETCH=1
+ALGOOS_OUTBOX_PARALLEL=8
+ALGOOS_PLANNING_MODE=roles
+ALGOOS_PROBLEMS_DIR=/opt/formal-problems
+ALGOOS_RESULT_BATCH_SIZE=16
+ALGOOS_RESULT_WORKERS=1
+ALGOOS_SCHEDULING_STRATEGY=cache_aware
+ALGOOS_SUBMIT_RATE_LIMIT=600
+ALGOOS_TRACE_DISPATCH=0
+ALGOOS_WORKERS=30
+ALGOOS_WORKER_TRACE=0
+--- 10.77.0.51 algoos-compile-agent@compile-80-a1.service ---
+ALGOOS_CONTROL_ACK_WAIT=60
+ALGOOS_CONTROL_POLL_SECONDS=1
+ALGOOS_DB_POOL_SIZE=8
+ALGOOS_EVAL_ACK_WAIT=60
+ALGOOS_EVAL_ADAPTIVE=1
+ALGOOS_EVAL_ASYNC_RESULTS=1
+ALGOOS_EVAL_PREFETCH=1
+ALGOOS_OUTBOX_PARALLEL=8
+ALGOOS_PLANNING_MODE=roles
+ALGOOS_PROBLEMS_DIR=/opt/formal-problems
+ALGOOS_RESULT_BATCH_SIZE=16
+ALGOOS_RESULT_WORKERS=1
+ALGOOS_SCHEDULING_STRATEGY=cache_aware
+ALGOOS_SUBMIT_RATE_LIMIT=600
+ALGOOS_TRACE_DISPATCH=0
+ALGOOS_WORKERS=12
+ALGOOS_WORKER_TRACE=0
+--- 10.77.0.51 algoos-special-agent@special-80-a1.service ---
+ALGOOS_CONTROL_ACK_WAIT=60
+ALGOOS_CONTROL_POLL_SECONDS=1
+ALGOOS_DB_POOL_SIZE=8
+ALGOOS_EVAL_ACK_WAIT=60
+ALGOOS_EVAL_ADAPTIVE=1
+ALGOOS_EVAL_ASYNC_RESULTS=1
+ALGOOS_EVAL_PREFETCH=1
+ALGOOS_OUTBOX_PARALLEL=8
+ALGOOS_PLANNING_MODE=roles
+ALGOOS_PROBLEMS_DIR=/opt/formal-problems
+ALGOOS_RESULT_BATCH_SIZE=16
+ALGOOS_RESULT_WORKERS=1
+ALGOOS_SCHEDULING_STRATEGY=cache_aware
+ALGOOS_SUBMIT_RATE_LIMIT=600
+ALGOOS_TRACE_DISPATCH=0
+ALGOOS_WORKERS=6
+ALGOOS_WORKER_TRACE=0
+=== 6. VERIFY EXEC CGROUP LIMITS & FULL SANDBOX ===
+algoos_636f6d70696c652d38302d6131.slice -> cpu.max=12000000 1000000 memory.max=26038239232
+algoos_6576616c2d38302d6131.slice -> cpu.max=30000000 1000000 memory.max=77577846784
+algoos_7370656369616c2d38302d6131.slice -> cpu.max=6000000 1000000 memory.max=13153337344
+--- /etc/algoos/nodes/compile-80-a1.json ---
+{
+  "cache_max_bytes": 2147483648,
+  "cache_root": "/var/cache/algoos/compile-80-a1",
+  "machine_id": "exec80",
+  "max_parallel": 12,
+  "native_socket": "/run/algoos/compile-80-a1.sock",
+  "node_id": "compile-80-a1",
+  "resource_profile": "/etc/algoos/resources/compile-80-a1.json",
+  "role": "compile",
+  "staging_max_bytes_per_job": 134217728,
+  "work_root": "/var/lib/algoos/compile/compile-80-a1"
+}
+--- /etc/algoos/nodes/eval-80-a1.json ---
+{
+  "cache_max_bytes": 8589934592,
+  "cache_root": "/var/cache/algoos/eval-80-a1",
+  "machine_id": "exec80",
+  "max_parallel": 30,
+  "native_socket": "/run/algoos/eval-80-a1.sock",
+  "node_id": "eval-80-a1",
+  "resource_profile": "/etc/algoos/resources/eval-80-a1.json",
+  "role": "eval",
+  "staging_max_bytes_per_job": 134217728,
+  "work_root": "/var/lib/algoos/eval/eval-80-a1"
+}
+--- /etc/algoos/nodes/special-80-a1.json ---
+{
+  "cache_max_bytes": 2147483648,
+  "cache_root": "/var/cache/algoos/special-80-a1",
+  "machine_id": "exec80",
+  "max_parallel": 6,
+  "native_socket": "/run/algoos/special-80-a1.sock",
+  "node_id": "special-80-a1",
+  "resource_profile": "/etc/algoos/resources/special-80-a1.json",
+  "role": "special",
+  "staging_max_bytes_per_job": 134217728,
+  "work_root": "/var/lib/algoos/special/special-80-a1"
+}
+A1_FINISH_DONE

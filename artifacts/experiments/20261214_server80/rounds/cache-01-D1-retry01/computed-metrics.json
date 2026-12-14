@@ -1,0 +1,60 @@
+{
+  "telemetry": {},
+  "domstats_delta": {
+    "vm_count": 5,
+    "total_vm_cpu_s": 6799.06,
+    "exec_cpu_s": 5588.36,
+    "data_or_domserver_cpu_s": 1210.66,
+    "control_cpu_s": 0.03,
+    "exec_wr_mib": 2605.99,
+    "exec_rd_mib": 44.77,
+    "exec_flushes": 186,
+    "data_or_domserver_wr_mib": 921.53,
+    "data_or_domserver_rd_mib": 0.19,
+    "data_or_domserver_flushes": 93094,
+    "per_vm": {
+      "a80-control": {
+        "cpu_s": 0.03,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-exec": {
+        "cpu_s": 0.03,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-d1-judge01": {
+        "cpu_s": 5588.33,
+        "wr_mib": 2605.99,
+        "rd_mib": 44.77,
+        "flushes": 186,
+        "rx_mib": 49.08,
+        "tx_mib": 60.5
+      },
+      "a80-data": {
+        "cpu_s": 0.02,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-domserver": {
+        "cpu_s": 1210.64,
+        "wr_mib": 921.53,
+        "rd_mib": 0.19,
+        "flushes": 93094,
+        "rx_mib": 61.64,
+        "tx_mib": 63.36
+      }
+    }
+  },
+  "db_reconcile": {},
+  "dj_reconcile": {}
+}

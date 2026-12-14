@@ -1,0 +1,27 @@
+cpu  6997 0 3726 2058853 9902 0 102 8 0 0
+cpu0 74 0 155 36874 1 0 42 0 0 0
+cpu1 287 0 106 36594 148 0 20 0 0 0
+cpu2 211 0 98 36377 460 0 3 0 0 0
+cpu3 229 0 94 36783 26 0 5 0 0 0
+==> /proc/pressure/cpu <==
+some avg10=0.00 avg60=0.06 avg300=0.01 total=592984
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+==> /proc/pressure/memory <==
+some avg10=0.00 avg60=0.00 avg300=0.00 total=218
+full avg10=0.00 avg60=0.00 avg300=0.00 total=186
+
+==> /proc/pressure/io <==
+some avg10=0.30 avg60=13.11 avg300=8.32 total=34711136
+full avg10=0.29 avg60=13.02 avg300=8.27 total=34596683
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/vda2      26868903936 3249213440 22228860928  13% /
+/dev/vdb       83955703808 3545169920 76098789376   5% /var/lib/docker
+dj-d1-00-judgehost-1	Up 53 seconds
+dj-d1-01-judgehost-1	Up 50 seconds
+dj-d1-02-judgehost-1	Up 50 seconds
+dj-d1-03-judgehost-1	Up 49 seconds
+dj-d1-04-judgehost-1	Up 49 seconds
+running_containers=48
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.

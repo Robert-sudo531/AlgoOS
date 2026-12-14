@@ -1,0 +1,17 @@
+{
+  "system": "algoos",
+  "offset": 7800,
+  "count": 1000,
+  "speed": 1,
+  "post_concurrency": 8,
+  "boot_id": "e2ad69e7-b74e-4684-9eb3-6a865c2ff083",
+  "archive_sha256": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a",
+  "id_sha256": "165f2cb480a1c11dbfea0ed5bc409f9072a2916a094aea4e254941f921684461",
+  "contest": "991",
+  "api": "http://10.77.0.10:8080",
+  "strategy": "cache_aware",
+  "poll_interval_s": 1,
+  "poll_mode": "ids",
+  "start": 17944.468500632,
+  "started_at": "2026-12-13T19:02:38.588006+00:00"
+}

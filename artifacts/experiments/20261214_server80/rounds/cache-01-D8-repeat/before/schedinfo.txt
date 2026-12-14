@@ -1,0 +1,120 @@
+=== a80-load ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-domserver ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge01 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge02 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge03 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge04 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge05 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge06 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge07 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+
+=== a80-d8-judge08 ===
+Scheduler      : posix
+cpu_shares     : 100
+vcpu_period    : 100000
+vcpu_quota     : 17592186044415
+emulator_period: 100000
+emulator_quota : 17592186044415
+global_period  : 100000
+global_quota   : 17592186044415
+iothread_period: 100000
+iothread_quota : 17592186044415
+

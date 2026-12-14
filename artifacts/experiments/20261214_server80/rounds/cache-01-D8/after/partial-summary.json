@@ -1,0 +1,53 @@
+{
+  "exit_code": 124,
+  "accepted": 292,
+  "terminal": 149,
+  "pending_undrained": 143,
+  "submit_errors": 12,
+  "sample_errors": [
+    {
+      "event": "submit_error",
+      "source_id": "39558768",
+      "error": "HTTPStatusError",
+      "http_status": 500,
+      "sent_s": 61.0028925229999
+    },
+    {
+      "event": "poll_error",
+      "source_id": "",
+      "error": "HTTPStatusError",
+      "observed_s": 61.32346127300116
+    },
+    {
+      "event": "submit_error",
+      "source_id": "39558772",
+      "error": "HTTPStatusError",
+      "http_status": 500,
+      "sent_s": 62.0072517860026
+    },
+    {
+      "event": "submit_error",
+      "source_id": "39558770",
+      "error": "HTTPStatusError",
+      "http_status": 500,
+      "sent_s": 62.003007901003
+    },
+    {
+      "event": "submit_error",
+      "source_id": "39558774",
+      "error": "HTTPStatusError",
+      "http_status": 500,
+      "sent_s": 62.00524871300149
+    }
+  ],
+  "verdicts": {
+    "AC": 140,
+    "WA": 8,
+    "RE": 1
+  },
+  "first_send_to_last_observed_s": 85.186,
+  "drain_s": -45.78,
+  "turnaround_p50_s": 23.279,
+  "turnaround_p95_s": 33.227,
+  "turnaround_p99_s": 40.422
+}

@@ -1,0 +1,125 @@
+{
+  "telemetry": {
+    "sample_count": 17,
+    "t_start": null,
+    "t_end": null,
+    "host_mem_used_gib_avg": 73006.7,
+    "host_mem_used_gib_peak": 73049.12
+  },
+  "domstats_delta": {
+    "vm_count": 12,
+    "total_vm_cpu_s": 5816.31,
+    "exec_cpu_s": 4381.73,
+    "data_or_domserver_cpu_s": 1433.71,
+    "control_cpu_s": 0.87,
+    "exec_wr_mib": 2121.21,
+    "exec_rd_mib": 34.01,
+    "exec_flushes": 1508,
+    "data_or_domserver_wr_mib": 735.71,
+    "data_or_domserver_rd_mib": 0.22,
+    "data_or_domserver_flushes": 89428,
+    "per_vm": {
+      "a80-data": {
+        "cpu_s": 0.87,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-d8-domserver": {
+        "cpu_s": 1432.84,
+        "wr_mib": 735.71,
+        "rd_mib": 0.22,
+        "flushes": 89428,
+        "rx_mib": 65.6,
+        "tx_mib": 84.19
+      },
+      "a80-d8-judge04": {
+        "cpu_s": 554.68,
+        "wr_mib": 276.68,
+        "rd_mib": 3.85,
+        "flushes": 134,
+        "rx_mib": 6.95,
+        "tx_mib": 9.07
+      },
+      "a80-d8-judge06": {
+        "cpu_s": 522.72,
+        "wr_mib": 263.8,
+        "rd_mib": 3.76,
+        "flushes": 190,
+        "rx_mib": 6.64,
+        "tx_mib": 8.08
+      },
+      "a80-d8-judge03": {
+        "cpu_s": 580.17,
+        "wr_mib": 246.67,
+        "rd_mib": 3.81,
+        "flushes": 187,
+        "rx_mib": 5.86,
+        "tx_mib": 7.39
+      },
+      "a80-d8-judge05": {
+        "cpu_s": 555.59,
+        "wr_mib": 273.41,
+        "rd_mib": 4.23,
+        "flushes": 188,
+        "rx_mib": 6.38,
+        "tx_mib": 8.06
+      },
+      "a80-control": {
+        "cpu_s": 0.87,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-d8-judge02": {
+        "cpu_s": 538.02,
+        "wr_mib": 273.34,
+        "rd_mib": 5.58,
+        "flushes": 302,
+        "rx_mib": 6.6,
+        "tx_mib": 8.19
+      },
+      "a80-exec": {
+        "cpu_s": 0.86,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-d8-judge01": {
+        "cpu_s": 511.35,
+        "wr_mib": 256.78,
+        "rd_mib": 3.36,
+        "flushes": 190,
+        "rx_mib": 5.99,
+        "tx_mib": 7.4
+      },
+      "a80-d8-judge07": {
+        "cpu_s": 567.25,
+        "wr_mib": 255.38,
+        "rd_mib": 4.4,
+        "flushes": 134,
+        "rx_mib": 6.28,
+        "tx_mib": 8.08
+      },
+      "a80-d8-judge08": {
+        "cpu_s": 551.09,
+        "wr_mib": 275.14,
+        "rd_mib": 5.02,
+        "flushes": 183,
+        "rx_mib": 6.55,
+        "tx_mib": 8.18
+      }
+    }
+  },
+  "db_reconcile": {},
+  "dj_reconcile": {
+    "active_daemons": 48,
+    "completed_runs": 18423
+  }
+}

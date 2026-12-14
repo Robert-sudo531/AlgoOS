@@ -1,0 +1,19 @@
+{
+  "status": "failed_orphaned_judgetasks",
+  "accepted": 1000,
+  "terminal": 869,
+  "pending_orphaned": 131,
+  "submit_errors": 0,
+  "verdicts": {
+    "AC": 805,
+    "WA": 44,
+    "TLE": 2,
+    "CE": 13,
+    "RE": 5
+  },
+  "first_send_to_last_terminal_s": 1051.655,
+  "last_send_to_last_terminal_s": 4.696,
+  "completed_phase_p50_s": 5.132,
+  "completed_phase_p95_s": 10.101,
+  "completed_phase_p99_s": 16.797
+}

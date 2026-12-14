@@ -1,0 +1,44 @@
+--- algoos_636f6d70696c652d6d39.slice ---
+usage_usec 163223083
+user_usec 149426647
+system_usec 13796435
+nice_usec 0
+nr_periods 1139
+nr_throttled 7
+throttled_usec 91342
+nr_bursts 0
+burst_usec 0
+memory.peak=350715904
+--- algoos_6576616c2d38302d61382d3035.slice ---
+usage_usec 371169972
+user_usec 213596126
+system_usec 157573845
+nice_usec 0
+nr_periods 2239
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak=623771648
+--- algoos_6576616c2d6d39.slice ---
+usage_usec 260124121
+user_usec 158534858
+system_usec 101589262
+nice_usec 0
+nr_periods 1150
+nr_throttled 46
+throttled_usec 21596112
+nr_bursts 0
+burst_usec 0
+memory.peak=280694784
+--- algoos_7370656369616c2d6d39.slice ---
+usage_usec 3236622
+user_usec 2881928
+system_usec 354694
+nice_usec 0
+nr_periods 1147
+nr_throttled 0
+throttled_usec 287830
+nr_bursts 0
+burst_usec 0
+memory.peak=68816896

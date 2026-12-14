@@ -1,0 +1,73 @@
+=== DF ===
+Filesystem        1B-blocks       Used   Available Use% Mounted on
+/dev/vda2       26868903936 2399551488 23078522880  10% /
+/dev/vdb       105089261568 3616563200 96087212032   4% /var/lib/docker
+=== POSTGRES RECONCILE ===
+ status | verdict |     reason      | count 
+--------+---------+-----------------+-------
+ CE     | CE      | COMPILE_ERROR   |    67
+ FINAL  | AC      | NONE            |  4634
+ FINAL  | RE      | CRASH_SIGNAL    |    31
+ FINAL  | RE      | NONZERO_EXIT    |     7
+ FINAL  | TLE     | CPU_TIMEOUT     |     8
+ FINAL  | WA      | ANSWER_MISMATCH |   151
+ FINAL  | WA      | OUTPUT_LIMIT    |   102
+(7 rows)
+
+ state | count  
+-------+--------
+ DONE  | 336693
+(1 row)
+
+ eval_results_total 
+--------------------
+             336693
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+       341693 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s | db_turn_p99_s 
+-------+-----------+------------+---------------+---------------+---------------
+  5000 |  5257.914 |      1.077 |         1.117 |         1.555 |         1.945
+(1 row)
+
+ judge_mode |  cnt   | avg_wall_ms | p50_wall_ms | p95_wall_ms | max_wall_ms | cache_hits 
+------------+--------+-------------+-------------+-------------+-------------+------------
+ normal     | 336471 |       9.355 |       6.000 |      19.000 |        1028 |     306562
+ special    |    222 |       3.477 |       3.000 |       5.000 |          34 |          0
+(2 rows)
+
+ problem_id | verdict | count 
+------------+---------+-------
+ cf991A     | AC      |   692
+ cf991A     | CE      |     6
+ cf991A     | RE      |     5
+ cf991A     | WA      |    17
+ cf991B     | AC      |   955
+ cf991B     | CE      |    14
+ cf991B     | RE      |    12
+ cf991B     | TLE     |     2
+ cf991B     | WA      |    29
+ cf991C     | AC      |  1045
+ cf991C     | CE      |    10
+ cf991C     | RE      |     2
+ cf991C     | TLE     |     4
+ cf991C     | WA      |   117
+ cf991D     | AC      |  1360
+ cf991D     | CE      |    25
+ cf991D     | RE      |    10
+ cf991D     | TLE     |     1
+ cf991D     | WA      |    44
+ cf991E     | AC      |   581
+ cf991E     | CE      |    12
+ cf991E     | RE      |     9
+ cf991E     | TLE     |     1
+ cf991E     | WA      |    46
+ cf991F     | AC      |     1
+(25 rows)
+
+=== NATS JSZ ===
+

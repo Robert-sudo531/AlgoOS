@@ -1,0 +1,56 @@
+=== CAPTURE PRE-ROUND SNAPSHOT ===
+=== START HOST TELEMETRY SAMPLER ===
+Running as unit: algoos-telemetry-main-01-A1.service; invocation ID: bfc9991cc1ab440f8fb75ed6c1547c9d
+=== EXECUTE a1-run.sh (PREFLIGHT + LAUNCH main-01-A1) ===
+Running as unit: algoos-main-01-A1.service; invocation ID: 47b497438b444b6b942260c3e33fd920
+=== VERIFY main-01-A1 STARTED ===
+● algoos-main-01-A1.service - [systemd-run] /root/run-main-01-A1.sh
+     Loaded: loaded (/run/systemd/transient/algoos-main-01-A1.service; transient)
+  Transient: yes
+     Active: active (running) since Sun 2026-12-13 15:04:43 UTC; 5s ago
+ Invocation: 47b497438b444b6b942260c3e33fd920
+   Main PID: 1291 (run-main-01-A1.)
+      Tasks: 2 (limit: 9337)
+     Memory: 95.6M (peak: 96M)
+        CPU: 1.155s
+     CGroup: /system.slice/algoos-main-01-A1.service
+             ├─1291 /bin/bash /root/run-main-01-A1.sh
+             └─1293 .venv/bin/python -m experiments.runner.server80 run /opt/formal-inputs main-01-A1 /srv/algoos-results
+
+Dec 13 15:04:43 a80-load systemd[1]: Started algoos-main-01-A1.service - [systemd-run] /root/run-main-01-A1.sh.
+/srv/algoos-results:
+total 32
+drwxr-xr-x 4 root root  4096 Dec 13 15:04 .
+drwxr-xr-x 3 root root  4096 Dec 13 14:58 ..
+-rw-r--r-- 1 root root     0 Dec 13 15:04 a1-preflight-error.log
+-rw-r--r-- 1 root root  3250 Dec 13 15:04 a1-preflight.json
+drwx------ 2 root root 16384 Dec 13 14:58 lost+found
+drwx------ 2 root root  4096 Dec 13 15:04 main-01-A1
+-rw-r--r-- 1 root root     0 Dec 13 15:04 main-01-A1.log
+
+/srv/algoos-results/main-01-A1:
+total 1148
+drwx------ 2 root root    4096 Dec 13 15:04 .
+drwxr-xr-x 4 root root    4096 Dec 13 15:04 ..
+-rw------- 1 root root    5454 Dec 13 15:04 events.jsonl
+-rw------- 1 root root     532 Dec 13 15:04 run.json
+-rw------- 1 root root 1154791 Dec 13 15:04 source-manifest.json
+{
+  "system": "algoos",
+  "offset": 5574,
+  "count": 5000,
+  "speed": 1,
+  "post_concurrency": 8,
+  "boot_id": "e2ad69e7-b74e-4684-9eb3-6a865c2ff083",
+  "archive_sha256": "69e02b84f2f7bb33e1ec77302fd23fbdc386a30113177bb388217ffb4f9862dd",
+  "id_sha256": "856dba5a0270b688851b17ecaf71d06733fef54e9ac285c4aba33de0d053577b",
+  "contest": "991",
+  "api": "http://10.77.0.10:8080",
+  "strategy": "cache_aware",
+  "poll_interval_s": 1,
+  "poll_mode": "ids",
+  "start": 3670.671373071,
+  "started_at": "2026-12-13T15:04:44.181282+00:00"
+}
+active
+MAIN_01_A1_LAUNCHED

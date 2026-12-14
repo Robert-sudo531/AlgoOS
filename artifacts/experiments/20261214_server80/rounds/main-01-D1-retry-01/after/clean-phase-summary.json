@@ -1,0 +1,18 @@
+{
+  "status": "incomplete_inode_exhaustion_on_judgehost_vdb",
+  "accepted": 5000,
+  "terminal": 4360,
+  "undrained_after_inode_exhaustion": 640,
+  "verdicts_completed": {
+    "AC": 4053,
+    "WA": 213,
+    "CE": 56,
+    "RE": 30,
+    "TLE": 8
+  },
+  "completed_turnaround_p50_s": 8.334,
+  "completed_turnaround_p95_s": 21.282,
+  "completed_turnaround_p99_s": 26.024,
+  "last_completed_observed_s": 4148.431,
+  "root_cause": "DOMjudge 9.0.1 retains ~17 inodes per testcase under judgetask judgings dirs across 48 daemons; 80 GiB ext4 /var/lib/docker reached 5,242,880/5,242,880 inodes (100%) at 29% byte usage around submission #4360 (~294k runs)."
+}

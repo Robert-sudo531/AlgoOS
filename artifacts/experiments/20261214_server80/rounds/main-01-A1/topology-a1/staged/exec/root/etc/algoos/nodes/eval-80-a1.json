@@ -1,0 +1,12 @@
+{
+  "cache_max_bytes": 8589934592,
+  "cache_root": "/var/cache/algoos/eval-80-a1",
+  "machine_id": "exec80",
+  "max_parallel": 30,
+  "native_socket": "/run/algoos/eval-80-a1.sock",
+  "node_id": "eval-80-a1",
+  "resource_profile": "/etc/algoos/resources/eval-80-a1.json",
+  "role": "eval",
+  "staging_max_bytes_per_job": 134217728,
+  "work_root": "/var/lib/algoos/eval/eval-80-a1"
+}

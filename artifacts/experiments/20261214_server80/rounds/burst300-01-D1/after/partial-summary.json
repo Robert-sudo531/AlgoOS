@@ -1,0 +1,33 @@
+{
+  "exit_code": 1,
+  "accepted": 298,
+  "terminal": 298,
+  "submit_errors": 2,
+  "sample_errors": [
+    {
+      "event": "submit_error",
+      "source_id": "39558402",
+      "error": "HTTPStatusError",
+      "http_status": 500,
+      "sent_s": 0.05856163800126524
+    },
+    {
+      "event": "submit_error",
+      "source_id": "39558398",
+      "error": "HTTPStatusError",
+      "http_status": 500,
+      "sent_s": 0.0357467660032853
+    }
+  ],
+  "verdicts": {
+    "AC": 282,
+    "WA": 12,
+    "RE": 2,
+    "CE": 2
+  },
+  "first_send_to_last_observed_s": 207.35,
+  "drain_s": 201.379,
+  "turnaround_p50_s": 112.463,
+  "turnaround_p95_s": 198.994,
+  "turnaround_p99_s": 200.609
+}

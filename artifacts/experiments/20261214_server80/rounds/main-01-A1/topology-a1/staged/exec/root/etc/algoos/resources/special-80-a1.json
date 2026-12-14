@@ -1,0 +1,16 @@
+{
+  "agent_service": "algoos-special-agent@special-80-a1.service",
+  "cache_bytes": 2147483648,
+  "cpu_cores": 6,
+  "cpu_period_us": 1000000,
+  "cpu_quota_us": 6000000,
+  "memory_max_bytes": 13153337344,
+  "node_id": "special-80-a1",
+  "overhead_memory_bytes": 268435456,
+  "role": "special",
+  "slice": "algoos_7370656369616c2d38302d6131.slice",
+  "slots": 6,
+  "staging_max_bytes_per_job": 134217728,
+  "worker_service": "algoos-special-worker@special-80-a1.service",
+  "workload_memory_bytes": 12884901888
+}
