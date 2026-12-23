@@ -1,0 +1,8 @@
+version: 2
+ethernets:
+  lab:
+    match: {macaddress: '52:54:00:80:02:15'}
+    set-name: lab0
+    addresses: [10.77.0.21/16]
+    dhcp4: false
+    dhcp6: false

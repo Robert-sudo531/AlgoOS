@@ -1,0 +1,1078 @@
+{"event": "submit_intent", "source_id": "39558398", "due_s": 0.0, "prepared_s": 0.03304899200156797}
+{"event": "submit_intent", "source_id": "39558399", "due_s": 0.0, "prepared_s": 0.054023754004447255}
+{"event": "accepted", "source_id": "39558398", "platform_id": "294", "accepted_s": 0.10797576200275216, "source_hash": "sha256:531257dc4793d16d155350b33055bad366496620ea67b2e9dc857641be25d200", "language": "gnucpp98", "due_s": 0.0, "sent_s": 0.03709306800010381}
+{"event": "accepted", "source_id": "39558399", "platform_id": "295", "accepted_s": 0.11057867199997418, "source_hash": "sha256:854a838275abe97078bca998b5cae0469237fc25d22e494916999fd1bebac6ab", "language": "gnucpp17", "due_s": 0.0, "sent_s": 0.05553764999785926}
+{"event": "submit_intent", "source_id": "39558411", "due_s": 1.0, "prepared_s": 1.001172171003418}
+{"event": "submit_intent", "source_id": "39558405", "due_s": 1.0, "prepared_s": 1.0039838500015321}
+{"event": "submit_intent", "source_id": "39558403", "due_s": 1.0, "prepared_s": 1.0060186999980942}
+{"event": "submit_intent", "source_id": "39558402", "due_s": 1.0, "prepared_s": 1.0080285479998565}
+{"event": "submit_intent", "source_id": "39558401", "due_s": 1.0, "prepared_s": 1.0099761710007442}
+{"event": "accepted", "source_id": "39558411", "platform_id": "296", "accepted_s": 1.0626111020028475, "source_hash": "sha256:392a92be81594563852e1a6c88316bac477d2ae3232ffa0fe288db806b681f88", "language": "gnucpp11", "due_s": 1.0, "sent_s": 1.0032290989984176}
+{"event": "accepted", "source_id": "39558402", "platform_id": "298", "accepted_s": 1.0655061020006542, "source_hash": "sha256:b39f1f687c23b3f409664b03aef443eaeaf3d456038087f07964ae0f0868c978", "language": "gnucpp11", "due_s": 1.0, "sent_s": 1.0094802530002198}
+{"event": "accepted", "source_id": "39558401", "platform_id": "297", "accepted_s": 1.0672282590021496, "source_hash": "sha256:6241d7ee55bd3dc3462e3aa9fb7c45fb0564eadade098f903ae9f43fc24247cb", "language": "gnucpp17", "due_s": 1.0, "sent_s": 1.0116422360006254}
+{"event": "accepted", "source_id": "39558405", "platform_id": "300", "accepted_s": 1.0695164799981285, "source_hash": "sha256:35dfe656ffce9900b0c33c796f67d3f6620d0cacdcd4ecfb68508fb52bc0079f", "language": "gnucpp14", "due_s": 1.0, "sent_s": 1.005449344003864}
+{"event": "accepted", "source_id": "39558403", "platform_id": "299", "accepted_s": 1.0717255769995973, "source_hash": "sha256:8f5693875e9d195a2044206db5c9d04119cbaa81447d9928b676375f8e02f5af", "language": "gnucpp14", "due_s": 1.0, "sent_s": 1.007510371004173}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 66216, "duration_s": 0.06623709399718791, "pending": 7}
+{"event": "submit_intent", "source_id": "39558416", "due_s": 2.0, "prepared_s": 2.001412055004039}
+{"event": "submit_intent", "source_id": "39558414", "due_s": 2.0, "prepared_s": 2.0038688920030836}
+{"event": "submit_intent", "source_id": "39558413", "due_s": 2.0, "prepared_s": 2.0059349729999667}
+{"event": "submit_intent", "source_id": "39558417", "due_s": 2.0, "prepared_s": 2.007971799997904}
+{"event": "submit_intent", "source_id": "39558415", "due_s": 2.0, "prepared_s": 2.0111197580044973}
+{"event": "accepted", "source_id": "39558415", "platform_id": "302", "accepted_s": 2.0673057160020107, "source_hash": "sha256:896265582762ccaeab347b188f2feeaa1c0f963cad8c63b5190b113c4bfbb678", "language": "cpp17", "due_s": 2.0, "sent_s": 2.012575767999806}
+{"event": "accepted", "source_id": "39558413", "platform_id": "301", "accepted_s": 2.070505239003978, "source_hash": "sha256:cdbeb909194274e183cc81f2f9237a1e7e9e7a22e2470cbb6d63b83fbe70e819", "language": "gnucpp14", "due_s": 2.0, "sent_s": 2.007432623002387}
+{"event": "accepted", "source_id": "39558417", "platform_id": "304", "accepted_s": 2.072245199000463, "source_hash": "sha256:ec614dcad6d983eaa2140c79e25e7015a904c62ebbfb24c89ed5c248265549e2", "language": "gnucpp17", "due_s": 2.0, "sent_s": 2.0106187100027455}
+{"event": "accepted", "source_id": "39558416", "platform_id": "303", "accepted_s": 2.0739127269989694, "source_hash": "sha256:5bf4f05c17354f55420c41374343ddde6524207bab7e88ebfe105711d2d32cb2", "language": "gnucpp17", "due_s": 2.0, "sent_s": 2.0031163320018095}
+{"event": "accepted", "source_id": "39558414", "platform_id": "305", "accepted_s": 2.077412518003257, "source_hash": "sha256:1a8342340d35c7f513098ae57c285c8153c9a02623d6026967494dcb9bb36ff3", "language": "gnucpp14", "due_s": 2.0, "sent_s": 2.00534529700235}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 67176, "duration_s": 0.06806340900220675, "pending": 12}
+{"event": "submit_intent", "source_id": "39558420", "due_s": 3.0, "prepared_s": 3.0018066370030283}
+{"event": "submit_intent", "source_id": "39558419", "due_s": 3.0, "prepared_s": 3.0040569870034233}
+{"event": "accepted", "source_id": "39558420", "platform_id": "307", "accepted_s": 3.0580224680015817, "source_hash": "sha256:5f8535005d7467e33e9824168a8f61c2457459fdccb9771894749297f6546c06", "language": "gnucpp11", "due_s": 3.0, "sent_s": 3.0034304130022065}
+{"event": "accepted", "source_id": "39558419", "platform_id": "306", "accepted_s": 3.0602618230041116, "source_hash": "sha256:0d0af574aa9118e515e54502b7fff8bea2f30f538b4f4dbe9d3a5dde5f7c1ed7", "language": "gnucpp17", "due_s": 3.0, "sent_s": 3.0055384660008713}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 67560, "duration_s": 0.06396726000093622, "pending": 14}
+{"event": "submit_intent", "source_id": "39558421", "due_s": 4.0, "prepared_s": 4.00194147000002}
+{"event": "accepted", "source_id": "39558421", "platform_id": "308", "accepted_s": 4.046785894002824, "source_hash": "sha256:38fd197b3757ec96f1a8e05b3649899302254cb7b40a487728f68b3033c7df39", "language": "gnucpp14", "due_s": 4.0, "sent_s": 4.006336972001009}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 67752, "duration_s": 0.06370612099999562, "pending": 15}
+{"event": "submit_intent", "source_id": "39558425", "due_s": 5.0, "prepared_s": 5.001858068004367}
+{"event": "submit_intent", "source_id": "39558431", "due_s": 5.0, "prepared_s": 5.005123886003275}
+{"event": "submit_intent", "source_id": "39558428", "due_s": 5.0, "prepared_s": 5.007450154000253}
+{"event": "submit_intent", "source_id": "39558429", "due_s": 5.0, "prepared_s": 5.009544384003675}
+{"event": "accepted", "source_id": "39558429", "platform_id": "312", "accepted_s": 5.0622516100047505, "source_hash": "sha256:e35c71bf0f0fad70c45473c997e863e97a93ac9ac9905e832349d0a669a32c40", "language": "gnucpp14", "due_s": 5.0, "sent_s": 5.010991943003319}
+{"event": "accepted", "source_id": "39558425", "platform_id": "310", "accepted_s": 5.065620089000731, "source_hash": "sha256:86871993e5ae6846e93ded1ab2c94371095fd5d4a474df0d04717a6f6790dcb9", "language": "gnucpp14", "due_s": 5.0, "sent_s": 5.004307322000386}
+{"event": "accepted", "source_id": "39558428", "platform_id": "309", "accepted_s": 5.0673185830019065, "source_hash": "sha256:d342c002ccc114ddbfbc0ab25cf95c1ac026d68f004cfff76be9816f5140d431", "language": "gnucpp11", "due_s": 5.0, "sent_s": 5.0090135900027235}
+{"event": "accepted", "source_id": "39558431", "platform_id": "311", "accepted_s": 5.0689949540028465, "source_hash": "sha256:f996edb3e1978db6251aca725679902853589ee6af0dcf75dd1523db27a2e201", "language": "gnucpp11", "due_s": 5.0, "sent_s": 5.006874350001453}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 68520, "duration_s": 0.06752898499689763, "pending": 19}
+{"event": "submit_intent", "source_id": "39558432", "due_s": 6.0, "prepared_s": 6.001956512001925}
+{"event": "submit_intent", "source_id": "39558436", "due_s": 6.0, "prepared_s": 6.0043969030011795}
+{"event": "submit_intent", "source_id": "39558434", "due_s": 6.0, "prepared_s": 6.0065718370024115}
+{"event": "accepted", "source_id": "39558432", "platform_id": "313", "accepted_s": 6.056358384004852, "source_hash": "sha256:71d0abc6163b7fbb140b4abcdff69ff842e2d2de2fd2f21c6098af105253892f", "language": "gnucpp14", "due_s": 6.0, "sent_s": 6.003645737000625}
+{"event": "accepted", "source_id": "39558434", "platform_id": "314", "accepted_s": 6.059215991997917, "source_hash": "sha256:e418d83c5c9dd57ce7baa08a0e1b60b9a19acc0b50be8a572c7cc1d7584cfa2b", "language": "gnucpp14", "due_s": 6.0, "sent_s": 6.008079003004241}
+{"event": "accepted", "source_id": "39558436", "platform_id": "315", "accepted_s": 6.063045789000171, "source_hash": "sha256:55cae7c5da43931ae6104c29e2aa21710542cd4954b30be84c9bf87c5522f8b6", "language": "gnucpp17", "due_s": 6.0, "sent_s": 6.005952202001936}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 69096, "duration_s": 0.06306744299945422, "pending": 22}
+{"event": "submit_intent", "source_id": "39558438", "due_s": 7.0, "prepared_s": 7.001227517001098}
+{"event": "submit_intent", "source_id": "39558440", "due_s": 7.0, "prepared_s": 7.003731197000889}
+{"event": "submit_intent", "source_id": "39558441", "due_s": 7.0, "prepared_s": 7.005892704000871}
+{"event": "accepted", "source_id": "39558438", "platform_id": "316", "accepted_s": 7.053467859004741, "source_hash": "sha256:55076d79961ddabcd37e759a110ef9cc7c7a18b61c8b93beed1fe9f9a952ad0e", "language": "gnucpp14", "due_s": 7.0, "sent_s": 7.002960473000712}
+{"event": "accepted", "source_id": "39558440", "platform_id": "317", "accepted_s": 7.0565857399997185, "source_hash": "sha256:1b9d47781f7f9245ac32f66300b031287aee1c818501a966997f5d355c04a76b", "language": "gnucpp11", "due_s": 7.0, "sent_s": 7.005280525001581}
+{"event": "accepted", "source_id": "39558441", "platform_id": "318", "accepted_s": 7.05904565200035, "source_hash": "sha256:f0c8a5953100bc508d2993c79c66b3d71fc53f7dea0b9ef43af8d8f0796dac07", "language": "gnucpp14", "due_s": 7.0, "sent_s": 7.007420390000334}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 69672, "duration_s": 0.0659079990000464, "pending": 25}
+{"event": "submit_intent", "source_id": "39558445", "due_s": 8.0, "prepared_s": 8.001398348998919}
+{"event": "submit_intent", "source_id": "39558443", "due_s": 8.0, "prepared_s": 8.00378025900136}
+{"event": "submit_intent", "source_id": "39558446", "due_s": 8.0, "prepared_s": 8.005987431999529}
+{"event": "accepted", "source_id": "39558446", "platform_id": "319", "accepted_s": 8.05812673800392, "source_hash": "sha256:7d71ee1892d2caf36623e57044ee1d706b3e29c389a47dfd79e29b403ba4b4f9", "language": "gnucpp17", "due_s": 8.0, "sent_s": 8.007555862001027}
+{"event": "accepted", "source_id": "39558443", "platform_id": "321", "accepted_s": 8.06301422300021, "source_hash": "sha256:e32d4a9253bb9da4ee8ffe0e5dcf567a1d13ee2c59d45d4fc887a037559d0395", "language": "gnucpp11", "due_s": 8.0, "sent_s": 8.005399599001976}
+{"event": "accepted", "source_id": "39558445", "platform_id": "320", "accepted_s": 8.065860832000908, "source_hash": "sha256:29bcb8998acba15d549d856490e69eff2f9fa8fafb8bf5347ba2c1f5c0b45673", "language": "gnucpp17", "due_s": 8.0, "sent_s": 8.003056900000956}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 70248, "duration_s": 0.06581606600229861, "pending": 28}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 70248, "duration_s": 0.06542682299914304, "pending": 28}
+{"event": "submit_intent", "source_id": "39558455", "due_s": 10.0, "prepared_s": 10.001917508998304}
+{"event": "submit_intent", "source_id": "39558454", "due_s": 10.0, "prepared_s": 10.004463135999686}
+{"event": "submit_intent", "source_id": "39558452", "due_s": 10.0, "prepared_s": 10.006661373001407}
+{"event": "accepted", "source_id": "39558455", "platform_id": "322", "accepted_s": 10.055271941004321, "source_hash": "sha256:542484532efe85d842d5eed67a028138a7f57b31779a07076800c6306772972b", "language": "gnucpp17", "due_s": 10.0, "sent_s": 10.003719954998815}
+{"event": "accepted", "source_id": "39558454", "platform_id": "323", "accepted_s": 10.064397767004266, "source_hash": "sha256:aef7438382c28e94db2c34e39e1f17f87ae83771b4245531d859546a9ef41c55", "language": "gnucpp14", "due_s": 10.0, "sent_s": 10.006062806001864}
+{"event": "accepted", "source_id": "39558452", "platform_id": "324", "accepted_s": 10.06665696699929, "source_hash": "sha256:07077213eabc9a829ba31676b53dca44ab2ad0a0f0f5e5ec01dbf07a09f8b6b8", "language": "gnucpp14", "due_s": 10.0, "sent_s": 10.009568854002282}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 70824, "duration_s": 0.0664910260020406, "pending": 31}
+{"event": "submit_intent", "source_id": "39558457", "due_s": 11.0, "prepared_s": 11.001080155998352}
+{"event": "submit_intent", "source_id": "39558458", "due_s": 11.0, "prepared_s": 11.003535244999512}
+{"event": "submit_intent", "source_id": "39558459", "due_s": 11.0, "prepared_s": 11.005624482000712}
+{"event": "submit_intent", "source_id": "39558456", "due_s": 11.0, "prepared_s": 11.007651473002625}
+{"event": "accepted", "source_id": "39558457", "platform_id": "325", "accepted_s": 11.059630096002365, "source_hash": "sha256:847b8075b48926a071e15a3bdbed3b2b3ec1e016bd96998c78c0f33a9feb5993", "language": "gnucpp11", "due_s": 11.0, "sent_s": 11.002796956003294}
+{"event": "accepted", "source_id": "39558456", "platform_id": "328", "accepted_s": 11.064224150999507, "source_hash": "sha256:c71ed939b71af0e2783e1eea208853862071b21bde34009ada0d8f7da5c56cd1", "language": "gnucpp11", "due_s": 11.0, "sent_s": 11.009223451997968}
+{"event": "accepted", "source_id": "39558459", "platform_id": "326", "accepted_s": 11.067217124000308, "source_hash": "sha256:afc4404bd29812679191555d9d197742da1f020959afdeaad08db5a90c0631e4", "language": "gnucpp11", "due_s": 11.0, "sent_s": 11.007122820003133}
+{"event": "accepted", "source_id": "39558458", "platform_id": "327", "accepted_s": 11.069521021003311, "source_hash": "sha256:5dffcee9532dfec804077e19a68c7b37e7feb36a03752d02d2e6c447a141b685", "language": "gnucpp11", "due_s": 11.0, "sent_s": 11.00503692500206}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 71592, "duration_s": 0.06806658999994397, "pending": 35}
+{"event": "submit_intent", "source_id": "39558463", "due_s": 12.0, "prepared_s": 12.002018671002588}
+{"event": "submit_intent", "source_id": "39558464", "due_s": 12.0, "prepared_s": 12.005184941001062}
+{"event": "accepted", "source_id": "39558464", "platform_id": "330", "accepted_s": 12.058977289001632, "source_hash": "sha256:886612506cbfb4e36c4ce10f83c7cfb1e8a6679b8bfdb2288c8e21c60cd3efcc", "language": "gnucpp14", "due_s": 12.0, "sent_s": 12.006746685001417}
+{"event": "accepted", "source_id": "39558463", "platform_id": "329", "accepted_s": 12.061355001002084, "source_hash": "sha256:7dffa5e03230bf5266e171fa6d3d73b15f1e83300e0498c08b968d3af6ab8108", "language": "gnucpp14", "due_s": 12.0, "sent_s": 12.00408172600146}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 71976, "duration_s": 0.06620050099445507, "pending": 37}
+{"event": "submit_intent", "source_id": "39558468", "due_s": 13.0, "prepared_s": 13.001836561998061}
+{"event": "submit_intent", "source_id": "39558470", "due_s": 13.0, "prepared_s": 13.004338560000178}
+{"event": "submit_intent", "source_id": "39558469", "due_s": 13.0, "prepared_s": 13.00663582800189}
+{"event": "submit_intent", "source_id": "39558471", "due_s": 13.0, "prepared_s": 13.008611693003331}
+{"event": "accepted", "source_id": "39558470", "platform_id": "332", "accepted_s": 13.062479011001415, "source_hash": "sha256:904a7d561025af077169e9e1e9ee825d0374d91a3b27047da4518d7c752f28ce", "language": "gnucpp11", "due_s": 13.0, "sent_s": 13.006098479003413}
+{"event": "accepted", "source_id": "39558468", "platform_id": "333", "accepted_s": 13.064777831998072, "source_hash": "sha256:11e8a8f3711715c210b538def37bc019f207d9a07fac2f13fb726497fd5f20e7", "language": "gnucpp11", "due_s": 13.0, "sent_s": 13.003689523000503}
+{"event": "accepted", "source_id": "39558469", "platform_id": "331", "accepted_s": 13.066933635003807, "source_hash": "sha256:08dd04e3bd81509e8ef53a384f0b5ce499fa689139caf05cfab64cfe3051efc7", "language": "gnucpp14", "due_s": 13.0, "sent_s": 13.008104150998406}
+{"event": "accepted", "source_id": "39558471", "platform_id": "334", "accepted_s": 13.069425355999556, "source_hash": "sha256:db226e9eaa5ee96d2f2aa75ff7f60d3b80ec3cdceb49973d1d94059e5615919a", "language": "gnucpp11", "due_s": 13.0, "sent_s": 13.010174082002777}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 72744, "duration_s": 0.06839528599812184, "pending": 41}
+{"event": "submit_intent", "source_id": "39558477", "due_s": 14.0, "prepared_s": 14.001508854002168}
+{"event": "submit_intent", "source_id": "39558473", "due_s": 14.0, "prepared_s": 14.003916914000001}
+{"event": "accepted", "source_id": "39558477", "platform_id": "335", "accepted_s": 14.054143396002473, "source_hash": "sha256:0a5e655102e0e323dcecffe851909122554ed518ce2cccfaa24eb80e518c5b42", "language": "gnucpp14", "due_s": 14.0, "sent_s": 14.003204016000382}
+{"event": "accepted", "source_id": "39558473", "platform_id": "336", "accepted_s": 14.056856055001845, "source_hash": "sha256:c450d48829d1f49d8f2c5b993a6cb72dfc22b0318df5a5b3e5ecbeb5aa846b30", "language": "gnucpp14", "due_s": 14.0, "sent_s": 14.005434409998998}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 73128, "duration_s": 0.06506724100472638, "pending": 43}
+{"event": "submit_intent", "source_id": "39558483", "due_s": 15.0, "prepared_s": 15.00115279199963}
+{"event": "submit_intent", "source_id": "39558486", "due_s": 15.0, "prepared_s": 15.003669035999337}
+{"event": "submit_intent", "source_id": "39558484", "due_s": 15.0, "prepared_s": 15.00601760900463}
+{"event": "accepted", "source_id": "39558486", "platform_id": "337", "accepted_s": 15.058842794001976, "source_hash": "sha256:28a829c918bb77f3607b9d182613d2712ecafad653a6c4800cc49cc64a0b8e58", "language": "gnucpp11", "due_s": 15.0, "sent_s": 15.00544235700363}
+{"event": "accepted", "source_id": "39558484", "platform_id": "338", "accepted_s": 15.065264044998912, "source_hash": "sha256:b2aa86d413d0e45a4b6b95367c3ae0614a432b2f9e1ca44180591fcb1774acd4", "language": "gnucpp98", "due_s": 15.0, "sent_s": 15.007518014004745}
+{"event": "accepted", "source_id": "39558483", "platform_id": "339", "accepted_s": 15.067569930004538, "source_hash": "sha256:eee1f597a41b5670c2ba7f281c07d71bf808d04c5191a7b68443dbcb6ea44419", "language": "gnucpp14", "due_s": 15.0, "sent_s": 15.002920434999396}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 73704, "duration_s": 0.10025045400107047, "pending": 46}
+{"event": "submit_intent", "source_id": "39558493", "due_s": 16.0, "prepared_s": 16.00098369800253}
+{"event": "submit_intent", "source_id": "39558491", "due_s": 16.0, "prepared_s": 16.003615100002207}
+{"event": "submit_intent", "source_id": "39558490", "due_s": 16.0, "prepared_s": 16.00570379599958}
+{"event": "accepted", "source_id": "39558493", "platform_id": "341", "accepted_s": 16.052197009004885, "source_hash": "sha256:7214bb64593fdc83bb80bace37ea88b8a9e639c937879ab7b382d6a1e6a3c482", "language": "gnucpp11", "due_s": 16.0, "sent_s": 16.002880621002987}
+{"event": "accepted", "source_id": "39558490", "platform_id": "342", "accepted_s": 16.054860362004547, "source_hash": "sha256:69fbcc00564853441d352af38aed5dc1e8d9a8df6362d8736947a651cb9b64cf", "language": "gnucpp11", "due_s": 16.0, "sent_s": 16.007219217004604}
+{"event": "accepted", "source_id": "39558491", "platform_id": "340", "accepted_s": 16.0566351400048, "source_hash": "sha256:b444c0e74a31532877ef9041dd7bb238b0e51a546f5f35bca3a4d211aca68697", "language": "gnucpp14", "due_s": 16.0, "sent_s": 16.00513947300351}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 74280, "duration_s": 0.06825050900079077, "pending": 49}
+{"event": "submit_intent", "source_id": "39558494", "due_s": 17.0, "prepared_s": 17.00132617100462}
+{"event": "submit_intent", "source_id": "39558497", "due_s": 17.0, "prepared_s": 17.003868988998875}
+{"event": "submit_intent", "source_id": "39558496", "due_s": 17.0, "prepared_s": 17.006271156002185}
+{"event": "accepted", "source_id": "39558497", "platform_id": "343", "accepted_s": 17.05281172499963, "source_hash": "sha256:6f825c9b39be3251032f3ee1c29e833753bc90a009424bf3e9487b00aef42572", "language": "gnucpp14", "due_s": 17.0, "sent_s": 17.005692411999917}
+{"event": "accepted", "source_id": "39558496", "platform_id": "345", "accepted_s": 17.056592027998704, "source_hash": "sha256:d482c26bec849bd4f105ae7720fb1977868006d3930843b728b9200e716e4cd5", "language": "gnucpp14", "due_s": 17.0, "sent_s": 17.007996138003364}
+{"event": "accepted", "source_id": "39558494", "platform_id": "344", "accepted_s": 17.058767510003236, "source_hash": "sha256:ff5e6bc57c351ed93d39b78b5a22fc55f349d48ef8e9e68c0bfaead7b6136129", "language": "gnucpp14", "due_s": 17.0, "sent_s": 17.003173306999088}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 74856, "duration_s": 0.06719810600043274, "pending": 52}
+{"event": "submit_intent", "source_id": "39558502", "due_s": 18.0, "prepared_s": 18.00120731000061}
+{"event": "submit_intent", "source_id": "39558504", "due_s": 18.0, "prepared_s": 18.003664212999865}
+{"event": "submit_intent", "source_id": "39558501", "due_s": 18.0, "prepared_s": 18.005685648000508}
+{"event": "submit_intent", "source_id": "39558503", "due_s": 18.0, "prepared_s": 18.007700248002948}
+{"event": "accepted", "source_id": "39558501", "platform_id": "346", "accepted_s": 18.062868364999304, "source_hash": "sha256:183f6f6c0fd8aa1f0708546edfd919655ac1b6022b3998e9b9f3925254dd2183", "language": "gnucpp17", "due_s": 18.0, "sent_s": 18.00722285899974}
+{"event": "accepted", "source_id": "39558502", "platform_id": "347", "accepted_s": 18.065840098999615, "source_hash": "sha256:95a06d2046bd5c93d5de8f96fffda34cf6b89452c57d628b05dacc70863f2bea", "language": "gnucpp11", "due_s": 18.0, "sent_s": 18.003103192000708}
+{"event": "accepted", "source_id": "39558503", "platform_id": "349", "accepted_s": 18.06759980700008, "source_hash": "sha256:11ae14b8b82b3bf449d8a26b8bd6b745d705a1623ce9f827368cb943cf8741a6", "language": "gnucpp14", "due_s": 18.0, "sent_s": 18.009198806001223}
+{"event": "accepted", "source_id": "39558504", "platform_id": "348", "accepted_s": 18.06975282500207, "source_hash": "sha256:f7b55c0a761296e8f605cf459ce756f5a8e091e0c2ab83d8f86307aae980537f", "language": "gnuc99", "due_s": 18.0, "sent_s": 18.005177334998734}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 75624, "duration_s": 0.06908289199782303, "pending": 56}
+{"event": "submit_intent", "source_id": "39558508", "due_s": 19.0, "prepared_s": 19.001487993999035}
+{"event": "submit_intent", "source_id": "39558510", "due_s": 19.0, "prepared_s": 19.003869164000207}
+{"event": "submit_intent", "source_id": "39558506", "due_s": 19.0, "prepared_s": 19.006196619004186}
+{"event": "submit_intent", "source_id": "39558509", "due_s": 19.0, "prepared_s": 19.00835499200184}
+{"event": "accepted", "source_id": "39558508", "platform_id": "351", "accepted_s": 19.061764623998897, "source_hash": "sha256:b5d745451270925de4d39d18f8a2d34b0dc79e9ef3255bc55643c1592f8f466a", "language": "gnucpp14", "due_s": 19.0, "sent_s": 19.003149615004077}
+{"event": "accepted", "source_id": "39558506", "platform_id": "350", "accepted_s": 19.063613047997933, "source_hash": "sha256:11793986702aa3090e4f55a87feee42190e6fc69c1a02dc4c878a35f09d9a401", "language": "gnucpp14", "due_s": 19.0, "sent_s": 19.00783331400453}
+{"event": "accepted", "source_id": "39558510", "platform_id": "353", "accepted_s": 19.0662092700004, "source_hash": "sha256:31eb45c2a10d8bd832ce8dbc713afaa469210d7f93274d31cc99f892b31f9c16", "language": "gnucpp14", "due_s": 19.0, "sent_s": 19.00560720800422}
+{"event": "accepted", "source_id": "39558509", "platform_id": "352", "accepted_s": 19.06808165700204, "source_hash": "sha256:39b5b3a0155d5dd3cbbd0b3aa9939dd9c07f9a8ae784d0a73a5d6d4ea2a4cdaa", "language": "gnucpp14", "due_s": 19.0, "sent_s": 19.010097140999278}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 76392, "duration_s": 0.06827400600013789, "pending": 60}
+{"event": "submit_intent", "source_id": "39558518", "due_s": 20.0, "prepared_s": 20.001728709001327}
+{"event": "submit_intent", "source_id": "39558514", "due_s": 20.0, "prepared_s": 20.004064865002874}
+{"event": "submit_intent", "source_id": "39558515", "due_s": 20.0, "prepared_s": 20.006137377000414}
+{"event": "submit_intent", "source_id": "39558516", "due_s": 20.0, "prepared_s": 20.009809688999667}
+{"event": "accepted", "source_id": "39558518", "platform_id": "354", "accepted_s": 20.05716302899964, "source_hash": "sha256:2406046c92649662a31b24e5759c0ef1f20ce48cae032ef4d72da6fa3f41ee33", "language": "gnucpp14", "due_s": 20.0, "sent_s": 20.003392748003535}
+{"event": "accepted", "source_id": "39558515", "platform_id": "355", "accepted_s": 20.05949909699848, "source_hash": "sha256:cbfb4f1ad5f3aba4fe95f0cd5432f68040c26c2e0885646e877d88313ad8f70e", "language": "gnucpp17", "due_s": 20.0, "sent_s": 20.009290469002735}
+{"event": "accepted", "source_id": "39558516", "platform_id": "356", "accepted_s": 20.06171653400088, "source_hash": "sha256:9989171d9a6e6c5d0056a93e99d5b035bf6d2612132a8289c328a364d1abebc7", "language": "gnucpp14", "due_s": 20.0, "sent_s": 20.011313463997794}
+{"event": "accepted", "source_id": "39558514", "platform_id": "357", "accepted_s": 20.063833197003987, "source_hash": "sha256:267e6e94c746caf810989128f2af582a0f7e463b4f516b9b6a8a8eef9e4fbbab", "language": "gnucpp14", "due_s": 20.0, "sent_s": 20.005578404001426}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 77160, "duration_s": 0.06859298200288322, "pending": 64}
+{"event": "submit_intent", "source_id": "39558525", "due_s": 21.0, "prepared_s": 21.00121567000315}
+{"event": "submit_intent", "source_id": "39558520", "due_s": 21.0, "prepared_s": 21.003580714001146}
+{"event": "submit_intent", "source_id": "39558521", "due_s": 21.0, "prepared_s": 21.005677079003362}
+{"event": "accepted", "source_id": "39558521", "platform_id": "359", "accepted_s": 21.054014717003156, "source_hash": "sha256:a7965542b3fbf9ad50a80568863e2d812691c81b077251a32ba76a6c30112876", "language": "cpp17", "due_s": 21.0, "sent_s": 21.007226736997836}
+{"event": "accepted", "source_id": "39558525", "platform_id": "358", "accepted_s": 21.056307049999305, "source_hash": "sha256:6b1abca0298c46d74ebc9fe1e643ebdb5d988eb117406e9b6ac8ae7717127737", "language": "gnucpp17", "due_s": 21.0, "sent_s": 21.002871600001527}
+{"event": "accepted", "source_id": "39558520", "platform_id": "360", "accepted_s": 21.05848470100318, "source_hash": "sha256:c29d6327d5241871b33bff8fa0f336c65c5e445a2f171e9fe44f0de716dfe4a0", "language": "gnucpp11", "due_s": 21.0, "sent_s": 21.00510841700452}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 77736, "duration_s": 0.06730547400366049, "pending": 67}
+{"event": "submit_intent", "source_id": "39558533", "due_s": 22.0, "prepared_s": 22.001560087002872}
+{"event": "submit_intent", "source_id": "39558530", "due_s": 22.0, "prepared_s": 22.004214917003992}
+{"event": "submit_intent", "source_id": "39558531", "due_s": 22.0, "prepared_s": 22.006578395004908}
+{"event": "accepted", "source_id": "39558533", "platform_id": "362", "accepted_s": 22.054011512002035, "source_hash": "sha256:86ea0ad60d40c9006d9b48c6bdc714f292e8af7a38f53f97ca34d3fdc262906d", "language": "gnucpp17", "due_s": 22.0, "sent_s": 22.00350409300154}
+{"event": "accepted", "source_id": "39558531", "platform_id": "361", "accepted_s": 22.056228743000247, "source_hash": "sha256:0132bc4b2e9ab0dd32b3999627feb0145e71411ee22d2b0e93e1effd4b7c0cdc", "language": "gnucpp98", "due_s": 22.0, "sent_s": 22.008218449002015}
+{"event": "accepted", "source_id": "39558530", "platform_id": "363", "accepted_s": 22.05841586599854, "source_hash": "sha256:811c0c1b786fd0d9f2e41aceee6fa4ad3fa2439cb39af699e39bef16643e7f87", "language": "gnucpp98", "due_s": 22.0, "sent_s": 22.006006235002133}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 78312, "duration_s": 0.06735600599495228, "pending": 70}
+{"event": "submit_intent", "source_id": "39558536", "due_s": 23.0, "prepared_s": 23.001351333005005}
+{"event": "submit_intent", "source_id": "39558534", "due_s": 23.0, "prepared_s": 23.003613271001086}
+{"event": "accepted", "source_id": "39558534", "platform_id": "364", "accepted_s": 23.04793408000114, "source_hash": "sha256:d28e448bfcde6fd046f7a3a43f7c97be8a9480e70ca93beab19629a3de3d1170", "language": "gnucpp14", "due_s": 23.0, "sent_s": 23.005173821002245}
+{"event": "accepted", "source_id": "39558536", "platform_id": "365", "accepted_s": 23.052054778003367, "source_hash": "sha256:2ceaa87d86dda40a87673bd631f0756355c223b97292c8008e57e78f8669ea58", "language": "gnucpp14", "due_s": 23.0, "sent_s": 23.003002249999554}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 78696, "duration_s": 0.06985669599816902, "pending": 72}
+{"event": "submit_intent", "source_id": "39558539", "due_s": 24.0, "prepared_s": 24.00137745399843}
+{"event": "submit_intent", "source_id": "39558540", "due_s": 24.0, "prepared_s": 24.003773091004405}
+{"event": "submit_intent", "source_id": "39558542", "due_s": 24.0, "prepared_s": 24.00588846499886}
+{"event": "submit_intent", "source_id": "39558545", "due_s": 24.0, "prepared_s": 24.00794536700414}
+{"event": "accepted", "source_id": "39558542", "platform_id": "366", "accepted_s": 24.057254188002844, "source_hash": "sha256:f5016c3fa2efbc19d69dcb10a7b4fb424320a3226f149f715854a90094b048c1", "language": "gnucpp14", "due_s": 24.0, "sent_s": 24.007437129999744}
+{"event": "accepted", "source_id": "39558539", "platform_id": "367", "accepted_s": 24.060425289004343, "source_hash": "sha256:abeac09c3ea124d843df6c3b3b41df48465ff3e99c8fe9c3c56ab05c6c59a3d2", "language": "gnucpp98", "due_s": 24.0, "sent_s": 24.003065085002163}
+{"event": "accepted", "source_id": "39558540", "platform_id": "368", "accepted_s": 24.06213398300315, "source_hash": "sha256:051702f05855e3a3f2f3e6cdb2fe46bf6b45db3d26f605c9f04b3b5bb96cb94d", "language": "gnucpp11", "due_s": 24.0, "sent_s": 24.00531939400389}
+{"event": "accepted", "source_id": "39558545", "platform_id": "369", "accepted_s": 24.063846533004835, "source_hash": "sha256:121f8b9833b7a10b835302515361dd526efd956e0d6dcf220eb2b3fb723db9d9", "language": "gnucpp14", "due_s": 24.0, "sent_s": 24.01044176099822}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 79464, "duration_s": 0.06872072400437901, "pending": 76}
+{"event": "submit_intent", "source_id": "39558546", "due_s": 25.0, "prepared_s": 25.001403212001605}
+{"event": "accepted", "source_id": "39558546", "platform_id": "370", "accepted_s": 25.045676105000894, "source_hash": "sha256:ac7e5ee827ff0a6c6e3fb150e600cbe3887fb1b87adf1d54785fcbe85ab76d16", "language": "gnucpp14", "due_s": 25.0, "sent_s": 25.003034936002223}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 79656, "duration_s": 0.06997764700645348, "pending": 77}
+{"event": "submit_intent", "source_id": "39558554", "due_s": 26.0, "prepared_s": 26.00157514300372}
+{"event": "submit_intent", "source_id": "39558551", "due_s": 26.0, "prepared_s": 26.00417107400426}
+{"event": "submit_intent", "source_id": "39558553", "due_s": 26.0, "prepared_s": 26.006295252998825}
+{"event": "submit_intent", "source_id": "39558552", "due_s": 26.0, "prepared_s": 26.00830889899953}
+{"event": "accepted", "source_id": "39558553", "platform_id": "371", "accepted_s": 26.058412400001544, "source_hash": "sha256:2e060852c623a0d0139100fdd4db0880536978afc8d642c7ad84c7df23b68b22", "language": "gnucpp11", "due_s": 26.0, "sent_s": 26.00778819200059}
+{"event": "accepted", "source_id": "39558554", "platform_id": "373", "accepted_s": 26.063430285998038, "source_hash": "sha256:0ca5d2d613b33211df9055c9f663ddf253f163c31855add0f80d6a7d772eec09", "language": "gnucpp11", "due_s": 26.0, "sent_s": 26.003446659000474}
+{"event": "accepted", "source_id": "39558552", "platform_id": "372", "accepted_s": 26.06598843300162, "source_hash": "sha256:c22577ce5b958dbb0d5c930cb82947f92a4892869b199a248d0784756a0feacd", "language": "gnucpp14", "due_s": 26.0, "sent_s": 26.00981478900212}
+{"event": "accepted", "source_id": "39558551", "platform_id": "374", "accepted_s": 26.06770355199842, "source_hash": "sha256:42280c50835588268fd0ea153fa7d69930520bae3bb8888946217a9fcce64bfc", "language": "gnucpp98", "due_s": 26.0, "sent_s": 26.005729919997975}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 80424, "duration_s": 0.07048492499598069, "pending": 81}
+{"event": "submit_intent", "source_id": "39558562", "due_s": 27.0, "prepared_s": 27.00171128800139}
+{"event": "submit_intent", "source_id": "39558561", "due_s": 27.0, "prepared_s": 27.00411283200083}
+{"event": "accepted", "source_id": "39558562", "platform_id": "375", "accepted_s": 27.056553305003035, "source_hash": "sha256:0818f68b407aa196b18c18e157e849bbdb0382bce872780f86389cfe93ca56fe", "language": "gnucpp17", "due_s": 27.0, "sent_s": 27.003420361004828}
+{"event": "accepted", "source_id": "39558561", "platform_id": "376", "accepted_s": 27.05889625000418, "source_hash": "sha256:d1b1056609b8cf1e3ef3110449ed796df905bf2d1b67e2ee6084b0e5a8448411", "language": "gnucpp14", "due_s": 27.0, "sent_s": 27.00569492499926}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 80808, "duration_s": 0.07089109499793267, "pending": 83}
+{"event": "submit_intent", "source_id": "39558568", "due_s": 28.0, "prepared_s": 28.001094079001632}
+{"event": "submit_intent", "source_id": "39558565", "due_s": 28.0, "prepared_s": 28.003396933003387}
+{"event": "submit_intent", "source_id": "39558569", "due_s": 28.0, "prepared_s": 28.00546394399862}
+{"event": "accepted", "source_id": "39558565", "platform_id": "379", "accepted_s": 28.053131676999328, "source_hash": "sha256:f46508a40c5098aee591a09494ab8b4b17e6157d9839f5071c5479f60cbb3dec", "language": "gnucpp14", "due_s": 28.0, "sent_s": 28.004958488003467}
+{"event": "accepted", "source_id": "39558569", "platform_id": "378", "accepted_s": 28.055781444003514, "source_hash": "sha256:752d85c9bdc49eeedaec1422324909656828401eb1224fe224757dce7017cc74", "language": "gnucpp11", "due_s": 28.0, "sent_s": 28.00698697900225}
+{"event": "accepted", "source_id": "39558568", "platform_id": "377", "accepted_s": 28.057785618999333, "source_hash": "sha256:fdeadb0693bf5f408df5a9d1ad0653a23901cb6b92c4a8431f92f27afb0d7126", "language": "gnucpp14", "due_s": 28.0, "sent_s": 28.00285304099816}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 81384, "duration_s": 0.06871585099725053, "pending": 86}
+{"event": "submit_intent", "source_id": "39558572", "due_s": 29.0, "prepared_s": 29.000970214001427}
+{"event": "submit_intent", "source_id": "39558571", "due_s": 29.0, "prepared_s": 29.00330802299868}
+{"event": "accepted", "source_id": "39558572", "platform_id": "381", "accepted_s": 29.04793769900425, "source_hash": "sha256:17b4ef46966e36608f4f7535b445ae9802829528f7a2ef155feab735c5b0b421", "language": "gnucpp14", "due_s": 29.0, "sent_s": 29.002622867003083}
+{"event": "accepted", "source_id": "39558571", "platform_id": "380", "accepted_s": 29.050339157001872, "source_hash": "sha256:53198232ec1c91d0a7a5259d2b0483e291fcddd9f96dc80b5a188de79f149b8a", "language": "gnucpp14", "due_s": 29.0, "sent_s": 29.004859576001763}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 81768, "duration_s": 0.06962662699515931, "pending": 88}
+{"event": "submit_intent", "source_id": "39558580", "due_s": 30.0, "prepared_s": 30.001656607004406}
+{"event": "submit_intent", "source_id": "39558578", "due_s": 30.0, "prepared_s": 30.00406361700152}
+{"event": "submit_intent", "source_id": "39558584", "due_s": 30.0, "prepared_s": 30.006219228998816}
+{"event": "submit_intent", "source_id": "39558583", "due_s": 30.0, "prepared_s": 30.008218888004194}
+{"event": "submit_intent", "source_id": "39558582", "due_s": 30.0, "prepared_s": 30.010399550003058}
+{"event": "accepted", "source_id": "39558578", "platform_id": "382", "accepted_s": 30.06432126599975, "source_hash": "sha256:082268ecdbac84556f087c1b5015f1fe82b963a26270c59283d7774b1c4a3d85", "language": "gnucpp98", "due_s": 30.0, "sent_s": 30.005639650000376}
+{"event": "accepted", "source_id": "39558584", "platform_id": "384", "accepted_s": 30.067397427003016, "source_hash": "sha256:0e9264ab02936e09db94a79b52bc95da2bbcb2b652930ae3519b60ed4a17fd64", "language": "gnucpp11", "due_s": 30.0, "sent_s": 30.007697685003222}
+{"event": "accepted", "source_id": "39558582", "platform_id": "383", "accepted_s": 30.070652724003594, "source_hash": "sha256:20f84acd55214b0fdb844cb328305dfcea2362bf35d55b4935618517f7971407", "language": "gnucpp14", "due_s": 30.0, "sent_s": 30.012022626004182}
+{"event": "accepted", "source_id": "39558583", "platform_id": "385", "accepted_s": 30.0723488299991, "source_hash": "sha256:31fed1ac49a8a63d64b1be2570ea3e44cf48578e74aab6e46346344ed6f97c39", "language": "gnucpp14", "due_s": 30.0, "sent_s": 30.009883521997835}
+{"event": "accepted", "source_id": "39558580", "platform_id": "386", "accepted_s": 30.07455380399915, "source_hash": "sha256:e51d4295eb93a55452bc2073dbdc56b880265884f6a55077f79dce79366f10b6", "language": "gnucpp14", "due_s": 30.0, "sent_s": 30.003346003999468}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 82728, "duration_s": 0.0715443210065132, "pending": 93}
+{"event": "submit_intent", "source_id": "39558588", "due_s": 31.0, "prepared_s": 31.001499597005022}
+{"event": "submit_intent", "source_id": "39558587", "due_s": 31.0, "prepared_s": 31.00852236799983}
+{"event": "submit_intent", "source_id": "39558598", "due_s": 31.0, "prepared_s": 31.01063295899803}
+{"event": "submit_intent", "source_id": "39558592", "due_s": 31.0, "prepared_s": 31.012595271000464}
+{"event": "submit_intent", "source_id": "39558590", "due_s": 31.0, "prepared_s": 31.01456096200127}
+{"event": "submit_intent", "source_id": "39558597", "due_s": 31.0, "prepared_s": 31.016543566998735}
+{"event": "submit_intent", "source_id": "39558585", "due_s": 31.0, "prepared_s": 31.01851638300286}
+{"event": "accepted", "source_id": "39558588", "platform_id": "387", "accepted_s": 31.077527371999167, "source_hash": "sha256:624819c7a3268231aaa7ad3deae74fb6a558ed78c94abda0462766250bbca3a0", "language": "gnucpp14", "due_s": 31.0, "sent_s": 31.007793955002853}
+{"event": "accepted", "source_id": "39558587", "platform_id": "388", "accepted_s": 31.079917629998818, "source_hash": "sha256:55839af400c4b4fd266d0c81390e9d12d9f09d21ab49bac22af0263df8cb83e3", "language": "gnucpp17", "due_s": 31.0, "sent_s": 31.01004847799777}
+{"event": "accepted", "source_id": "39558590", "platform_id": "390", "accepted_s": 31.082490271001006, "source_hash": "sha256:e6f01413ee869615725b058f45640da3454a9bc46f40227ed1542ee7982d6019", "language": "gnucpp14", "due_s": 31.0, "sent_s": 31.01604641800077}
+{"event": "accepted", "source_id": "39558585", "platform_id": "391", "accepted_s": 31.085484515002463, "source_hash": "sha256:c8a882f44e77caa2150e10193386856ff482d3f67ff24bac7bcdb94f05e9c347", "language": "gnucpp11", "due_s": 31.0, "sent_s": 31.02016152899887}
+{"event": "accepted", "source_id": "39558597", "platform_id": "392", "accepted_s": 31.0883499210031, "source_hash": "sha256:f885e19bb7e150a705307d919f0342c20a470cb4db2abe80a4863d78243718d2", "language": "gnucpp14", "due_s": 31.0, "sent_s": 31.01801993400295}
+{"event": "accepted", "source_id": "39558592", "platform_id": "389", "accepted_s": 31.0900708160043, "source_hash": "sha256:230167267773c76359dc87c7c615f232bf5cd52a45bb39f23587d4c773ff7b46", "language": "gnucpp14", "due_s": 31.0, "sent_s": 31.014062353002373}
+{"event": "accepted", "source_id": "39558598", "platform_id": "393", "accepted_s": 31.091772708998178, "source_hash": "sha256:fa69f872a01ca19aea42e099f030a84aac078d2ee60a5d281bab2cef436cf542", "language": "gnucpp14", "due_s": 31.0, "sent_s": 31.012099701001716}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 84072, "duration_s": 0.07810754199454095, "pending": 100}
+{"event": "submit_intent", "source_id": "39558604", "due_s": 32.0, "prepared_s": 32.00177255200106}
+{"event": "submit_intent", "source_id": "39558601", "due_s": 32.0, "prepared_s": 32.004225126001984}
+{"event": "submit_intent", "source_id": "39558599", "due_s": 32.0, "prepared_s": 32.006641084000876}
+{"event": "submit_intent", "source_id": "39558610", "due_s": 32.0, "prepared_s": 32.008670502000314}
+{"event": "submit_intent", "source_id": "39558607", "due_s": 32.0, "prepared_s": 32.01071029299783}
+{"event": "accepted", "source_id": "39558601", "platform_id": "395", "accepted_s": 32.06668231900403, "source_hash": "sha256:dd1e368948de414bb187eaa084df2f08dd4a2c44be14689856fb321b91a0d9f7", "language": "gnucpp11", "due_s": 32.0, "sent_s": 32.006040723004844}
+{"event": "accepted", "source_id": "39558604", "platform_id": "394", "accepted_s": 32.069123656001466, "source_hash": "sha256:978ccd2edb50275d9af029880407e6bfbca0025ab142a5c5735a3ca64ec044c8", "language": "gnucpp14", "due_s": 32.0, "sent_s": 32.00350681599957}
+{"event": "accepted", "source_id": "39558610", "platform_id": "396", "accepted_s": 32.0713211090042, "source_hash": "sha256:bc08ac81d2b7f5205298348faa7816402f16c436b4b6c3ba23663176ad744ffc", "language": "gnucpp14", "due_s": 32.0, "sent_s": 32.010171056004765}
+{"event": "accepted", "source_id": "39558607", "platform_id": "397", "accepted_s": 32.07399805100431, "source_hash": "sha256:cdafab2763785201ddf2ee7f4942409f1e8de8184e1fa18d654c5cb6149b3b4b", "language": "gnucpp11", "due_s": 32.0, "sent_s": 32.0135808749983}
+{"event": "accepted", "source_id": "39558599", "platform_id": "398", "accepted_s": 32.07576506699843, "source_hash": "sha256:725318a73d44f624f89d485d7cdba8cc1f0d39a6807523e26e36db702972ddac", "language": "gnucpp14", "due_s": 32.0, "sent_s": 32.008116492004774}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 85032, "duration_s": 0.07291680500202347, "pending": 105}
+{"event": "submit_intent", "source_id": "39558616", "due_s": 33.0, "prepared_s": 33.001617387002625}
+{"event": "accepted", "source_id": "39558616", "platform_id": "399", "accepted_s": 33.05210564700246, "source_hash": "sha256:c62c10d3462880b056ecea64a17ea968596d8cec647f94ccb3061ea51191eba3", "language": "gnucpp14", "due_s": 33.0, "sent_s": 33.00321860999975}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 85224, "duration_s": 0.07040155200229492, "pending": 106}
+{"event": "submit_intent", "source_id": "39558619", "due_s": 34.0, "prepared_s": 34.00146651099931}
+{"event": "accepted", "source_id": "39558619", "platform_id": "400", "accepted_s": 34.05081898999924, "source_hash": "sha256:bdf914af3acd983cb2237e57dffffd4e2d42f45427e995eba11e26df18629f18", "language": "gnucpp11", "due_s": 34.0, "sent_s": 34.00310641500255}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 85416, "duration_s": 0.07086191499547567, "pending": 107}
+{"event": "submit_intent", "source_id": "39558625", "due_s": 35.0, "prepared_s": 35.00139815500006}
+{"event": "submit_intent", "source_id": "39558626", "due_s": 35.0, "prepared_s": 35.00433689299825}
+{"event": "submit_intent", "source_id": "39558627", "due_s": 35.0, "prepared_s": 35.00650614400365}
+{"event": "submit_intent", "source_id": "39558628", "due_s": 35.0, "prepared_s": 35.00853387999814}
+{"event": "accepted", "source_id": "39558626", "platform_id": "401", "accepted_s": 35.05386726500001, "source_hash": "sha256:c59c96b41f63c5403b5b51e16fab00e944e974d82e4466a5bbb29966d005239a", "language": "gnucpp14", "due_s": 35.0, "sent_s": 35.005918365997786}
+{"event": "accepted", "source_id": "39558628", "platform_id": "402", "accepted_s": 35.05617681700096, "source_hash": "sha256:87bbe2c707e01c006786773816db318053e486360d0242307a9e15b66607bbe6", "language": "gnucpp17", "due_s": 35.0, "sent_s": 35.01024465299997}
+{"event": "accepted", "source_id": "39558625", "platform_id": "403", "accepted_s": 35.060325113001454, "source_hash": "sha256:08c93e07a4724513b8be5dadeeb9252976fdd7bf5fe8f57106887663c4ceff7d", "language": "gnucpp14", "due_s": 35.0, "sent_s": 35.00362912499986}
+{"event": "accepted", "source_id": "39558627", "platform_id": "404", "accepted_s": 35.06274080900039, "source_hash": "sha256:d40b451e685234586ba72c137d12d74d6ccf9596abd07a48722bf28f350b5992", "language": "gnucpp14", "due_s": 35.0, "sent_s": 35.00800225100102}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 86184, "duration_s": 0.07033799099735916, "pending": 111}
+{"event": "submit_intent", "source_id": "39558631", "due_s": 36.0, "prepared_s": 36.00167749100365}
+{"event": "accepted", "source_id": "39558631", "platform_id": "405", "accepted_s": 36.047897835000185, "source_hash": "sha256:c1c93e1152cf7a61060bd9605ae082a1807e5b6eb0ef0ff455d8edef58f3a331", "language": "gnucpp11", "due_s": 36.0, "sent_s": 36.00495996200334}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 86376, "duration_s": 0.07103354200080503, "pending": 112}
+{"event": "submit_intent", "source_id": "39558634", "due_s": 37.0, "prepared_s": 37.001765141998476}
+{"event": "submit_intent", "source_id": "39558639", "due_s": 37.0, "prepared_s": 37.004207646001305}
+{"event": "submit_intent", "source_id": "39558636", "due_s": 37.0, "prepared_s": 37.00637936300336}
+{"event": "submit_intent", "source_id": "39558640", "due_s": 37.0, "prepared_s": 37.008612167002866}
+{"event": "accepted", "source_id": "39558634", "platform_id": "406", "accepted_s": 37.06447692000074, "source_hash": "sha256:926edcb6a89a1650cf1f43fcf2f5248b4a58997985e7541487cfd212f22db1c5", "language": "gnucpp14", "due_s": 37.0, "sent_s": 37.0034868119983}
+{"event": "accepted", "source_id": "39558640", "platform_id": "408", "accepted_s": 37.06729607900343, "source_hash": "sha256:992790b6899c42ef97e3e1942d8e2901422c405aa9d03bb7cb06790167c6a6b7", "language": "gnucpp17", "due_s": 37.0, "sent_s": 37.01018580199889}
+{"event": "accepted", "source_id": "39558636", "platform_id": "407", "accepted_s": 37.06978083700233, "source_hash": "sha256:ff0cc1db190105895601eec5f13977d919bf72a4501ee44725c7f31dffd506a7", "language": "gnucpp14", "due_s": 37.0, "sent_s": 37.008093511998595}
+{"event": "accepted", "source_id": "39558639", "platform_id": "409", "accepted_s": 37.071977974999754, "source_hash": "sha256:77542af85414328a3751fd64b598e552eb28f34d0b441586efdeecde163b9d73", "language": "gnucpp14", "due_s": 37.0, "sent_s": 37.00579334200302}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 87144, "duration_s": 0.07278255599521799, "pending": 116}
+{"event": "submit_intent", "source_id": "39558643", "due_s": 38.0, "prepared_s": 38.00092412900267}
+{"event": "accepted", "source_id": "39558643", "platform_id": "410", "accepted_s": 38.05300129100215, "source_hash": "sha256:0bd8c24d71936521fd9a9090b49d55fc4cee66ab3c420a23b558b9225a9c5bd4", "language": "gnucpp14", "due_s": 38.0, "sent_s": 38.002549431999796}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 87336, "duration_s": 0.07098210700496566, "pending": 117}
+{"event": "submit_intent", "source_id": "39558653", "due_s": 39.0, "prepared_s": 39.00165645200468}
+{"event": "submit_intent", "source_id": "39558652", "due_s": 39.0, "prepared_s": 39.00408736999816}
+{"event": "accepted", "source_id": "39558652", "platform_id": "411", "accepted_s": 39.053746884004795, "source_hash": "sha256:063ddb19540c8fc4d495a7c6bd8f70accfa1ea6bb8b42f2375fdf757e8e26eea", "language": "gnucpp14", "due_s": 39.0, "sent_s": 39.005638809998345}
+{"event": "accepted", "source_id": "39558653", "platform_id": "412", "accepted_s": 39.05616344699956, "source_hash": "sha256:2f1231c7ce8f71f60d42372c17c571d0a6e15866efcc262d2c2a10c4ca80808f", "language": "gnucpp14", "due_s": 39.0, "sent_s": 39.00338801200269}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 87720, "duration_s": 0.07650034999824129, "pending": 119}
+{"event": "submit_intent", "source_id": "39558662", "due_s": 40.0, "prepared_s": 40.00134667200473}
+{"event": "submit_intent", "source_id": "39558659", "due_s": 40.0, "prepared_s": 40.0036724169986}
+{"event": "accepted", "source_id": "39558662", "platform_id": "413", "accepted_s": 40.047799416999624, "source_hash": "sha256:2fff0abe76666fd35f5939cad018ac7d268ca92236e82f1801c97ec3ec97efd7", "language": "gnucpp14", "due_s": 40.0, "sent_s": 40.00303000400163}
+{"event": "accepted", "source_id": "39558659", "platform_id": "414", "accepted_s": 40.0500602280008, "source_hash": "sha256:5a20a8411565a9e67311829cca0772b88681ff817a3415c5df185c97e74486f6", "language": "gnucpp17", "due_s": 40.0, "sent_s": 40.0052217160046}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 88104, "duration_s": 0.07106684400059748, "pending": 121}
+{"event": "submit_intent", "source_id": "39558664", "due_s": 41.0, "prepared_s": 41.0013003990025}
+{"event": "accepted", "source_id": "39558664", "platform_id": "415", "accepted_s": 41.04514385999937, "source_hash": "sha256:cc90570a99c99eaaec41e2a81e32a2b4388bd73cc9c24545d48a778908535ccc", "language": "gnucpp11", "due_s": 41.0, "sent_s": 41.00296120600251}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 88296, "duration_s": 0.07347857299464522, "pending": 122}
+{"event": "submit_intent", "source_id": "39558669", "due_s": 42.0, "prepared_s": 42.00127716499992}
+{"event": "accepted", "source_id": "39558669", "platform_id": "416", "accepted_s": 42.04870533700159, "source_hash": "sha256:4e8c34ad0e73bc62fe26b78b26730a2b79b7d5344b711e08d37e2e85e226b8f5", "language": "gnucpp11", "due_s": 42.0, "sent_s": 42.00294786500308}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 88488, "duration_s": 0.07416902100521838, "pending": 123}
+{"event": "submit_intent", "source_id": "39558672", "due_s": 43.0, "prepared_s": 43.00159043900203}
+{"event": "submit_intent", "source_id": "39558670", "due_s": 43.0, "prepared_s": 43.00534757900459}
+{"event": "accepted", "source_id": "39558670", "platform_id": "418", "accepted_s": 43.05388257899904, "source_hash": "sha256:89e1ca927af8b5801a2486de3fc5c72bd56782737b17e51c75f425bea7041ee2", "language": "gnucpp17", "due_s": 43.0, "sent_s": 43.006887406001624}
+{"event": "accepted", "source_id": "39558672", "platform_id": "417", "accepted_s": 43.05614330800017, "source_hash": "sha256:d3fa3c31288c13f18fa2d8d1bbdfb709efad428a7ef0343d6fd5f209a694cc9a", "language": "gnucpp11", "due_s": 43.0, "sent_s": 43.00473044300452}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 88872, "duration_s": 0.0722752430010587, "pending": 125}
+{"event": "submit_intent", "source_id": "39558677", "due_s": 44.0, "prepared_s": 44.0010772530004}
+{"event": "submit_intent", "source_id": "39558676", "due_s": 44.0, "prepared_s": 44.003407413001696}
+{"event": "accepted", "source_id": "39558676", "platform_id": "419", "accepted_s": 44.05317973300407, "source_hash": "sha256:9525ab260f54e3f08950108275c368e403b7c0360c9608875dda0189c51e2859", "language": "gnucpp14", "due_s": 44.0, "sent_s": 44.004991818001145}
+{"event": "accepted", "source_id": "39558677", "platform_id": "420", "accepted_s": 44.05632468800468, "source_hash": "sha256:4a0a4da8643dc0c3e05b8df0bec225fc6cf6b9ffdb0b0a0cf99ad7050e9472b3", "language": "gnucpp11", "due_s": 44.0, "sent_s": 44.002735056004894}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 89256, "duration_s": 0.07351350999670103, "pending": 127}
+{"event": "submit_intent", "source_id": "39558679", "due_s": 45.0, "prepared_s": 45.00148193899804}
+{"event": "accepted", "source_id": "39558679", "platform_id": "421", "accepted_s": 45.043085896002594, "source_hash": "sha256:4665b99c874890329aced631a133a3ed3838d903c7c3f1c40560d7152f7c8baa", "language": "gnucpp14", "due_s": 45.0, "sent_s": 45.0031512889982}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 89448, "duration_s": 0.07307308499730425, "pending": 128}
+{"event": "submit_intent", "source_id": "39558684", "due_s": 46.0, "prepared_s": 46.00185580800462}
+{"event": "submit_intent", "source_id": "39558686", "due_s": 46.0, "prepared_s": 46.004233249004756}
+{"event": "accepted", "source_id": "39558684", "platform_id": "423", "accepted_s": 46.05914904100064, "source_hash": "sha256:21b7b03be4d7be3c2fff5c3acc0019ec184cf9839f513cb1f93e214f834f04f4", "language": "gnucpp98", "due_s": 46.0, "sent_s": 46.00353498200275}
+{"event": "accepted", "source_id": "39558686", "platform_id": "422", "accepted_s": 46.06151190899982, "source_hash": "sha256:fc32dd909b834c92f7564b808f122d359328f1f43ad5565f4b87a2184010b364", "language": "gnucpp14", "due_s": 46.0, "sent_s": 46.00579890800145}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 89832, "duration_s": 0.07895277500210796, "pending": 130}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 89832, "duration_s": 0.07739659200160531, "pending": 130}
+{"event": "submit_intent", "source_id": "39558689", "due_s": 48.0, "prepared_s": 48.00097002700204}
+{"event": "accepted", "source_id": "39558689", "platform_id": "424", "accepted_s": 48.05148368100345, "source_hash": "sha256:3a12d99854babf66b5cc3b7971ffc2677d76fdba05b22b814d5b7204e989c5c9", "language": "gnucpp14", "due_s": 48.0, "sent_s": 48.00267531799909}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 90024, "duration_s": 0.07199453499924857, "pending": 131}
+{"event": "submit_intent", "source_id": "39558692", "due_s": 49.0, "prepared_s": 49.001798299002985}
+{"event": "submit_intent", "source_id": "39558691", "due_s": 49.0, "prepared_s": 49.00412026599952}
+{"event": "submit_intent", "source_id": "39558695", "due_s": 49.0, "prepared_s": 49.00621128200146}
+{"event": "submit_intent", "source_id": "39558699", "due_s": 49.0, "prepared_s": 49.008197905001}
+{"event": "accepted", "source_id": "39558691", "platform_id": "425", "accepted_s": 49.06030664300488, "source_hash": "sha256:7e2c12a0c43cf2ed386dbc49ef2901283707af9c95d25e415bfc9783eff5544a", "language": "gnucpp11", "due_s": 49.0, "sent_s": 49.00568219200068}
+{"event": "accepted", "source_id": "39558692", "platform_id": "426", "accepted_s": 49.0626325129997, "source_hash": "sha256:aba24fd78dc490a92478b3944f37e439358bfb262079eeb4934ac2cabf7be50c", "language": "gnucpp14", "due_s": 49.0, "sent_s": 49.00345856700005}
+{"event": "accepted", "source_id": "39558695", "platform_id": "428", "accepted_s": 49.0656837120041, "source_hash": "sha256:ec91738392c693d05e3e864c22f7543408ff71ead2ee92aff1621a7bd88053b6", "language": "gnucpp14", "due_s": 49.0, "sent_s": 49.007701891998295}
+{"event": "accepted", "source_id": "39558699", "platform_id": "427", "accepted_s": 49.06783759500104, "source_hash": "sha256:b602679004b8117299578b0050447b8d3b1c13464f70080e2353da34c891a54f", "language": "gnucpp11", "due_s": 49.0, "sent_s": 49.00968005500181}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 90792, "duration_s": 0.08019287299975986, "pending": 135}
+{"event": "submit_intent", "source_id": "39558703", "due_s": 50.0, "prepared_s": 50.00175660500099}
+{"event": "submit_intent", "source_id": "39558704", "due_s": 50.0, "prepared_s": 50.00411168199935}
+{"event": "submit_intent", "source_id": "39558701", "due_s": 50.0, "prepared_s": 50.0063181229998}
+{"event": "submit_intent", "source_id": "39558700", "due_s": 50.0, "prepared_s": 50.008298834000016}
+{"event": "accepted", "source_id": "39558703", "platform_id": "429", "accepted_s": 50.06036180400406, "source_hash": "sha256:3b3e791b1b5535d41c63d34eb4d08edca1dfb5d8e8ee9d3be1fa8096020ed7b0", "language": "gnucpp11", "due_s": 50.0, "sent_s": 50.00343369199982}
+{"event": "accepted", "source_id": "39558701", "platform_id": "430", "accepted_s": 50.06268224000087, "source_hash": "sha256:d9dd7cbd6fedc58b0fb415760b073e197fb9aeb9ec968a1e6e1544aa934ab97c", "language": "gnucpp98", "due_s": 50.0, "sent_s": 50.00780088600004}
+{"event": "accepted", "source_id": "39558704", "platform_id": "431", "accepted_s": 50.064850544004, "source_hash": "sha256:26c376d29d060892d384735f7a77ba07c551bbc75b17f5c974f4fc56edcfe124", "language": "gnucpp14", "due_s": 50.0, "sent_s": 50.005767353999545}
+{"event": "accepted", "source_id": "39558700", "platform_id": "432", "accepted_s": 50.068930273999285, "source_hash": "sha256:03b479e479d89e4900c28cda58357103b56b41f48c310f9b9da841e3d4dbe180", "language": "gnucpp14", "due_s": 50.0, "sent_s": 50.00976762400387}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 91560, "duration_s": 0.07420700499642408, "pending": 139}
+{"event": "submit_intent", "source_id": "39558706", "due_s": 51.0, "prepared_s": 51.00170154299849}
+{"event": "accepted", "source_id": "39558706", "platform_id": "433", "accepted_s": 51.0438150839982, "source_hash": "sha256:3b3383887500e7955c75565895d652291303cb5248b56925508b0f4629709d2c", "language": "gnucpp14", "due_s": 51.0, "sent_s": 51.00474207800289}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 91752, "duration_s": 0.0749466580018634, "pending": 140}
+{"event": "submit_intent", "source_id": "39558708", "due_s": 52.0, "prepared_s": 52.00142232300277}
+{"event": "submit_intent", "source_id": "39558709", "due_s": 52.0, "prepared_s": 52.00372289200459}
+{"event": "accepted", "source_id": "39558708", "platform_id": "434", "accepted_s": 52.049825512003736, "source_hash": "sha256:702b17f31d7b0231f01a7a12cd81aebfd184237b9fd5105a96c2c670aeb69fd6", "language": "gnucpp14", "due_s": 52.0, "sent_s": 52.003097943001194}
+{"event": "accepted", "source_id": "39558709", "platform_id": "435", "accepted_s": 52.05267635400378, "source_hash": "sha256:d00a64eeb05be0d9c95de2d3625c4026e0e2c41c8096c8db0f56977a3a2a0a96", "language": "gnucpp17", "due_s": 52.0, "sent_s": 52.005364274002204}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 92136, "duration_s": 0.07331852099741809, "pending": 142}
+{"event": "submit_intent", "source_id": "39558712", "due_s": 53.0, "prepared_s": 53.001696974999504}
+{"event": "accepted", "source_id": "39558712", "platform_id": "436", "accepted_s": 53.04416113300249, "source_hash": "sha256:528041ce860604b68923a072f7eaf10ef9fa4781fce8d469441fd7cd402bca7f", "language": "gnucpp11", "due_s": 53.0, "sent_s": 53.00336841600074}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 92328, "duration_s": 0.07641859800060047, "pending": 143}
+{"event": "submit_intent", "source_id": "39558717", "due_s": 54.0, "prepared_s": 54.001479006998125}
+{"event": "accepted", "source_id": "39558717", "platform_id": "437", "accepted_s": 54.04233126399777, "source_hash": "sha256:6195c0d1c67e8e8f2f8b4d6c860dda56567d55cf9a21e81ffdd34c76b0d6e775", "language": "gnucpp14", "due_s": 54.0, "sent_s": 54.00315773799957}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 92520, "duration_s": 0.08159953499853145, "pending": 144}
+{"event": "submit_intent", "source_id": "39558725", "due_s": 55.0, "prepared_s": 55.001629094003874}
+{"event": "submit_intent", "source_id": "39558722", "due_s": 55.0, "prepared_s": 55.00406519700482}
+{"event": "submit_intent", "source_id": "39558726", "due_s": 55.0, "prepared_s": 55.00621436700021}
+{"event": "accepted", "source_id": "39558722", "platform_id": "439", "accepted_s": 55.05274598200049, "source_hash": "sha256:bb76293787e9148292baef37001625ed9685fa0b5c72905711b912edf27f2d3d", "language": "gnucpp17", "due_s": 55.0, "sent_s": 55.00565858199843}
+{"event": "accepted", "source_id": "39558725", "platform_id": "438", "accepted_s": 55.05506432200491, "source_hash": "sha256:84cd8c5de1d02c5db67e2e83cf10e0c69cfa65df76ff036572f4fc3b6fbaf04f", "language": "gnucpp14", "due_s": 55.0, "sent_s": 55.00337021199812}
+{"event": "accepted", "source_id": "39558726", "platform_id": "440", "accepted_s": 55.05747393100319, "source_hash": "sha256:584a47972657db6a31985eb7707b3d47836069d56b7c7cb88555f4f84c7d8150", "language": "gnucpp14", "due_s": 55.0, "sent_s": 55.00771107699984}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 93096, "duration_s": 0.07510234000073979, "pending": 147}
+{"event": "submit_intent", "source_id": "39558733", "due_s": 56.0, "prepared_s": 56.00119784400158}
+{"event": "submit_intent", "source_id": "39558730", "due_s": 56.0, "prepared_s": 56.0036239750043}
+{"event": "submit_intent", "source_id": "39558732", "due_s": 56.0, "prepared_s": 56.00572544299939}
+{"event": "submit_intent", "source_id": "39558731", "due_s": 56.0, "prepared_s": 56.0077201660024}
+{"event": "submit_intent", "source_id": "39558734", "due_s": 56.0, "prepared_s": 56.00971414399828}
+{"event": "accepted", "source_id": "39558732", "platform_id": "441", "accepted_s": 56.05824406900501, "source_hash": "sha256:1b9ad071b439db8b664c07b8ad45739e60e70ecf63c4b407c36e560c7ddfc1ae", "language": "gnucpp14", "due_s": 56.0, "sent_s": 56.007224681998196}
+{"event": "accepted", "source_id": "39558731", "platform_id": "442", "accepted_s": 56.06374785100343, "source_hash": "sha256:b544e979a391698b9281bfe467dbb4906fef3b759456e6801451b1efd2fa21d4", "language": "gnucpp14", "due_s": 56.0, "sent_s": 56.009218491002684}
+{"event": "accepted", "source_id": "39558733", "platform_id": "444", "accepted_s": 56.06549866699788, "source_hash": "sha256:393a881b0391ee1dbe2d1b0feb92a8a165d3eabb617528042b509bb0303b74a5", "language": "gnucpp98", "due_s": 56.0, "sent_s": 56.002913306001574}
+{"event": "accepted", "source_id": "39558730", "platform_id": "443", "accepted_s": 56.06814913699782, "source_hash": "sha256:29e610229034a0e8b37d87563925a11e85f7f7fafa55512e50ac28709511917d", "language": "gnucpp17", "due_s": 56.0, "sent_s": 56.005183464003494}
+{"event": "accepted", "source_id": "39558734", "platform_id": "445", "accepted_s": 56.06995860399911, "source_hash": "sha256:85eb7bcc262237039c65c3138009eba95652779310a3e5554bcae8d40b59f2df", "language": "gnucpp17", "due_s": 56.0, "sent_s": 56.01118874800159}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 94056, "duration_s": 0.07474144900334068, "pending": 152}
+{"event": "submit_intent", "source_id": "39558739", "due_s": 57.0, "prepared_s": 57.00129424699844}
+{"event": "submit_intent", "source_id": "39558740", "due_s": 57.0, "prepared_s": 57.00377318700339}
+{"event": "submit_intent", "source_id": "39558741", "due_s": 57.0, "prepared_s": 57.00590326900419}
+{"event": "submit_intent", "source_id": "39558736", "due_s": 57.0, "prepared_s": 57.007958227004565}
+{"event": "accepted", "source_id": "39558739", "platform_id": "446", "accepted_s": 57.06038713599992, "source_hash": "sha256:e80c6671d8d952487a7b125d6788ab5cdf4512dcda73e94e2775e6151001f23e", "language": "gnucpp17", "due_s": 57.0, "sent_s": 57.00304706200404}
+{"event": "accepted", "source_id": "39558736", "platform_id": "447", "accepted_s": 57.0627210370003, "source_hash": "sha256:05e1a86a40456c3c44ab83ef6ff666618d98579b48f0ccce23a71b91ed95dc22", "language": "gnucpp14", "due_s": 57.0, "sent_s": 57.00943436200032}
+{"event": "accepted", "source_id": "39558741", "platform_id": "448", "accepted_s": 57.06527649400232, "source_hash": "sha256:02c989be1242f6dc491848fc80e5837fef0018f6ca73d4527846d089a50431c8", "language": "gnucpp11", "due_s": 57.0, "sent_s": 57.00743130000046}
+{"event": "accepted", "source_id": "39558740", "platform_id": "449", "accepted_s": 57.06750375900447, "source_hash": "sha256:d41c7773763ed1a63b693a89197e87df38bc1c703427f949b30c666bfe1a8b3f", "language": "gnucpp11", "due_s": 57.0, "sent_s": 57.00533037399873}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 94824, "duration_s": 0.07615627699851757, "pending": 156}
+{"event": "submit_intent", "source_id": "39558742", "due_s": 58.0, "prepared_s": 58.00137228300446}
+{"event": "accepted", "source_id": "39558742", "platform_id": "450", "accepted_s": 58.04997201199876, "source_hash": "sha256:26867a74ea81798700c797edfae11cfd5593a3d19c33f3ee16fe570970382512", "language": "gnucpp17", "due_s": 58.0, "sent_s": 58.003038216003915}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 95016, "duration_s": 0.07734813899878645, "pending": 157}
+{"event": "submit_intent", "source_id": "39558749", "due_s": 59.0, "prepared_s": 59.00098591599817}
+{"event": "submit_intent", "source_id": "39558748", "due_s": 59.0, "prepared_s": 59.00333722600044}
+{"event": "submit_intent", "source_id": "39558746", "due_s": 59.0, "prepared_s": 59.005438783999125}
+{"event": "accepted", "source_id": "39558749", "platform_id": "451", "accepted_s": 59.05096292600501, "source_hash": "sha256:ff9fffbda7da1303047d8e7023345c81e0913f9241969660ea207111129cdc84", "language": "gnucpp11", "due_s": 59.0, "sent_s": 59.002648380999744}
+{"event": "accepted", "source_id": "39558748", "platform_id": "452", "accepted_s": 59.053750095001305, "source_hash": "sha256:d416cf3ca3057698d8264b7e175ff3c01ba48ce5af9ac317cd7dd72b385a8b6e", "language": "gnucpp14", "due_s": 59.0, "sent_s": 59.00488699400012}
+{"event": "accepted", "source_id": "39558746", "platform_id": "453", "accepted_s": 59.05826742300269, "source_hash": "sha256:463e8761a321cc90fed5ffc5634aa17aec31ba6a9928834d7c6b4422281e32c4", "language": "gnucpp14", "due_s": 59.0, "sent_s": 59.00693359500292}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 95592, "duration_s": 0.0830582089984091, "pending": 160}
+{"event": "submit_intent", "source_id": "39558762", "due_s": 60.0, "prepared_s": 60.001040483002726}
+{"event": "accepted", "source_id": "39558762", "platform_id": "454", "accepted_s": 60.04377544599993, "source_hash": "sha256:b8f2b0f9a15cb1148f449437e260efef9007f43683710695ae6c398b49ea77d7", "language": "gnucpp11", "due_s": 60.0, "sent_s": 60.00289042000077}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 95784, "duration_s": 0.07787190099770669, "pending": 161}
+{"event": "submit_intent", "source_id": "39558768", "due_s": 61.0, "prepared_s": 61.00137065000308}
+{"event": "accepted", "source_id": "39558768", "platform_id": "455", "accepted_s": 61.04477192000195, "source_hash": "sha256:5878fbed6882880f83786d38fa84d420e12d676e11d4c6c14de3427f7c3f6b60", "language": "gnucpp98", "due_s": 61.0, "sent_s": 61.003021172000444}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 95976, "duration_s": 0.07461142999818549, "pending": 162}
+{"event": "submit_intent", "source_id": "39558770", "due_s": 62.0, "prepared_s": 62.001037467998685}
+{"event": "submit_intent", "source_id": "39558774", "due_s": 62.0, "prepared_s": 62.003425679999054}
+{"event": "submit_intent", "source_id": "39558772", "due_s": 62.0, "prepared_s": 62.00553452600434}
+{"event": "accepted", "source_id": "39558772", "platform_id": "456", "accepted_s": 62.05527411700314, "source_hash": "sha256:722480aa323663689e01b69feb710308f0505fbba163c00b2f3beee48f77f769", "language": "gnucpp14", "due_s": 62.0, "sent_s": 62.00706385900412}
+{"event": "accepted", "source_id": "39558770", "platform_id": "457", "accepted_s": 62.057989444998384, "source_hash": "sha256:78278f8413cf88bd2ebe0831c76ed35c92f4a992ed7a49e16dfc54fbd2c35e9f", "language": "gnucpp98", "due_s": 62.0, "sent_s": 62.0027872080027}
+{"event": "accepted", "source_id": "39558774", "platform_id": "458", "accepted_s": 62.059802895004395, "source_hash": "sha256:7d9ff6778e5db6f95a429f833b49ff7eacefaf846a535fe42e4dc910b01aa2ac", "language": "gnucpp14", "due_s": 62.0, "sent_s": 62.00498743500066}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 96552, "duration_s": 0.07597768200503197, "pending": 165}
+{"event": "submit_intent", "source_id": "39558784", "due_s": 63.0, "prepared_s": 63.00136950900196}
+{"event": "submit_intent", "source_id": "39558782", "due_s": 63.0, "prepared_s": 63.003698742999404}
+{"event": "submit_intent", "source_id": "39558780", "due_s": 63.0, "prepared_s": 63.005788686001324}
+{"event": "submit_intent", "source_id": "39558778", "due_s": 63.0, "prepared_s": 63.00776983400283}
+{"event": "submit_intent", "source_id": "39558781", "due_s": 63.0, "prepared_s": 63.009796545004065}
+{"event": "accepted", "source_id": "39558782", "platform_id": "459", "accepted_s": 63.07046282000374, "source_hash": "sha256:e40cdeddac498afe86c95dafa1c6657e4ac5d14d3658e0ad74a9ae2592c584d9", "language": "gnucpp11", "due_s": 63.0, "sent_s": 63.00523787400016}
+{"event": "accepted", "source_id": "39558778", "platform_id": "460", "accepted_s": 63.073037374000705, "source_hash": "sha256:282cd30f02c5baf57f47d2d310009a9bc1b62150fb42ea0a25ff2424899c1ac1", "language": "gnucpp14", "due_s": 63.0, "sent_s": 63.00930634899851}
+{"event": "accepted", "source_id": "39558781", "platform_id": "462", "accepted_s": 63.07602836500155, "source_hash": "sha256:21da782906f9f8ccb3b702a1b7026f0d2c419525474a2c5c677d1f1d32726462", "language": "gnucpp14", "due_s": 63.0, "sent_s": 63.011269670998445}
+{"event": "accepted", "source_id": "39558784", "platform_id": "461", "accepted_s": 63.079131714999676, "source_hash": "sha256:87efec7a3cc6a4620620abf751d551bb8ff3bb7bde8d23cbb4698e6c293be806", "language": "gnucpp14", "due_s": 63.0, "sent_s": 63.00302236000425}
+{"event": "accepted", "source_id": "39558780", "platform_id": "463", "accepted_s": 63.080827087003854, "source_hash": "sha256:386297c6cc80a49ed24873f4fb8899741f712aa5f4ebca256d2ae890bf6134d5", "language": "gnucpp14", "due_s": 63.0, "sent_s": 63.0072730949978}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 97512, "duration_s": 0.07656276500347303, "pending": 170}
+{"event": "submit_intent", "source_id": "39558791", "due_s": 64.0, "prepared_s": 64.00100316400494}
+{"event": "submit_intent", "source_id": "39558792", "due_s": 64.0, "prepared_s": 64.00347095700272}
+{"event": "submit_intent", "source_id": "39558793", "due_s": 64.0, "prepared_s": 64.00562871600414}
+{"event": "accepted", "source_id": "39558791", "platform_id": "465", "accepted_s": 64.05246194400388, "source_hash": "sha256:49971f1aa51dacc3e76b54784bfcf6bea9d873a94a4e31b697782fa44a41767a", "language": "gnucpp14", "due_s": 64.0, "sent_s": 64.00279100699845}
+{"event": "accepted", "source_id": "39558793", "platform_id": "466", "accepted_s": 64.05475979699986, "source_hash": "sha256:13e384f5c4e03aa7c90513499af1249c9c4f9615f00667911b79216308a659aa", "language": "gnucpp14", "due_s": 64.0, "sent_s": 64.00715611000487}
+{"event": "accepted", "source_id": "39558792", "platform_id": "464", "accepted_s": 64.0569678949978, "source_hash": "sha256:aaf0b9f08cdf2f3ea737267a5b0f4581cff8145fb32f3f218a8cc7917b3b2b0c", "language": "gnucpp14", "due_s": 64.0, "sent_s": 64.00507898700016}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 98088, "duration_s": 0.08089069099514745, "pending": 173}
+{"event": "submit_intent", "source_id": "39558799", "due_s": 65.0, "prepared_s": 65.00246506500116}
+{"event": "accepted", "source_id": "39558799", "platform_id": "467", "accepted_s": 65.04358660000435, "source_hash": "sha256:8d53271cffd396016f52c7fde4e33d382001d17a991bee9d514b44f25a090e0a", "language": "gnucpp11", "due_s": 65.0, "sent_s": 65.00410964299954}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 98280, "duration_s": 0.0772731529941666, "pending": 174}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 98280, "duration_s": 0.07923452199611347, "pending": 174}
+{"event": "submit_intent", "source_id": "39558805", "due_s": 67.0, "prepared_s": 67.0028710789993}
+{"event": "accepted", "source_id": "39558805", "platform_id": "468", "accepted_s": 67.05238939400442, "source_hash": "sha256:048c1b84420ef89c474d061c5892ca053327353e2fe4dba600be99bf1109cb19", "language": "gnucpp14", "due_s": 67.0, "sent_s": 67.00468390300375}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 98472, "duration_s": 0.07873165699857054, "pending": 175}
+{"event": "submit_intent", "source_id": "39558811", "due_s": 68.0, "prepared_s": 68.00282981400233}
+{"event": "submit_intent", "source_id": "39558808", "due_s": 68.0, "prepared_s": 68.00532143899909}
+{"event": "accepted", "source_id": "39558811", "platform_id": "469", "accepted_s": 68.04868000100396, "source_hash": "sha256:d07b772c4e6bfb796f548d13de49a23afc5e5ab7a9a29c5f48ee3a6e4755f717", "language": "gnucpp11", "due_s": 68.0, "sent_s": 68.00458029100264}
+{"event": "accepted", "source_id": "39558808", "platform_id": "470", "accepted_s": 68.05103865599813, "source_hash": "sha256:d4c8631bd7806a93501c072d179fcd96f68fc700b263af305a8521bca94938a5", "language": "gnucpp14", "due_s": 68.0, "sent_s": 68.00688000900118}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 98856, "duration_s": 0.07691152200277429, "pending": 177}
+{"event": "submit_intent", "source_id": "39558814", "due_s": 69.0, "prepared_s": 69.00258721400314}
+{"event": "submit_intent", "source_id": "39558812", "due_s": 69.0, "prepared_s": 69.0051553680023}
+{"event": "submit_intent", "source_id": "39558813", "due_s": 69.0, "prepared_s": 69.0088055160013}
+{"event": "accepted", "source_id": "39558812", "platform_id": "471", "accepted_s": 69.05446774099983, "source_hash": "sha256:41ac91413a1597b9f04c92aaaaf49b500aad768ccf05118ca2ad9cbdacc2eefe", "language": "gnucpp14", "due_s": 69.0, "sent_s": 69.00825397500012}
+{"event": "accepted", "source_id": "39558814", "platform_id": "472", "accepted_s": 69.05675707800401, "source_hash": "sha256:bcb6aa5351eb15cb35a6f52df81fe64c4c90cd6a63018f9f8b50c217dfbeb9ac", "language": "gnucpp11", "due_s": 69.0, "sent_s": 69.00445030099945}
+{"event": "accepted", "source_id": "39558813", "platform_id": "473", "accepted_s": 69.05984923600045, "source_hash": "sha256:81ef6e44bde2eb0883904b1130523fcc19bd4890188dde6057541a1d6b24a268", "language": "gnucpp17", "due_s": 69.0, "sent_s": 69.01046738600417}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 99432, "duration_s": 0.07849410599737894, "pending": 180}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 99432, "duration_s": 0.07565985200199066, "pending": 180}
+{"event": "submit_intent", "source_id": "39558821", "due_s": 71.0, "prepared_s": 71.00290758800111}
+{"event": "submit_intent", "source_id": "39558818", "due_s": 71.0, "prepared_s": 71.0055365349981}
+{"event": "submit_intent", "source_id": "39558820", "due_s": 71.0, "prepared_s": 71.00762551499793}
+{"event": "submit_intent", "source_id": "39558819", "due_s": 71.0, "prepared_s": 71.0095959570026}
+{"event": "accepted", "source_id": "39558820", "platform_id": "474", "accepted_s": 71.05794287000026, "source_hash": "sha256:342c28bf10b746367eeedb6956bda273e574e04783b9d25d95f599e9152fea61", "language": "gnucpp17", "due_s": 71.0, "sent_s": 71.00911936400371}
+{"event": "accepted", "source_id": "39558819", "platform_id": "475", "accepted_s": 71.06313904400304, "source_hash": "sha256:1253ed99892f63193228da5589bff8b6e9845eb658249a2ede485ca6d7e20759", "language": "gnucpp17", "due_s": 71.0, "sent_s": 71.01106848700147}
+{"event": "accepted", "source_id": "39558818", "platform_id": "476", "accepted_s": 71.0686015550018, "source_hash": "sha256:052ec58926f6d8a813ffcb009c7ece7af90a28d8cf7bde9ee7fd47ce973d97d9", "language": "gnucpp14", "due_s": 71.0, "sent_s": 71.00707486399915}
+{"event": "accepted", "source_id": "39558821", "platform_id": "477", "accepted_s": 71.07300576700072, "source_hash": "sha256:54c58b268c62597912f447995fb989861d6eec6223c6fb849d99287927a8adc5", "language": "gnuc99", "due_s": 71.0, "sent_s": 71.00483530999918}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 100200, "duration_s": 0.07619052100199042, "pending": 184}
+{"event": "submit_intent", "source_id": "39558827", "due_s": 72.0, "prepared_s": 72.00278328399872}
+{"event": "submit_intent", "source_id": "39558828", "due_s": 72.0, "prepared_s": 72.00520827100263}
+{"event": "submit_intent", "source_id": "39558825", "due_s": 72.0, "prepared_s": 72.00724376700236}
+{"event": "submit_intent", "source_id": "39558823", "due_s": 72.0, "prepared_s": 72.00926497000182}
+{"event": "accepted", "source_id": "39558823", "platform_id": "479", "accepted_s": 72.06299400800344, "source_hash": "sha256:25e55075cec7765fa62ec029031ed0a904d6a7ecf074f7ba8d8d062253ce00e7", "language": "gnucpp14", "due_s": 72.0, "sent_s": 72.0107427719995}
+{"event": "accepted", "source_id": "39558825", "platform_id": "478", "accepted_s": 72.0654741440012, "source_hash": "sha256:ad59b1945da06f2cea71e61985064ab9224a72db2f804525b4b0a8afa58f1494", "language": "gnucpp11", "due_s": 72.0, "sent_s": 72.00875892199838}
+{"event": "accepted", "source_id": "39558828", "platform_id": "480", "accepted_s": 72.06762054600404, "source_hash": "sha256:2eee7565fca1384b9a93497b723c5575108f63869d3041ba4aa5ee94d320e322", "language": "gnucpp14", "due_s": 72.0, "sent_s": 72.00673074400402}
+{"event": "accepted", "source_id": "39558827", "platform_id": "481", "accepted_s": 72.06972935700469, "source_hash": "sha256:8e244d2bb5836b32cb6bece1ef9749e38ac04be0b92f6edeca5e1fbb3d96ea8f", "language": "gnucpp11", "due_s": 72.0, "sent_s": 72.00454746700416}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 100968, "duration_s": 0.07912651099468349, "pending": 188}
+{"event": "submit_intent", "source_id": "39558833", "due_s": 73.0, "prepared_s": 73.00215263199789}
+{"event": "submit_intent", "source_id": "39558832", "due_s": 73.0, "prepared_s": 73.00523519800481}
+{"event": "submit_intent", "source_id": "39558831", "due_s": 73.0, "prepared_s": 73.00750953399984}
+{"event": "accepted", "source_id": "39558833", "platform_id": "482", "accepted_s": 73.05345705299987, "source_hash": "sha256:6c4bde070015df6b4b25d618788616af692e41ca886d8918f10ad4c2a097ad3e", "language": "gnucpp17", "due_s": 73.0, "sent_s": 73.00419259000046}
+{"event": "accepted", "source_id": "39558832", "platform_id": "484", "accepted_s": 73.05580503200326, "source_hash": "sha256:1181864f05cdefb96808a303e640bec9011f1e2a62a48ff513c30bc4da1c55d5", "language": "gnucpp14", "due_s": 73.0, "sent_s": 73.00696891300322}
+{"event": "accepted", "source_id": "39558831", "platform_id": "483", "accepted_s": 73.05797748100304, "source_hash": "sha256:61484a864adc3541ecbe5e62fbda91965516cb5fc4bc48f4ae0f02b458a56a89", "language": "gnucpp14", "due_s": 73.0, "sent_s": 73.00911032200383}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 101544, "duration_s": 0.0783832670058473, "pending": 191}
+{"event": "submit_intent", "source_id": "39558836", "due_s": 74.0, "prepared_s": 74.00195857300423}
+{"event": "submit_intent", "source_id": "39558839", "due_s": 74.0, "prepared_s": 74.00429702200199}
+{"event": "accepted", "source_id": "39558836", "platform_id": "485", "accepted_s": 74.05246114599868, "source_hash": "sha256:b3a4717739a8b8a55fd9a424d673d84847d698329f9c64298fd4837e0b78804b", "language": "gnuc99", "due_s": 74.0, "sent_s": 74.00364850000187}
+{"event": "accepted", "source_id": "39558839", "platform_id": "486", "accepted_s": 74.05849437200231, "source_hash": "sha256:a51c5df25a61f0060dd6f067f043b83ef11b81607efeb9dab59c35954fe26b77", "language": "gnucpp11", "due_s": 74.0, "sent_s": 74.00589763699827}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 101928, "duration_s": 0.07894456000212813, "pending": 193}
+{"event": "submit_intent", "source_id": "39558845", "due_s": 75.0, "prepared_s": 75.0020707750009}
+{"event": "submit_intent", "source_id": "39558841", "due_s": 75.0, "prepared_s": 75.00442349300283}
+{"event": "accepted", "source_id": "39558845", "platform_id": "487", "accepted_s": 75.05235345700203, "source_hash": "sha256:68b16e54b59fb34751d09ebfcd55180533cd9c4102e8634d593a55650b8a9796", "language": "gnucpp17", "due_s": 75.0, "sent_s": 75.00373545799812}
+{"event": "accepted", "source_id": "39558841", "platform_id": "488", "accepted_s": 75.0546249149993, "source_hash": "sha256:7f32a7e1a36d471d511da90ddec2f1a32b5a243dd8439f98f6498bcea7ca2a97", "language": "gnucpp11", "due_s": 75.0, "sent_s": 75.00598216700018}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 102312, "duration_s": 0.07712795399856986, "pending": 195}
+{"event": "submit_intent", "source_id": "39558846", "due_s": 76.0, "prepared_s": 76.00236651799787}
+{"event": "submit_intent", "source_id": "39558851", "due_s": 76.0, "prepared_s": 76.00498359199992}
+{"event": "accepted", "source_id": "39558846", "platform_id": "489", "accepted_s": 76.04778561800049, "source_hash": "sha256:228be6b5e4da814a824a504f373ec7eef74118ed9ea83961f00e1a61b9b6697c", "language": "gnucpp17", "due_s": 76.0, "sent_s": 76.00424412600114}
+{"event": "accepted", "source_id": "39558851", "platform_id": "490", "accepted_s": 76.05053189599857, "source_hash": "sha256:ffc96cc16b55c27d871518aad4886e7e6a00fa3cbddcfbe2ae3239341563cb14", "language": "gnucpp17", "due_s": 76.0, "sent_s": 76.0065641320034}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 102696, "duration_s": 0.08555575300124474, "pending": 197}
+{"event": "submit_intent", "source_id": "39558855", "due_s": 77.0, "prepared_s": 77.00166448199889}
+{"event": "submit_intent", "source_id": "39558857", "due_s": 77.0, "prepared_s": 77.00549213200429}
+{"event": "submit_intent", "source_id": "39558858", "due_s": 77.0, "prepared_s": 77.00754608699935}
+{"event": "accepted", "source_id": "39558855", "platform_id": "491", "accepted_s": 77.05222643000161, "source_hash": "sha256:a4263b01af1fe03df94bf0ec6831055f0177984097226206b81eabfd798773cf", "language": "gnucpp98", "due_s": 77.0, "sent_s": 77.0048390410011}
+{"event": "accepted", "source_id": "39558858", "platform_id": "492", "accepted_s": 77.0597390000039, "source_hash": "sha256:f3352bc03011c6fc7331e20d5c02b6e0f2045d948d776edb6dd59102744df2ed", "language": "gnucpp14", "due_s": 77.0, "sent_s": 77.00906398799998}
+{"event": "accepted", "source_id": "39558857", "platform_id": "493", "accepted_s": 77.06200739699852, "source_hash": "sha256:537bec47d3487eb3fbdd94cdf5ea7d3ca0879f62d8aa6edd995e7c1493f647d9", "language": "cpp17", "due_s": 77.0, "sent_s": 77.00700604599842}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 103272, "duration_s": 0.08127131000219379, "pending": 200}
+{"event": "submit_intent", "source_id": "39558861", "due_s": 78.0, "prepared_s": 78.0019559220018}
+{"event": "submit_intent", "source_id": "39558862", "due_s": 78.0, "prepared_s": 78.00435356199887}
+{"event": "accepted", "source_id": "39558861", "platform_id": "495", "accepted_s": 78.05555434500275, "source_hash": "sha256:3df22daf9bb6182d5391ad6d06895be86698c159002dd0ad6bcb3c670f7e5025", "language": "gnucpp98", "due_s": 78.0, "sent_s": 78.00365032099944}
+{"event": "accepted", "source_id": "39558862", "platform_id": "494", "accepted_s": 78.05783271200198, "source_hash": "sha256:6a98c541c8f2a9f967349d017614d0aa7b3c4e5c2ca6dfe30c69a4821089ae72", "language": "gnucpp98", "due_s": 78.0, "sent_s": 78.00611590900371}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 103656, "duration_s": 0.07828035299462499, "pending": 202}
+{"event": "submit_intent", "source_id": "39558866", "due_s": 79.0, "prepared_s": 79.00262018300418}
+{"event": "submit_intent", "source_id": "39558868", "due_s": 79.0, "prepared_s": 79.00516296500427}
+{"event": "submit_intent", "source_id": "39558867", "due_s": 79.0, "prepared_s": 79.0072964380015}
+{"event": "submit_intent", "source_id": "39558863", "due_s": 79.0, "prepared_s": 79.00936218800052}
+{"event": "accepted", "source_id": "39558868", "platform_id": "497", "accepted_s": 79.05724594800267, "source_hash": "sha256:f1773c84524b4f9a9fb922dad2d59e95868a8c1ee0ce990e77d24ab015eb7f27", "language": "gnucpp14", "due_s": 79.0, "sent_s": 79.00678126999992}
+{"event": "accepted", "source_id": "39558866", "platform_id": "496", "accepted_s": 79.05974023000454, "source_hash": "sha256:3c30ed9ffdbf57fef88a516e1f60a7920e1923d8de8e290580d59b24ed42fe08", "language": "gnucpp14", "due_s": 79.0, "sent_s": 79.00449122900318}
+{"event": "accepted", "source_id": "39558863", "platform_id": "499", "accepted_s": 79.06452495600388, "source_hash": "sha256:6549e570cf44877af39e554689b2d09b6ce4b781e3ebbdfdf606171b03172078", "language": "gnucpp14", "due_s": 79.0, "sent_s": 79.01087810600438}
+{"event": "accepted", "source_id": "39558867", "platform_id": "498", "accepted_s": 79.06671438099875, "source_hash": "sha256:1155300cf76ec2360562ff67a16ef2d53d4b455da28c5584595c79feddd2a596", "language": "gnucpp17", "due_s": 79.0, "sent_s": 79.00885686100082}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 104424, "duration_s": 0.07864211500418605, "pending": 206}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 104424, "duration_s": 0.07798286899924278, "pending": 206}
+{"event": "submit_intent", "source_id": "39558871", "due_s": 81.0, "prepared_s": 81.00197123300313}
+{"event": "accepted", "source_id": "39558871", "platform_id": "500", "accepted_s": 81.04602153100132, "source_hash": "sha256:2a69eb2d31c234e9e93578561081aeb31f06bc934f3281473046ea923a90e631", "language": "gnucpp14", "due_s": 81.0, "sent_s": 81.00365597900236}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 104616, "duration_s": 0.077822905004723, "pending": 207}
+{"event": "submit_intent", "source_id": "39558875", "due_s": 82.0, "prepared_s": 82.0019065910019}
+{"event": "accepted", "source_id": "39558875", "platform_id": "501", "accepted_s": 82.05345198899886, "source_hash": "sha256:23697d94517edbd133ccc9bd882582da3257e918a92f2bc6e82c3da27b6efd28", "language": "gnucpp14", "due_s": 82.0, "sent_s": 82.00355674700404}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 104808, "duration_s": 0.07831695099594072, "pending": 208}
+{"event": "submit_intent", "source_id": "39558881", "due_s": 83.0, "prepared_s": 83.00245072800317}
+{"event": "submit_intent", "source_id": "39558877", "due_s": 83.0, "prepared_s": 83.00481465899793}
+{"event": "submit_intent", "source_id": "39558882", "due_s": 83.0, "prepared_s": 83.00702663000266}
+{"event": "accepted", "source_id": "39558882", "platform_id": "502", "accepted_s": 83.05249185700086, "source_hash": "sha256:985986294d5230b92cee16354dbeaa6d26198409f05259af23b95f9517b192d5", "language": "gnucpp11", "due_s": 83.0, "sent_s": 83.00853583699791}
+{"event": "accepted", "source_id": "39558877", "platform_id": "503", "accepted_s": 83.06063502300094, "source_hash": "sha256:f04d3851cb94bc1bb460e50bf30784a2e4ca0bd9579c5abe4675abedc4160757", "language": "gnucpp17", "due_s": 83.0, "sent_s": 83.00647881300392}
+{"event": "accepted", "source_id": "39558881", "platform_id": "504", "accepted_s": 83.06238807000045, "source_hash": "sha256:eb9ff3acff1c00b924ee29a0b1811eec141b8f0dbbd2594ed6a939e7ab584632", "language": "gnucpp14", "due_s": 83.0, "sent_s": 83.00413424600265}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 105384, "duration_s": 0.078916044003563, "pending": 211}
+{"event": "submit_intent", "source_id": "39558887", "due_s": 84.0, "prepared_s": 84.0028273870048}
+{"event": "accepted", "source_id": "39558887", "platform_id": "505", "accepted_s": 84.04534710400185, "source_hash": "sha256:ba8e9ac94ce7c92903b813591152fed506786f84335d9f9025d0e41afd0eda95", "language": "gnucpp14", "due_s": 84.0, "sent_s": 84.00449603600282}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 105576, "duration_s": 0.07832858499750728, "pending": 212}
+{"event": "submit_intent", "source_id": "39558899", "due_s": 85.0, "prepared_s": 85.0013093689995}
+{"event": "submit_intent", "source_id": "39558896", "due_s": 85.0, "prepared_s": 85.00368649599841}
+{"event": "accepted", "source_id": "39558896", "platform_id": "506", "accepted_s": 85.05581618699944, "source_hash": "sha256:24edad5a09efd8f4a3d27f7322633f945ee4a315fc4f86d7504d490b8fd232da", "language": "gnucpp14", "due_s": 85.0, "sent_s": 85.00540575900231}
+{"event": "accepted", "source_id": "39558899", "platform_id": "507", "accepted_s": 85.05836893599917, "source_hash": "sha256:1d31fcc05e7939df7d05330563a32213772739e295a08e559b77a802c1a53d26", "language": "gnucpp14", "due_s": 85.0, "sent_s": 85.00300179199985}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 105960, "duration_s": 0.08153368700004648, "pending": 214}
+{"event": "submit_intent", "source_id": "39558904", "due_s": 86.0, "prepared_s": 86.0014704300047}
+{"event": "submit_intent", "source_id": "39558903", "due_s": 86.0, "prepared_s": 86.00382112200168}
+{"event": "accepted", "source_id": "39558904", "platform_id": "509", "accepted_s": 86.04582182000013, "source_hash": "sha256:067e7d64a48ca4d00d1a2e84e102a868975897569982049a2ce2e260b3eb50c8", "language": "gnucpp14", "due_s": 86.0, "sent_s": 86.00314850400173}
+{"event": "accepted", "source_id": "39558903", "platform_id": "508", "accepted_s": 86.04809628100338, "source_hash": "sha256:4a51bd7bba6ed02e94cc38dc325b72ab6e0896323570ba5e52ace5eed2d92104", "language": "gnucpp14", "due_s": 86.0, "sent_s": 86.00537546099804}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 106344, "duration_s": 0.08415318000334082, "pending": 216}
+{"event": "submit_intent", "source_id": "39558908", "due_s": 87.0, "prepared_s": 87.00180844600254}
+{"event": "submit_intent", "source_id": "39558915", "due_s": 87.0, "prepared_s": 87.00548851300118}
+{"event": "submit_intent", "source_id": "39558914", "due_s": 87.0, "prepared_s": 87.00770996200299}
+{"event": "submit_intent", "source_id": "39558910", "due_s": 87.0, "prepared_s": 87.00967406600103}
+{"event": "accepted", "source_id": "39558910", "platform_id": "513", "accepted_s": 87.05927082600101, "source_hash": "sha256:52327877cdb8e59ae3d41174cbfa24ab61753cb2a04ffe8b4757ccffbb184fb0", "language": "gnucpp14", "due_s": 87.0, "sent_s": 87.01114586200129}
+{"event": "accepted", "source_id": "39558914", "platform_id": "510", "accepted_s": 87.06238450900128, "source_hash": "sha256:dcfb58a89f0d36afce02ce35f8da16af54f0eca73f1c9cc68e18299259d249f4", "language": "gnucpp14", "due_s": 87.0, "sent_s": 87.00918826599809}
+{"event": "accepted", "source_id": "39558908", "platform_id": "511", "accepted_s": 87.06412296200142, "source_hash": "sha256:2aeb7430c28d0c7f97ceabc51bb908e29855dfe7bce7ba765cc4e9a8588a5dc2", "language": "gnucpp14", "due_s": 87.0, "sent_s": 87.00484380700073}
+{"event": "accepted", "source_id": "39558915", "platform_id": "512", "accepted_s": 87.06580426000437, "source_hash": "sha256:f23a791bd375a21b073f2078074396f224c85f2ba75e72659b23e7941c65f66c", "language": "gnucpp14", "due_s": 87.0, "sent_s": 87.00718083300308}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 107112, "duration_s": 0.0824123319980572, "pending": 220}
+{"event": "submit_intent", "source_id": "39558918", "due_s": 88.0, "prepared_s": 88.00183715399908}
+{"event": "submit_intent", "source_id": "39558917", "due_s": 88.0, "prepared_s": 88.004299223001}
+{"event": "accepted", "source_id": "39558918", "platform_id": "514", "accepted_s": 88.04799755199929, "source_hash": "sha256:616f316853abb1ead3fbaf0f6bc7a66637d38770ba3ea20b3ee53ee7c3ba0bea", "language": "gnucpp14", "due_s": 88.0, "sent_s": 88.00358122400212}
+{"event": "accepted", "source_id": "39558917", "platform_id": "515", "accepted_s": 88.05073220500344, "source_hash": "sha256:ee5d64959d40ade56833b6e4674a6e76c618640359e04b94945b84f2c6fa4321", "language": "gnucpp11", "due_s": 88.0, "sent_s": 88.00583379300224}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 107496, "duration_s": 0.08456016799755162, "pending": 222}
+{"event": "submit_intent", "source_id": "39558927", "due_s": 89.0, "prepared_s": 89.00188406799862}
+{"event": "submit_intent", "source_id": "39558928", "due_s": 89.0, "prepared_s": 89.0041998079978}
+{"event": "submit_intent", "source_id": "39558925", "due_s": 89.0, "prepared_s": 89.00626217899844}
+{"event": "submit_intent", "source_id": "39558929", "due_s": 89.0, "prepared_s": 89.00826785500249}
+{"event": "submit_intent", "source_id": "39558920", "due_s": 89.0, "prepared_s": 89.01022813899908}
+{"event": "accepted", "source_id": "39558927", "platform_id": "516", "accepted_s": 89.0613748830001, "source_hash": "sha256:8605db370f0e34243b326c4772b88c04bc57fad1d83761eaf82082c2d20cd3ab", "language": "gnucpp11", "due_s": 89.0, "sent_s": 89.00354039000376}
+{"event": "accepted", "source_id": "39558928", "platform_id": "517", "accepted_s": 89.06511204100389, "source_hash": "sha256:bb09e0884809841e861707e3177ea9c2f0e33fe17d268722b55d4624bbf769d6", "language": "gnucpp17", "due_s": 89.0, "sent_s": 89.00572901400301}
+{"event": "accepted", "source_id": "39558925", "platform_id": "519", "accepted_s": 89.06712198100286, "source_hash": "sha256:0991cdd4a3e32c90bd28dfec4da8f4358462d6227ad01baef8cb221edb454716", "language": "gnucpp17", "due_s": 89.0, "sent_s": 89.00776292400406}
+{"event": "accepted", "source_id": "39558920", "platform_id": "518", "accepted_s": 89.06973105399811, "source_hash": "sha256:240f57e364f384ddfcfca78e596d9a2a8709f4d967063c1ee3f6f85779e1b50a", "language": "gnucpp14", "due_s": 89.0, "sent_s": 89.01169554600347}
+{"event": "accepted", "source_id": "39558929", "platform_id": "520", "accepted_s": 89.07143933499901, "source_hash": "sha256:a72ded91f8482bd05ff251cb6d0f198b30b57fad2f8dad7b05f48402c6fb8dcd", "language": "gnucpp14", "due_s": 89.0, "sent_s": 89.00972875900334}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 108456, "duration_s": 0.0843123230006313, "pending": 227}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 108456, "duration_s": 0.08535590599785792, "pending": 227}
+{"event": "submit_intent", "source_id": "39558936", "due_s": 91.0, "prepared_s": 91.00105958000495}
+{"event": "submit_intent", "source_id": "39558937", "due_s": 91.0, "prepared_s": 91.00370113200188}
+{"event": "accepted", "source_id": "39558936", "platform_id": "521", "accepted_s": 91.05789962699782, "source_hash": "sha256:82b1a1cbfdf88f522e4714ee0d42a714e805ef784aaf43a9bfa92d61fdecd1ab", "language": "gnucpp17", "due_s": 91.0, "sent_s": 91.00299917899974}
+{"event": "accepted", "source_id": "39558937", "platform_id": "522", "accepted_s": 91.06017288700241, "source_hash": "sha256:295649a4318eef166073a6fa9986d51c83a06ed20dd395e7a70275156c46c103", "language": "gnucpp14", "due_s": 91.0, "sent_s": 91.00533083600021}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 108840, "duration_s": 0.08364737300144043, "pending": 229}
+{"event": "submit_intent", "source_id": "39558941", "due_s": 92.0, "prepared_s": 92.00138105400401}
+{"event": "accepted", "source_id": "39558941", "platform_id": "523", "accepted_s": 92.04303746300138, "source_hash": "sha256:9392780630dfc681d5c8138aa451f64da11ccb3be7c77e3bb6f88a26e3f658d7", "language": "gnucpp14", "due_s": 92.0, "sent_s": 92.0030317339988}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 109032, "duration_s": 0.08074351100367494, "pending": 230}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 109032, "duration_s": 0.089054299001873, "pending": 230}
+{"event": "submit_intent", "source_id": "39558947", "due_s": 94.0, "prepared_s": 94.00151611900219}
+{"event": "accepted", "source_id": "39558947", "platform_id": "524", "accepted_s": 94.0560002889979, "source_hash": "sha256:04e22d29773e733391f92102524704ef0d00914fd85f0c2a43a493c6e2dbbc36", "language": "gnucpp14", "due_s": 94.0, "sent_s": 94.00517532600497}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 109224, "duration_s": 0.08182885999849532, "pending": 231}
+{"event": "submit_intent", "source_id": "39558951", "due_s": 95.0, "prepared_s": 95.00153139699978}
+{"event": "submit_intent", "source_id": "39558953", "due_s": 95.0, "prepared_s": 95.00434267300443}
+{"event": "submit_intent", "source_id": "39558957", "due_s": 95.0, "prepared_s": 95.00640686300176}
+{"event": "submit_intent", "source_id": "39558956", "due_s": 95.0, "prepared_s": 95.00841055199999}
+{"event": "submit_intent", "source_id": "39558954", "due_s": 95.0, "prepared_s": 95.01034707899817}
+{"event": "accepted", "source_id": "39558956", "platform_id": "526", "accepted_s": 95.06343300300068, "source_hash": "sha256:c7e2048eceaeedb5036ffe7512ffd6ad1d61b2575dfadec4fe9c8771f674701d", "language": "gnucpp98", "due_s": 95.0, "sent_s": 95.00986670800194}
+{"event": "accepted", "source_id": "39558954", "platform_id": "525", "accepted_s": 95.06577678600297, "source_hash": "sha256:2f4b715fdf992780c8acba1ba8dfcf91405b275b710748ad9571b41d75e581fe", "language": "gnucpp14", "due_s": 95.0, "sent_s": 95.01203405699925}
+{"event": "accepted", "source_id": "39558953", "platform_id": "527", "accepted_s": 95.0679322510041, "source_hash": "sha256:f814c3d50de003a0284d97f2237ce0b77d67a7f00b25e129606198ca6a662b82", "language": "gnucpp17", "due_s": 95.0, "sent_s": 95.0058697429995}
+{"event": "accepted", "source_id": "39558957", "platform_id": "528", "accepted_s": 95.07029307899938, "source_hash": "sha256:65032e7de4b2f7552047162508795e8d183a98da1d49c2b2183bcb838352a560", "language": "gnucpp11", "due_s": 95.0, "sent_s": 95.00791772299999}
+{"event": "accepted", "source_id": "39558951", "platform_id": "529", "accepted_s": 95.07243080600165, "source_hash": "sha256:200a488004d9492622fdf927b95539a34efcdc2cc7392a5a3e804293b98ff6f5", "language": "gnucpp11", "due_s": 95.0, "sent_s": 95.00364972500392}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 110184, "duration_s": 0.0807469779974781, "pending": 236}
+{"event": "submit_intent", "source_id": "39558966", "due_s": 96.0, "prepared_s": 96.0012667359988}
+{"event": "submit_intent", "source_id": "39558959", "due_s": 96.0, "prepared_s": 96.00362447099906}
+{"event": "submit_intent", "source_id": "39558958", "due_s": 96.0, "prepared_s": 96.00578900000255}
+{"event": "submit_intent", "source_id": "39558961", "due_s": 96.0, "prepared_s": 96.00785171700409}
+{"event": "accepted", "source_id": "39558958", "platform_id": "530", "accepted_s": 96.05375653200463, "source_hash": "sha256:0546c5ca4221baee804fe4de77f0f2ed59b82a4166741dba3080707a2823d1c5", "language": "gnucpp11", "due_s": 96.0, "sent_s": 96.007312998001}
+{"event": "accepted", "source_id": "39558966", "platform_id": "531", "accepted_s": 96.05632150400197, "source_hash": "sha256:a494849260029d83200e65d753986069d090e9a540ff77bff5ae97cd007d7bbc", "language": "gnucpp14", "due_s": 96.0, "sent_s": 96.00292668800103}
+{"event": "accepted", "source_id": "39558961", "platform_id": "532", "accepted_s": 96.05890487699799, "source_hash": "sha256:6ce5a26f5979557d34f73a48a44eb52b3326a2bb042a52154272f3717d951fa2", "language": "gnucpp11", "due_s": 96.0, "sent_s": 96.00938021500042}
+{"event": "accepted", "source_id": "39558959", "platform_id": "533", "accepted_s": 96.0606400559991, "source_hash": "sha256:b5082e339fa42d2050ac493595f0b50702f1b2e250cde25d39a83a917791d67a", "language": "gnucpp14", "due_s": 96.0, "sent_s": 96.00520348099963}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 110952, "duration_s": 0.08207819900417235, "pending": 240}
+{"event": "submit_intent", "source_id": "39558967", "due_s": 97.0, "prepared_s": 97.00125993599795}
+{"event": "submit_intent", "source_id": "39558971", "due_s": 97.0, "prepared_s": 97.00494798800355}
+{"event": "accepted", "source_id": "39558971", "platform_id": "535", "accepted_s": 97.05099816500297, "source_hash": "sha256:e97c5379488d1013b966d1db9e5f222be46ce52aec22ec4d5cf8b4021a8d9ec4", "language": "gnucpp17", "due_s": 97.0, "sent_s": 97.00649985700147}
+{"event": "accepted", "source_id": "39558967", "platform_id": "534", "accepted_s": 97.05329340100434, "source_hash": "sha256:b24c1b4723ed999454cca3884a20ed3a31aac86513aff20de08f93c7100837e7", "language": "gnucpp17", "due_s": 97.0, "sent_s": 97.00425962699956}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111336, "duration_s": 0.08289153800433269, "pending": 242}
+{"event": "submit_intent", "source_id": "39558977", "due_s": 98.0, "prepared_s": 98.00178638999932}
+{"event": "submit_intent", "source_id": "39558973", "due_s": 98.0, "prepared_s": 98.00427469600254}
+{"event": "submit_intent", "source_id": "39558976", "due_s": 98.0, "prepared_s": 98.00643956500426}
+{"event": "accepted", "source_id": "39558976", "platform_id": "536", "accepted_s": 98.05481073899864, "source_hash": "sha256:cca3fc4f3800d29637df53b6ee67aa3af3ea74d534ef636b81a94f6ae4ea33fa", "language": "gnucpp14", "due_s": 98.0, "sent_s": 98.00818045900087}
+{"event": "accepted", "source_id": "39558973", "platform_id": "537", "accepted_s": 98.05749184799788, "source_hash": "sha256:767a9b50222b4dc46af8994965690ed0e88ab6de224a1030d624c954c4a13fe4", "language": "gnucpp14", "due_s": 98.0, "sent_s": 98.00587177600391}
+{"event": "accepted", "source_id": "39558977", "platform_id": "538", "accepted_s": 98.06845715099917, "source_hash": "sha256:d6853a9b4230d89e3633eb0dba0a20fa22d8df639b5c0ffc3edbf62a449e91b3", "language": "gnucpp14", "due_s": 98.0, "sent_s": 98.00354792299913}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 111912, "duration_s": 0.09100565900007496, "pending": 245}
+{"event": "submit_intent", "source_id": "39558982", "due_s": 99.0, "prepared_s": 99.00107033899985}
+{"event": "submit_intent", "source_id": "39558981", "due_s": 99.0, "prepared_s": 99.00502169500396}
+{"event": "accepted", "source_id": "39558981", "platform_id": "539", "accepted_s": 99.0513740000024, "source_hash": "sha256:93c7eadcc76eef0c91b8097d686722f59ca33e6534d2c79a76d4db2618305477", "language": "gnucpp14", "due_s": 99.0, "sent_s": 99.00652611999976}
+{"event": "accepted", "source_id": "39558982", "platform_id": "540", "accepted_s": 99.05522838500474, "source_hash": "sha256:790610fb3ed4e4e5ce124e3124735173c681d34deac85f24471262e6063580c7", "language": "gnucpp14", "due_s": 99.0, "sent_s": 99.00427533800394}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 112296, "duration_s": 0.08213755599717842, "pending": 247}
+{"event": "submit_intent", "source_id": "39558987", "due_s": 100.0, "prepared_s": 100.00098706800054}
+{"event": "accepted", "source_id": "39558987", "platform_id": "541", "accepted_s": 100.04929598200397, "source_hash": "sha256:a594149a1b69de82fea67be9487f776d71a946bc488b16a26e124692e56a81dc", "language": "gnucpp17", "due_s": 100.0, "sent_s": 100.00286278199928}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 112488, "duration_s": 0.0824909029979608, "pending": 248}
+{"event": "submit_intent", "source_id": "39558990", "due_s": 101.0, "prepared_s": 101.00170989400067}
+{"event": "submit_intent", "source_id": "39558996", "due_s": 101.0, "prepared_s": 101.00411683900165}
+{"event": "submit_intent", "source_id": "39558998", "due_s": 101.0, "prepared_s": 101.0062604900013}
+{"event": "submit_intent", "source_id": "39558991", "due_s": 101.0, "prepared_s": 101.00826089399925}
+{"event": "submit_intent", "source_id": "39558993", "due_s": 101.0, "prepared_s": 101.01056206999783}
+{"event": "submit_intent", "source_id": "39558988", "due_s": 101.0, "prepared_s": 101.01250075599819}
+{"event": "accepted", "source_id": "39558998", "platform_id": "543", "accepted_s": 101.06903063299978, "source_hash": "sha256:d459724c3e0778cf4d1dcde72e6a1961420428a32006fb54e01251f41e5265bc", "language": "gnucpp14", "due_s": 101.0, "sent_s": 101.00776894199953}
+{"event": "accepted", "source_id": "39558993", "platform_id": "542", "accepted_s": 101.07139908100362, "source_hash": "sha256:f1c6cbaff4519bdd5a15cbffa2e5559499385f8e8f0c2a0c174a5a76dc5a61a5", "language": "gnucpp11", "due_s": 101.0, "sent_s": 101.01200996700209}
+{"event": "accepted", "source_id": "39558988", "platform_id": "547", "accepted_s": 101.0747709549978, "source_hash": "sha256:485219319e85e9889ad430bf66b5c0aef1e96c5784758c766e2b14ac3d2acbdf", "language": "gnucpp14", "due_s": 101.0, "sent_s": 101.01406833899819}
+{"event": "accepted", "source_id": "39558990", "platform_id": "546", "accepted_s": 101.07654131799791, "source_hash": "sha256:16107addb8dcc988f781838d4e6c3720f3fa8fea4ad83cb406fec4227a517249", "language": "gnucpp11", "due_s": 101.0, "sent_s": 101.00341754600231}
+{"event": "accepted", "source_id": "39558996", "platform_id": "544", "accepted_s": 101.07825195300393, "source_hash": "sha256:1b9e627ca0a82dc24617c5f66ecd105207665c1ba40a7fd42deee12be74484b1", "language": "gnucpp17", "due_s": 101.0, "sent_s": 101.00568821900379}
+{"event": "accepted", "source_id": "39558991", "platform_id": "545", "accepted_s": 101.07993039600115, "source_hash": "sha256:b66c0e5e874624699b22d72054d45fa356198726f2f73f96a5b90b82fcc730ae", "language": "gnucpp17", "due_s": 101.0, "sent_s": 101.01006747200154}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 113640, "duration_s": 0.08263997799804201, "pending": 254}
+{"event": "submit_intent", "source_id": "39559002", "due_s": 102.0, "prepared_s": 102.00105632000486}
+{"event": "submit_intent", "source_id": "39558999", "due_s": 102.0, "prepared_s": 102.003414341998}
+{"event": "submit_intent", "source_id": "39559005", "due_s": 102.0, "prepared_s": 102.00552407299983}
+{"event": "submit_intent", "source_id": "39559007", "due_s": 102.0, "prepared_s": 102.00758901300287}
+{"event": "accepted", "source_id": "39559005", "platform_id": "548", "accepted_s": 102.05402688200411, "source_hash": "sha256:c904d6a77c72ebb27146de549a969c9c17b46933b9c4edc4eaf7c46259a74aef", "language": "gnucpp98", "due_s": 102.0, "sent_s": 102.00705886800279}
+{"event": "accepted", "source_id": "39559007", "platform_id": "549", "accepted_s": 102.05820160199801, "source_hash": "sha256:9b79edd17197f2af95a77ed46f2a9b8322dc3b34fd98c27e284dac754630bb4e", "language": "gnucpp14", "due_s": 102.0, "sent_s": 102.00926043900108}
+{"event": "accepted", "source_id": "39558999", "platform_id": "550", "accepted_s": 102.06065189200308, "source_hash": "sha256:0f4b3d69dcd62c6502637706d4456c4316afcde9cad49ed09517212f8f604f2c", "language": "gnucpp14", "due_s": 102.0, "sent_s": 102.0049604550004}
+{"event": "accepted", "source_id": "39559002", "platform_id": "551", "accepted_s": 102.06297714300308, "source_hash": "sha256:8a2a9e2257694f37cfb84a457a82dd673025d042201b74a632fb364c95c52b3d", "language": "gnucpp17", "due_s": 102.0, "sent_s": 102.0027733149982}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 114408, "duration_s": 0.08546590700279921, "pending": 258}
+{"event": "submit_intent", "source_id": "39559009", "due_s": 103.0, "prepared_s": 103.00102876500023}
+{"event": "submit_intent", "source_id": "39559012", "due_s": 103.0, "prepared_s": 103.0036318190032}
+{"event": "accepted", "source_id": "39559012", "platform_id": "552", "accepted_s": 103.05176197399851, "source_hash": "sha256:9056a756ac34e5d7ff941e457ec564a221856de347217dcff587e7451e8ecdab", "language": "gnucpp14", "due_s": 103.0, "sent_s": 103.00519417600299}
+{"event": "accepted", "source_id": "39559009", "platform_id": "553", "accepted_s": 103.0540832609986, "source_hash": "sha256:8e04534477594fc57da0be0167eb7f2dd2ae3628527a650d79536820c6e0a53e", "language": "gnucpp11", "due_s": 103.0, "sent_s": 103.00296580300346}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 114792, "duration_s": 0.08419992800190812, "pending": 260}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 114792, "duration_s": 0.08393531900219386, "pending": 260}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 114792, "duration_s": 0.08415233499545138, "pending": 260}
+{"event": "submit_intent", "source_id": "39559021", "due_s": 106.0, "prepared_s": 106.00113157900341}
+{"event": "submit_intent", "source_id": "39559020", "due_s": 106.0, "prepared_s": 106.00372314500419}
+{"event": "accepted", "source_id": "39559020", "platform_id": "554", "accepted_s": 106.05000623199885, "source_hash": "sha256:6aae788a4ace1b5b382b0b5cfbf7de76688ea38707e8c73e334e871c1b37eda1", "language": "gnucpp14", "due_s": 106.0, "sent_s": 106.00528910499997}
+{"event": "accepted", "source_id": "39559021", "platform_id": "555", "accepted_s": 106.05231433200242, "source_hash": "sha256:9d17362eb2714d39a93b10afec4b42db516718effa49c91944e4c710ecfd60e4", "language": "gnucpp14", "due_s": 106.0, "sent_s": 106.00298644300346}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 115176, "duration_s": 0.08879837599670282, "pending": 262}
+{"event": "submit_intent", "source_id": "39559022", "due_s": 107.0, "prepared_s": 107.00169188099972}
+{"event": "accepted", "source_id": "39559022", "platform_id": "556", "accepted_s": 107.04431607600418, "source_hash": "sha256:73f70919fd3e6c5092a66740404cbf591b68a3ac5bdf9e4f76ba51563b444c52", "language": "gnucpp14", "due_s": 107.0, "sent_s": 107.00425787000131}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 115368, "duration_s": 0.08760646900191205, "pending": 263}
+{"event": "submit_intent", "source_id": "39559028", "due_s": 108.0, "prepared_s": 108.00161412200396}
+{"event": "submit_intent", "source_id": "39559024", "due_s": 108.0, "prepared_s": 108.00382683100179}
+{"event": "submit_intent", "source_id": "39559023", "due_s": 108.0, "prepared_s": 108.00788895699952}
+{"event": "accepted", "source_id": "39559023", "platform_id": "558", "accepted_s": 108.05587121099961, "source_hash": "sha256:db699be64feb319c5a1647de1c37c66a567d4724a9b16810ccbce49517f4b908", "language": "gnucpp14", "due_s": 108.0, "sent_s": 108.00937062100274}
+{"event": "accepted", "source_id": "39559028", "platform_id": "559", "accepted_s": 108.06128453899873, "source_hash": "sha256:e7690d29bdf154e72f6b5af391f163e923b6e476548cca1c1f301fb31485c043", "language": "gnucpp14", "due_s": 108.0, "sent_s": 108.0032428400009}
+{"event": "accepted", "source_id": "39559024", "platform_id": "557", "accepted_s": 108.06306089900318, "source_hash": "sha256:d1dcb6a900873e829cc724c56566f9e249ecd1d68c70a3dad034575b7c5e0177", "language": "gnucpp17", "due_s": 108.0, "sent_s": 108.00738696400367}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 115944, "duration_s": 0.08598344100028044, "pending": 266}
+{"event": "submit_intent", "source_id": "39559033", "due_s": 109.0, "prepared_s": 109.00165367400041}
+{"event": "submit_intent", "source_id": "39559035", "due_s": 109.0, "prepared_s": 109.00399528499838}
+{"event": "accepted", "source_id": "39559033", "platform_id": "560", "accepted_s": 109.047861775005, "source_hash": "sha256:86308f22d5e2fbeeb623cb990174e5043df7384378d4ff0525f370f06ac272a3", "language": "gnucpp14", "due_s": 109.0, "sent_s": 109.00329667600454}
+{"event": "accepted", "source_id": "39559035", "platform_id": "561", "accepted_s": 109.0501549239998, "source_hash": "sha256:be8c05fdc24e1dc991ee7f288d594973841771efa573d2df4f27d372f402dada", "language": "gnucpp14", "due_s": 109.0, "sent_s": 109.0055316470025}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 116328, "duration_s": 0.08824863199697575, "pending": 268}
+{"event": "submit_intent", "source_id": "39559041", "due_s": 110.0, "prepared_s": 110.00095357200189}
+{"event": "submit_intent", "source_id": "39559037", "due_s": 110.0, "prepared_s": 110.00328287500452}
+{"event": "submit_intent", "source_id": "39559036", "due_s": 110.0, "prepared_s": 110.00561870299862}
+{"event": "accepted", "source_id": "39559041", "platform_id": "562", "accepted_s": 110.05053206800221, "source_hash": "sha256:5ba7cd6265cfb649551c948b01b8cbc63c7e4e30d96eb744518cf7c14d5cc161", "language": "gnucpp17", "due_s": 110.0, "sent_s": 110.00258400200255}
+{"event": "accepted", "source_id": "39559036", "platform_id": "563", "accepted_s": 110.05729189100384, "source_hash": "sha256:6a17d8e9119a9e0b04d6158ba9c583b33f3ab9fd0af2114d4465393de3319ff4", "language": "gnucpp11", "due_s": 110.0, "sent_s": 110.00722717300232}
+{"event": "accepted", "source_id": "39559037", "platform_id": "564", "accepted_s": 110.05944874700072, "source_hash": "sha256:2db41493c3492abac58bf6cb9391d40d377c71bde57b9a253c018addda5be3a2", "language": "gnucpp14", "due_s": 110.0, "sent_s": 110.00505592799891}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 116904, "duration_s": 0.08789125100156525, "pending": 271}
+{"event": "submit_intent", "source_id": "39559046", "due_s": 111.0, "prepared_s": 111.00088575900008}
+{"event": "submit_intent", "source_id": "39559042", "due_s": 111.0, "prepared_s": 111.00323361100163}
+{"event": "accepted", "source_id": "39559042", "platform_id": "565", "accepted_s": 111.0453433549992, "source_hash": "sha256:367c6950f3147f3490f78b5c995d7b15e90dbd89d9790f337967c1e757530afd", "language": "gnucpp14", "due_s": 111.0, "sent_s": 111.00479917000484}
+{"event": "accepted", "source_id": "39559046", "platform_id": "566", "accepted_s": 111.0476332899998, "source_hash": "sha256:e70ca86b5f2cdd174a88ae58895c51803b9725d4ccfb0603ce74d13e167e45f6", "language": "gnucpp14", "due_s": 111.0, "sent_s": 111.00253781900392}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 117288, "duration_s": 0.08637403100146912, "pending": 273}
+{"event": "submit_intent", "source_id": "39559051", "due_s": 112.0, "prepared_s": 112.00156133800192}
+{"event": "submit_intent", "source_id": "39559047", "due_s": 112.0, "prepared_s": 112.00381378699967}
+{"event": "accepted", "source_id": "39559047", "platform_id": "568", "accepted_s": 112.04736145900097, "source_hash": "sha256:4d82252a856569fac3947e798e96a37f08ed1b53a38cace2f80990f51dfa1f1c", "language": "gnucpp14", "due_s": 112.0, "sent_s": 112.00535013600165}
+{"event": "accepted", "source_id": "39559051", "platform_id": "567", "accepted_s": 112.05235881000408, "source_hash": "sha256:af60424d4c61c642fc918f4e406c9943e60f4b2119259fc7080bf81fef995563", "language": "gnucpp14", "due_s": 112.0, "sent_s": 112.00320740199822}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 117672, "duration_s": 0.08750613699521637, "pending": 275}
+{"event": "submit_intent", "source_id": "39559055", "due_s": 113.0, "prepared_s": 113.00141091499972}
+{"event": "submit_intent", "source_id": "39559058", "due_s": 113.0, "prepared_s": 113.0036569820004}
+{"event": "submit_intent", "source_id": "39559053", "due_s": 113.0, "prepared_s": 113.00566235199949}
+{"event": "accepted", "source_id": "39559055", "platform_id": "569", "accepted_s": 113.05103377300111, "source_hash": "sha256:9ca6fcf501ef29e9fdecc6dd05a9f51097d878d851a675ae9d5c7f8a83dfe8c6", "language": "gnucpp14", "due_s": 113.0, "sent_s": 113.0031166109984}
+{"event": "accepted", "source_id": "39559053", "platform_id": "570", "accepted_s": 113.05373782599781, "source_hash": "sha256:1695081dad74b0d9dafb4ed1cd9e3b330ffdbcba9343f2165247ac685efb70eb", "language": "gnucpp11", "due_s": 113.0, "sent_s": 113.00719849600137}
+{"event": "accepted", "source_id": "39559058", "platform_id": "571", "accepted_s": 113.05549361500016, "source_hash": "sha256:2896252f22b68f40a09bf42baa12d0be78c05a6d419a904ccaee938cde433cef", "language": "gnucpp11", "due_s": 113.0, "sent_s": 113.00517643499916}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 118248, "duration_s": 0.09296625100250822, "pending": 278}
+{"event": "submit_intent", "source_id": "39559060", "due_s": 114.0, "prepared_s": 114.00124536200019}
+{"event": "submit_intent", "source_id": "39559063", "due_s": 114.0, "prepared_s": 114.00383634099853}
+{"event": "submit_intent", "source_id": "39559066", "due_s": 114.0, "prepared_s": 114.00591907700436}
+{"event": "submit_intent", "source_id": "39559061", "due_s": 114.0, "prepared_s": 114.00794929000403}
+{"event": "accepted", "source_id": "39559066", "platform_id": "573", "accepted_s": 114.05491577900102, "source_hash": "sha256:c4506f10ad34d1a11319cfb918591b6e65adbcf10b0b7ae32bfce6a5ccec8502", "language": "gnucpp14", "due_s": 114.0, "sent_s": 114.00746084700222}
+{"event": "accepted", "source_id": "39559061", "platform_id": "572", "accepted_s": 114.05765133500245, "source_hash": "sha256:3e305ece1fa87bd057cd2d74c8dd1f6a5703a7629bb94a88b8b3abbbec915325", "language": "gnucpp14", "due_s": 114.0, "sent_s": 114.00942063300317}
+{"event": "accepted", "source_id": "39559063", "platform_id": "575", "accepted_s": 114.05957353900158, "source_hash": "sha256:971df3176009704f3c4ffbefb6e3f5d8df03684df2e707706a669f3c57f6f2bc", "language": "gnucpp11", "due_s": 114.0, "sent_s": 114.00539812100033}
+{"event": "accepted", "source_id": "39559060", "platform_id": "574", "accepted_s": 114.06168457699823, "source_hash": "sha256:2b80cf88a27f3cfbc0ab25fee75784224bc7203850406b00538ddda6ee78eb66", "language": "gnucpp11", "due_s": 114.0, "sent_s": 114.00321695199818}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119016, "duration_s": 0.08998101600445807, "pending": 282}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119016, "duration_s": 0.08626580500276759, "pending": 282}
+{"event": "submit_intent", "source_id": "39559076", "due_s": 116.0, "prepared_s": 116.00179263899918}
+{"event": "submit_intent", "source_id": "39559073", "due_s": 116.0, "prepared_s": 116.00425349800207}
+{"event": "submit_intent", "source_id": "39559074", "due_s": 116.0, "prepared_s": 116.0063200500008}
+{"event": "accepted", "source_id": "39559074", "platform_id": "577", "accepted_s": 116.05236924799829, "source_hash": "sha256:d585d64aa55b93548ac2bc4bd5f35ba4c215c0596f091d75802db62fa962236d", "language": "gnucpp14", "due_s": 116.0, "sent_s": 116.00786984599836}
+{"event": "accepted", "source_id": "39559073", "platform_id": "576", "accepted_s": 116.0564332770009, "source_hash": "sha256:138ff47b505e13e44d9da6339a971e7c1ebbba08300f25acd549cde1fa4b519e", "language": "gnucpp17", "due_s": 116.0, "sent_s": 116.00577328700456}
+{"event": "accepted", "source_id": "39559076", "platform_id": "578", "accepted_s": 116.05818119399919, "source_hash": "sha256:2bb0d4fef92c380b4f4e66cc380ccf5f59effa99044e9b49e2b4cad56989ffd8", "language": "gnucpp17", "due_s": 116.0, "sent_s": 116.00355431900243}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119592, "duration_s": 0.08766407900111517, "pending": 285}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119592, "duration_s": 0.08650909300195053, "pending": 285}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119592, "duration_s": 0.09503083799791057, "pending": 285}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119592, "duration_s": 0.08685539800353581, "pending": 285}
+{"event": "submit_intent", "source_id": "39559091", "due_s": 120.0, "prepared_s": 120.00136305200431}
+{"event": "accepted", "source_id": "39559091", "platform_id": "579", "accepted_s": 120.04600841700449, "source_hash": "sha256:1291d43bc85f08b3b024476890acbb39927081ad7d3035f9ce2bf99084c16a0f", "language": "gnucpp14", "due_s": 120.0, "sent_s": 120.0031517460011}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119784, "duration_s": 0.09041293699556263, "pending": 286}
+{"event": "submit_intent", "source_id": "39559095", "due_s": 121.0, "prepared_s": 121.00114264400327}
+{"event": "accepted", "source_id": "39559095", "platform_id": "580", "accepted_s": 121.04279536200193, "source_hash": "sha256:df3097337acfe4be37675bb774045e7bb4c2ffa31452f77dfd877af078fb1961", "language": "gnucpp17", "due_s": 121.0, "sent_s": 121.00296977900143}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 119976, "duration_s": 0.08908835899637779, "pending": 287}
+{"event": "submit_intent", "source_id": "39559102", "due_s": 122.0, "prepared_s": 122.00156534900452}
+{"event": "accepted", "source_id": "39559102", "platform_id": "581", "accepted_s": 122.04311010499805, "source_hash": "sha256:56c99a90b38f5a97eecef497ddeb98845901aab1d92514949ccf1579346e9c90", "language": "cpp17", "due_s": 122.0, "sent_s": 122.00338822299818}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 120168, "duration_s": 0.0877443650024361, "pending": 288}
+{"event": "submit_intent", "source_id": "39559107", "due_s": 123.0, "prepared_s": 123.0014620610018}
+{"event": "submit_intent", "source_id": "39559110", "due_s": 123.0, "prepared_s": 123.00368304100266}
+{"event": "submit_intent", "source_id": "39559106", "due_s": 123.0, "prepared_s": 123.00572257699969}
+{"event": "accepted", "source_id": "39559106", "platform_id": "582", "accepted_s": 123.05325913200068, "source_hash": "sha256:cf42c711a9bd81ad9956a249418b905c1f070347357af8dfc4a8ace3709ecf4b", "language": "gnucpp11", "due_s": 123.0, "sent_s": 123.00727081899822}
+{"event": "accepted", "source_id": "39559110", "platform_id": "583", "accepted_s": 123.05550916799984, "source_hash": "sha256:2e30aa223d8cd115df51ba1a5915e08eb3d14ee95227ed723ee50183e653210c", "language": "gnucpp14", "due_s": 123.0, "sent_s": 123.00522089900187}
+{"event": "accepted", "source_id": "39559107", "platform_id": "584", "accepted_s": 123.05769672700262, "source_hash": "sha256:1d382a9ec34642af75585d3622adbed04f841df3ce881cdeacc8532321cf8759", "language": "gnucpp11", "due_s": 123.0, "sent_s": 123.00312920800206}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 120744, "duration_s": 0.08812687399768038, "pending": 291}
+{"event": "submit_intent", "source_id": "39559112", "due_s": 124.0, "prepared_s": 124.00142756300193}
+{"event": "accepted", "source_id": "39559112", "platform_id": "585", "accepted_s": 124.04302866099897, "source_hash": "sha256:b553657622d55e2bf4621cb34e24f4326e311a03285a9a7603c42f2c471ed642", "language": "gnucpp11", "due_s": 124.0, "sent_s": 124.00310193900077}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 120936, "duration_s": 0.08889161099796183, "pending": 292}
+{"event": "submit_intent", "source_id": "39559117", "due_s": 125.0, "prepared_s": 125.00097126100445}
+{"event": "accepted", "source_id": "39559117", "platform_id": "586", "accepted_s": 125.04244925700186, "source_hash": "sha256:b89279c4ef8ec73057054f757a4dbb1da756dbbed72b1d8893a6b15bf5c34494", "language": "gnucpp11", "due_s": 125.0, "sent_s": 125.00265860000218}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 121128, "duration_s": 0.09125585499714362, "pending": 293}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 121128, "duration_s": 0.09480366500065429, "pending": 293}
+{"event": "submit_intent", "source_id": "39559122", "due_s": 127.0, "prepared_s": 127.00141817000258}
+{"event": "accepted", "source_id": "39559122", "platform_id": "587", "accepted_s": 127.04741886800184, "source_hash": "sha256:d8d341aa27f47d398fa44e46bb7520b5fd8387ca3343925feb34ee3e8ccacb7b", "language": "gnucpp98", "due_s": 127.0, "sent_s": 127.00316451500112}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 121320, "duration_s": 0.08946445000037784, "pending": 294}
+{"event": "submit_intent", "source_id": "39559125", "due_s": 128.0, "prepared_s": 128.00150059800217}
+{"event": "submit_intent", "source_id": "39559126", "due_s": 128.0, "prepared_s": 128.00375228600024}
+{"event": "submit_intent", "source_id": "39559127", "due_s": 128.0, "prepared_s": 128.00597850100166}
+{"event": "accepted", "source_id": "39559125", "platform_id": "588", "accepted_s": 128.0508413639982, "source_hash": "sha256:046b03dbbf89f3a494660b20a6b4e0138c9ad6cb3f55d496dff0fa7bd2a13b70", "language": "gnucpp11", "due_s": 128.0, "sent_s": 128.00316945600207}
+{"event": "accepted", "source_id": "39559127", "platform_id": "589", "accepted_s": 128.0535002300021, "source_hash": "sha256:10ae1bba226be2629053facae7fa6d35e69bb373f4d1cd21b0dd55b8ff14008f", "language": "gnucpp11", "due_s": 128.0, "sent_s": 128.00750875400263}
+{"event": "accepted", "source_id": "39559126", "platform_id": "590", "accepted_s": 128.0553015359983, "source_hash": "sha256:eb32c83f82b1a022952e8215cafacb31c7b6ce09f3139e233d1cd9e281ead34a", "language": "gnucpp11", "due_s": 128.0, "sent_s": 128.00546717899852}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 121896, "duration_s": 0.08849767199717462, "pending": 297}
+{"event": "submit_intent", "source_id": "39559130", "due_s": 129.0, "prepared_s": 129.00135928300006}
+{"event": "accepted", "source_id": "39559130", "platform_id": "591", "accepted_s": 129.0484704670016, "source_hash": "sha256:796dad37e9c88d92df1bd563aea906da1b6e6797d29e8576b92aeb346fda7d08", "language": "gnucpp14", "due_s": 129.0, "sent_s": 129.00308724099887}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122088, "duration_s": 0.1374385640010587, "pending": 298}
+{"event": "submit_intent", "source_id": "39559134", "due_s": 130.0, "prepared_s": 130.00154820900207}
+{"event": "accepted", "source_id": "39559134", "platform_id": "592", "accepted_s": 130.04556702500122, "source_hash": "sha256:3abd1f868bef9a0ae2c40386a679c9dba4fcc06c4c744e3592b631a09271e1e0", "language": "gnucpp11", "due_s": 130.0, "sent_s": 130.00465789100417}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122280, "duration_s": 0.09146574799524387, "pending": 299}
+{"event": "submit_intent", "source_id": "39559137", "due_s": 131.0, "prepared_s": 131.0016894090004}
+{"event": "accepted", "source_id": "39559137", "platform_id": "593", "accepted_s": 131.04317736699886, "source_hash": "sha256:1f16fd08a0317519627b55105ef6be8014dbf3ea58b942743dca2e60efec1390", "language": "gnucpp14", "due_s": 131.0, "sent_s": 131.0033920010028}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08819394699821714, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08975139800168108, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08828343699860852, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09282234999409411, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09046300299814902, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0868842220006627, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09189643900026567, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08895227500033798, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0878693730046507, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08853375900071114, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08806980400549946, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08710761200200068, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09072967799875187, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09894996100047138, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08700357699854067, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09093080300226575, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08701795499655418, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0867265220003901, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0888050219946308, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08934880900051212, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08908628499921178, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09099424200394424, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09106142300151987, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0885826250014361, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08830198500072584, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08764022999821464, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0865984890042455, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08600893699622247, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08957311500125797, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09435280899924692, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09155529899726389, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08734802700200817, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08823341799870832, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08761603099992499, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09322157999849878, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09136991899868008, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08677972800069256, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09094708199700108, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09299340799771016, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08961669299606001, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08789003799756756, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08934773600049084, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09058321500197053, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09418800799903693, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0903300810023211, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08667668399721151, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08815520300413482, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08697628200025065, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09446011399995768, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0906742699953611, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09065243099757936, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09218410799803678, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08809481900243554, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08945024500280851, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08924515399849042, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08689307299937354, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08691118199931225, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08616253799846163, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08671084600064205, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0873816489984165, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09255430499615613, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08695469599479111, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08855131000018446, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08843320300366031, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08884879000106594, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09245291199476924, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08669574800296687, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08800562899705255, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09073123599955579, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0893631990038557, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08890946099563735, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08787548300460912, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0868991620009183, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08903890500369016, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08898678799596382, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09592990300006932, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08947595099743921, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08639710800343892, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08795473700592993, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08715878499788232, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09156907299620798, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09455723500286695, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09000641800230369, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08659645900479518, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09012329200049862, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09680165199824842, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09090637099870946, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08907937599724391, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0893470810042345, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08926639900164446, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10002214999985881, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08938560700335074, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09374845599813852, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09073439500207314, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08739699600118911, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10386052700050641, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08741504800127586, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08943531700060703, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08845725099672563, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0903170070014312, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09927883699856466, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09315754000272136, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08898926000256324, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0911009749979712, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08818573999451473, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08874707400536863, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08761120199778816, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08776149900222663, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09114275300089503, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0885122740000952, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08728193199931411, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09055349599657347, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09161072599817999, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0986427800016827, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09405133200198179, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08707032700476702, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09022552399983397, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08867561499937437, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09419437700125854, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0915255350046209, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0866985000029672, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08957724999345373, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09331506300077308, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09855936199892312, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0895867650033324, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08856001099775312, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08920442400267348, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08848913799738511, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09005383100156905, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08937855699332431, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09046520799893187, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08625859600579133, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08679220300109591, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09522559899778571, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09036701200238895, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09562764199654339, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08977612700255122, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08693529599986505, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08629937799560139, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08635997300007148, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10028239399980521, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09610582300228998, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09670008799730567, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.1397679750007228, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08630872900539543, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10523604199988768, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0867157109969412, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09201902100176085, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09238064900273457, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09119774700229755, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09240265599510167, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08692154500022298, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08962060900375945, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08756475600239355, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0875360619975254, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0897452630015323, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08743116800178541, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09490102999552619, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08671592699829489, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08620251799584366, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09030771300604101, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08711849599785637, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0883253540014266, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09582704299828038, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08927940099965781, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09253578900097637, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09001646300021093, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0976795700044022, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0896203649972449, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08669765499507776, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08916369399958057, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09187047399609582, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09524623399920529, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08677745499880984, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09052302000054624, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09010206900711637, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0983365970023442, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09392190100334119, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10037020100571681, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08853755299787736, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09087218300555833, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0878541040001437, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09010563400079263, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08668474900332512, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08896356300101615, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09108965899940813, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08727027799614007, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09799387499515433, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09234036399720935, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09696221799822524, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08712504700088175, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0880338280039723, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08678173400403466, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09005861600599019, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09293137600616319, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0898616770064109, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08855013500578934, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09233184700133279, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09314642199751688, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08965901299961843, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0872388019997743, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08748371199908433, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09246177499881014, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0858630259972415, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08982819499942707, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09318385900405701, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08626421899680281, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09102191399870208, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0868044570015627, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08700502599822357, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08633148999797413, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09102299899677746, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09583551299874671, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08693877400219208, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09551334300340386, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08972980399994412, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08632227099587908, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09323251999740023, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09062699200148927, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10022054300497985, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09020533500006422, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08717529900604859, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08968278500105953, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09231655699841212, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09964451900304994, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08774244799860753, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09284809699602192, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08848944700002903, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08815547099948162, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09896542499336647, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09003981800196925, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08980254099878948, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08741377599653788, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08964710999862291, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10576239199872361, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09010650200070813, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.13211836000118637, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0909475040025427, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09048078699561302, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08760494799935259, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09036314700642833, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09157681200304069, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08656195599905914, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08962784399773227, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09281638599350117, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08634648899897002, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09809320799831767, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08996075499453582, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08748317800200311, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09479030699731084, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08673121500032721, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09166540500154952, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08991762100049527, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08665620000101626, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09823415499704424, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08904731200163951, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09130328799801646, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09409717500238912, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0890576300007524, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09589382600097451, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08796645500115119, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09002552300080424, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09115496300364612, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08812140699592419, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09152122799423523, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08989858299901243, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09385468500113348, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0941064969956642, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09113851899746805, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10030425299919443, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09515542699955404, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08856810999714071, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0920493810044718, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09371853399352403, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08878701600042405, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09310415499930969, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09665917300299043, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08908714699646225, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09545144900039304, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0925235460017575, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.087046159998863, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08676772000035271, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09371541300060926, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09386926799925277, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0895723520006868, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09399133300030371, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0885028000047896, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0884155940002529, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09764291600004071, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0891357459986466, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08865312299894867, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09616282999922987, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08910128600109601, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09356081999430899, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08874249699874781, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08958564700151328, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08994242900371319, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09641029500198783, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09176724000280956, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09109895300207427, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09088610899925698, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0877267540054163, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08945281599881127, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0949719600030221, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09310617799928878, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08974018599838018, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09442162400227971, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09124370500649093, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08718306799710263, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.0894046250032261, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09047142400231678, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09099976800644072, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09478109699557535, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08817370400356594, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09756518899666844, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08887425799912307, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09254840200446779, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08869267400586978, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09577106900542276, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09851309600344393, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09002053499716567, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09684605299844407, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08664344400312984, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08844864599814173, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.10230182399391197, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09612269799981732, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08682720799697563, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09165786399535136, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09416988699376816, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.1008622759982245, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09364818800531793, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08818780900037382, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08910625599673949, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09432333299628226, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09484111200436018, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08711331199447159, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09028892100468511, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08754605400463333, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09424953999405261, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09352353999565821, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09063486100058071, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08648457499657525, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09748407400184078, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09224712300056126, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08971607900457457, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.09224615700077266, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08708140999806346, "pending": 300}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 122472, "duration_s": 0.08836270499887178, "pending": 300}

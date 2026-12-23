@@ -1,0 +1,172 @@
+{
+  "R2_report_and_automatic_deployment": "not implemented in this batch",
+  "attempts": [
+    {
+      "category": "completed",
+      "command": [
+        "/tmp/algoos_r1/build/planning/algoos-plan",
+        "roles-greedy",
+        "--input",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/inputs/baseline.json",
+        "--report",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/search_reports/baseline_greedy_4.json",
+        "--budget",
+        "4"
+      ],
+      "elapsed_seconds": 0.017039,
+      "logs": "attempts/000_baseline_greedy_4",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/tmp/algoos_r1/build/planning/algoos-plan",
+        "inspect",
+        "--input",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/inputs/baseline.json",
+        "--plan",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/candidates/baseline_greedy_4.json"
+      ],
+      "elapsed_seconds": 0.004839,
+      "logs": "attempts/001_baseline_greedy_4_inspect",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/tmp/algoos_r1/build/planning/algoos-plan",
+        "evaluate",
+        "--input",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/inputs/baseline.json",
+        "--plan",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/candidates/baseline_greedy_4.json"
+      ],
+      "elapsed_seconds": 0.007031,
+      "logs": "attempts/002_baseline_greedy_4_evaluate",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/tmp/algoos_r1/build/planning/algoos-plan",
+        "roles-anneal",
+        "--input",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/inputs/baseline.json",
+        "--report",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/search_reports/baseline_anneal.json",
+        "--greedy-budget",
+        "4",
+        "--seed",
+        "7",
+        "--iterations",
+        "12"
+      ],
+      "elapsed_seconds": 0.042316,
+      "logs": "attempts/003_baseline_anneal",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/tmp/algoos_r1/build/planning/algoos-plan",
+        "inspect",
+        "--input",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/inputs/baseline.json",
+        "--plan",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/candidates/baseline_anneal.json"
+      ],
+      "elapsed_seconds": 0.005213,
+      "logs": "attempts/004_baseline_anneal_inspect",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/tmp/algoos_r1/build/planning/algoos-plan",
+        "evaluate",
+        "--input",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/inputs/baseline.json",
+        "--plan",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131732Z_auto_roles_146c102f/candidates/baseline_anneal.json"
+      ],
+      "elapsed_seconds": 0.008194,
+      "logs": "attempts/005_baseline_anneal_evaluate",
+      "returncode": 0
+    }
+  ],
+  "automatic_resource_verification_required": true,
+  "completed_input_sha256": "sha256:58ae52576a82b7e47b36b20006141537d8a904f17054c072a69f90cae95df574",
+  "configuration_input_file": "input.completed.json",
+  "deployment_executed": false,
+  "estimated_or_defaulted_fields": [
+    "/reference_cpu",
+    "/machines/4/cpu_score",
+    "/machines/4/memory_bytes",
+    "/machines/4/network/bandwidth_mbps",
+    "/problems/0/test_case_count",
+    "/problems/0/expected_submissions",
+    "/problems/0/input_bytes_per_case",
+    "/problems/0/costs/eval/cpu_ms",
+    "/problems/0/artifacts",
+    "/problems/0/artifacts/source_bytes",
+    "/problems/0/artifacts/binary_bytes",
+    "/problems/0/artifacts/answer_bytes_per_case",
+    "/problems/0/artifacts/source",
+    "/problems/1/artifacts",
+    "/problems/1/artifacts/source_bytes",
+    "/problems/1/artifacts/binary_bytes",
+    "/problems/1/artifacts/answer_bytes_per_case",
+    "/problems/1/artifacts/checker_bytes",
+    "/problems/1/artifacts/source",
+    "/workload/arrival_pattern",
+    "/workload/cache_state"
+  ],
+  "fallbacks": [],
+  "input_profiles": [
+    {
+      "changes": "inputs/baseline.changes.json",
+      "profile": "baseline"
+    }
+  ],
+  "kind": "automatic_role_planning_run",
+  "normalization": "normalization.json",
+  "options": {
+    "algorithm": "anneal",
+    "budget": 4,
+    "iterations": 12,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "original_input_sha256": "sha256:fe5cc43eaf140db25cc6679841ad83362aa8e4803d87cc972ed402d608e16be5",
+  "parameter_adjustments": [
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/seed",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/timeout_s",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 30.0
+    }
+  ],
+  "phase": "R1",
+  "planner": "/tmp/algoos_r1/build/planning/algoos-plan",
+  "planner_sha256": "sha256:2c6a3ba294ec3b96e580116238ec4e6a505b66af315dec7bb87c75850a66c51c",
+  "policy_id": "conservative-v1",
+  "policy_sha256": "sha256:403c43e950cf6e0d76d7d85235b1eed3ed2274c69eb958e693155920b56f499d",
+  "selected_algorithm": "anneal",
+  "selected_plan": "deployment_plan.json",
+  "status": "ready",
+  "version": 1
+}

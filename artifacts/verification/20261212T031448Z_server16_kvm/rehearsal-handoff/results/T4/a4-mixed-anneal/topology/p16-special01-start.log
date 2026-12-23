@@ -1,0 +1,4 @@
+Warning: The unit file, source configuration file or drop-ins of algoos-special-worker@special-01.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+algoos-eval: OK
+algoos-compile: OK
+algoos-special: OK

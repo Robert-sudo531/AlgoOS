@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 1073741824,
+    "cpu_cores": 0.75,
+    "memory_bytes": 67108864,
+    "slots": 1
+  },
+  "machine_id": "p16-special01",
+  "node_id": "eval-m6-p16",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-eval-agent@eval-m6-p16.service",
+    "algoos-eval-worker@eval-m6-p16.service"
+  ]
+}

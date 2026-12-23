@@ -1,0 +1,12 @@
+{
+  "before": {
+    "exit_code": -13,
+    "stdout": "",
+    "stderr": ""
+  },
+  "after": {
+    "exit_code": 0,
+    "stdout": "ok: sha256 abc\nok: sha256 empty\nok: hash wire format\nok: json int\nok: json utf-8\nok: duplicate keys rejected\nok: overflowing integer rejected\nok: NaN rejected\nok: normalize crlf + trailing blanks\nok: preserve leading space\nok: read bounded exact\nok: read bounded truncated\nok: cancel attach lower sequence\nok: cancel attach higher sequence\nok: cancel registry tracks two active cases\nok: short circuit keeps lower sequence\nok: short circuit cancels higher sequence\nok: short circuit kills only higher sequence\nok: short circuit reason\nok: submission cancel covers lower sequence\nok: submission cancel reason\nok: submission cancel kills every active case\nok: narrowed boundary keeps seq 2\nok: narrowed boundary still cancels seq 4\nok: healthy needs compare\nok: OOM takes priority\nok: wall timeout\nok: crash signal\nok: non-zero exit\nok: memory peak\nok: cpu time over\nok: output size over\nok: verdict name\nok: disconnected RPC client leaves worker alive\nskip: sandbox test requires root\nall unit tests passed\n",
+    "stderr": ""
+  }
+}

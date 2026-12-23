@@ -1,0 +1,30 @@
+2026-12-12T03:48:20Z
+ Id   Name            State
+--------------------------------
+ 3    p16-loadgen     running
+ 10   p16-domserver   running
+ 11   p16-judge01     running
+ -    p16-compile01   shut off
+ -    p16-control     shut off
+ -    p16-data        shut off
+ -    p16-eval01      shut off
+ -    p16-eval02      shut off
+ -    p16-initial     shut off
+ -    p16-special01   shut off
+
+import_marker=absent
+aaef61bfaa5edd47bfb8feb8cc248fb675555266a8bf48d9074926a535e39f65  /home/pilot/bootstrap.sql
+ActiveState=active
+SubState=exited
+dj-baseline-domserver-1 Up 3 minutes (healthy)
+dj-baseline-mariadb-1 Up 3 minutes (healthy)
+matching_languages	0
+submissions	0
+ValueError: install generated bootstrap.sql in a fresh experiment database first: ['c17', 'cpp17', 'gnuc99', 'gnucpp11', 'gnucpp14', 'gnucpp17', 'gnucpp98']
+stdin_probe=shared
+BEFORE
+stdin_probe=isolated
+BEFORE
+AFTER
+ Size Avail Mounted on
+ 193G  142G /

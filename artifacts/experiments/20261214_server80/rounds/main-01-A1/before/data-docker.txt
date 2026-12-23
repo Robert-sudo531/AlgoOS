@@ -1,0 +1,12 @@
+REPOSITORY             TAG           DIGEST    IMAGE ID       CREATED        SIZE
+postgres               17-alpine     <none>    fa7e2700e906   3 weeks ago    298MB
+algoos-offline/minio   verified      <none>    946e50668649   3 weeks ago    170MB
+redis                  7.4-alpine    <none>    bb8953020f65   4 weeks ago    39.6MB
+nats                   2.11-alpine   <none>    b2c7ef2d2b73   7 months ago   26.3MB
+CONTAINER ID                                                       IMAGE                           COMMAND                                                                                        CREATED          STATUS                    PORTS                                                 NAMES
+93546e5dbc7c1f85dacd93170df9cfdae3f6270d9a15cc2f1d69bec83bdad0d5   redis:7.4-alpine                "docker-entrypoint.sh redis-server --save  --appendonly no"                                    58 minutes ago   Up 58 minutes (healthy)   10.77.0.20:6379->6379/tcp                             algoos-data-redis-1
+3eb9b72ccfbca9e6d3e4e537ae4f97c84333e449d956e3f1c3cb85664f8fa477   postgres:17-alpine              "docker-entrypoint.sh postgres"                                                                58 minutes ago   Up 58 minutes (healthy)   10.77.0.20:5432->5432/tcp                             algoos-data-postgres-1
+050f5c5ffbd0d835f5e00120df2ffdc7280f085c264fcbf31f948d05f341adc0   algoos-offline/minio:verified   "/usr/bin/minio server /data --console-address :9001"                                          58 minutes ago   Up 58 minutes             10.77.0.20:9000->9000/tcp, 127.0.0.1:9001->9001/tcp   algoos-data-minio-1
+c886a9cbe8a78d39b27d8991cf89d87e7ff27a36e927c3fc4599126cc0de192b   nats:2.11-alpine                "docker-entrypoint.sh -js -sd /data --auth 96ab556b51bfd8f24a17d3a49e362f48466c0b2c8cf13592"   58 minutes ago   Up 58 minutes             6222/tcp, 10.77.0.20:4222->4222/tcp, 8222/tcp         algoos-data-nats-1
+Filesystem        1B-blocks      Used   Available Use% Mounted on
+/dev/vdb       105089261568 611790848 99091984384   1% /var/lib/docker

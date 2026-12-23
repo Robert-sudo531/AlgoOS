@@ -1,0 +1,283 @@
+{
+  "rounds": [
+    {
+      "submission_span_s": 10.590172,
+      "observed_s": 10.781600086000253,
+      "points": 339,
+      "cases": {
+        "A": {
+          "file_id": "8107c1e5-09dc-4d02-a65c-aa15ff4f040b",
+          "submitted_at": "2026-12-13T09:09:39.795794+00:00",
+          "finalized_at": "2026-12-13T09:09:44.232054+00:00",
+          "source_hash": "sha256:26258dffcca8d27d6ca83cfa6db2d67eb3162f7e4f945e6d82ec3d68210ed045",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "B": {
+          "file_id": "f9b0d3b3-173a-4efb-a4e3-4061c4b38e19",
+          "submitted_at": "2026-12-13T09:09:39.827550+00:00",
+          "finalized_at": "2026-12-13T09:09:44.814399+00:00",
+          "source_hash": "sha256:355504639e4cc8de6d0bd1b87e669add515852a43a740fe48f16b108c53535f6",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "C": {
+          "file_id": "0ffc0bac-7ed9-4207-8a6b-7c255e77e242",
+          "submitted_at": "2026-12-13T09:09:39.850825+00:00",
+          "finalized_at": "2026-12-13T09:09:47.508137+00:00",
+          "source_hash": "sha256:e6659d4bad0f94dabb7d19eacbbe3c73576c14da1004793405efd489cd4bc376",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "D": {
+          "file_id": "441ce92f-c50c-4705-bd52-b1babb3a722d",
+          "submitted_at": "2026-12-13T09:09:39.874303+00:00",
+          "finalized_at": "2026-12-13T09:09:49.111756+00:00",
+          "source_hash": "sha256:95312426fe951dc3d4226ae88dd067432c3a93d1f1777f43ed871b20f26499f0",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "E": {
+          "file_id": "bd190915-c49c-4fd9-aeb5-26aa55140d62",
+          "submitted_at": "2026-12-13T09:09:39.899469+00:00",
+          "finalized_at": "2026-12-13T09:09:50.385966+00:00",
+          "source_hash": "sha256:9efd8979272307370ad93efcf04ae3715ce5cc484823f384e49cce756c55aac3",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        }
+      },
+      "sent_s": [
+        7.623599958606064e-05,
+        0.04011674499997753,
+        0.0620149800015497,
+        0.0872632770006021,
+        0.11148294400118175
+      ],
+      "slots": {
+        "eval-m3-582454f3": 1,
+        "eval-m4-582454f3": 1
+      },
+      "settings": {
+        "ALGOOS_EVAL_PREFETCH": "0",
+        "ALGOOS_EVAL_BATCH": "1",
+        "ALGOOS_ASYNC_RESULTS": "0",
+        "ALGOOS_WORKER_TRACE": "0"
+      },
+      "mode": "off",
+      "pair": 1
+    },
+    {
+      "submission_span_s": 6.010572,
+      "observed_s": 6.180561150002177,
+      "points": 339,
+      "cases": {
+        "A": {
+          "file_id": "a59d2246-c008-4137-92b7-a6bae4f3de03",
+          "submitted_at": "2026-12-13T09:10:23.625446+00:00",
+          "finalized_at": "2026-12-13T09:10:26.108092+00:00",
+          "source_hash": "sha256:26258dffcca8d27d6ca83cfa6db2d67eb3162f7e4f945e6d82ec3d68210ed045",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "B": {
+          "file_id": "3fa7c39a-d054-4a4d-9152-187675fb2903",
+          "submitted_at": "2026-12-13T09:10:23.655246+00:00",
+          "finalized_at": "2026-12-13T09:10:26.813560+00:00",
+          "source_hash": "sha256:355504639e4cc8de6d0bd1b87e669add515852a43a740fe48f16b108c53535f6",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "C": {
+          "file_id": "56472afc-9944-4e43-babf-cd0a924e1539",
+          "submitted_at": "2026-12-13T09:10:23.680005+00:00",
+          "finalized_at": "2026-12-13T09:10:27.888662+00:00",
+          "source_hash": "sha256:e6659d4bad0f94dabb7d19eacbbe3c73576c14da1004793405efd489cd4bc376",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "D": {
+          "file_id": "0095ce53-8851-4f85-820a-3fa7e317a8d9",
+          "submitted_at": "2026-12-13T09:10:23.704924+00:00",
+          "finalized_at": "2026-12-13T09:10:28.990340+00:00",
+          "source_hash": "sha256:95312426fe951dc3d4226ae88dd067432c3a93d1f1777f43ed871b20f26499f0",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "E": {
+          "file_id": "a14d469c-d4b5-4694-a45b-d1fb683622f5",
+          "submitted_at": "2026-12-13T09:10:23.729458+00:00",
+          "finalized_at": "2026-12-13T09:10:29.636018+00:00",
+          "source_hash": "sha256:9efd8979272307370ad93efcf04ae3715ce5cc484823f384e49cce756c55aac3",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        }
+      },
+      "sent_s": [
+        6.904000110807829e-05,
+        0.03813864000039757,
+        0.06185676700260956,
+        0.08703403899926343,
+        0.11193215100138332
+      ],
+      "slots": {
+        "eval-m3-9e336258": 1,
+        "eval-m4-9e336258": 1
+      },
+      "settings": {
+        "ALGOOS_EVAL_PREFETCH": "1",
+        "ALGOOS_EVAL_BATCH": "8",
+        "ALGOOS_ASYNC_RESULTS": "1",
+        "ALGOOS_WORKER_TRACE": "0"
+      },
+      "mode": "on",
+      "pair": 1
+    },
+    {
+      "submission_span_s": 6.032864,
+      "observed_s": 6.185821087001386,
+      "points": 339,
+      "cases": {
+        "A": {
+          "file_id": "e0005aa0-01bf-45aa-8ebb-e0318090e23d",
+          "submitted_at": "2026-12-13T09:11:01.518463+00:00",
+          "finalized_at": "2026-12-13T09:11:04.067886+00:00",
+          "source_hash": "sha256:26258dffcca8d27d6ca83cfa6db2d67eb3162f7e4f945e6d82ec3d68210ed045",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "B": {
+          "file_id": "fbc832cf-726e-4f1c-a134-2b29dcfe0705",
+          "submitted_at": "2026-12-13T09:11:01.550934+00:00",
+          "finalized_at": "2026-12-13T09:11:04.694345+00:00",
+          "source_hash": "sha256:355504639e4cc8de6d0bd1b87e669add515852a43a740fe48f16b108c53535f6",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "C": {
+          "file_id": "54a3f37b-0f2f-48b6-bc37-7959314c2383",
+          "submitted_at": "2026-12-13T09:11:01.576966+00:00",
+          "finalized_at": "2026-12-13T09:11:05.904777+00:00",
+          "source_hash": "sha256:e6659d4bad0f94dabb7d19eacbbe3c73576c14da1004793405efd489cd4bc376",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "D": {
+          "file_id": "ef262e83-374d-4c08-8c72-eddaa6e6a25c",
+          "submitted_at": "2026-12-13T09:11:01.602821+00:00",
+          "finalized_at": "2026-12-13T09:11:06.785481+00:00",
+          "source_hash": "sha256:95312426fe951dc3d4226ae88dd067432c3a93d1f1777f43ed871b20f26499f0",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "E": {
+          "file_id": "d7b2fb1b-c6fa-47e6-8899-453b499cd90b",
+          "submitted_at": "2026-12-13T09:11:01.627437+00:00",
+          "finalized_at": "2026-12-13T09:11:07.551327+00:00",
+          "source_hash": "sha256:9efd8979272307370ad93efcf04ae3715ce5cc484823f384e49cce756c55aac3",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        }
+      },
+      "sent_s": [
+        6.85439990775194e-05,
+        0.03432100200006971,
+        0.06112799400216318,
+        0.08601083400208154,
+        0.11300324100011494
+      ],
+      "slots": {
+        "eval-m3-13ad4c20": 1,
+        "eval-m4-13ad4c20": 1
+      },
+      "settings": {
+        "ALGOOS_EVAL_PREFETCH": "1",
+        "ALGOOS_EVAL_BATCH": "8",
+        "ALGOOS_ASYNC_RESULTS": "1",
+        "ALGOOS_WORKER_TRACE": "0"
+      },
+      "mode": "on",
+      "pair": 2
+    },
+    {
+      "submission_span_s": 10.554085,
+      "observed_s": 10.614159049000591,
+      "points": 339,
+      "cases": {
+        "A": {
+          "file_id": "04fa6ba7-1f9c-4538-a75c-1515ed2d1454",
+          "submitted_at": "2026-12-13T09:11:39.501819+00:00",
+          "finalized_at": "2026-12-13T09:11:43.978216+00:00",
+          "source_hash": "sha256:26258dffcca8d27d6ca83cfa6db2d67eb3162f7e4f945e6d82ec3d68210ed045",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "B": {
+          "file_id": "810ce55f-4619-45de-a46f-78ca309c5db2",
+          "submitted_at": "2026-12-13T09:11:39.539174+00:00",
+          "finalized_at": "2026-12-13T09:11:44.283373+00:00",
+          "source_hash": "sha256:355504639e4cc8de6d0bd1b87e669add515852a43a740fe48f16b108c53535f6",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "C": {
+          "file_id": "2056fdf9-3fe3-48f5-a895-347f60e53968",
+          "submitted_at": "2026-12-13T09:11:39.568125+00:00",
+          "finalized_at": "2026-12-13T09:11:47.248059+00:00",
+          "source_hash": "sha256:e6659d4bad0f94dabb7d19eacbbe3c73576c14da1004793405efd489cd4bc376",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "D": {
+          "file_id": "c64acd4c-7b3d-4da2-b0d8-ad31c29c829f",
+          "submitted_at": "2026-12-13T09:11:39.596165+00:00",
+          "finalized_at": "2026-12-13T09:11:48.698554+00:00",
+          "source_hash": "sha256:95312426fe951dc3d4226ae88dd067432c3a93d1f1777f43ed871b20f26499f0",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        },
+        "E": {
+          "file_id": "632f1211-45dd-4c8f-9bfe-62be98f737a2",
+          "submitted_at": "2026-12-13T09:11:39.620401+00:00",
+          "finalized_at": "2026-12-13T09:11:50.055904+00:00",
+          "source_hash": "sha256:9efd8979272307370ad93efcf04ae3715ce5cc484823f384e49cce756c55aac3",
+          "verdict": "AC",
+          "language": "gnucpp17"
+        }
+      },
+      "sent_s": [
+        6.83149992255494e-05,
+        0.039585788999829674,
+        0.06835127500016824,
+        0.09719218800091767,
+        0.12350014600087889
+      ],
+      "slots": {
+        "eval-m3-71fb11b8": 1,
+        "eval-m4-71fb11b8": 1
+      },
+      "settings": {
+        "ALGOOS_EVAL_PREFETCH": "0",
+        "ALGOOS_EVAL_BATCH": "1",
+        "ALGOOS_ASYNC_RESULTS": "0",
+        "ALGOOS_WORKER_TRACE": "0"
+      },
+      "mode": "off",
+      "pair": 2
+    }
+  ],
+  "offsets_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "full_sandbox": false,
+  "slots": 2,
+  "scope": "local roles, trusted solutions CF991 A-E, official tests, switches on/off",
+  "archive_sha256": "11a87e01f33eea9bf6c5a4f3e82d8f9fffcd1f72d8e1f75fc52f867930fdc82c",
+  "median_s": {
+    "off": 10.572128500000002,
+    "on": 6.021718
+  }
+}

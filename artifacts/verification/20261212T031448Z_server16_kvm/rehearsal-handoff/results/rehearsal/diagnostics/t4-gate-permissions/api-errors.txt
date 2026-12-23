@@ -1,0 +1,6 @@
+Dec 12 11:43:04 algoos-control algoos[844]: INFO:     10.77.0.10:41266 - "GET /healthz HTTP/1.1" 500 Internal Server Error
+Dec 12 11:43:04 algoos-control algoos[844]: PermissionError: [Errno 13] Permission denied: '/var/lib/algoos/auto-deployment/pause.json'
+Dec 12 11:44:06 algoos-control algoos[844]: INFO:     127.0.0.1:46946 - "GET /healthz HTTP/1.1" 500 Internal Server Error
+Dec 12 11:44:06 algoos-control algoos[844]: PermissionError: [Errno 13] Permission denied: '/var/lib/algoos/auto-deployment/pause.json'
+Dec 12 11:44:06 algoos-control algoos[844]: INFO:     10.77.0.10:50232 - "GET /healthz HTTP/1.1" 500 Internal Server Error
+Dec 12 11:44:06 algoos-control algoos[844]: PermissionError: [Errno 13] Permission denied: '/var/lib/algoos/auto-deployment/pause.json'

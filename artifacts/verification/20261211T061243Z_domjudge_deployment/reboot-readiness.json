@@ -1,0 +1,9 @@
+{
+  "status": "PASSED",
+  "api_authenticated": true,
+  "existing_submission_count": 41,
+  "live_judgehosts": [
+    "judgehost-0"
+  ],
+  "scope": "post-VM-reboot functional readiness"
+}

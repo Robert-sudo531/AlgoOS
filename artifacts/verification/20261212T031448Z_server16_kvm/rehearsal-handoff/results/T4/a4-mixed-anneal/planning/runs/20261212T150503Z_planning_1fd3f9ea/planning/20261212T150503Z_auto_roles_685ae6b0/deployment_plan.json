@@ -1,0 +1,158 @@
+{
+  "algorithm": "anneal",
+  "assumptions": [
+    {
+      "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+      "path": "/workload",
+      "value": "synthetic_all_cases"
+    },
+    {
+      "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+      "path": "/runtime_policy",
+      "value": "ideal_heartbeat"
+    },
+    {
+      "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+      "path": "/machines",
+      "value": "processor_sharing"
+    },
+    {
+      "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+      "path": "/workload/cache_state",
+      "value": "cold_fifo"
+    },
+    {
+      "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+      "path": "/machines",
+      "value": "shared_data_link"
+    },
+    {
+      "basis": "P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks",
+      "path": "/machines",
+      "value": {
+        "cache_policy": "per-host working-set weights; compile gets zero cache",
+        "construction_steps": 4096,
+        "cpu_growth_cores": 0.5,
+        "evaluations_per_variant": 32,
+        "max_dispatch_comparisons": 5000000,
+        "max_operations": 20000,
+        "refinement_rounds": 4,
+        "selection": "best"
+      }
+    },
+    {
+      "basis": "P3.3 bounded simulated annealing from the recorded greedy baseline; final best retained including the initial candidate",
+      "path": "/machines",
+      "value": {
+        "CPU_floor": "min(0.125, machine_available_CPU/(16*local_role_count))",
+        "actual_iterations": 200,
+        "anneal_evaluations": 200,
+        "cooling_ratio": 0.001,
+        "generation_attempts_per_iteration": 16,
+        "greedy_evaluations": 96,
+        "initial_temperature_ms": 165.28933314586018,
+        "neighborhood": "role add/remove/migrate; CPU quota; slots with peak RAM; disk-cache quota",
+        "requested_iterations": 200,
+        "seed": 7,
+        "temperature_fraction": 0.1
+      }
+    }
+  ],
+  "diagnostics": [
+    "search_status=ready; stop=iteration_budget_reached; offline role plan; activation requires validated runtime packages and control roster"
+  ],
+  "estimated_metrics": {
+    "estimated_download_bytes": 6355526,
+    "estimated_makespan_ms": 1488.8577225962488
+  },
+  "example_only": false,
+  "input_sha256": "sha256:f584047df2915f58db69a4bac8de18496dbe8985a2e68ab2bf0d90aacfa920b7",
+  "iterations": 200,
+  "kind": "role_deployment_plan",
+  "machines": [
+    {
+      "allocations": [],
+      "fixed_roles": [
+        "control"
+      ],
+      "machine_id": "control"
+    },
+    {
+      "allocations": [],
+      "fixed_roles": [
+        "data"
+      ],
+      "machine_id": "data"
+    },
+    {
+      "allocations": [
+        {
+          "cache_bytes": 0,
+          "cpu_cores": 3.75,
+          "memory_bytes": 1342177280,
+          "node_id": "compile-m3",
+          "role": "compile",
+          "slots": 5
+        }
+      ],
+      "fixed_roles": [],
+      "machine_id": "p16-compile01"
+    },
+    {
+      "allocations": [
+        {
+          "cache_bytes": 402653184,
+          "cpu_cores": 1.65625,
+          "memory_bytes": 134217728,
+          "node_id": "eval-m4",
+          "role": "eval",
+          "slots": 2
+        },
+        {
+          "cache_bytes": 0,
+          "cpu_cores": 0.0546875,
+          "memory_bytes": 33554432,
+          "node_id": "special-m4",
+          "role": "special",
+          "slots": 1
+        }
+      ],
+      "fixed_roles": [],
+      "machine_id": "p16-eval01"
+    },
+    {
+      "allocations": [
+        {
+          "cache_bytes": 0,
+          "cpu_cores": 0.75,
+          "memory_bytes": 268435456,
+          "node_id": "compile-m5",
+          "role": "compile",
+          "slots": 1
+        }
+      ],
+      "fixed_roles": [],
+      "machine_id": "p16-eval02"
+    },
+    {
+      "allocations": [
+        {
+          "cache_bytes": 0,
+          "cpu_cores": 0.75,
+          "memory_bytes": 536870912,
+          "node_id": "compile-m6",
+          "role": "compile",
+          "slots": 2
+        }
+      ],
+      "fixed_roles": [],
+      "machine_id": "p16-special01"
+    }
+  ],
+  "missing_fields": [],
+  "runtime_policy": "cache_aware",
+  "seed": 7,
+  "status": "ready",
+  "variant": "role_sa",
+  "version": 2
+}

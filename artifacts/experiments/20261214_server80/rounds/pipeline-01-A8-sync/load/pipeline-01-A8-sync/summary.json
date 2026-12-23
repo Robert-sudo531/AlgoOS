@@ -1,0 +1,33 @@
+{
+  "accepted": 1000,
+  "terminal": 1000,
+  "actual_points": 67861,
+  "verdicts": {
+    "AC": 930,
+    "WA": 49,
+    "TLE": 2,
+    "CE": 13,
+    "RE": 6
+  },
+  "points_by_eval_node": {
+    "eval-80-a8-01": 13479,
+    "eval-80-a8-02": 13645,
+    "eval-80-a8-03": 13671,
+    "eval-80-a8-04": 13547,
+    "eval-80-a8-05": 13519
+  },
+  "algoos_point_cache_hits": {
+    "False": 24840,
+    "True": 43021
+  },
+  "first_send_to_last_observed_s": 1048.251348394002,
+  "drain_s": 1.2909902080027678,
+  "points_s": 64.737336235215,
+  "first_half_points_s": 70.44880562324036,
+  "second_half_points_s": 59.847048132340205,
+  "send_lateness_p95_s": 0.008215586000005715,
+  "turnaround_p50_s": 1.3449172229993565,
+  "turnaround_p95_s": 2.1826953439995123,
+  "turnaround_p99_s": 2.4837777919965447,
+  "post_drain_export_s": 7.600387373997364
+}

@@ -1,0 +1,17 @@
+Test project /tmp/algoos_planning_docs/build
+    Start 1: algoos_plan
+1/5 Test #1: algoos_plan ......................   Passed    0.00 sec
+    Start 2: algoos_role_model
+2/5 Test #2: algoos_role_model ................   Passed    0.03 sec
+    Start 3: algoos_role_evaluator
+3/5 Test #3: algoos_role_evaluator ............   Passed    0.11 sec
+    Start 4: algoos_role_greedy
+4/5 Test #4: algoos_role_greedy ...............   Passed    0.04 sec
+    Start 5: algoos_role_anneal
+5/5 Test #5: algoos_role_anneal ...............   Passed    0.20 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.38 sec
+
+--- stderr ---

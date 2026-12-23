@@ -1,0 +1,105 @@
+{
+  "status": "PASSED",
+  "added_local_links": [
+    {
+      "document": "README.md",
+      "target": "planning/README.md"
+    },
+    {
+      "document": "deploy/offline/README.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "docs/design/debian_offline_worker_pools.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "docs/design/debian_offline_worker_pools.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "docs/design/distributed_architecture.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "docs/design/implementation_logic.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "docs/design/implementation_logic.md",
+      "target": "../../nodes/control/README.md"
+    },
+    {
+      "document": "docs/design/implementation_logic.md",
+      "target": "../status/implementation_status.md"
+    },
+    {
+      "document": "docs/design/vm_cluster_and_task_planning.md",
+      "target": "../../planning/role_planning_contract.md"
+    },
+    {
+      "document": "docs/design/vm_cluster_and_task_planning.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "docs/design/vm_cluster_and_task_planning.md",
+      "target": "../../planning/role_planning_contract.md"
+    },
+    {
+      "document": "docs/requirements/distributed_implementation_plan.md",
+      "target": "../../planning/role_planning_contract.md"
+    },
+    {
+      "document": "docs/requirements/distributed_implementation_plan.md",
+      "target": "../../规划模块改造进度.md"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../artifacts/verification/20261206T144035Z_planning_review/review_files.json"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../artifacts/verification/20261206T144035Z_planning_review/commit_paths.txt"
+    },
+    {
+      "document": "docs/status/handoff.md",
+      "target": "../../artifacts/verification/20261206T144035Z_planning_review/manifest.json"
+    },
+    {
+      "document": "docs/status/implementation_status.md",
+      "target": "../../artifacts/verification/20261206T144035Z_planning_review/manifest.json"
+    },
+    {
+      "document": "nodes/control/README.md",
+      "target": "python/algoos_control/deployment_mode.py"
+    },
+    {
+      "document": "nodes/control/README.md",
+      "target": "python/algoos_control/role_binding.py"
+    },
+    {
+      "document": "nodes/control/README.md",
+      "target": "../../planning/README.md"
+    },
+    {
+      "document": "planning/role_planning_contract.md",
+      "target": "README.md"
+    },
+    {
+      "document": "planning/role_planning_contract.md",
+      "target": "../规划模块改造进度.md"
+    },
+    {
+      "document": "规划模块改造进度.md",
+      "target": "artifacts/verification/20261206T144035Z_planning_review/manifest.json"
+    },
+    {
+      "document": "规划模块改造进度.md",
+      "target": "artifacts/verification/20261206T144035Z_planning_review/review_files.json"
+    },
+    {
+      "document": "规划模块改造进度.md",
+      "target": "artifacts/verification/20261206T144035Z_planning_review/commit_paths.txt"
+    }
+  ]
+}

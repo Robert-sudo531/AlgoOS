@@ -1,0 +1,60 @@
+{
+  "configuration_sha256": "sha256:5e538e636866eca724c2d1237099b28c2bbff3c1b74666e3573a93b4829d49f3",
+  "control_node_id": "control-80",
+  "example_only": false,
+  "input_sha256": "sha256:a4f0dcc061f1a7daf0e42ab2e947c47c6e0a01b2564cb4d15e75b11c859e2352",
+  "kind": "control_role_roster",
+  "nodes": [
+    {
+      "cache_bytes": 2147483648,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 7000000,
+      "machine_id": "exec01",
+      "memory_max_bytes": 26038239232,
+      "node_id": "compile-80-s-01",
+      "profile_sha256": "sha256:2650f3ba71690812fa8040a01fefb9d760665c5f08eb386ff945cef38030d9dd",
+      "role": "compile",
+      "runtime_api": 1,
+      "slots_total": 7
+    },
+    {
+      "cache_bytes": 4294967296,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 7000000,
+      "machine_id": "exec02",
+      "memory_max_bytes": 28185722880,
+      "node_id": "eval-80-s-01",
+      "profile_sha256": "sha256:07804a23200d69ebd907a00eed5627d40b95a6b3a43f9cabc3ec581c0a80e9f6",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 7
+    },
+    {
+      "cache_bytes": 4294967296,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 7000000,
+      "machine_id": "exec03",
+      "memory_max_bytes": 28185722880,
+      "node_id": "eval-80-s-02",
+      "profile_sha256": "sha256:ce84278e4b0851e8a9c649f209357eb53a31cb25fd0b8549b7b14461a6519463",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 7
+    },
+    {
+      "cache_bytes": 2147483648,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 7000000,
+      "machine_id": "exec04",
+      "memory_max_bytes": 13153337344,
+      "node_id": "special-80-s-01",
+      "profile_sha256": "sha256:152697ca5f7876929312bd5c71e414fb253e5da557f3bd6241d52e8f92b7013e",
+      "role": "special",
+      "runtime_api": 1,
+      "slots_total": 7
+    }
+  ],
+  "plan_sha256": "sha256:de34e10e6626aca97f008a9004d459f9c7e856b7d9b3d17e41ab6fb1837bb686",
+  "runtime_policy": "cache_aware",
+  "version": 1
+}

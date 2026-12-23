@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "installed_files": 24,
+  "branch": "Maybe-Final",
+  "base_commit": "2413d3c871dbf9b419f986f269734d496ca2b6c4",
+  "verified_source_hashes_match": true,
+  "personal_report_and_old_retrospective_preserved": true,
+  "protected_asset_and_domjudge_paths_excluded": true,
+  "git_mutation": false
+}

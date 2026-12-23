@@ -1,0 +1,71 @@
+{
+  "activation_ready": true,
+  "configuration_sha256": "sha256:84bce0bfa7612d04d5f7df66f86d4a5e4f0b86d1c40090a9056dda6451b8b53a",
+  "cpu_overhead_policy": "Agent/Worker service CPU shares the assigned role CPU quota; no extra CPU added",
+  "deployment_executed": false,
+  "disk_reserve_bytes": 268435456,
+  "example_only": false,
+  "file_modes": {
+    "etc/algoos/instances/eval-m6-p16.env": 416,
+    "etc/algoos/nodes/eval-m6-p16.json": 416,
+    "etc/algoos/resources/eval-m6-p16.json": 416,
+    "etc/systemd/system/algoos-eval-agent@eval-m6-p16.service": 420,
+    "etc/systemd/system/algoos-eval-worker@eval-m6-p16.service": 420,
+    "etc/systemd/system/algoos_6576616c2d6d362d703136.slice": 420
+  },
+  "files_sha256": {
+    "etc/algoos/instances/eval-m6-p16.env": "sha256:78271ce432ea1a78c618fd3d3d2fb09f27c931e533d4f3a3c6c510277dda3cdd",
+    "etc/algoos/nodes/eval-m6-p16.json": "sha256:03445a2acf0f381dd95d79b595fab87483082fffddf6582230162fb21c5ef904",
+    "etc/algoos/resources/eval-m6-p16.json": "sha256:9973367588ef1cb1628e2b2b504f0a241290e14c8e5c3f60e5d197d6d6cda533",
+    "etc/systemd/system/algoos-eval-agent@eval-m6-p16.service": "sha256:526bf32ea14ffaafb26c6d1b36d65fd58909a9dd725996f1dfcbda68f9100bf5",
+    "etc/systemd/system/algoos-eval-worker@eval-m6-p16.service": "sha256:ba99ed6eb48dd2017b3aa41a85a90c1dcfbb95ac2755b2f2c8ecf44e246e7046",
+    "etc/systemd/system/algoos_6576616c2d6d362d703136.slice": "sha256:c042fb424450fe5ec6fe674a5e0a7829e3b8aba642993e84d7d3b76172dd0648"
+  },
+  "host": "10.77.3.1",
+  "host_required_cpu_cores": 1.0,
+  "host_required_memory_bytes": 478150656,
+  "input_sha256": "sha256:fd187d8cae1b96811dbb9dde65aa05ecf368b2333e4c4be6be2f0aef6996dadf",
+  "instances": [
+    {
+      "agent_service": "algoos-eval-agent@eval-m6-p16.service",
+      "cache_bytes": 1073741824,
+      "cpu_cores": 0.75,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 750000,
+      "memory_max_bytes": 209715200,
+      "node_id": "eval-m6-p16",
+      "overhead_memory_bytes": 142606336,
+      "role": "eval",
+      "slice": "algoos_6576616c2d6d362d703136.slice",
+      "slots": 1,
+      "staging_max_bytes_per_job": 67108864,
+      "worker_service": "algoos-eval-worker@eval-m6-p16.service",
+      "workload_memory_bytes": 67108864
+    }
+  ],
+  "kind": "role_runtime_package",
+  "machine_id": "p16-special01",
+  "not_run": [
+    "P4.3 control integration and business verdict smoke",
+    "P5 full cluster/recovery matrix"
+  ],
+  "outside_cpu_cores": 0.25,
+  "outside_memory_floor_bytes": 268435456,
+  "persistent_cache_bytes": 1073741824,
+  "plan_sha256": "sha256:eb6be4f8fd5bca25bbc478e659fa3b14ca4b2b52dc9f291adb368a5a1acf60b9",
+  "registration_api": 1,
+  "reservation": {
+    "instance_overhead_total_bytes": 142606336,
+    "planning_reserved_memory_bytes": 805306368,
+    "remaining_outside_instances_bytes": 662700032
+  },
+  "runtime_api": 1,
+  "runtime_policy": "cache_aware",
+  "shared_environment_file": "/etc/algoos/algoos.env",
+  "source_policy_sha256": "sha256:bb59f166c23f4b91cd5742e809d83bc84dcca6836eef78e1290c0491789061a0",
+  "source_preview_sha256": "sha256:d0d6ede554261d5a46409f5099eb96244e9e776f608b86ae2fd90fc166dee5c9",
+  "stage": "P4.2",
+  "staging_bytes": 67108864,
+  "status": "prepared",
+  "version": 1
+}

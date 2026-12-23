@@ -1,0 +1,112 @@
+[
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "prepared"
+  },
+  {
+    "detail": {
+      "elapsed_seconds": 0.05800414200000148,
+      "samples": [
+        {
+          "busy_nodes": 0,
+          "cases": 0,
+          "inflight_submissions": 0,
+          "jobs": 0,
+          "unpublished": 0
+        }
+      ]
+    },
+    "machine_id": "control",
+    "phase": "drained"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "started"
+  },
+  {
+    "detail": {
+      "deployment_executed": true,
+      "error": "p16-eval01/start: ValueError: invalid literal for int() with base 10: 'max'",
+      "ingress_paused": false,
+      "previous_signature": null,
+      "proposed_signature": "sha256:f0620fb3fac7bf5867280c4fedb2e0e4ceecdee0f17f3b7d4a7a8fa7ab68d29c",
+      "rollback_errors": [],
+      "status": "rolled_back",
+      "transaction_id": "0d054823b4f544acb63ea12ed6b5ae50"
+    },
+    "machine_id": null,
+    "phase": "rolled_back"
+  }
+]

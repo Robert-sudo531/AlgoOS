@@ -1,0 +1,19 @@
+[
+  "nodes/workers/public/python/algoos_config/config.py",
+  "nodes/control/python/algoos_api/app.py",
+  "planning/README.md",
+  "planning/role_planning_contract.md",
+  "deploy/offline/stage_release.py",
+  "README.md",
+  "规划模块改造进度.md",
+  "docs/development/file_structure.md",
+  "docs/status/handoff.md",
+  "deploy/inventory/automatic_deployment.example.json",
+  "deploy/offline/automatic_deployment.py",
+  "deploy/offline/planning_report.py",
+  "deploy/offline/run_planning.py",
+  "deploy/scripts/role_deployment.py",
+  "tests/python/test_automatic_planning.py",
+  "tests/scenarios/verify_automatic_planning.py",
+  "tests/support/algoos_testing/automatic_cluster.py"
+]

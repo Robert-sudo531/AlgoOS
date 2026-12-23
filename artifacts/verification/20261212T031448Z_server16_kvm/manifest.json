@@ -1,0 +1,72 @@
+{
+  "kind": "server16_kvm_provisioning",
+  "data_source": "remote_kvm_pilot",
+  "recorded_at_utc": "2026-12-12T03:14:48Z",
+  "repository_commit": "6170d7af7df1",
+  "host": {
+    "instance_type": "c7i.4xlarge",
+    "availability_zone": "ap-southeast-2b",
+    "vcpu": 16,
+    "mem_total_kib": 32305716,
+    "vmx_visible": true,
+    "dev_kvm_present": true,
+    "kvm_accessible_by_libvirt": true,
+    "virt_host_validate": {
+      "hardware_virtualization": "pass",
+      "vhost_net": "pass",
+      "tun": "pass",
+      "cgroup_controllers": "pass",
+      "iommu_and_confidential_guests": "warn"
+    }
+  },
+  "materials": {
+    "remote_root": "/home/ubuntu/algoos-pilot",
+    "staging_dir": "/home/ubuntu/algoos-pilot/staging/prep-6170d7af7df1.yy7PTUX0",
+    "sha256sum_verified_entries": 1153,
+    "manifest_sha256": "bcfb83afe5b8e609e1ca0370f11cef0838d08c480b4689c98a878528d0669d4f",
+    "iso_sha256": "971a58f2dc7468bbefda667074d18703f7437e92ac375e5f2047d2fbed1c41a0",
+    "iso_bytes": 3964551168,
+    "window_5000_ids_sha256": "856dba5a0270b688851b17ecaf71d06733fef54e9ac285c4aba33de0d053577b",
+    "window_10000_ids_sha256": "6bbc35e6e6543a49e131810777d539b1c595886811c4b306fdf750afe49d29e3"
+  },
+  "network": {
+    "service_bridge": "virbr-p16-svc",
+    "execution_bridge": "virbr-p16-exec",
+    "interconnect": ["p16-back-svc", "p16-back-exec"],
+    "isolated_networks_started": true,
+    "preparation_network": "algoos-prep"
+  },
+  "initial_guest": {
+    "domain": "p16-initial",
+    "type": "kvm",
+    "debian_version": "13.8",
+    "kernel": "6.12.117+deb13-amd64",
+    "boot": "UEFI",
+    "install_medium": "verified Debian DVD",
+    "serial_login": "/dev/ttyS0",
+    "removable_efi_loader_verified": true,
+    "guest_ssh_verified": true,
+    "remote_serial_log": "/var/lib/libvirt/images/algoos-pilot/logs/p16-initial-serial.log"
+  },
+  "debian_build": {
+    "gcc": "14.2.0",
+    "python": "3.13.5",
+    "uv": "0.13.14",
+    "native_release_build_completed": true,
+    "full_asan_ubsan_ctest": {"passed": 6, "failed": 1, "failure": "algoos_compiler_profiles: c23_v1 wrong_standard"},
+    "asan_ubsan_recheck_excluding_compiler_profile_suite": {"passed": 6, "failed": 0},
+    "actual_replay_language_probes_passed": ["gnucpp98", "gnucpp11", "gnucpp14", "gnucpp17", "cpp17", "gnuc99", "c17"],
+    "pytest": {"passed": 244, "skipped": 54, "deselected": 10},
+    "remote_logs": [
+      "/home/ubuntu/algoos-pilot/logs/prepare-guest-resume.log",
+      "/home/ubuntu/algoos-pilot/logs/prepare-gate.log"
+    ],
+    "golden_disk_sha256": "bc10b6d3add59f5a93a32cf1c8c7857e60399d1c386300751a763aaa965a59a1"
+  },
+  "offline_container_archives": {
+    "remote_path": "/home/ubuntu/algoos-pilot/images",
+    "algoos-data.tar.gz": "7c929a9d15b1e2c0700a8dacede918ea00369c642867e25d376357459ba00d32",
+    "domjudge-server.tar.gz": "8888fa4a1c5acf255193d22c47f658749aa85a636ac8a7035d1946cfd68f0948",
+    "domjudge-worker.tar.gz": "33188cc78aa58f84fd6cac9ae1c6bed8c6598eae2d49c2e6f3bdfbc8503d80ea"
+  }
+}

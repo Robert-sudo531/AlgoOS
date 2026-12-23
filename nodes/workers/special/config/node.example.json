@@ -1,0 +1,9 @@
+{
+  "node_id": "special-01",
+  "role": "special",
+  "native_socket": "/run/algoos/special-01.sock",
+  "work_root": "/var/lib/algoos/special/special-01",
+  "cache_root": "/var/cache/algoos/special-01",
+  "max_parallel": 2,
+  "cache_max_bytes": 4294967296
+}

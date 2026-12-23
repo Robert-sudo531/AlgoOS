@@ -1,0 +1,15 @@
+[local_cluster] stopped api
+[local_cluster] stopped compile-01
+[local_cluster] stopped compile-01-worker
+[local_cluster] stopped compile-02
+[local_cluster] stopped compile-02-worker
+[local_cluster] stopped control
+[local_cluster] stopped eval-01
+[local_cluster] stopped eval-01-worker
+[local_cluster] stopped eval-02
+[local_cluster] stopped eval-02-worker
+[local_cluster] stopped special-01
+[local_cluster] stopped special-01-worker
+[local_cluster] stopped special-02
+[local_cluster] stopped special-02-worker
+[local_cluster] cluster stopped (volumes kept)

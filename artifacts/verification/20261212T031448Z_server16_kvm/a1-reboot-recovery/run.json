@@ -1,0 +1,14 @@
+{
+  "system": "algoos",
+  "offset": 0,
+  "count": 100,
+  "speed": 1,
+  "post_concurrency": 8,
+  "boot_id": "9c46a6ed-1458-4868-9c3c-e261419417ec",
+  "archive_sha256": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a",
+  "id_sha256": "f833b7f9f143910c25f053542a26826d90d5672cd2164cd13c8a44cd1d52c994",
+  "contest": 991,
+  "poll_interval_s": 1,
+  "start": 5835.557062191,
+  "started_at": "2026-12-12T05:12:24.070579+00:00"
+}

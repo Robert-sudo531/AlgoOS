@@ -1,0 +1,40 @@
+=== judge01 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  225K  5.8M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  4.0G   18G  19% /var/lib/docker
+=== judge02 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  236K  5.8M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  4.2G   17G  20% /var/lib/docker
+=== judge03 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  198K  5.9M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  3.9G   18G  19% /var/lib/docker
+=== judge04 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  229K  5.8M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  4.0G   18G  19% /var/lib/docker
+=== judge05 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  206K  5.8M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  4.2G   17G  20% /var/lib/docker
+=== judge06 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  233K  5.8M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  3.8G   18G  18% /var/lib/docker
+=== judge07 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  212K  5.8M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  4.1G   18G  20% /var/lib/docker
+=== judge08 ===
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/vdb         6.0M  224K  5.8M    4% /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         23G  3.8G   18G  18% /var/lib/docker

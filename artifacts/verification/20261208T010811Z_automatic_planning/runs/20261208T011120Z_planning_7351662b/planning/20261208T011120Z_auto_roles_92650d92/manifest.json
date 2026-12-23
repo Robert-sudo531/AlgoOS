@@ -1,0 +1,150 @@
+{
+  "R2_report_and_automatic_deployment": "not implemented in this batch",
+  "attempts": [
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "roles-greedy",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/inputs/baseline.json",
+        "--report",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/search_reports/baseline_greedy_4.json",
+        "--budget",
+        "4"
+      ],
+      "elapsed_seconds": 0.013919,
+      "logs": "attempts/000_baseline_greedy_4",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "inspect",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/candidates/baseline_greedy_4.json"
+      ],
+      "elapsed_seconds": 0.0058,
+      "logs": "attempts/001_baseline_greedy_4_inspect",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "evaluate",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/candidates/baseline_greedy_4.json"
+      ],
+      "elapsed_seconds": 0.008189,
+      "logs": "attempts/002_baseline_greedy_4_evaluate",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "roles-anneal",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/inputs/baseline.json",
+        "--report",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/search_reports/baseline_anneal.json",
+        "--greedy-budget",
+        "4",
+        "--seed",
+        "7",
+        "--iterations",
+        "12"
+      ],
+      "elapsed_seconds": 0.017998,
+      "logs": "attempts/003_baseline_anneal",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "inspect",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/candidates/baseline_anneal.json"
+      ],
+      "elapsed_seconds": 0.00575,
+      "logs": "attempts/004_baseline_anneal_inspect",
+      "returncode": 0
+    },
+    {
+      "category": "completed",
+      "command": [
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+        "evaluate",
+        "--input",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/inputs/baseline.json",
+        "--plan",
+        "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011120Z_planning_7351662b/planning/20261208T011120Z_auto_roles_92650d92/candidates/baseline_anneal.json"
+      ],
+      "elapsed_seconds": 0.006682,
+      "logs": "attempts/005_baseline_anneal_evaluate",
+      "returncode": 0
+    }
+  ],
+  "automatic_resource_verification_required": false,
+  "completed_input_sha256": "sha256:576f996e17239d7f44fc0f1b3bb43e5d953b5956027a1a5cf2c4ebdd5caad892",
+  "configuration_input_file": "input.completed.json",
+  "deployment_executed": false,
+  "estimated_or_defaulted_fields": [],
+  "fallbacks": [],
+  "input_profiles": [
+    {
+      "changes": "inputs/baseline.changes.json",
+      "profile": "baseline"
+    }
+  ],
+  "kind": "automatic_role_planning_run",
+  "normalization": "normalization.json",
+  "options": {
+    "algorithm": "anneal",
+    "budget": 4,
+    "iterations": 12,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "original_input_sha256": "sha256:cdde6e32efaac84145b461001734d7fc91cc4df05d5b65a1f0b24e61b056dd89",
+  "parameter_adjustments": [
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/seed",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/timeout_s",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 30.0
+    }
+  ],
+  "phase": "R1",
+  "planner": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/build/planning/algoos-plan",
+  "planner_sha256": "sha256:9dfcbd8e89dd7513e215d201c38516c39288445eda97f51e808aad7bb278c27c",
+  "policy_id": "conservative-v1",
+  "policy_sha256": "sha256:403c43e950cf6e0d76d7d85235b1eed3ed2274c69eb958e693155920b56f499d",
+  "selected_algorithm": "anneal",
+  "selected_plan": "deployment_plan.json",
+  "status": "ready",
+  "version": 1
+}

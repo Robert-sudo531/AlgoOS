@@ -1,0 +1,42 @@
+{
+  "kind": "server16_preflight",
+  "data_source": "local_preflight",
+  "recorded_at_utc": "2026-12-12T02:31:32Z",
+  "repository_commit": "6170d7af7df1",
+  "remote": {
+    "status": "blocked_before_ssh_key_exchange",
+    "tested_endpoints": ["provided EC2 hostname:22", "provided EC2 public IPv4:22"],
+    "diagnostic": "Connection closed before receiving the SSH server banner",
+    "followup": {
+      "user_client": "Same disconnect after TCP connect and before SSH key exchange",
+      "probe_without_credentials": "No server host key obtained; connection closed",
+      "workspace_ipv4_next_hop": "198.18.0.2",
+      "user_provided_ec2_console": {
+        "system_reachability": "passed",
+        "instance_reachability": "failed",
+        "ssm_session_manager": "not_connected"
+      },
+      "close_origin": "unverified; inspect instance system log for guest boot or network failures"
+    },
+    "login_verified": false,
+    "host_resources_verified": false,
+    "nested_kvm_verified": false,
+    "virtual_machines_started": 0
+  },
+  "prepared_locally": {
+    "directory": "work/server16-prep",
+    "checksum_manifest": "work/server16-prep/SHA256SUMS",
+    "checkout_archive": "work/server16-prep/algoos-6170d7af7df1.tar.gz",
+    "tracked_contest_archives": 12,
+    "identical_input_answer_pairs_by_problem": {"A": 76, "B": 61, "C": 69, "D": 72, "E": 61, "F": 222},
+    "domjudge_compiler_profiles": 7,
+    "excluded_gnuc11_submissions": 8,
+    "verified_filtered_windows": [5000, 10000],
+    "adapter_tests_passed": 17
+  },
+  "references": {
+    "deployment_plan": "docs/operations/server_pilot_16vcpu.md",
+    "ec2_ssh": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html",
+    "ec2_nested_virtualization": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.html"
+  }
+}

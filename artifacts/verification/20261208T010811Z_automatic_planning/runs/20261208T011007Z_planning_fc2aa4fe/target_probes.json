@@ -1,0 +1,36 @@
+{
+  "local-host": {
+    "available_memory_bytes": 10040217600,
+    "cache_disk_free": 7912824832,
+    "cpu_cores": 24,
+    "hostname": "robert-OMEN-Gaming-Laptop-16-am0xxx",
+    "memory_bytes": 15833894912,
+    "mode": "isolated_user",
+    "namespace_and_seccomp": false,
+    "physical_instance_sha256": "sha256:4edb01cbe53f763177587c9d91bc265127ff1e36fe694a9a8519d87cac73a93d",
+    "release_sha256": "sha256:c3031a013f762c73cbbede8e07cf7027a252ffc377d974bdea645620c330c28e",
+    "work_disk_free": 7912824832,
+    "worker_capabilities": {
+      "compile": {
+        "delegated_cgroup_root": false,
+        "kind": "worker_runtime_capabilities",
+        "resource_api": 1,
+        "role": "compile"
+      },
+      "eval": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "eval"
+      },
+      "special": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "special"
+      }
+    }
+  }
+}

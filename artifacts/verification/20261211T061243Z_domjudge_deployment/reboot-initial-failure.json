@@ -1,0 +1,11 @@
+{
+  "status": "FAILED_THEN_REPAIRED",
+  "failure": "Docker bind to guest IP before DHCP address readiness",
+  "docker_error": "bind: cannot assign requested address",
+  "database_content_preserved": true,
+  "resolution": "network readiness + systemd compose unit; persisted config and job state; correct volume UID/GID",
+  "final_checks": [
+    "final-reboot-readiness.json",
+    "final-cold-boot-submission.json"
+  ]
+}

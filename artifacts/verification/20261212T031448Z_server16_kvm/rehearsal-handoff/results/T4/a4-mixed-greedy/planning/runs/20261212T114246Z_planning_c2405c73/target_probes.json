@@ -1,0 +1,181 @@
+{
+  "control": {
+    "available_memory_bytes": 3511119872,
+    "cache_disk_free": 29237829632,
+    "cpu_cores": 2,
+    "hostname": "algoos-control",
+    "memory_bytes": 4041981952,
+    "mode": "system",
+    "namespace_and_seccomp": true,
+    "physical_instance_sha256": "sha256:0f3e7d16fad4a3b234fef1b049f0ae62e1f71531100f14127726d504a8f25bcc",
+    "release_sha256": "sha256:8f904c2b73453028b6d43f89b0b29032dbef68e90041d623de952c3bfca85361",
+    "work_disk_free": 29237829632,
+    "worker_capabilities": {
+      "compile": {
+        "delegated_cgroup_root": false,
+        "kind": "worker_runtime_capabilities",
+        "resource_api": 1,
+        "role": "compile"
+      },
+      "eval": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "eval"
+      },
+      "special": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "special"
+      }
+    }
+  },
+  "data": {
+    "available_memory_bytes": 5542916096,
+    "cache_disk_free": 29038186496,
+    "cpu_cores": 3,
+    "hostname": "algoos-data",
+    "memory_bytes": 6149349376,
+    "physical_instance_sha256": "sha256:cf13d641035af2cda6c8722250d18af580b92507d84e0b595a6aaf6ad3abdec8",
+    "work_disk_free": 29038186496
+  },
+  "p16-compile01": {
+    "available_memory_bytes": 3060314112,
+    "cache_disk_free": 29182279680,
+    "cpu_cores": 4,
+    "hostname": "algoos-compile-01",
+    "memory_bytes": 3512950784,
+    "mode": "system",
+    "namespace_and_seccomp": true,
+    "physical_instance_sha256": "sha256:45d2dd6f90d8b0548c2b3a70ef508dbebe41bcaf9068406083d1f29389d64cd7",
+    "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+    "work_disk_free": 29182279680,
+    "worker_capabilities": {
+      "compile": {
+        "delegated_cgroup_root": false,
+        "kind": "worker_runtime_capabilities",
+        "resource_api": 1,
+        "role": "compile"
+      },
+      "eval": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "eval"
+      },
+      "special": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "special"
+      }
+    }
+  },
+  "p16-eval01": {
+    "available_memory_bytes": 3073159168,
+    "cache_disk_free": 29179543552,
+    "cpu_cores": 2,
+    "hostname": "algoos-eval-01",
+    "memory_bytes": 3513499648,
+    "mode": "system",
+    "namespace_and_seccomp": true,
+    "physical_instance_sha256": "sha256:6d67c560a723bb35d4fda79c42b98d9e0b42956e6cd3f82ed6112c87307eb53a",
+    "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+    "work_disk_free": 29179543552,
+    "worker_capabilities": {
+      "compile": {
+        "delegated_cgroup_root": false,
+        "kind": "worker_runtime_capabilities",
+        "resource_api": 1,
+        "role": "compile"
+      },
+      "eval": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "eval"
+      },
+      "special": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "special"
+      }
+    }
+  },
+  "p16-eval02": {
+    "available_memory_bytes": 3049984000,
+    "cache_disk_free": 29179658240,
+    "cpu_cores": 1,
+    "hostname": "algoos-eval-02",
+    "memory_bytes": 3513790464,
+    "mode": "system",
+    "namespace_and_seccomp": true,
+    "physical_instance_sha256": "sha256:2e92349c7eae4db0cb77db4b4ccc876b7240423c430b02d6b185c72855de344f",
+    "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+    "work_disk_free": 29179658240,
+    "worker_capabilities": {
+      "compile": {
+        "delegated_cgroup_root": false,
+        "kind": "worker_runtime_capabilities",
+        "resource_api": 1,
+        "role": "compile"
+      },
+      "eval": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "eval"
+      },
+      "special": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "special"
+      }
+    }
+  },
+  "p16-special01": {
+    "available_memory_bytes": 3054833664,
+    "cache_disk_free": 29179445248,
+    "cpu_cores": 1,
+    "hostname": "algoos-special-01",
+    "memory_bytes": 3513782272,
+    "mode": "system",
+    "namespace_and_seccomp": true,
+    "physical_instance_sha256": "sha256:a212e6cd0b14acbc7a1852b5996a8d59e54ea15066284fc5dcde6ba10fa92c1b",
+    "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+    "work_disk_free": 29179445248,
+    "worker_capabilities": {
+      "compile": {
+        "delegated_cgroup_root": false,
+        "kind": "worker_runtime_capabilities",
+        "resource_api": 1,
+        "role": "compile"
+      },
+      "eval": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "eval"
+      },
+      "special": {
+        "delegated_cgroup_root": true,
+        "kind": "worker_runtime_capabilities",
+        "namespace_independent_cgroups": true,
+        "resource_api": 1,
+        "role": "special"
+      }
+    }
+  }
+}

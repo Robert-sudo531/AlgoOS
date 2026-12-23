@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 536870912,
+    "cpu_cores": 2.0,
+    "memory_bytes": 4294967296,
+    "slots": 1
+  },
+  "machine_id": "worker-host",
+  "node_id": "compile-pair",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-compile-agent@compile-pair.service",
+    "algoos-compile-worker@compile-pair.service"
+  ]
+}

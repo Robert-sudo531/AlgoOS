@@ -1,0 +1,1323 @@
+{
+  "kind": "role_planning_report",
+  "version": 1,
+  "planning_status": "ready",
+  "deployment": {
+    "status": "failed_before_change",
+    "deployment_executed": false,
+    "transaction_id": "a6c36e07140d4ce898dec9dac70ccc30",
+    "error": "control/begin: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "rollback_errors": [],
+    "previous_signature": null,
+    "proposed_signature": "sha256:423eb49c33052c8129aa4f4a3b1ffb7246fbc7729a1010df6e46073e52dd3d10",
+    "ingress_paused": false
+  },
+  "adjustments": [
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/0/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 0,
+      "path": "/machines/0/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 0.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/1/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 0,
+      "path": "/machines/1/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 0.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/0/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/0/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/0/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 1
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/1/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/1/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/1/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 3
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/2/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/2/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/2/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 11
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/3/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/3/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/3/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 1
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/4/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/4/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 8
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 3000,
+      "path": "/problems/5/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 3000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 218,
+      "path": "/problems/5/costs/compile/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 218.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/problems/5/costs/eval/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/special/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 20.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/special/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 33554432
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "path": "/plan/machines/2/allocations/0/node_id",
+      "original": "compile-m3",
+      "value": "compile-m3-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/3/allocations/0/node_id",
+      "original": "compile-m4",
+      "value": "compile-m4-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/3/allocations/1/node_id",
+      "original": "eval-m4",
+      "value": "eval-m4-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/5/allocations/0/node_id",
+      "original": "eval-m6",
+      "value": "eval-m6-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/5/allocations/1/node_id",
+      "original": "special-m6",
+      "value": "special-m6-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "baseline_greedy_32",
+      "status": "ready",
+      "estimated_metrics": {
+        "estimated_makespan_ms": 1652.8933314586018,
+        "estimated_download_bytes": 6106351
+      }
+    }
+  ],
+  "fallbacks": [],
+  "original_input_sha256": "sha256:33b805a2ed08afe26a7e71936234aa10864320bcc65c66b17daf4e8713334cfd",
+  "initial_run": "planning/20261212T114246Z_auto_roles_bbd37011",
+  "solver_options": {
+    "algorithm": "greedy",
+    "budget": 32,
+    "iterations": 200,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "plan": {
+    "algorithm": "greedy",
+    "assumptions": [
+      {
+        "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+        "path": "/workload",
+        "value": "synthetic_all_cases"
+      },
+      {
+        "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+        "path": "/runtime_policy",
+        "value": "ideal_heartbeat"
+      },
+      {
+        "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+        "path": "/machines",
+        "value": "processor_sharing"
+      },
+      {
+        "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+        "path": "/workload/cache_state",
+        "value": "cold_fifo"
+      },
+      {
+        "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+        "path": "/machines",
+        "value": "shared_data_link"
+      },
+      {
+        "basis": "P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks",
+        "path": "/machines",
+        "value": {
+          "cache_policy": "per-host working-set weights; compile gets zero cache",
+          "construction_steps": 4096,
+          "cpu_growth_cores": 0.5,
+          "evaluations_per_variant": 32,
+          "max_dispatch_comparisons": 5000000,
+          "max_operations": 20000,
+          "refinement_rounds": 4,
+          "selection": "best"
+        }
+      }
+    ],
+    "diagnostics": [
+      "search_status=ready; runtime policy=cache_aware; offline role plan; activation requires validated runtime packages and control roster"
+    ],
+    "estimated_metrics": {
+      "estimated_download_bytes": 6106351,
+      "estimated_makespan_ms": 1652.8933314586018
+    },
+    "example_only": false,
+    "input_sha256": "sha256:f584047df2915f58db69a4bac8de18496dbe8985a2e68ab2bf0d90aacfa920b7",
+    "iterations": 96,
+    "kind": "role_deployment_plan",
+    "machines": [
+      {
+        "allocations": [],
+        "fixed_roles": [
+          "control"
+        ],
+        "machine_id": "control"
+      },
+      {
+        "allocations": [],
+        "fixed_roles": [
+          "data"
+        ],
+        "machine_id": "data"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 3.75,
+            "memory_bytes": 1073741824,
+            "node_id": "compile-m3-p16",
+            "role": "compile",
+            "slots": 4
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "p16-compile01"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 1.25,
+            "memory_bytes": 536870912,
+            "node_id": "compile-m4-p16",
+            "role": "compile",
+            "slots": 2
+          },
+          {
+            "cache_bytes": 1073741824,
+            "cpu_cores": 0.5,
+            "memory_bytes": 67108864,
+            "node_id": "eval-m4-p16",
+            "role": "eval",
+            "slots": 1
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "p16-eval01"
+      },
+      {
+        "allocations": [],
+        "fixed_roles": [],
+        "machine_id": "p16-eval02"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 984781592,
+            "cpu_cores": 0.5,
+            "memory_bytes": 67108864,
+            "node_id": "eval-m6-p16",
+            "role": "eval",
+            "slots": 1
+          },
+          {
+            "cache_bytes": 88960232,
+            "cpu_cores": 0.25,
+            "memory_bytes": 33554432,
+            "node_id": "special-m6-p16",
+            "role": "special",
+            "slots": 1
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "p16-special01"
+      }
+    ],
+    "missing_fields": [],
+    "runtime_policy": "cache_aware",
+    "seed": 0,
+    "status": "ready",
+    "variant": "network_first",
+    "version": 2
+  },
+  "completed_input": {
+    "description": "11 rehearsal calibration inputs outside the timed window, with a 16 MiB reboot margin per machine",
+    "kind": "role_planning_input",
+    "machines": [
+      {
+        "allowed_roles": [],
+        "cache_bytes": 0,
+        "cpu_cores": 2,
+        "cpu_score": 1.0,
+        "fixed_roles": [
+          "control"
+        ],
+        "machine_id": "control",
+        "memory_bytes": 4025208832,
+        "network": {
+          "bandwidth_mbps": 1000.0,
+          "rtt_ms": 0.0
+        },
+        "reserved_resources": {
+          "cpu_cores": 1.75,
+          "memory_bytes": 3958099968
+        }
+      },
+      {
+        "allowed_roles": [],
+        "cache_bytes": 0,
+        "cpu_cores": 3,
+        "cpu_score": 1.0,
+        "fixed_roles": [
+          "data"
+        ],
+        "machine_id": "data",
+        "memory_bytes": 6132572160,
+        "network": {
+          "bandwidth_mbps": 1000.0,
+          "rtt_ms": 0.0
+        },
+        "reserved_resources": {
+          "cpu_cores": 2.75,
+          "memory_bytes": 6065463296
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 4,
+        "cpu_score": 1.0023579471643356,
+        "fixed_roles": [],
+        "machine_id": "p16-compile01",
+        "memory_bytes": 3496173568,
+        "network": {
+          "bandwidth_mbps": 9254.888467295727,
+          "rtt_ms": 0.87
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 2,
+        "cpu_score": 1.0,
+        "fixed_roles": [],
+        "machine_id": "p16-eval01",
+        "memory_bytes": 3496722432,
+        "network": {
+          "bandwidth_mbps": 10002.75601641599,
+          "rtt_ms": 0.828
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 1,
+        "cpu_score": 0.9982940423842228,
+        "fixed_roles": [],
+        "machine_id": "p16-eval02",
+        "memory_bytes": 3497005056,
+        "network": {
+          "bandwidth_mbps": 10224.998119626374,
+          "rtt_ms": 0.846
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 1,
+        "cpu_score": 0.9976420528356643,
+        "fixed_roles": [],
+        "machine_id": "p16-special01",
+        "memory_bytes": 3497005056,
+        "network": {
+          "bandwidth_mbps": 9693.12558992668,
+          "rtt_ms": 0.783
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      }
+    ],
+    "problems": [
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 1,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 284.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 11,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 1,
+        "problem_id": "cf991A",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 76,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 3,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 407.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 126,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 3,
+        "problem_id": "cf991B",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 61,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 11,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 747.0,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 12,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 11,
+        "problem_id": "cf991C",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 69,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 1,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 672.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 100,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 1,
+        "problem_id": "cf991D",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 72,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 8,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 808.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 262144,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 13,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 8,
+        "problem_id": "cf991E",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 61,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 7,
+          "binary_bytes": 262144,
+          "checker_bytes": 262144,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 218.0,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": {
+            "cpu_ms": 20.0,
+            "memory_bytes": 33554432,
+            "source": "checker separately unmeasured"
+          }
+        },
+        "expected_submissions": 1,
+        "input_bytes_per_case": 5,
+        "judge_mode": "special",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 3000.0
+        },
+        "output_bytes_per_case": 7,
+        "problem_id": "special_pair",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 3,
+        "time_complexity": null
+      }
+    ],
+    "reference_cpu": "pilot16 eval-01 OpenSSL SHA-256 single vCPU",
+    "runtime_policy": "cache_aware",
+    "version": 2,
+    "workload": {
+      "arrival_pattern": "batch",
+      "cache_state": "cold",
+      "problem_count": 6,
+      "window_ms": null
+    }
+  },
+  "target_probes": {
+    "control": {
+      "cpu_cores": 2,
+      "memory_bytes": 4041981952,
+      "available_memory_bytes": 3511119872,
+      "hostname": "algoos-control",
+      "physical_instance_sha256": "sha256:0f3e7d16fad4a3b234fef1b049f0ae62e1f71531100f14127726d504a8f25bcc",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:8f904c2b73453028b6d43f89b0b29032dbef68e90041d623de952c3bfca85361",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29237829632,
+      "work_disk_free": 29237829632
+    },
+    "data": {
+      "cpu_cores": 3,
+      "memory_bytes": 6149349376,
+      "available_memory_bytes": 5542916096,
+      "hostname": "algoos-data",
+      "physical_instance_sha256": "sha256:cf13d641035af2cda6c8722250d18af580b92507d84e0b595a6aaf6ad3abdec8",
+      "cache_disk_free": 29038186496,
+      "work_disk_free": 29038186496
+    },
+    "p16-compile01": {
+      "cpu_cores": 4,
+      "memory_bytes": 3512950784,
+      "available_memory_bytes": 3060314112,
+      "hostname": "algoos-compile-01",
+      "physical_instance_sha256": "sha256:45d2dd6f90d8b0548c2b3a70ef508dbebe41bcaf9068406083d1f29389d64cd7",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29182279680,
+      "work_disk_free": 29182279680
+    },
+    "p16-eval01": {
+      "cpu_cores": 2,
+      "memory_bytes": 3513499648,
+      "available_memory_bytes": 3073159168,
+      "hostname": "algoos-eval-01",
+      "physical_instance_sha256": "sha256:6d67c560a723bb35d4fda79c42b98d9e0b42956e6cd3f82ed6112c87307eb53a",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29179543552,
+      "work_disk_free": 29179543552
+    },
+    "p16-eval02": {
+      "cpu_cores": 1,
+      "memory_bytes": 3513790464,
+      "available_memory_bytes": 3049984000,
+      "hostname": "algoos-eval-02",
+      "physical_instance_sha256": "sha256:2e92349c7eae4db0cb77db4b4ccc876b7240423c430b02d6b185c72855de344f",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29179658240,
+      "work_disk_free": 29179658240
+    },
+    "p16-special01": {
+      "cpu_cores": 1,
+      "memory_bytes": 3513782272,
+      "available_memory_bytes": 3054833664,
+      "hostname": "algoos-special-01",
+      "physical_instance_sha256": "sha256:a212e6cd0b14acbc7a1852b5996a8d59e54ea15066284fc5dcde6ba10fa92c1b",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:8fecde8a95d0c125bcda78e7a165ad7ea2dda71bae6521aa519cc7b175b18541",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29179445248,
+      "work_disk_free": 29179445248
+    }
+  },
+  "events": [
+    {
+      "phase": "failed_before_change",
+      "machine_id": null,
+      "detail": {
+        "status": "failed_before_change",
+        "deployment_executed": false,
+        "transaction_id": "a6c36e07140d4ce898dec9dac70ccc30",
+        "error": "control/begin: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+        "rollback_errors": [],
+        "previous_signature": null,
+        "proposed_signature": "sha256:423eb49c33052c8129aa4f4a3b1ffb7246fbc7729a1010df6e46073e52dd3d10",
+        "ingress_paused": false
+      }
+    }
+  ],
+  "elapsed_seconds": 18.457132
+}

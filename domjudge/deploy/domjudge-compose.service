@@ -1,0 +1,22 @@
+[Unit]
+Description=DOMjudge node containers after network readiness
+Requires=docker.service
+PartOf=docker.service
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/etc/domjudge/node.env
+ExecStartPre=/usr/bin/python3 /etc/domjudge/wait_ready.py pre
+ExecStart=/usr/bin/docker compose --env-file /etc/domjudge/node.env -f /etc/domjudge/compose.yml up -d --pull never
+ExecStartPost=/usr/bin/python3 /etc/domjudge/wait_ready.py post
+ExecStop=/usr/bin/docker compose --env-file /etc/domjudge/node.env -f /etc/domjudge/compose.yml stop
+TimeoutStartSec=420
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

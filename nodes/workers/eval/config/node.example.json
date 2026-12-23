@@ -1,0 +1,9 @@
+{
+  "node_id": "eval-01",
+  "role": "eval",
+  "native_socket": "/run/algoos/eval-01.sock",
+  "work_root": "/var/lib/algoos/eval/eval-01",
+  "cache_root": "/var/cache/algoos/eval-01",
+  "max_parallel": 2,
+  "cache_max_bytes": 4294967296
+}

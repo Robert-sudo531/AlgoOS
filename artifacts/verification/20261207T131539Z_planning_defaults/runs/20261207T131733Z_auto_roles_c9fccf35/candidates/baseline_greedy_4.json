@@ -1,0 +1,87 @@
+{
+  "algorithm": "greedy",
+  "assumptions": [
+    {
+      "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+      "path": "/workload",
+      "value": "synthetic_all_cases"
+    },
+    {
+      "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+      "path": "/runtime_policy",
+      "value": "ideal_heartbeat"
+    },
+    {
+      "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+      "path": "/machines",
+      "value": "processor_sharing"
+    },
+    {
+      "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+      "path": "/workload/cache_state",
+      "value": "cold_fifo"
+    },
+    {
+      "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+      "path": "/machines",
+      "value": "shared_data_link"
+    },
+    {
+      "basis": "P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks",
+      "path": "/machines",
+      "value": {
+        "cache_policy": "per-host working-set weights; compile gets zero cache",
+        "construction_steps": 4096,
+        "cpu_growth_cores": 0.5,
+        "evaluations_per_variant": 4,
+        "max_dispatch_comparisons": 5000000,
+        "max_operations": 20000,
+        "refinement_rounds": 4,
+        "selection": "best"
+      }
+    }
+  ],
+  "diagnostics": [
+    "search_status=ready; runtime policy=cache_aware; offline role plan; activation requires validated runtime packages and control roster"
+  ],
+  "estimated_metrics": {
+    "estimated_download_bytes": 0,
+    "estimated_makespan_ms": 0.0
+  },
+  "example_only": false,
+  "input_sha256": "sha256:029740e47b3aa16f6f6a3d8de084a0af4c70f64ffc4f747c6bbc9d693551f4cc",
+  "iterations": 3,
+  "kind": "role_deployment_plan",
+  "machines": [
+    {
+      "allocations": [],
+      "fixed_roles": [
+        "control"
+      ],
+      "machine_id": "control-host"
+    },
+    {
+      "allocations": [],
+      "fixed_roles": [
+        "data"
+      ],
+      "machine_id": "data-host"
+    },
+    {
+      "allocations": [],
+      "fixed_roles": [],
+      "machine_id": "worker-a"
+    },
+    {
+      "allocations": [],
+      "fixed_roles": [],
+      "machine_id": "worker-b"
+    }
+  ],
+  "missing_fields": [],
+  "runtime_policy": "cache_aware",
+  "seed": 0,
+  "status": "ready",
+  "variant": "balanced",
+  "version": 2
+}

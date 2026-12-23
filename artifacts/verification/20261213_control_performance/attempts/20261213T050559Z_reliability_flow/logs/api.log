@@ -1,0 +1,29 @@
+INFO:     Started server process [66914]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:42759 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37224 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/36a8728d-0740-4a9e-9c6d-3a7ed0ec2641 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/36a8728d-0740-4a9e-9c6d-3a7ed0ec2641 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/36a8728d-0740-4a9e-9c6d-3a7ed0ec2641 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/36a8728d-0740-4a9e-9c6d-3a7ed0ec2641 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/36a8728d-0740-4a9e-9c6d-3a7ed0ec2641 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/36a8728d-0740-4a9e-9c6d-3a7ed0ec2641 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "GET /api/v1/submissions/3d3a002b-9c40-47b4-b882-033622fa9971 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37224 - "POST /api/v1/submissions HTTP/1.1" 400 Bad Request
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [66914]

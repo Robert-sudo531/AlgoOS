@@ -1,0 +1,24 @@
+{
+  "ver": 1,
+  "items": [
+    {
+      "node_id": "control-01",
+      "role": "control",
+      "version": "1.0.0",
+      "slots_total": 1,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "machine_id": null,
+      "resource_profile_sha256": null,
+      "runtime_api": null,
+      "runtime_cpu_quota_us": null,
+      "runtime_cpu_period_us": null,
+      "runtime_memory_max_bytes": null,
+      "admission_error": null,
+      "admitted": true,
+      "last_heartbeat": "2026-12-12T03:38:10.654021+00:00"
+    }
+  ]
+}

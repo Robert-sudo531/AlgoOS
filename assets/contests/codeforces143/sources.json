@@ -1,0 +1,58 @@
+{
+  "dataset": "open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "contest": {
+    "id": 143,
+    "name": "Codeforces Round 102 (Div. 2)",
+    "type": "CF",
+    "phase": "FINISHED",
+    "frozen": false,
+    "durationSeconds": 7200,
+    "startTimeSeconds": 1326380700,
+    "relativeTimeSeconds": 469909377
+  },
+  "default_shards_checked": 36,
+  "counts": {
+    "shared_division": 634,
+    "same_contest": 1955,
+    "same_contest_in_time_window": 1629
+  },
+  "languages": {
+    "GNU C++": 1848,
+    "MS C++": 430,
+    "GNU C": 46,
+    "GNU C++0x": 38,
+    "GNU C++11": 199,
+    "C++14 (GCC 6-32)": 28
+  },
+  "verdicts": {
+    "OK": 2589
+  },
+  "by_problem": {
+    "C": {
+      "shared_division": 313,
+      "same_contest": 204
+    },
+    "D": {
+      "shared_division": 217,
+      "same_contest": 81
+    },
+    "E": {
+      "shared_division": 104,
+      "same_contest": 4
+    },
+    "A": {
+      "same_contest": 904
+    },
+    "B": {
+      "same_contest": 762
+    }
+  },
+  "source_filter": {
+    "families": [
+      "c",
+      "cpp"
+    ],
+    "unknown_standard": null
+  }
+}

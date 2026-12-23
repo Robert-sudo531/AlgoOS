@@ -1,0 +1,54 @@
+[
+  {
+    "role": "server",
+    "archive": "server.tar",
+    "archive_sha256": "b029934be3de256e74464d2ecac6de12805c23fd668a8d024fe97ec11e6b1a73",
+    "archive_bytes": 263158784,
+    "images": [
+      {
+        "Id": "sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+        "RepoTags": [
+          "mariadb:11.4"
+        ],
+        "RepoDigests": [
+          "mariadb@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476"
+        ],
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 105875484
+      },
+      {
+        "Id": "sha256:b65e46ee2a6aa68a39a23cdf59a445c074357ddfe819f1a9ecf18c50213becb9",
+        "RepoTags": [
+          "domjudge/domserver:9.0.1"
+        ],
+        "RepoDigests": [
+          "domjudge/domserver@sha256:b65e46ee2a6aa68a39a23cdf59a445c074357ddfe819f1a9ecf18c50213becb9"
+        ],
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 182767576
+      }
+    ]
+  },
+  {
+    "role": "worker",
+    "archive": "worker.tar",
+    "archive_sha256": "0a2bbaca88c3eaa2f714d4cc5252eac5dea31b5768502843ee34a1ec341188f6",
+    "archive_bytes": 832548352,
+    "images": [
+      {
+        "Id": "sha256:fdb4b7ff14baf387b2311c38c9955ec1507a8fcd1762a8548a0b108893d4523e",
+        "RepoTags": [
+          "domjudge/judgehost:9.0.1"
+        ],
+        "RepoDigests": [
+          "domjudge/judgehost@sha256:fdb4b7ff14baf387b2311c38c9955ec1507a8fcd1762a8548a0b108893d4523e"
+        ],
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 832527569
+      }
+    ]
+  }
+]

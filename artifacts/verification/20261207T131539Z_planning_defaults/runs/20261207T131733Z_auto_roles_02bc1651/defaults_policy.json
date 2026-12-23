@@ -1,0 +1,68 @@
+{
+  "artifacts": {
+    "answer_bytes_per_case": 64,
+    "binary_bytes": 262144,
+    "checker_bytes": 262144,
+    "source_bytes": 4096
+  },
+  "compact_costs": {
+    "compile": {
+      "memory_bytes": 134217728
+    },
+    "eval": {
+      "memory_bytes": 33554432
+    },
+    "special": {
+      "memory_bytes": 16777216
+    }
+  },
+  "costs": {
+    "compile": {
+      "cpu_ms": 400,
+      "memory_bytes": 268435456
+    },
+    "eval": {
+      "cpu_ms": 100,
+      "memory_bytes": 67108864
+    },
+    "special": {
+      "cpu_ms": 20,
+      "memory_bytes": 33554432
+    }
+  },
+  "description": "Offline planning estimates, not machine measurements. User facts take precedence.",
+  "kind": "role_defaults_policy",
+  "machine": {
+    "bandwidth_mbps": 100,
+    "cache_bytes": 0,
+    "cpu_cores": 2,
+    "cpu_score": 1,
+    "memory_bytes": 4294967296,
+    "reserved_cpu_cores": 0.5,
+    "reserved_memory_bytes": 536870912,
+    "rtt_ms": 10
+  },
+  "policy_id": "conservative-v1",
+  "problem": {
+    "expected_submissions": 10,
+    "input_bytes_per_case": 65536,
+    "judge_mode": "normal",
+    "memory_limit_bytes": 268435456,
+    "output_bytes_per_case": 64,
+    "test_case_count": 2,
+    "time_limit_ms": 1000
+  },
+  "solver": {
+    "algorithm": "anneal",
+    "budget": 32,
+    "iterations": 200,
+    "seed": 7,
+    "timeout_s": 30
+  },
+  "version": 1,
+  "workload": {
+    "arrival_pattern": "batch",
+    "cache_state": "cold",
+    "window_ms": 1000
+  }
+}

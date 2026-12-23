@@ -1,0 +1,1 @@
+{"status": "failed", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/fault/runs/20261212T145748Z_planning_0dc21c9e", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/fault/runs/20261212T145748Z_planning_0dc21c9e/planning_report.md", "planning_status": "ready", "deployment": "rolled_back", "deployment_executed": true}

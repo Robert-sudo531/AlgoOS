@@ -1,0 +1,173 @@
+{
+  "description": "P4.3 isolated local role-flow input; not measured six-VM performance",
+  "kind": "role_planning_input",
+  "machines": [
+    {
+      "allowed_roles": [],
+      "cache_bytes": 0,
+      "cpu_cores": 2,
+      "cpu_score": 1,
+      "fixed_roles": [
+        "control"
+      ],
+      "machine_id": "control-host",
+      "memory_bytes": 4294967296,
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 1
+      },
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 1073741824
+      }
+    },
+    {
+      "allowed_roles": [],
+      "cache_bytes": 0,
+      "cpu_cores": 2,
+      "cpu_score": 1,
+      "fixed_roles": [
+        "data"
+      ],
+      "machine_id": "data-host",
+      "memory_bytes": 6442450944,
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 1
+      },
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 2147483648
+      }
+    },
+    {
+      "allowed_roles": [
+        "compile",
+        "eval"
+      ],
+      "cache_bytes": 2147483648,
+      "cpu_cores": 3,
+      "cpu_score": 1,
+      "fixed_roles": [],
+      "machine_id": "worker-a",
+      "memory_bytes": 4294967296,
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 1
+      },
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 536870912
+      }
+    },
+    {
+      "allowed_roles": [
+        "eval",
+        "special"
+      ],
+      "cache_bytes": 2147483648,
+      "cpu_cores": 2,
+      "cpu_score": 1,
+      "fixed_roles": [],
+      "machine_id": "worker-b",
+      "memory_bytes": 3221225472,
+      "network": {
+        "bandwidth_mbps": 100,
+        "rtt_ms": 10
+      },
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 536870912
+      }
+    }
+  ],
+  "problems": [
+    {
+      "artifacts": {
+        "answer_bytes_per_case": 64,
+        "binary_bytes": 4096,
+        "checker_bytes": null,
+        "source": "P3.1合成估计，非实际测量",
+        "source_bytes": 1024
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 400,
+          "memory_bytes": 268435456,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "eval": {
+          "cpu_ms": 80,
+          "memory_bytes": 67108864,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "special": null
+      },
+      "expected_submissions": 40,
+      "input_bytes_per_case": 65536,
+      "judge_mode": "normal",
+      "limits": {
+        "memory_bytes": 268435456,
+        "time_ms": 1000
+      },
+      "output_bytes_per_case": 64,
+      "problem_id": "demo_normal",
+      "size_parameters": {
+        "n": 10000
+      },
+      "space_complexity": "O(n)",
+      "test_case_count": 4,
+      "time_complexity": "O(n)"
+    },
+    {
+      "artifacts": {
+        "answer_bytes_per_case": 4096,
+        "binary_bytes": 4096,
+        "checker_bytes": 8192,
+        "source": "P3.1合成估计，非实际测量",
+        "source_bytes": 1024
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 500,
+          "memory_bytes": 268435456,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "eval": {
+          "cpu_ms": 150,
+          "memory_bytes": 134217728,
+          "source": "P1合成估计，仅用于契约样例"
+        },
+        "special": {
+          "cpu_ms": 25,
+          "memory_bytes": 33554432,
+          "source": "P1合成估计，仅用于契约样例"
+        }
+      },
+      "expected_submissions": 10,
+      "input_bytes_per_case": 32768,
+      "judge_mode": "special",
+      "limits": {
+        "memory_bytes": 536870912,
+        "time_ms": 2000
+      },
+      "output_bytes_per_case": 4096,
+      "problem_id": "demo_special",
+      "size_parameters": {
+        "n": 2000
+      },
+      "space_complexity": "O(n)",
+      "test_case_count": 3,
+      "time_complexity": "O(n log n)"
+    }
+  ],
+  "reference_cpu": "P1合成参考单核，score=1；不指向实际机器",
+  "runtime_policy": "cache_aware",
+  "version": 2,
+  "workload": {
+    "arrival_pattern": "batch",
+    "cache_state": "cold",
+    "problem_count": 2,
+    "window_ms": null
+  }
+}

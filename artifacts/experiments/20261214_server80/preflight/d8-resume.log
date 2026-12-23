@@ -1,0 +1,1210 @@
+=== RESET D8 COLD (cf991-d8-burst) ===
+ Network dj-baseline_default  Creating
+ Network dj-baseline_default  Created
+ Volume "dj-baseline_mariadb-data"  Creating
+ Volume "dj-baseline_mariadb-data"  Created
+ Volume "dj-baseline_domserver-config"  Creating
+ Volume "dj-baseline_domserver-config"  Created
+ Container dj-baseline-mariadb-1  Creating
+ Container dj-baseline-mariadb-1  Created
+ Container dj-baseline-domserver-1  Creating
+ Container dj-baseline-domserver-1  Created
+ Container dj-baseline-mariadb-1  Starting
+ Container dj-baseline-mariadb-1  Started
+ Container dj-baseline-mariadb-1  Waiting
+ Container dj-baseline-mariadb-1  Healthy
+ Container dj-baseline-domserver-1  Starting
+ Container dj-baseline-domserver-1  Started
+CF991 baseline verified: 561 official cases
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: waiting: 46/48
+D8_READY_48_DAEMONS
+Running as unit: algoos-telemetry-burst300-01-D8.service; invocation ID: f928df91c116457d96e3d04622630237
+WARNING: burst300-01-D8 hit safety timeout 480s; stopping load runner cleanly
+PARTIAL_SUMMARY: {"exit_code": 124, "accepted": 298, "terminal": 277, "pending_undrained": 21, "submit_errors": 9, "sample_errors": [{"event": "submit_error", "source_id": "39558403", "error": "HTTPStatusError", "http_status": 500, "sent_s": 0.0616047269977571}, {"event": "submit_error", "source_id": "39558413", "error": "HTTPStatusError", "http_status": 500, "sent_s": 0.06845497299946146}, {"event": "poll_error", "source_id": "", "error": "HTTPStatusError", "observed_s": 58.13484851300018}, {"event": "poll_error", "source_id": "", "error": "HTTPStatusError", "observed_s": 59.47768188199916}, {"event": "poll_error", "source_id": "", "error": "HTTPStatusError", "observed_s": 60.13906000299903}], "verdicts": {"AC": 263, "WA": 10, "RE": 2, "CE": 2}, "first_send_to_last_observed_s": 132.27, "drain_s": 126.83, "turnaround_p50_s": 81.332, "turnaround_p95_s": 125.207, "turnaround_p99_s": 126.097}
+active_daemons	completed_runs
+48	18423
+result	count(*)
+NULL	23
+compiler-error	2
+correct	263
+no-output	1
+run-error	2
+wrong-answer	9
+=== RESET D8 COLD (cf991-d8-base2) ===
+ Network dj-baseline_default  Creating
+ Network dj-baseline_default  Created
+ Volume "dj-baseline_domserver-config"  Creating
+ Volume "dj-baseline_domserver-config"  Created
+ Volume "dj-baseline_mariadb-data"  Creating
+ Volume "dj-baseline_mariadb-data"  Created
+ Container dj-baseline-mariadb-1  Creating
+ Container dj-baseline-mariadb-1  Created
+ Container dj-baseline-domserver-1  Creating
+ Container dj-baseline-domserver-1  Created
+ Container dj-baseline-mariadb-1  Starting
+ Container dj-baseline-mariadb-1  Started
+ Container dj-baseline-mariadb-1  Waiting
+ Container dj-baseline-mariadb-1  Healthy
+ Container dj-baseline-domserver-1  Starting
+ Container dj-baseline-domserver-1  Started
+CF991 baseline verified: 561 official cases
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: waiting: 45/48
+D8_READY_48_DAEMONS
+Running as unit: algoos-telemetry-factor-01-D8-retry01.service; invocation ID: a2a4752ba3a541c79a96de87ee711d2d
+{"accepted": 1000, "terminal": 1000, "actual_points": 67861, "verdicts": {"AC": 930, "WA": 50, "TLE": 2, "CE": 13, "RE": 5}, "points_by_eval_node": {}, "algoos_point_cache_hits": {}, "first_send_to_last_observed_s": 1051.837605877001, "drain_s": 4.878329937000672, "points_s": 64.51661323082176, "first_half_points_s": 70.07695667897458, "second_half_points_s": 59.73909333713258, "send_lateness_p95_s": 0.014064020997466287, "turnaround_p50_s": 4.919559435998963, "turnaround_p95_s": 9.612919831000909, "turnaround_p99_s": 16.445526281997445, "post_drain_export_s": 48.526884595998126}
+=== COMPLETED factor-01-D8-retry01 ===
+{
+  "accepted": 1000,
+  "terminal": 1000,
+  "actual_points": 67861,
+  "verdicts": {
+    "AC": 930,
+    "WA": 50,
+    "TLE": 2,
+    "CE": 13,
+    "RE": 5
+  },
+  "points_by_eval_node": {},
+  "algoos_point_cache_hits": {},
+  "first_send_to_last_observed_s": 1051.837605877001,
+  "drain_s": 4.878329937000672,
+  "points_s": 64.51661323082176,
+  "first_half_points_s": 70.07695667897458,
+  "second_half_points_s": 59.73909333713258,
+  "send_lateness_p95_s": 0.014064020997466287,
+  "turnaround_p50_s": 4.919559435998963,
+  "turnaround_p95_s": 9.612919831000909,
+  "turnaround_p99_s": 16.445526281997445,
+  "post_drain_export_s": 48.526884595998126
+}
+active_daemons	completed_runs
+48	67861
+result	count(*)
+compiler-error	13
+correct	930
+no-output	10
+run-error	5
+timelimit	2
+wrong-answer	40
+=== RESET D8 COLD (cf991-d8-slow-burst) ===
+ Network dj-baseline_default  Creating
+ Network dj-baseline_default  Created
+ Volume "dj-baseline_mariadb-data"  Creating
+ Volume "dj-baseline_mariadb-data"  Created
+ Volume "dj-baseline_domserver-config"  Creating
+ Volume "dj-baseline_domserver-config"  Created
+ Container dj-baseline-mariadb-1  Creating
+ Container dj-baseline-mariadb-1  Created
+ Container dj-baseline-domserver-1  Creating
+ Container dj-baseline-domserver-1  Created
+ Container dj-baseline-mariadb-1  Starting
+ Container dj-baseline-mariadb-1  Started
+ Container dj-baseline-mariadb-1  Waiting
+ Container dj-baseline-mariadb-1  Healthy
+ Container dj-baseline-domserver-1  Starting
+ Container dj-baseline-domserver-1  Started
+CF991 baseline verified: 561 official cases
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: waiting: 47/48
+D8_READY_48_DAEMONS
+Running as unit: algoos-telemetry-burst300-01-D8-slow.service; invocation ID: 9e0b83e6e55b4db887216554bc734df1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/algoos/experiments/runner/replay_paired.py", line 411, in <module>
+    main()
+    ~~~~^^
+  File "/opt/algoos/experiments/runner/replay_paired.py", line 404, in main
+    asyncio.run(replay(args, rows))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/opt/algoos/experiments/runner/replay_paired.py", line 304, in replay
+    raise RuntimeError("round has missing IDs or unresolved POST responses")
+RuntimeError: round has missing IDs or unresolved POST responses
+PARTIAL_SUMMARY: {"exit_code": 1, "accepted": 298, "terminal": 298, "pending_undrained": 0, "submit_errors": 2, "sample_errors": [{"event": "submit_error", "source_id": "39558401", "error": "HTTPStatusError", "http_status": 500, "sent_s": 0.05705000200032373}, {"event": "submit_error", "source_id": "39558402", "error": "HTTPStatusError", "http_status": 500, "sent_s": 0.059077814999909606}], "verdicts": {"AC": 282, "WA": 11, "RE": 3, "CE": 2}, "first_send_to_last_observed_s": 149.288, "drain_s": 144.131, "turnaround_p50_s": 82.509, "turnaround_p95_s": 140.496, "turnaround_p99_s": 143.789}
+active_daemons	completed_runs
+48	19702
+result	count(*)
+NULL	2
+compiler-error	2
+correct	282
+no-output	1
+run-error	3
+wrong-answer	10
+=== RESET D8 COLD (cf991-d8-slow) ===
+ Network dj-baseline_default  Creating
+ Network dj-baseline_default  Created
+ Volume "dj-baseline_domserver-config"  Creating
+ Volume "dj-baseline_domserver-config"  Created
+ Volume "dj-baseline_mariadb-data"  Creating
+ Volume "dj-baseline_mariadb-data"  Created
+ Container dj-baseline-mariadb-1  Creating
+ Container dj-baseline-mariadb-1  Created
+ Container dj-baseline-domserver-1  Creating
+ Container dj-baseline-domserver-1  Created
+ Container dj-baseline-mariadb-1  Starting
+ Container dj-baseline-mariadb-1  Started
+ Container dj-baseline-mariadb-1  Waiting
+ Container dj-baseline-mariadb-1  Healthy
+ Container dj-baseline-domserver-1  Starting
+ Container dj-baseline-domserver-1  Started
+CF991 baseline verified: 561 official cases
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: waiting: 47/48
+D8_READY_48_DAEMONS
+Running as unit: algoos-telemetry-factor-01-D8-slow.service; invocation ID: e995f78eb79446ff89be654d80452a66
+{"accepted": 1000, "terminal": 1000, "actual_points": 67861, "verdicts": {"AC": 930, "WA": 50, "TLE": 2, "CE": 13, "RE": 5}, "points_by_eval_node": {}, "algoos_point_cache_hits": {}, "first_send_to_last_observed_s": 1054.0834879270005, "drain_s": 7.125204985997698, "points_s": 64.37915096598083, "first_half_points_s": 69.47929068275556, "second_half_points_s": 59.94417588662854, "send_lateness_p95_s": 0.015181856997514842, "turnaround_p50_s": 8.38360744700185, "turnaround_p95_s": 15.151076655998622, "turnaround_p99_s": 23.794007331998728, "post_drain_export_s": 48.68018200699589}
+=== COMPLETED factor-01-D8-slow ===
+{
+  "accepted": 1000,
+  "terminal": 1000,
+  "actual_points": 67861,
+  "verdicts": {
+    "AC": 930,
+    "WA": 50,
+    "TLE": 2,
+    "CE": 13,
+    "RE": 5
+  },
+  "points_by_eval_node": {},
+  "algoos_point_cache_hits": {},
+  "first_send_to_last_observed_s": 1054.0834879270005,
+  "drain_s": 7.125204985997698,
+  "points_s": 64.37915096598083,
+  "first_half_points_s": 69.47929068275556,
+  "second_half_points_s": 59.94417588662854,
+  "send_lateness_p95_s": 0.015181856997514842,
+  "turnaround_p50_s": 8.38360744700185,
+  "turnaround_p95_s": 15.151076655998622,
+  "turnaround_p99_s": 23.794007331998728,
+  "post_drain_export_s": 48.68018200699589
+}
+active_daemons	completed_runs
+48	67861
+result	count(*)
+compiler-error	13
+correct	930
+no-output	10
+run-error	5
+timelimit	2
+wrong-answer	40
+=== RESET D8 COLD (cf991-d8-cache) ===
+ Network dj-baseline_default  Creating
+ Network dj-baseline_default  Created
+ Volume "dj-baseline_mariadb-data"  Creating
+ Volume "dj-baseline_mariadb-data"  Created
+ Volume "dj-baseline_domserver-config"  Creating
+ Volume "dj-baseline_domserver-config"  Created
+ Container dj-baseline-mariadb-1  Creating
+ Container dj-baseline-mariadb-1  Created
+ Container dj-baseline-domserver-1  Creating
+ Container dj-baseline-domserver-1  Created
+ Container dj-baseline-mariadb-1  Starting
+ Container dj-baseline-mariadb-1  Started
+ Container dj-baseline-mariadb-1  Waiting
+ Container dj-baseline-mariadb-1  Healthy
+ Container dj-baseline-domserver-1  Starting
+ Container dj-baseline-domserver-1  Started
+CF991 baseline verified: 561 official cases
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreate
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Recreated
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Recreated
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Recreated
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Recreated
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreate
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Recreate
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Recreated
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: waiting: 47/48
+D8_READY_48_DAEMONS
+Running as unit: algoos-telemetry-cache-01-D8.service; invocation ID: df27d727c5ab480089b309c2550fb6b1
+WARNING: cache-01-D8 hit safety timeout 480s; stopping load runner cleanly
+PARTIAL_SUMMARY: {"exit_code": 124, "accepted": 292, "terminal": 149, "pending_undrained": 143, "submit_errors": 12, "sample_errors": [{"event": "submit_error", "source_id": "39558768", "error": "HTTPStatusError", "http_status": 500, "sent_s": 61.0028925229999}, {"event": "poll_error", "source_id": "", "error": "HTTPStatusError", "observed_s": 61.32346127300116}, {"event": "submit_error", "source_id": "39558772", "error": "HTTPStatusError", "http_status": 500, "sent_s": 62.0072517860026}, {"event": "submit_error", "source_id": "39558770", "error": "HTTPStatusError", "http_status": 500, "sent_s": 62.003007901003}, {"event": "submit_error", "source_id": "39558774", "error": "HTTPStatusError", "http_status": 500, "sent_s": 62.00524871300149}], "verdicts": {"AC": 140, "WA": 8, "RE": 1}, "first_send_to_last_observed_s": 85.186, "drain_s": -45.78, "turnaround_p50_s": 23.279, "turnaround_p95_s": 33.227, "turnaround_p99_s": 40.422}
+active_daemons	completed_runs
+48	10194
+result	count(*)
+NULL	144
+correct	140
+no-output	1
+run-error	1
+wrong-answer	7
+Running as unit: algoos-telemetry-cache-01-D8-repeat.service; invocation ID: a3fcf4f73f4045f3b2f61bf3baf5cd54
+WARNING: cache-01-D8-repeat hit safety timeout 480s; stopping load runner cleanly
+PARTIAL_SUMMARY: {"exit_code": 124, "accepted": 300, "terminal": 0, "pending_undrained": 300, "submit_errors": 0, "sample_errors": [], "verdicts": {}, "first_send_to_last_observed_s": -0.037, "drain_s": -131.003, "turnaround_p50_s": null, "turnaround_p95_s": null, "turnaround_p99_s": null}
+active_daemons	completed_runs
+48	10194
+result	count(*)
+NULL	444
+correct	140
+no-output	1
+run-error	1
+wrong-answer	7
+=== TEARDOWN D8 VMs ===
+D8_RESUME_SUITE_DONE

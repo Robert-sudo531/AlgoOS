@@ -1,0 +1,10 @@
+{
+  "file_id": "a68ff227-9562-4faf-8f7a-378c89d2fc03",
+  "old_verdict": "AC",
+  "source_hash": "sha256:f7c7efae33478d28e656d538fd449a30cdd674b3b8cf7417d0c504f820852905",
+  "reloaded_byte_hash": "sha256:f7c7efae33478d28e656d538fd449a30cdd674b3b8cf7417d0c504f820852905",
+  "source_matches": true,
+  "old_result_matches": true,
+  "post_restart_file_id": "f8b17ef2-00cd-452a-8a73-2f393fbe4770",
+  "post_restart_verdict": "AC"
+}

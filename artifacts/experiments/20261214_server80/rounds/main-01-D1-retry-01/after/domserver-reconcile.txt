@@ -1,0 +1,116 @@
+total_submissions
+5000
+result	count(*)
+correct	4053
+NULL	640
+wrong-answer	148
+no-output	65
+compiler-error	56
+run-error	30
+timelimit	8
+internal_errors
+54
+errorid	status	desc_txt	disabled
+1	open	Compilation results are different for j4360	{"kind":"judgehost","hostname":"a80-d1-judge01-8"}
+2	open	Compilation results are different for j4360	{"kind":"judgehost","hostname":"a80-d1-judge01-39"}
+3	open	Compilation results are different for j4360	{"kind":"judgehost","hostname":"a80-d1-judge01-2"}
+4	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-44"}
+5	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-10"}
+6	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-38"}
+7	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-4"}
+8	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-42"}
+9	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-40"}
+10	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-6"}
+11	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-26"}
+12	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-30"}
+13	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-36"}
+14	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-15"}
+15	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-21"}
+16	open	Compilation results are different for j4360	{"kind":"judgehost","hostname":"a80-d1-judge01-31"}
+17	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-44"}
+18	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-10"}
+19	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-4"}
+20	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-42"}
+21	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-40"}
+22	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-6"}
+23	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-26"}
+24	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-30"}
+25	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-36"}
+26	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-41"}
+27	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-15"}
+28	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-21"}
+29	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-44"}
+30	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-38"}
+31	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-4"}
+32	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-42"}
+33	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-40"}
+34	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-6"}
+35	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-26"}
+36	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-30"}
+37	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-36"}
+38	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-41"}
+39	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-15"}
+40	open	Compilation results are different for j4361	{"kind":"judgehost","hostname":"a80-d1-judge01-21"}
+41	open	chroot script exited with exitcode 1 on a80-d1-judge01-6	{"kind":"judgehost","hostname":"a80-d1-judge01-6"}
+42	open	chroot script exited with exitcode 1 on a80-d1-judge01-21	{"kind":"judgehost","hostname":"a80-d1-judge01-21"}
+43	open	chroot script exited with exitcode 1 on a80-d1-judge01-39	{"kind":"judgehost","hostname":"a80-d1-judge01-39"}
+44	open	Unknown exitcode from compile.sh for s4363: 127	{"kind":"executable","execid":"ac_gnucpp11"}
+45	open	Unknown exitcode from compile.sh for s4363: 127	{"kind":"executable","execid":"ac_gnucpp11"}
+46	open	chroot script exited with exitcode 1 on a80-d1-judge01-4	{"kind":"judgehost","hostname":"a80-d1-judge01-4"}
+47	open	chroot script exited with exitcode 1 on a80-d1-judge01-15	{"kind":"judgehost","hostname":"a80-d1-judge01-15"}
+48	open	chroot script exited with exitcode 1 on a80-d1-judge01-16	{"kind":"judgehost","hostname":"a80-d1-judge01-16"}
+49	open	chroot script exited with exitcode 1 on a80-d1-judge01-13	{"kind":"judgehost","hostname":"a80-d1-judge01-13"}
+50	open	chroot script exited with exitcode 1 on a80-d1-judge01-28	{"kind":"judgehost","hostname":"a80-d1-judge01-28"}
+51	open	chroot script exited with exitcode 1 on a80-d1-judge01-1	{"kind":"judgehost","hostname":"a80-d1-judge01-1"}
+52	open	chroot script exited with exitcode 1 on a80-d1-judge01-34	{"kind":"judgehost","hostname":"a80-d1-judge01-34"}
+53	open	chroot script exited with exitcode 1 on a80-d1-judge01-11	{"kind":"judgehost","hostname":"a80-d1-judge01-11"}
+54	open	chroot script exited with exitcode 1 on a80-d1-judge01-17	{"kind":"judgehost","hostname":"a80-d1-judge01-17"}
+hostname	completed_runs
+a80-d1-judge01-0	5688
+a80-d1-judge01-1	5810
+a80-d1-judge01-10	5997
+a80-d1-judge01-11	5959
+a80-d1-judge01-12	6088
+a80-d1-judge01-13	5914
+a80-d1-judge01-14	5969
+a80-d1-judge01-15	5979
+a80-d1-judge01-16	6008
+a80-d1-judge01-17	5994
+a80-d1-judge01-18	6028
+a80-d1-judge01-19	5852
+a80-d1-judge01-2	5794
+a80-d1-judge01-20	7552
+a80-d1-judge01-21	7477
+a80-d1-judge01-22	7287
+a80-d1-judge01-23	7663
+a80-d1-judge01-24	7309
+a80-d1-judge01-25	7464
+a80-d1-judge01-26	7317
+a80-d1-judge01-27	7269
+a80-d1-judge01-28	5753
+a80-d1-judge01-29	5845
+a80-d1-judge01-3	5900
+a80-d1-judge01-30	5653
+a80-d1-judge01-31	5578
+a80-d1-judge01-32	5869
+a80-d1-judge01-33	5628
+a80-d1-judge01-34	5595
+a80-d1-judge01-35	5626
+a80-d1-judge01-36	5534
+a80-d1-judge01-37	6301
+a80-d1-judge01-38	6042
+a80-d1-judge01-39	5922
+a80-d1-judge01-4	5896
+a80-d1-judge01-40	5946
+a80-d1-judge01-41	5771
+a80-d1-judge01-42	6211
+a80-d1-judge01-43	5883
+a80-d1-judge01-44	5821
+a80-d1-judge01-45	5847
+a80-d1-judge01-46	6050
+a80-d1-judge01-47	5916
+a80-d1-judge01-5	5825
+a80-d1-judge01-6	5822
+a80-d1-judge01-7	5681
+a80-d1-judge01-8	5368
+a80-d1-judge01-9	6009

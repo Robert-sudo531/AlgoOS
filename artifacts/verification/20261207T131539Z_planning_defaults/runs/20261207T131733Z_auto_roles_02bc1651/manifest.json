@@ -1,0 +1,55 @@
+{
+  "R2_report_and_automatic_deployment": "not implemented in this batch",
+  "attempts": [],
+  "deployment_executed": false,
+  "error": {
+    "message": "/machines/2: provided reservation exceeds known machine capacity; capacity was not enlarged",
+    "next_action": "check identities, fixed locations and budgets; inspect attempts/default records",
+    "type": "CompletionError"
+  },
+  "fallbacks": [],
+  "input_profiles": [
+    {
+      "changes": "inputs/baseline.changes.json",
+      "profile": "baseline"
+    }
+  ],
+  "kind": "automatic_role_planning_run",
+  "options": {
+    "algorithm": "anneal",
+    "budget": 4,
+    "iterations": 12,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "original_input_sha256": "sha256:031a3527d425ab52a06249027f83521d497d17e1025e6ef2cd224bafa75ddce3",
+  "parameter_adjustments": [
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/seed",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/timeout_s",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 30.0
+    }
+  ],
+  "phase": "R1",
+  "planner": "/tmp/algoos_r1/build/planning/algoos-plan",
+  "planner_sha256": "sha256:2c6a3ba294ec3b96e580116238ec4e6a505b66af315dec7bb87c75850a66c51c",
+  "policy_id": "conservative-v1",
+  "policy_sha256": "sha256:403c43e950cf6e0d76d7d85235b1eed3ed2274c69eb958e693155920b56f499d",
+  "status": "failed",
+  "version": 1
+}

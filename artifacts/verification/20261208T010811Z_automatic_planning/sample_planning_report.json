@@ -1,0 +1,626 @@
+{
+  "kind": "role_planning_report",
+  "version": 1,
+  "planning_status": "ready",
+  "deployment": {
+    "status": "applied",
+    "transaction_id": "8a0422ddccb344f1a0740444765e2782",
+    "deployment_executed": true,
+    "ingress_paused": false,
+    "signature": "sha256:3d67cc5a731fd89fb63b5a6a9fa55588a124e13ca6c41dd47c4803badf30919d",
+    "ready": {
+      "local-host": {
+        "health": {
+          "status": "ok",
+          "node": "control-r2-7f13413a",
+          "planning_mode": "roles",
+          "role_roster_sha256": "sha256:038b849e747f6b0d8bb6204a18d53853a401859c528a9cd193cb5e99a0d3fab1",
+          "deployment_pause_supported": true,
+          "deployment_paused": true,
+          "submission_inflight": 0
+        },
+        "nodes": [
+          {
+            "node_id": "compile-m1-r2-7f13413a",
+            "role": "compile",
+            "version": "1.0.0",
+            "slots_total": 2,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 0,
+            "machine_id": "local-host",
+            "resource_profile_sha256": "sha256:5c19133f60ca7a1855633d3c9d5dc71e9b9f2f0cdd8dc781764e1eda7b92237c",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 1500000,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 671088640,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-08T01:11:38.837217+00:00"
+          },
+          {
+            "node_id": "eval-m1-r2-7f13413a",
+            "role": "eval",
+            "version": "1.0.0",
+            "slots_total": 1,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 6,
+            "machine_id": "local-host",
+            "resource_profile_sha256": "sha256:3c8c0eef5bfb38fa4e723790f3020c86418d86768915b571f9b5b7d6831bd60f",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 1000000,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 268435456,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-08T01:11:39.669968+00:00"
+          },
+          {
+            "node_id": "special-m1-r2-7f13413a",
+            "role": "special",
+            "version": "1.0.0",
+            "slots_total": 1,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 0,
+            "machine_id": "local-host",
+            "resource_profile_sha256": "sha256:ceddc74552f03bc044223f3bc3fcfd55b4c4fe319e6615ca1a68966f79761270",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 500000,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 167772160,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-08T01:11:38.855764+00:00"
+          }
+        ]
+      }
+    },
+    "drain": {
+      "elapsed_seconds": 0.06300713400014502,
+      "samples": [
+        {
+          "jobs": 0,
+          "cases": 0,
+          "unpublished": 0,
+          "busy_nodes": 0,
+          "inflight_submissions": 0
+        }
+      ]
+    }
+  },
+  "adjustments": [
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/0/cpu_score",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 100,
+      "path": "/machines/0/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 100.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/0/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/machines/0/reserved_resources/cpu_cores",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 10000,
+      "path": "/problems/0/size_parameters/n",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 10000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/0/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 400,
+      "path": "/problems/0/costs/compile/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 400.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 80,
+      "path": "/problems/0/costs/eval/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 80.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 2000,
+      "path": "/problems/1/size_parameters/n",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 2000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 2000,
+      "path": "/problems/1/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 2000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 500,
+      "path": "/problems/1/costs/compile/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 500.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 150,
+      "path": "/problems/1/costs/eval/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 150.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 25,
+      "path": "/problems/1/costs/special/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 25.0
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "baseline_anneal",
+      "status": "ready",
+      "estimated_metrics": {
+        "estimated_makespan_ms": 2123.3333333333335,
+        "estimated_download_bytes": 0,
+        "estimated_upload_bytes": 0
+      }
+    },
+    {
+      "name": "baseline_greedy_4",
+      "status": "ready",
+      "estimated_metrics": {
+        "estimated_makespan_ms": 2123.3333333333335,
+        "estimated_download_bytes": 0
+      }
+    }
+  ],
+  "fallbacks": [],
+  "original_input_sha256": "sha256:cdde6e32efaac84145b461001734d7fc91cc4df05d5b65a1f0b24e61b056dd89",
+  "initial_run": "planning/20261208T011120Z_auto_roles_92650d92",
+  "solver_options": {
+    "algorithm": "anneal",
+    "budget": 4,
+    "iterations": 12,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "plan": {
+    "algorithm": "anneal",
+    "assumptions": [
+      {
+        "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+        "path": "/workload",
+        "value": "synthetic_all_cases"
+      },
+      {
+        "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+        "path": "/runtime_policy",
+        "value": "ideal_heartbeat"
+      },
+      {
+        "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+        "path": "/machines",
+        "value": "processor_sharing"
+      },
+      {
+        "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+        "path": "/workload/cache_state",
+        "value": "cold_fifo"
+      },
+      {
+        "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+        "path": "/machines",
+        "value": "shared_data_link"
+      },
+      {
+        "basis": "P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks",
+        "path": "/machines",
+        "value": {
+          "cache_policy": "per-host working-set weights; compile gets zero cache",
+          "construction_steps": 4096,
+          "cpu_growth_cores": 0.5,
+          "evaluations_per_variant": 4,
+          "max_dispatch_comparisons": 5000000,
+          "max_operations": 20000,
+          "refinement_rounds": 4,
+          "selection": "best"
+        }
+      },
+      {
+        "basis": "P3.3 bounded simulated annealing from the recorded greedy baseline; final best retained including the initial candidate",
+        "path": "/machines",
+        "value": {
+          "CPU_floor": "min(0.125, machine_available_CPU/(16*local_role_count))",
+          "actual_iterations": 12,
+          "anneal_evaluations": 12,
+          "cooling_ratio": 0.001,
+          "generation_attempts_per_iteration": 16,
+          "greedy_evaluations": 3,
+          "initial_temperature_ms": 212.33333333333337,
+          "neighborhood": "role add/remove/migrate; CPU quota; slots with peak RAM; disk-cache quota",
+          "requested_iterations": 12,
+          "seed": 7,
+          "temperature_fraction": 0.1
+        }
+      }
+    ],
+    "diagnostics": [
+      "search_status=ready; stop=iteration_budget_reached; offline role plan; activation requires validated runtime packages and control roster"
+    ],
+    "estimated_metrics": {
+      "estimated_download_bytes": 0,
+      "estimated_makespan_ms": 2123.3333333333335
+    },
+    "example_only": false,
+    "input_sha256": "sha256:576f996e17239d7f44fc0f1b3bb43e5d953b5956027a1a5cf2c4ebdd5caad892",
+    "iterations": 12,
+    "kind": "role_deployment_plan",
+    "machines": [
+      {
+        "allocations": [
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 1.5,
+            "memory_bytes": 536870912,
+            "node_id": "compile-m1-r2-7f13413a",
+            "role": "compile",
+            "slots": 2
+          },
+          {
+            "cache_bytes": 12262443,
+            "cpu_cores": 1.0,
+            "memory_bytes": 134217728,
+            "node_id": "eval-m1-r2-7f13413a",
+            "role": "eval",
+            "slots": 1
+          },
+          {
+            "cache_bytes": 4514773,
+            "cpu_cores": 0.5,
+            "memory_bytes": 33554432,
+            "node_id": "special-m1-r2-7f13413a",
+            "role": "special",
+            "slots": 1
+          }
+        ],
+        "fixed_roles": [
+          "control",
+          "data"
+        ],
+        "machine_id": "local-host"
+      }
+    ],
+    "missing_fields": [],
+    "runtime_policy": "cache_aware",
+    "seed": 7,
+    "status": "ready",
+    "variant": "role_sa",
+    "version": 2
+  },
+  "completed_input": {
+    "description": "R2 local isolated functional rollout; no cross-machine performance claim",
+    "kind": "role_planning_input",
+    "machines": [
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 16777216,
+        "cpu_cores": 4,
+        "cpu_score": 1.0,
+        "fixed_roles": [
+          "control",
+          "data"
+        ],
+        "machine_id": "local-host",
+        "memory_bytes": 4294967296,
+        "network": {
+          "bandwidth_mbps": 100.0,
+          "rtt_ms": 1.0
+        },
+        "reserved_resources": {
+          "cpu_cores": 1.0,
+          "memory_bytes": 1073741824
+        }
+      }
+    ],
+    "problems": [
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 64,
+          "binary_bytes": 4096,
+          "checker_bytes": null,
+          "source": "P3.1合成估计，非实际测量",
+          "source_bytes": 1024
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 400.0,
+            "memory_bytes": 268435456,
+            "source": "P1合成估计，仅用于契约样例"
+          },
+          "eval": {
+            "cpu_ms": 80.0,
+            "memory_bytes": 67108864,
+            "source": "P1合成估计，仅用于契约样例"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 65536,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 64,
+        "problem_id": "demo_normal",
+        "size_parameters": {
+          "n": 10000.0
+        },
+        "space_complexity": "O(n)",
+        "test_case_count": 4,
+        "time_complexity": "O(n)"
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 4096,
+          "binary_bytes": 4096,
+          "checker_bytes": 8192,
+          "source": "P3.1合成估计，非实际测量",
+          "source_bytes": 1024
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 500.0,
+            "memory_bytes": 268435456,
+            "source": "P1合成估计，仅用于契约样例"
+          },
+          "eval": {
+            "cpu_ms": 150.0,
+            "memory_bytes": 134217728,
+            "source": "P1合成估计，仅用于契约样例"
+          },
+          "special": {
+            "cpu_ms": 25.0,
+            "memory_bytes": 33554432,
+            "source": "P1合成估计，仅用于契约样例"
+          }
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 32768,
+        "judge_mode": "special",
+        "limits": {
+          "memory_bytes": 536870912,
+          "time_ms": 2000.0
+        },
+        "output_bytes_per_case": 4096,
+        "problem_id": "demo_special",
+        "size_parameters": {
+          "n": 2000.0
+        },
+        "space_complexity": "O(n)",
+        "test_case_count": 3,
+        "time_complexity": "O(n log n)"
+      }
+    ],
+    "reference_cpu": "P1合成参考单核，score=1；不指向实际机器",
+    "runtime_policy": "cache_aware",
+    "version": 2,
+    "workload": {
+      "arrival_pattern": "batch",
+      "cache_state": "cold",
+      "problem_count": 2,
+      "window_ms": null
+    }
+  },
+  "target_probes": {
+    "local-host": {
+      "cpu_cores": 24,
+      "memory_bytes": 15833894912,
+      "available_memory_bytes": 10108125184,
+      "hostname": "robert-OMEN-Gaming-Laptop-16-am0xxx",
+      "physical_instance_sha256": "sha256:4edb01cbe53f763177587c9d91bc265127ff1e36fe694a9a8519d87cac73a93d",
+      "mode": "isolated_user",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:c3031a013f762c73cbbede8e07cf7027a252ffc377d974bdea645620c330c28e",
+      "namespace_and_seccomp": false,
+      "cache_disk_free": 7912517632,
+      "work_disk_free": 7912517632
+    }
+  },
+  "events": [
+    {
+      "phase": "prepared",
+      "machine_id": "local-host",
+      "detail": null
+    },
+    {
+      "phase": "drained",
+      "machine_id": "local-host",
+      "detail": {
+        "elapsed_seconds": 0.06300713400014502,
+        "samples": [
+          {
+            "jobs": 0,
+            "cases": 0,
+            "unpublished": 0,
+            "busy_nodes": 0,
+            "inflight_submissions": 0
+          }
+        ]
+      }
+    },
+    {
+      "phase": "stopped",
+      "machine_id": "local-host",
+      "detail": null
+    },
+    {
+      "phase": "files_applied",
+      "machine_id": "local-host",
+      "detail": null
+    },
+    {
+      "phase": "started",
+      "machine_id": "local-host",
+      "detail": null
+    },
+    {
+      "phase": "ready",
+      "machine_id": null,
+      "detail": {
+        "local-host": {
+          "health": {
+            "status": "ok",
+            "node": "control-r2-7f13413a",
+            "planning_mode": "roles",
+            "role_roster_sha256": "sha256:038b849e747f6b0d8bb6204a18d53853a401859c528a9cd193cb5e99a0d3fab1",
+            "deployment_pause_supported": true,
+            "deployment_paused": true,
+            "submission_inflight": 0
+          },
+          "nodes": [
+            {
+              "node_id": "compile-m1-r2-7f13413a",
+              "role": "compile",
+              "version": "1.0.0",
+              "slots_total": 2,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 0,
+              "machine_id": "local-host",
+              "resource_profile_sha256": "sha256:5c19133f60ca7a1855633d3c9d5dc71e9b9f2f0cdd8dc781764e1eda7b92237c",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 1500000,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 671088640,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-08T01:11:38.837217+00:00"
+            },
+            {
+              "node_id": "eval-m1-r2-7f13413a",
+              "role": "eval",
+              "version": "1.0.0",
+              "slots_total": 1,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 6,
+              "machine_id": "local-host",
+              "resource_profile_sha256": "sha256:3c8c0eef5bfb38fa4e723790f3020c86418d86768915b571f9b5b7d6831bd60f",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 1000000,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 268435456,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-08T01:11:39.669968+00:00"
+            },
+            {
+              "node_id": "special-m1-r2-7f13413a",
+              "role": "special",
+              "version": "1.0.0",
+              "slots_total": 1,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 0,
+              "machine_id": "local-host",
+              "resource_profile_sha256": "sha256:ceddc74552f03bc044223f3bc3fcfd55b4c4fe319e6615ca1a68966f79761270",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 500000,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 167772160,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-08T01:11:38.855764+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "commit_decided",
+      "machine_id": "local-host",
+      "detail": null
+    },
+    {
+      "phase": "applied",
+      "machine_id": null,
+      "detail": null
+    }
+  ],
+  "elapsed_seconds": 27.213791,
+  "sample_source": "runs/20261208T011120Z_planning_7351662b/planning_report.json",
+  "sample_note": "Derived presentation from saved live receipt/search reports; no new deployment executed."
+}

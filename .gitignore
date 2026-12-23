@@ -1,8 +1,3 @@
-# Local workspace tooling
-/.codex/
-/.vscode/
-/.idea/
-
 # Python environments and caches
 .venv/
 venv/
@@ -11,42 +6,55 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 
 # Local environment values
 .env
 .env.*
 !.env.example
+deploy/compose/.env
 
-# Temporary execution work; preserve the directory marker
-# work/stage1 and work/isolate are prepared locally after clone.
-# Shared setup instructions live in docs/local_setup.md.
+# Build and runtime work
+/build/
 /work/*
-!/work/.gitkeep
-
-# Runtime submissions and their result directories
-/submissions/*
-!/submissions/.gitkeep
-
-# Native eval server build outputs (source and binary live together)
-/judge/native/eval_server
-/judge/native/eval_server_asan
-
-# Native eval server build products (source stays in judge/native)
-/judge/native/eval_server
-/judge/native/eval_server_asan
-
-# Common compiled objects (do not ignore *.out: they are expected outputs)
+!/work/server80/
+/work/server80/*
+!/work/server80/inputs/
 *.o
 *.obj
 *.exe
 *.dll
-*.so
-*.a
 
-# Desktop and Office temporary files
+# Downloadable and generated installation media
+algoos-data.tar
+domjudge-data.tar
+*.iso
+*.qcow2
+*.img
+
+# Keep the extracted experiment records. The single transport archive exceeds 100 MiB.
+/artifacts/experiments/20261214_server80/server80_raw_complete_20261214.tar.gz
+
+# Editor/OS noise
 .DS_Store
 Thumbs.db
 Desktop.ini
 ~$*
+.~*.docx
+.~*.pptx
+.idea/
+.vscode/
+.codex/
+.claude/
 
-# artifacts/ intentionally stays trackable for course evidence
+# Evidence directories are committed only under artifacts/verification
+# and artifacts/experiments; scratch output belongs under /work or /tmp.
+/artifacts/tmp/
+
+# Server Key
+*.pem
+*.key
+*.p12
+.aws/
+.ssh/

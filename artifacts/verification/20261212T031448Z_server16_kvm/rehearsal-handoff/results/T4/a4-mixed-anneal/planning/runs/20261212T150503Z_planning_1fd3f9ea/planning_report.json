@@ -1,0 +1,1821 @@
+{
+  "kind": "role_planning_report",
+  "version": 1,
+  "planning_status": "ready",
+  "deployment": {
+    "status": "applied",
+    "transaction_id": "58745016ae4b48318893a17e0e56ea04",
+    "deployment_executed": true,
+    "ingress_paused": false,
+    "signature": "sha256:bdb45cc35aa063dc013a37a533bb32791dea6351d64d312a5dd5898aa77cf5e6",
+    "ready": {
+      "control": {
+        "health": {
+          "status": "ok",
+          "node": "control-01",
+          "planning_mode": "roles",
+          "role_roster_sha256": "sha256:1c5e31a128c0d3fecc0c9a733b7a9a67ee35d33cfa80dbea271758b738ee03fa",
+          "deployment_pause_supported": true,
+          "deployment_paused": true,
+          "submission_inflight": 0
+        },
+        "nodes": [
+          {
+            "node_id": "compile-m3-p16",
+            "role": "compile",
+            "version": "1.0.0",
+            "slots_total": 5,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 0,
+            "machine_id": "p16-compile01",
+            "resource_profile_sha256": "sha256:3d4a084dede9b1be63ea3ae8fe5baa11529a6257c17cb425bf53acdfb3e1b1fa",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 3750000,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 1476395008,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-12T15:06:18.595065+00:00"
+          },
+          {
+            "node_id": "compile-m5-p16",
+            "role": "compile",
+            "version": "1.0.0",
+            "slots_total": 1,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 0,
+            "machine_id": "p16-eval02",
+            "resource_profile_sha256": "sha256:ba81a4e010e7b9076f5ba3ec209ca5cdb03f053966fa9363bdb8d891e25e511d",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 750000,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 402653184,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-12T15:06:19.675564+00:00"
+          },
+          {
+            "node_id": "compile-m6-p16",
+            "role": "compile",
+            "version": "1.0.0",
+            "slots_total": 2,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 0,
+            "machine_id": "p16-special01",
+            "resource_profile_sha256": "sha256:23936877030d0daf4963c1a27f06fb4a3c31f5657b24adbef131bd1ce764534c",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 750000,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 671088640,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-12T15:06:18.500779+00:00"
+          },
+          {
+            "node_id": "eval-m4-p16",
+            "role": "eval",
+            "version": "1.0.0",
+            "slots_total": 2,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 0,
+            "machine_id": "p16-eval01",
+            "resource_profile_sha256": "sha256:f086449d740e49ebffd7fca11dd3deadf96b1b524666165a756a749f6247fe72",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 1656200,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 268435456,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-12T15:06:19.254357+00:00"
+          },
+          {
+            "node_id": "special-m4-p16",
+            "role": "special",
+            "version": "1.0.0",
+            "slots_total": 1,
+            "slots_used": 0,
+            "load_score": 0.0,
+            "status": "ALIVE",
+            "cached_hashes": 0,
+            "machine_id": "p16-eval01",
+            "resource_profile_sha256": "sha256:d5d9f22d10dde42044e09b5ae4dc7d2155f24d0f4b4c40ccd8ae19038b194fdc",
+            "runtime_api": 1,
+            "runtime_cpu_quota_us": 54600,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_memory_max_bytes": 167772160,
+            "admission_error": null,
+            "admitted": true,
+            "last_heartbeat": "2026-12-12T15:06:18.420377+00:00"
+          }
+        ]
+      },
+      "p16-compile01": {
+        "resources": [
+          {
+            "node_id": "compile-m3-p16",
+            "cpu_max": [
+              3750000,
+              1000000
+            ],
+            "memory_max": 1476395008
+          }
+        ]
+      },
+      "p16-eval01": {
+        "resources": [
+          {
+            "node_id": "eval-m4-p16",
+            "cpu_max": [
+              1656200,
+              1000000
+            ],
+            "memory_max": 268435456
+          },
+          {
+            "node_id": "special-m4-p16",
+            "cpu_max": [
+              54600,
+              1000000
+            ],
+            "memory_max": 167772160
+          }
+        ]
+      },
+      "p16-eval02": {
+        "resources": [
+          {
+            "node_id": "compile-m5-p16",
+            "cpu_max": [
+              750000,
+              1000000
+            ],
+            "memory_max": 402653184
+          }
+        ]
+      },
+      "p16-special01": {
+        "resources": [
+          {
+            "node_id": "compile-m6-p16",
+            "cpu_max": [
+              750000,
+              1000000
+            ],
+            "memory_max": 671088640
+          }
+        ]
+      }
+    },
+    "drain": {
+      "elapsed_seconds": 0.054590977000003704,
+      "samples": [
+        {
+          "jobs": 0,
+          "cases": 0,
+          "unpublished": 0,
+          "busy_nodes": 0,
+          "inflight_submissions": 0
+        }
+      ]
+    }
+  },
+  "adjustments": [
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/0/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 0,
+      "path": "/machines/0/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 0.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/1/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 0,
+      "path": "/machines/1/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 0.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/0/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/0/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/0/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 1
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/1/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/1/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/1/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 3
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/2/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/2/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/2/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 11
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/3/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/3/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/3/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 1
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/4/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/4/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 8
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 3000,
+      "path": "/problems/5/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 3000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 218,
+      "path": "/problems/5/costs/compile/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 218.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/problems/5/costs/eval/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/special/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 20.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/special/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 33554432
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "path": "/plan/machines/2/allocations/0/node_id",
+      "original": "compile-m3",
+      "value": "compile-m3-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/3/allocations/0/node_id",
+      "original": "eval-m4",
+      "value": "eval-m4-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/3/allocations/0/cpu_cores",
+      "original": 1.65625,
+      "value": 1.6562,
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/3/allocations/1/node_id",
+      "original": "special-m4",
+      "value": "special-m4-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/3/allocations/1/cpu_cores",
+      "original": 0.0546875,
+      "value": 0.0546,
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/4/allocations/0/node_id",
+      "original": "compile-m5",
+      "value": "compile-m5-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    },
+    {
+      "path": "/plan/machines/5/allocations/0/node_id",
+      "original": "compile-m6",
+      "value": "compile-m6-p16",
+      "action": "deployment_normalized",
+      "reason": "stable cluster namespace and kernel-representable resource units"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "baseline_anneal",
+      "status": "ready",
+      "estimated_metrics": {
+        "estimated_makespan_ms": 1488.8577225962488,
+        "estimated_download_bytes": 6355526,
+        "estimated_upload_bytes": 2883605
+      }
+    },
+    {
+      "name": "baseline_greedy_32",
+      "status": "ready",
+      "estimated_metrics": {
+        "estimated_makespan_ms": 1652.8933314586018,
+        "estimated_download_bytes": 6106351
+      }
+    }
+  ],
+  "fallbacks": [],
+  "original_input_sha256": "sha256:33b805a2ed08afe26a7e71936234aa10864320bcc65c66b17daf4e8713334cfd",
+  "initial_run": "planning/20261212T150503Z_auto_roles_685ae6b0",
+  "solver_options": {
+    "algorithm": "anneal",
+    "budget": 32,
+    "iterations": 200,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "plan": {
+    "algorithm": "anneal",
+    "assumptions": [
+      {
+        "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+        "path": "/workload",
+        "value": "synthetic_all_cases"
+      },
+      {
+        "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+        "path": "/runtime_policy",
+        "value": "ideal_heartbeat"
+      },
+      {
+        "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+        "path": "/machines",
+        "value": "processor_sharing"
+      },
+      {
+        "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+        "path": "/workload/cache_state",
+        "value": "cold_fifo"
+      },
+      {
+        "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+        "path": "/machines",
+        "value": "shared_data_link"
+      },
+      {
+        "basis": "P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks",
+        "path": "/machines",
+        "value": {
+          "cache_policy": "per-host working-set weights; compile gets zero cache",
+          "construction_steps": 4096,
+          "cpu_growth_cores": 0.5,
+          "evaluations_per_variant": 32,
+          "max_dispatch_comparisons": 5000000,
+          "max_operations": 20000,
+          "refinement_rounds": 4,
+          "selection": "best"
+        }
+      },
+      {
+        "basis": "P3.3 bounded simulated annealing from the recorded greedy baseline; final best retained including the initial candidate",
+        "path": "/machines",
+        "value": {
+          "CPU_floor": "min(0.125, machine_available_CPU/(16*local_role_count))",
+          "actual_iterations": 200,
+          "anneal_evaluations": 200,
+          "cooling_ratio": 0.001,
+          "generation_attempts_per_iteration": 16,
+          "greedy_evaluations": 96,
+          "initial_temperature_ms": 165.28933314586018,
+          "neighborhood": "role add/remove/migrate; CPU quota; slots with peak RAM; disk-cache quota",
+          "requested_iterations": 200,
+          "seed": 7,
+          "temperature_fraction": 0.1
+        }
+      }
+    ],
+    "diagnostics": [
+      "search_status=ready; stop=iteration_budget_reached; offline role plan; activation requires validated runtime packages and control roster"
+    ],
+    "estimated_metrics": {
+      "estimated_download_bytes": 6355526,
+      "estimated_makespan_ms": 1488.8587798015337
+    },
+    "example_only": false,
+    "input_sha256": "sha256:f584047df2915f58db69a4bac8de18496dbe8985a2e68ab2bf0d90aacfa920b7",
+    "iterations": 200,
+    "kind": "role_deployment_plan",
+    "machines": [
+      {
+        "allocations": [],
+        "fixed_roles": [
+          "control"
+        ],
+        "machine_id": "control"
+      },
+      {
+        "allocations": [],
+        "fixed_roles": [
+          "data"
+        ],
+        "machine_id": "data"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 3.75,
+            "memory_bytes": 1342177280,
+            "node_id": "compile-m3-p16",
+            "role": "compile",
+            "slots": 5
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "p16-compile01"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 402653184,
+            "cpu_cores": 1.6562,
+            "memory_bytes": 134217728,
+            "node_id": "eval-m4-p16",
+            "role": "eval",
+            "slots": 2
+          },
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 0.0546,
+            "memory_bytes": 33554432,
+            "node_id": "special-m4-p16",
+            "role": "special",
+            "slots": 1
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "p16-eval01"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 0.75,
+            "memory_bytes": 268435456,
+            "node_id": "compile-m5-p16",
+            "role": "compile",
+            "slots": 1
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "p16-eval02"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 0.75,
+            "memory_bytes": 536870912,
+            "node_id": "compile-m6-p16",
+            "role": "compile",
+            "slots": 2
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "p16-special01"
+      }
+    ],
+    "missing_fields": [],
+    "runtime_policy": "cache_aware",
+    "seed": 7,
+    "status": "ready",
+    "variant": "role_sa",
+    "version": 2
+  },
+  "completed_input": {
+    "description": "11 rehearsal calibration inputs outside the timed window, with a 16 MiB reboot margin per machine",
+    "kind": "role_planning_input",
+    "machines": [
+      {
+        "allowed_roles": [],
+        "cache_bytes": 0,
+        "cpu_cores": 2,
+        "cpu_score": 1.0,
+        "fixed_roles": [
+          "control"
+        ],
+        "machine_id": "control",
+        "memory_bytes": 4025208832,
+        "network": {
+          "bandwidth_mbps": 1000.0,
+          "rtt_ms": 0.0
+        },
+        "reserved_resources": {
+          "cpu_cores": 1.75,
+          "memory_bytes": 3958099968
+        }
+      },
+      {
+        "allowed_roles": [],
+        "cache_bytes": 0,
+        "cpu_cores": 3,
+        "cpu_score": 1.0,
+        "fixed_roles": [
+          "data"
+        ],
+        "machine_id": "data",
+        "memory_bytes": 6132572160,
+        "network": {
+          "bandwidth_mbps": 1000.0,
+          "rtt_ms": 0.0
+        },
+        "reserved_resources": {
+          "cpu_cores": 2.75,
+          "memory_bytes": 6065463296
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 4,
+        "cpu_score": 1.0023579471643356,
+        "fixed_roles": [],
+        "machine_id": "p16-compile01",
+        "memory_bytes": 3496173568,
+        "network": {
+          "bandwidth_mbps": 9254.888467295727,
+          "rtt_ms": 0.87
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 2,
+        "cpu_score": 1.0,
+        "fixed_roles": [],
+        "machine_id": "p16-eval01",
+        "memory_bytes": 3496722432,
+        "network": {
+          "bandwidth_mbps": 10002.75601641599,
+          "rtt_ms": 0.828
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 1,
+        "cpu_score": 0.9982940423842228,
+        "fixed_roles": [],
+        "machine_id": "p16-eval02",
+        "memory_bytes": 3497005056,
+        "network": {
+          "bandwidth_mbps": 10224.998119626374,
+          "rtt_ms": 0.846
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      },
+      {
+        "allowed_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "cache_bytes": 1073741824,
+        "cpu_cores": 1,
+        "cpu_score": 0.9976420528356643,
+        "fixed_roles": [],
+        "machine_id": "p16-special01",
+        "memory_bytes": 3497005056,
+        "network": {
+          "bandwidth_mbps": 9693.12558992668,
+          "rtt_ms": 0.783
+        },
+        "reserved_resources": {
+          "cpu_cores": 0.25,
+          "memory_bytes": 805306368
+        }
+      }
+    ],
+    "problems": [
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 1,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 284.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 11,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 1,
+        "problem_id": "cf991A",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 76,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 3,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 407.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 126,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 3,
+        "problem_id": "cf991B",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 61,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 11,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 747.0,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 12,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 11,
+        "problem_id": "cf991C",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 69,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 1,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 672.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 100,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 1,
+        "problem_id": "cf991D",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 72,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 8,
+          "binary_bytes": 262144,
+          "checker_bytes": null,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 808.5,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 262144,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": null
+        },
+        "expected_submissions": 2,
+        "input_bytes_per_case": 13,
+        "judge_mode": "normal",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 1000.0
+        },
+        "output_bytes_per_case": 8,
+        "problem_id": "cf991E",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 61,
+        "time_complexity": null
+      },
+      {
+        "artifacts": {
+          "answer_bytes_per_case": 7,
+          "binary_bytes": 262144,
+          "checker_bytes": 262144,
+          "source": "conservative-v1: object-size estimates",
+          "source_bytes": 4096
+        },
+        "costs": {
+          "compile": {
+            "cpu_ms": 218.0,
+            "memory_bytes": 268435456,
+            "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+          },
+          "eval": {
+            "cpu_ms": 1.0,
+            "memory_bytes": 67108864,
+            "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+          },
+          "special": {
+            "cpu_ms": 20.0,
+            "memory_bytes": 33554432,
+            "source": "checker separately unmeasured"
+          }
+        },
+        "expected_submissions": 1,
+        "input_bytes_per_case": 5,
+        "judge_mode": "special",
+        "limits": {
+          "memory_bytes": 268435456,
+          "time_ms": 3000.0
+        },
+        "output_bytes_per_case": 7,
+        "problem_id": "special_pair",
+        "size_parameters": {},
+        "space_complexity": null,
+        "test_case_count": 3,
+        "time_complexity": null
+      }
+    ],
+    "reference_cpu": "pilot16 eval-01 OpenSSL SHA-256 single vCPU",
+    "runtime_policy": "cache_aware",
+    "version": 2,
+    "workload": {
+      "arrival_pattern": "batch",
+      "cache_state": "cold",
+      "problem_count": 6,
+      "window_ms": null
+    }
+  },
+  "target_probes": {
+    "control": {
+      "cpu_cores": 2,
+      "memory_bytes": 4041990144,
+      "available_memory_bytes": 3510226944,
+      "hostname": "algoos-control",
+      "physical_instance_sha256": "sha256:4dbab4413351b191194fb889a55fdb943b5242e068dc8a468c5ed0e22c7804a2",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:d1ba764318132cf902b04feef1cbebf4c1eaf84e8692ef9fe2a14e54a254ce66",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29237288960,
+      "work_disk_free": 29237288960
+    },
+    "data": {
+      "cpu_cores": 3,
+      "memory_bytes": 6149341184,
+      "available_memory_bytes": 5510148096,
+      "hostname": "algoos-data",
+      "physical_instance_sha256": "sha256:b93f54c96e1da85a0188ed5ede392ee6214dbd65f9cd9be1f5d0f1305c5719ff",
+      "cache_disk_free": 29037699072,
+      "work_disk_free": 29037699072
+    },
+    "p16-compile01": {
+      "cpu_cores": 4,
+      "memory_bytes": 3512946688,
+      "available_memory_bytes": 3062902784,
+      "hostname": "algoos-compile-01",
+      "physical_instance_sha256": "sha256:efb8449f438f2bdea4f6684f9c756b979a18440a60d47eafa630b38af24e4c5a",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:da13aeec33e00393cc080e3ef971cede53f1ee17975c6a49ffb75530b0c22526",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29181624320,
+      "work_disk_free": 29181624320
+    },
+    "p16-eval01": {
+      "cpu_cores": 2,
+      "memory_bytes": 3513507840,
+      "available_memory_bytes": 3065012224,
+      "hostname": "algoos-eval-01",
+      "physical_instance_sha256": "sha256:572c5fbed6467a10a8f46d07489d7e69c35a17a51d9a222f0d5f2426a2547b13",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:da13aeec33e00393cc080e3ef971cede53f1ee17975c6a49ffb75530b0c22526",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29178802176,
+      "work_disk_free": 29178802176
+    },
+    "p16-eval02": {
+      "cpu_cores": 1,
+      "memory_bytes": 3513782272,
+      "available_memory_bytes": 3051806720,
+      "hostname": "algoos-eval-02",
+      "physical_instance_sha256": "sha256:ada552ba9160b98a6f5e0e2b7abde151391b3c6f45d936b05c01359ea08fbc90",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:da13aeec33e00393cc080e3ef971cede53f1ee17975c6a49ffb75530b0c22526",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29179031552,
+      "work_disk_free": 29179031552
+    },
+    "p16-special01": {
+      "cpu_cores": 1,
+      "memory_bytes": 3513782272,
+      "available_memory_bytes": 3050299392,
+      "hostname": "algoos-special-01",
+      "physical_instance_sha256": "sha256:e641e42d9361e3663dc47c66c7715d312467a461b28b34b1fde0e0b8785a4537",
+      "mode": "system",
+      "worker_capabilities": {
+        "compile": {
+          "kind": "worker_runtime_capabilities",
+          "role": "compile",
+          "resource_api": 1,
+          "delegated_cgroup_root": false
+        },
+        "eval": {
+          "kind": "worker_runtime_capabilities",
+          "role": "eval",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        },
+        "special": {
+          "kind": "worker_runtime_capabilities",
+          "role": "special",
+          "resource_api": 1,
+          "delegated_cgroup_root": true,
+          "namespace_independent_cgroups": true
+        }
+      },
+      "release_sha256": "sha256:da13aeec33e00393cc080e3ef971cede53f1ee17975c6a49ffb75530b0c22526",
+      "namespace_and_seccomp": true,
+      "cache_disk_free": 29178802176,
+      "work_disk_free": 29178802176
+    }
+  },
+  "events": [
+    {
+      "phase": "prepared",
+      "machine_id": "control",
+      "detail": null
+    },
+    {
+      "phase": "prepared",
+      "machine_id": "p16-compile01",
+      "detail": null
+    },
+    {
+      "phase": "prepared",
+      "machine_id": "p16-eval01",
+      "detail": null
+    },
+    {
+      "phase": "prepared",
+      "machine_id": "p16-eval02",
+      "detail": null
+    },
+    {
+      "phase": "prepared",
+      "machine_id": "p16-special01",
+      "detail": null
+    },
+    {
+      "phase": "drained",
+      "machine_id": "control",
+      "detail": {
+        "elapsed_seconds": 0.054590977000003704,
+        "samples": [
+          {
+            "jobs": 0,
+            "cases": 0,
+            "unpublished": 0,
+            "busy_nodes": 0,
+            "inflight_submissions": 0
+          }
+        ]
+      }
+    },
+    {
+      "phase": "stopped",
+      "machine_id": "control",
+      "detail": null
+    },
+    {
+      "phase": "stopped",
+      "machine_id": "p16-compile01",
+      "detail": null
+    },
+    {
+      "phase": "stopped",
+      "machine_id": "p16-eval01",
+      "detail": null
+    },
+    {
+      "phase": "stopped",
+      "machine_id": "p16-eval02",
+      "detail": null
+    },
+    {
+      "phase": "stopped",
+      "machine_id": "p16-special01",
+      "detail": null
+    },
+    {
+      "phase": "files_applied",
+      "machine_id": "control",
+      "detail": null
+    },
+    {
+      "phase": "files_applied",
+      "machine_id": "p16-compile01",
+      "detail": null
+    },
+    {
+      "phase": "files_applied",
+      "machine_id": "p16-eval01",
+      "detail": null
+    },
+    {
+      "phase": "files_applied",
+      "machine_id": "p16-eval02",
+      "detail": null
+    },
+    {
+      "phase": "files_applied",
+      "machine_id": "p16-special01",
+      "detail": null
+    },
+    {
+      "phase": "started",
+      "machine_id": "p16-compile01",
+      "detail": null
+    },
+    {
+      "phase": "started",
+      "machine_id": "p16-eval01",
+      "detail": null
+    },
+    {
+      "phase": "started",
+      "machine_id": "p16-eval02",
+      "detail": null
+    },
+    {
+      "phase": "started",
+      "machine_id": "p16-special01",
+      "detail": null
+    },
+    {
+      "phase": "started",
+      "machine_id": "control",
+      "detail": null
+    },
+    {
+      "phase": "ready",
+      "machine_id": null,
+      "detail": {
+        "control": {
+          "health": {
+            "status": "ok",
+            "node": "control-01",
+            "planning_mode": "roles",
+            "role_roster_sha256": "sha256:1c5e31a128c0d3fecc0c9a733b7a9a67ee35d33cfa80dbea271758b738ee03fa",
+            "deployment_pause_supported": true,
+            "deployment_paused": true,
+            "submission_inflight": 0
+          },
+          "nodes": [
+            {
+              "node_id": "compile-m3-p16",
+              "role": "compile",
+              "version": "1.0.0",
+              "slots_total": 5,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 0,
+              "machine_id": "p16-compile01",
+              "resource_profile_sha256": "sha256:3d4a084dede9b1be63ea3ae8fe5baa11529a6257c17cb425bf53acdfb3e1b1fa",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 3750000,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 1476395008,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-12T15:06:18.595065+00:00"
+            },
+            {
+              "node_id": "compile-m5-p16",
+              "role": "compile",
+              "version": "1.0.0",
+              "slots_total": 1,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 0,
+              "machine_id": "p16-eval02",
+              "resource_profile_sha256": "sha256:ba81a4e010e7b9076f5ba3ec209ca5cdb03f053966fa9363bdb8d891e25e511d",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 750000,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 402653184,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-12T15:06:19.675564+00:00"
+            },
+            {
+              "node_id": "compile-m6-p16",
+              "role": "compile",
+              "version": "1.0.0",
+              "slots_total": 2,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 0,
+              "machine_id": "p16-special01",
+              "resource_profile_sha256": "sha256:23936877030d0daf4963c1a27f06fb4a3c31f5657b24adbef131bd1ce764534c",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 750000,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 671088640,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-12T15:06:18.500779+00:00"
+            },
+            {
+              "node_id": "eval-m4-p16",
+              "role": "eval",
+              "version": "1.0.0",
+              "slots_total": 2,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 0,
+              "machine_id": "p16-eval01",
+              "resource_profile_sha256": "sha256:f086449d740e49ebffd7fca11dd3deadf96b1b524666165a756a749f6247fe72",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 1656200,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 268435456,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-12T15:06:19.254357+00:00"
+            },
+            {
+              "node_id": "special-m4-p16",
+              "role": "special",
+              "version": "1.0.0",
+              "slots_total": 1,
+              "slots_used": 0,
+              "load_score": 0.0,
+              "status": "ALIVE",
+              "cached_hashes": 0,
+              "machine_id": "p16-eval01",
+              "resource_profile_sha256": "sha256:d5d9f22d10dde42044e09b5ae4dc7d2155f24d0f4b4c40ccd8ae19038b194fdc",
+              "runtime_api": 1,
+              "runtime_cpu_quota_us": 54600,
+              "runtime_cpu_period_us": 1000000,
+              "runtime_memory_max_bytes": 167772160,
+              "admission_error": null,
+              "admitted": true,
+              "last_heartbeat": "2026-12-12T15:06:18.420377+00:00"
+            }
+          ]
+        },
+        "p16-compile01": {
+          "resources": [
+            {
+              "node_id": "compile-m3-p16",
+              "cpu_max": [
+                3750000,
+                1000000
+              ],
+              "memory_max": 1476395008
+            }
+          ]
+        },
+        "p16-eval01": {
+          "resources": [
+            {
+              "node_id": "eval-m4-p16",
+              "cpu_max": [
+                1656200,
+                1000000
+              ],
+              "memory_max": 268435456
+            },
+            {
+              "node_id": "special-m4-p16",
+              "cpu_max": [
+                54600,
+                1000000
+              ],
+              "memory_max": 167772160
+            }
+          ]
+        },
+        "p16-eval02": {
+          "resources": [
+            {
+              "node_id": "compile-m5-p16",
+              "cpu_max": [
+                750000,
+                1000000
+              ],
+              "memory_max": 402653184
+            }
+          ]
+        },
+        "p16-special01": {
+          "resources": [
+            {
+              "node_id": "compile-m6-p16",
+              "cpu_max": [
+                750000,
+                1000000
+              ],
+              "memory_max": 671088640
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "commit_decided",
+      "machine_id": "control",
+      "detail": null
+    },
+    {
+      "phase": "applied",
+      "machine_id": null,
+      "detail": null
+    }
+  ],
+  "elapsed_seconds": 88.410374
+}

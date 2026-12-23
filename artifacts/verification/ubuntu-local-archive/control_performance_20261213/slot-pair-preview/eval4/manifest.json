@@ -1,0 +1,126 @@
+{
+  "activation_ready": false,
+  "configuration_sha256": "sha256:84d050e201f80e595d5b15518ea16c7c00c333b6d14f84cdf5911152c1c4fffb",
+  "deployment_executed": false,
+  "file_sha256": {
+    "machines/control-host/machine.json": "sha256:38b83226c8e470474745194b5ba97ae3f95787a6b3ce86499fe51b758225f2ee",
+    "machines/data-host/machine.json": "sha256:b07e4c226bb67bf518a740de89502e28448e80df3c0b8aae49165bc600264389",
+    "machines/worker-host/instances/compile-pair.env": "sha256:78271ce432ea1a78c618fd3d3d2fb09f27c931e533d4f3a3c6c510277dda3cdd",
+    "machines/worker-host/instances/eval-pair.env": "sha256:9543311955b50af430f0f836043d27fff6d6c12e21b4ce2ae52ca9c76b41e294",
+    "machines/worker-host/instances/special-pair.env": "sha256:78271ce432ea1a78c618fd3d3d2fb09f27c931e533d4f3a3c6c510277dda3cdd",
+    "machines/worker-host/machine.json": "sha256:e949c013561661454dc4e058316b95b98fa49e5c6d36a73a74e1050ccdd80d4f",
+    "machines/worker-host/nodes/compile-pair.json": "sha256:7412cd87c9f31ff5d5e13ed5a82b3cdb27126b48f1ce347decb1b51c94455dbc",
+    "machines/worker-host/nodes/eval-pair.json": "sha256:f23edacc02a22ddff85abc4e838486d5bd6b4788526981b935759fba52dbbb5f",
+    "machines/worker-host/nodes/special-pair.json": "sha256:221aa3d7ec771df368bbeaaf5223d1c77b5af9fae4a3247513a8aba6f235f2f2",
+    "machines/worker-host/resources/compile-pair.json": "sha256:9b1598fee89e5fd9b1c5e6ea34cb05b72a2623e95d00ab7d84e60ca06bfd3d37",
+    "machines/worker-host/resources/eval-pair.json": "sha256:d473c974e2cb1db91ed8bf8dfa32a92889c3894fff3ad5c91045da78de07ddb1",
+    "machines/worker-host/resources/special-pair.json": "sha256:66f13655b04a7f933063797387ba6bbc4491bad9bba26c87a25614d1af9bd145",
+    "sources/deployment_plan.json": "sha256:69d282ead63061d469df2ed3a99c2e605a49d4755c4dd29b7d57972b873311ad",
+    "sources/machine_inventory.json": "sha256:62b3e161bc0fb8b51d42444484a3b887bd67828c1097d5e70633379039568325",
+    "sources/role_input.json": "sha256:1bb076e543076e34a0464931a4912614f8ec5a31635cd83bd7faaf6495ec3f86",
+    "validation/evaluation.json": "sha256:9989c90da42e046fae1e18f96fe792ede3bcf50280ee60e2c2e1f5fee1140535",
+    "validation/inspection.json": "sha256:743646ccf2753387489d63b0173f972edcb110a67fd7279ee08ce0c554145d20"
+  },
+  "input_sha256": "sha256:1bb076e543076e34a0464931a4912614f8ec5a31635cd83bd7faaf6495ec3f86",
+  "instance_count": 3,
+  "inventory_example_only": true,
+  "inventory_sha256": "sha256:62b3e161bc0fb8b51d42444484a3b887bd67828c1097d5e70633379039568325",
+  "kind": "role_configuration_bundle",
+  "live_host_checks_performed": false,
+  "machine_count": 3,
+  "machines": [
+    {
+      "capacity_source": "同预算对照模板，非实测主机",
+      "declared_capacity": {
+        "cache_bytes": 0,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296
+      },
+      "execution_budgets": {
+        "cache_bytes": 0,
+        "cpu_cores": 0,
+        "memory_bytes": 0
+      },
+      "fixed_roles": [
+        "control"
+      ],
+      "host": "control-host.example.invalid",
+      "machine_id": "control-host",
+      "node_ids": [],
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 1073741824
+      }
+    },
+    {
+      "capacity_source": "同预算对照模板，非实测主机",
+      "declared_capacity": {
+        "cache_bytes": 0,
+        "cpu_cores": 3,
+        "memory_bytes": 6442450944
+      },
+      "execution_budgets": {
+        "cache_bytes": 0,
+        "cpu_cores": 0,
+        "memory_bytes": 0
+      },
+      "fixed_roles": [
+        "data"
+      ],
+      "host": "data-host.example.invalid",
+      "machine_id": "data-host",
+      "node_ids": [],
+      "reserved_resources": {
+        "cpu_cores": 1,
+        "memory_bytes": 2147483648
+      }
+    },
+    {
+      "capacity_source": "同预算对照模板，非实测主机",
+      "declared_capacity": {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 8,
+        "memory_bytes": 15032385536
+      },
+      "execution_budgets": {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 7.5,
+        "memory_bytes": 13958643712
+      },
+      "fixed_roles": [],
+      "host": "worker-host.example.invalid",
+      "machine_id": "worker-host",
+      "node_ids": [
+        "compile-pair",
+        "eval-pair",
+        "special-pair"
+      ],
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 268435456
+      }
+    }
+  ],
+  "pending_steps": [
+    "P4.2 per-instance startup, aggregate resource scopes and cache/staging semantics",
+    "P4.3 live host checks, registration and online dispatch integration"
+  ],
+  "plan_sha256": "sha256:69d282ead63061d469df2ed3a99c2e605a49d4755c4dd29b7d57972b873311ad",
+  "planner_sha256": "sha256:200e49902e3346fe9935433441be849e54cfa1694e82a426f4aaba2f919f9d17",
+  "runtime_destinations": {
+    "machines/worker-host/instances/compile-pair.env": "/etc/algoos/instances/compile-pair.env",
+    "machines/worker-host/instances/eval-pair.env": "/etc/algoos/instances/eval-pair.env",
+    "machines/worker-host/instances/special-pair.env": "/etc/algoos/instances/special-pair.env",
+    "machines/worker-host/nodes/compile-pair.json": "/etc/algoos/nodes/compile-pair.json",
+    "machines/worker-host/nodes/eval-pair.json": "/etc/algoos/nodes/eval-pair.json",
+    "machines/worker-host/nodes/special-pair.json": "/etc/algoos/nodes/special-pair.json",
+    "machines/worker-host/resources/compile-pair.json": "/etc/algoos/resources/compile-pair.json",
+    "machines/worker-host/resources/eval-pair.json": "/etc/algoos/resources/eval-pair.json",
+    "machines/worker-host/resources/special-pair.json": "/etc/algoos/resources/special-pair.json"
+  },
+  "runtime_policy": "cache_aware",
+  "shared_environment_file": "/etc/algoos/algoos.env",
+  "stage": "P4.1",
+  "status": "preview",
+  "version": 1
+}

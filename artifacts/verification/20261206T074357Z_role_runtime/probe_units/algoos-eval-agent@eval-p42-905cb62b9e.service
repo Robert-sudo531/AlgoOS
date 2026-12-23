@@ -1,0 +1,19 @@
+[Unit]
+Description=AlgoOS eval agent eval-p42-905cb62b9e
+After=algoos-eval-worker@eval-p42-905cb62b9e.service
+Requires=algoos-eval-worker@eval-p42-905cb62b9e.service
+
+[Service]
+WorkingDirectory=/tmp/algoos-p42-probe-ssvi7_8i
+EnvironmentFile=/tmp/algoos-p42-probe-ssvi7_8i/node.env
+OOMPolicy=continue
+Type=simple
+Slice=algoos_6576616c2d7034322d39303563623632623965.slice
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+ExecStartPre=/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python /tmp/algoos_planning_p42/stage/deploy/scripts/run_role_worker.py --role eval --node-id eval-p42-905cb62b9e --config /tmp/algoos-p42-probe-ssvi7_8i/node.json --wait-ready
+ExecStart=/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python /tmp/algoos_planning_p42/stage/tests/scenarios/role_runtime_probe_agent.py --config /tmp/algoos-p42-probe-ssvi7_8i/node.json --output /tmp/algoos-p42-probe-ssvi7_8i/result.json
+
+[Install]
+WantedBy=multi-user.target

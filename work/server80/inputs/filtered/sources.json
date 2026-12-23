@@ -1,0 +1,30 @@
+{
+  "contest": {
+    "id": 991,
+    "name": "Codeforces Round 491 (Div. 2)",
+    "type": "CF",
+    "phase": "FINISHED",
+    "frozen": false,
+    "durationSeconds": 7200,
+    "startTimeSeconds": 1529768100,
+    "relativeTimeSeconds": 266521977
+  },
+  "upstream_sha256": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a",
+  "sha256": "69e02b84f2f7bb33e1ec77302fd23fbdc386a30113177bb388217ffb4f9862dd",
+  "source_filter": {
+    "exclude_dialect": "gnuc11",
+    "excluded_submission_ids": [
+      "39548682",
+      "39555672",
+      "39557196",
+      "39558188",
+      "39562968",
+      "39564674",
+      "39570820",
+      "39574483"
+    ]
+  },
+  "counts": {
+    "same_contest_in_time_window": 10574
+  }
+}

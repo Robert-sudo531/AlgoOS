@@ -1,0 +1,12 @@
+c++17 #define __cplusplus 201703L
+gnu++98 #define __cplusplus 199711L
+gnu++11 #define __cplusplus 201103L
+gnu++14 #define __cplusplus 201402L
+gnu++17 #define __cplusplus 201703L
+#define __STDC_VERSION__ 199901L
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install disable docker
+Removed '/etc/systemd/system/multi-user.target.wants/docker.service'.
+Removed '/etc/systemd/system/sockets.target.wants/docker.socket'.
+Disabling 'docker.service', but its triggering units are still active:
+docker.socket

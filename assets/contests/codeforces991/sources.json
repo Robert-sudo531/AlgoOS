@@ -1,0 +1,58 @@
+{
+  "dataset": "open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "contest": {
+    "id": 991,
+    "name": "Codeforces Round 491 (Div. 2)",
+    "type": "CF",
+    "phase": "FINISHED",
+    "frozen": false,
+    "durationSeconds": 7200,
+    "startTimeSeconds": 1529768100,
+    "relativeTimeSeconds": 266521977
+  },
+  "default_shards_checked": 36,
+  "counts": {
+    "same_contest": 10583,
+    "same_contest_in_time_window": 10582
+  },
+  "languages": {
+    "C++14 (GCC 6-32)": 5253,
+    "GNU C++11": 2528,
+    "MS C++": 77,
+    "C++17 (GCC 7-32)": 1859,
+    "GNU C++": 785,
+    "GNU C": 73,
+    "GNU C11": 8
+  },
+  "verdicts": {
+    "OK": 10583
+  },
+  "by_problem": {
+    "A": {
+      "same_contest": 3339
+    },
+    "B": {
+      "same_contest": 3318
+    },
+    "C": {
+      "same_contest": 1721
+    },
+    "D": {
+      "same_contest": 1546
+    },
+    "E": {
+      "same_contest": 657
+    },
+    "F": {
+      "same_contest": 2
+    }
+  },
+  "source_filter": {
+    "families": [
+      "c",
+      "cpp"
+    ],
+    "unknown_standard": null
+  }
+}

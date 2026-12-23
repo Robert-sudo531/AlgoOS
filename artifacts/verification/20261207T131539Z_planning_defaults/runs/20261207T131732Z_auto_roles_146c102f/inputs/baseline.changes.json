@@ -1,0 +1,410 @@
+[
+  {
+    "action": "text_defaulted",
+    "original": null,
+    "path": "/reference_cpu",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "Estimated reference single core, cpu_score=1; calibration pending"
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/0/cpu_score",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1000,
+    "path": "/machines/0/network/bandwidth_mbps",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/0/network/rtt_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/0/reserved_resources/cpu_cores",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/1/cpu_score",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1000,
+    "path": "/machines/1/network/bandwidth_mbps",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/1/network/rtt_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/1/reserved_resources/cpu_cores",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/2/cpu_score",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1000,
+    "path": "/machines/2/network/bandwidth_mbps",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/2/network/rtt_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/3/cpu_score",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1000,
+    "path": "/machines/3/network/bandwidth_mbps",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/3/network/rtt_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "defaulted",
+    "original": null,
+    "path": "/machines/4/cpu_score",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 1.0
+  },
+  {
+    "action": "defaulted",
+    "original": null,
+    "path": "/machines/4/memory_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 4294967296
+  },
+  {
+    "action": "defaulted",
+    "original": null,
+    "path": "/machines/4/network/bandwidth_mbps",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 100.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 10,
+    "path": "/machines/4/network/rtt_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 10.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/5/cpu_score",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1000,
+    "path": "/machines/5/network/bandwidth_mbps",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1,
+    "path": "/machines/5/network/rtt_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1.0
+  },
+  {
+    "action": "defaulted",
+    "original": null,
+    "path": "/problems/0/test_case_count",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 2
+  },
+  {
+    "action": "defaulted",
+    "original": null,
+    "path": "/problems/0/expected_submissions",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 10
+  },
+  {
+    "action": "defaulted",
+    "original": null,
+    "path": "/problems/0/input_bytes_per_case",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 65536
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 10000,
+    "path": "/problems/0/size_parameters/n",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 10000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 1000,
+    "path": "/problems/0/limits/time_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 1000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 400,
+    "path": "/problems/0/costs/compile/cpu_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 400.0
+  },
+  {
+    "action": "defaulted",
+    "original": null,
+    "path": "/problems/0/costs/eval/cpu_ms",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 100.0
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/source_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 4096
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/binary_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 262144
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/answer_bytes_per_case",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 64
+  },
+  {
+    "action": "not_applicable",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/checker_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "normal problem needs no checker object",
+    "value": null
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/source",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "conservative-v1: object-size estimates"
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 2000,
+    "path": "/problems/1/size_parameters/n",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 2000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 2000,
+    "path": "/problems/1/limits/time_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 2000.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 500,
+    "path": "/problems/1/costs/compile/cpu_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 500.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 150,
+    "path": "/problems/1/costs/eval/cpu_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 150.0
+  },
+  {
+    "action": "numeric_normalized",
+    "original": 25,
+    "path": "/problems/1/costs/special/cpu_ms",
+    "policy_id": "conservative-v1",
+    "reason": "explicit numeric/unit conversion",
+    "value": 25.0
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/1/artifacts",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/1/artifacts/source_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 4096
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/1/artifacts/binary_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 262144
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/1/artifacts/answer_bytes_per_case",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 4096
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/1/artifacts/checker_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 262144
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/1/artifacts/source",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "conservative-v1: object-size estimates"
+  },
+  {
+    "action": "defaulted",
+    "original": "unknown",
+    "path": "/workload/arrival_pattern",
+    "policy_id": "conservative-v1",
+    "reason": "use supported deterministic workload scenario",
+    "value": "batch"
+  },
+  {
+    "action": "defaulted",
+    "original": "unknown",
+    "path": "/workload/cache_state",
+    "policy_id": "conservative-v1",
+    "reason": "use supported deterministic workload scenario",
+    "value": "cold"
+  }
+]

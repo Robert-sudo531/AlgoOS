@@ -1,0 +1,22 @@
+--- algoos_6576616c2d38302d61342d3031.slice ---
+usage_usec 1065012
+user_usec 892838
+system_usec 172174
+nice_usec 0
+nr_periods 2
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak=66912256
+--- algoos_6576616c2d38302d732d3031.slice ---
+usage_usec 85584069
+user_usec 32244872
+system_usec 53339197
+nice_usec 0
+nr_periods 48
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak=366080000

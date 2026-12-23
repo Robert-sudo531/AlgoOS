@@ -1,0 +1,56 @@
+{
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 12,
+        "memory_bytes": 25769803776,
+        "node_id": "compile-80-s-01",
+        "role": "compile",
+        "slots": 12
+      }
+    ],
+    "exec02": [
+      {
+        "cache_bytes": 4294967296,
+        "cpu_cores": 12,
+        "memory_bytes": 27917287424,
+        "node_id": "eval-80-s-01",
+        "role": "eval",
+        "slots": 12
+      }
+    ],
+    "exec03": [
+      {
+        "cache_bytes": 4294967296,
+        "cpu_cores": 12,
+        "memory_bytes": 27917287424,
+        "node_id": "eval-80-s-02",
+        "role": "eval",
+        "slots": 12
+      }
+    ],
+    "exec04": [
+      {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 12,
+        "memory_bytes": 12884901888,
+        "node_id": "special-80-s-01",
+        "role": "special",
+        "slots": 12
+      }
+    ]
+  },
+  "estimated_metrics": {
+    "estimated_download_bytes": 46234778,
+    "estimated_makespan_ms": 4670.992975999954
+  },
+  "mode": "fixed",
+  "solve_s": 5.12
+}

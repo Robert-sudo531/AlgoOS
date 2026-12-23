@@ -1,0 +1,28 @@
+{
+  "trace_sha256": "4fd16296b363694c962b1e6da8be9e7ad6acf60b8ff19fe534fcbf8a51c2419e",
+  "contest": "cf991-local-20261211",
+  "speed": 100.0,
+  "concurrency": 8,
+  "api": "http://192.168.122.168:12345",
+  "client_host": "robert-OMEN-Gaming-Laptop-16-am0xxx",
+  "client_boot_sha256": "823232a1f4c478a4d7be21529575826025ead2108b93d74885450d471dc6ef60",
+  "compiler_policy_sha256": "d442ed78c58f98b36ec5fd847cd11b71d6457f4ac8afbe03e9744bf961fcc5f4",
+  "kind": "domjudge_http_replay",
+  "version": 1,
+  "started_at": "2026-12-10T16:40:36.690584+00:00",
+  "start_monotonic_ns": 32657644170652,
+  "source_ids": [
+    "39545154",
+    "39545183",
+    "39545199",
+    "39545223",
+    "39545239",
+    "39545244",
+    "39545250",
+    "39545255",
+    "39545257",
+    "39545260"
+  ],
+  "data_source": "cluster",
+  "formal_pair_completed": false
+}

@@ -1,0 +1,307 @@
+[
+  {
+    "line": 9783,
+    "kind": "update",
+    "path": "nodes/control/python/algoos_api/app.py"
+  },
+  {
+    "line": 9783,
+    "kind": "update",
+    "path": "nodes/workers/public/python/algoos_config/config.py"
+  },
+  {
+    "line": 9804,
+    "kind": "add",
+    "path": "deploy/offline/automatic_deployment.py"
+  },
+  {
+    "line": 9821,
+    "kind": "add",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 9840,
+    "kind": "update",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 9842,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "format",
+      "--no-cache",
+      "deploy/scripts/role_deployment.py",
+      "deploy/offline/automatic_deployment.py",
+      "nodes/control/python/algoos_api/app.py",
+      "nodes/workers/public/python/algoos_config/config.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "line": 9843,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "--fix",
+      "--output-format",
+      "concise",
+      "deploy/scripts/role_deployment.py",
+      "deploy/offline/automatic_deployment.py",
+      "nodes/control/python/algoos_api/app.py",
+      "nodes/workers/public/python/algoos_config/config.py"
+    ],
+    "exit_code": 1
+  },
+  {
+    "line": 9874,
+    "kind": "update",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 9891,
+    "kind": "update",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 9892,
+    "kind": "update",
+    "path": "deploy/offline/automatic_deployment.py"
+  },
+  {
+    "line": 9939,
+    "kind": "add",
+    "path": "deploy/offline/planning_report.py"
+  },
+  {
+    "line": 9940,
+    "kind": "update",
+    "path": "deploy/offline/automatic_deployment.py"
+  },
+  {
+    "line": 9940,
+    "kind": "update",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 9956,
+    "kind": "add",
+    "path": "deploy/offline/run_planning.py"
+  },
+  {
+    "line": 9958,
+    "kind": "update",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 9959,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "format",
+      "--no-cache",
+      "deploy/offline/run_planning.py",
+      "deploy/offline/automatic_deployment.py",
+      "deploy/offline/planning_report.py",
+      "deploy/scripts/role_deployment.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "line": 9960,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "--fix",
+      "--output-format",
+      "concise",
+      "deploy/offline/run_planning.py",
+      "deploy/offline/automatic_deployment.py",
+      "deploy/offline/planning_report.py",
+      "deploy/scripts/role_deployment.py",
+      "nodes/control/python/algoos_api/app.py",
+      "nodes/workers/public/python/algoos_config/config.py"
+    ],
+    "exit_code": 1
+  },
+  {
+    "line": 9981,
+    "kind": "update",
+    "path": "deploy/offline/run_planning.py"
+  },
+  {
+    "line": 9981,
+    "kind": "update",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 9991,
+    "kind": "update",
+    "path": "deploy/offline/run_planning.py"
+  },
+  {
+    "line": 10009,
+    "kind": "update",
+    "path": "deploy/offline/planning_report.py"
+  },
+  {
+    "line": 10009,
+    "kind": "update",
+    "path": "deploy/offline/run_planning.py"
+  },
+  {
+    "line": 10011,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "--fix",
+      "--unsafe-fixes",
+      "--select",
+      "RUF059,F841,B007",
+      "deploy/scripts/role_deployment.py",
+      "deploy/offline/automatic_deployment.py",
+      "deploy/offline/run_planning.py"
+    ],
+    "exit_code": 1
+  },
+  {
+    "line": 10018,
+    "kind": "update",
+    "path": "deploy/offline/planning_report.py"
+  },
+  {
+    "line": 10018,
+    "kind": "update",
+    "path": "deploy/offline/automatic_deployment.py"
+  },
+  {
+    "line": 10039,
+    "kind": "add",
+    "path": "tests/python/test_automatic_planning.py"
+  },
+  {
+    "line": 10041,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "format",
+      "--no-cache",
+      "deploy/offline/automatic_deployment.py",
+      "deploy/offline/planning_report.py",
+      "deploy/offline/run_planning.py",
+      "deploy/scripts/role_deployment.py",
+      "tests/python/test_automatic_planning.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "line": 10088,
+    "kind": "update",
+    "path": "deploy/offline/automatic_deployment.py"
+  },
+  {
+    "line": 10088,
+    "kind": "update",
+    "path": "deploy/offline/run_planning.py"
+  },
+  {
+    "line": 10104,
+    "kind": "add",
+    "path": "tests/support/algoos_testing/automatic_cluster.py"
+  },
+  {
+    "line": 10106,
+    "kind": "add",
+    "path": "tests/scenarios/verify_automatic_planning.py"
+  },
+  {
+    "line": 10107,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "format",
+      "--no-cache",
+      "deploy/offline",
+      "deploy/scripts/role_deployment.py",
+      "tests/python/test_automatic_planning.py",
+      "tests/support/algoos_testing/automatic_cluster.py",
+      "tests/scenarios/verify_automatic_planning.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "line": 10119,
+    "kind": "update",
+    "path": "deploy/offline/stage_release.py"
+  },
+  {
+    "line": 10121,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "--fix",
+      "--output-format",
+      "concise",
+      "deploy/offline/automatic_deployment.py",
+      "deploy/offline/planning_report.py",
+      "deploy/offline/run_planning.py",
+      "deploy/scripts/role_deployment.py",
+      "tests/python/test_automatic_planning.py",
+      "tests/support/algoos_testing/automatic_cluster.py",
+      "tests/scenarios/verify_automatic_planning.py",
+      "nodes/control/python/algoos_api/app.py",
+      "nodes/workers/public/python/algoos_config/config.py",
+      "deploy/offline/stage_release.py"
+    ],
+    "exit_code": 1
+  },
+  {
+    "line": 10129,
+    "kind": "update",
+    "path": "deploy/offline/planning_report.py"
+  },
+  {
+    "line": 10134,
+    "kind": "update",
+    "path": "deploy/scripts/role_deployment.py"
+  },
+  {
+    "line": 10135,
+    "kind": "formatter",
+    "command": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "format",
+      "--no-cache",
+      "deploy/scripts/role_deployment.py",
+      "deploy/offline/stage_release.py",
+      "deploy/offline/planning_report.py"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "schema_definitions": 2,
+  "provided_examples": 4,
+  "uniform_window_variants": 2,
+  "negative_cases_rejected": [
+    "int64 overflow",
+    "boolean CPU",
+    "NUL string",
+    "normal checker cost",
+    "batch window",
+    "task assignment field"
+  ]
+}

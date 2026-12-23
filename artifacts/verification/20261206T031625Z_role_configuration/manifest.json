@@ -1,0 +1,148 @@
+{
+  "scope": "P4.1 offline role configuration previews only",
+  "status": "PASSED",
+  "executed_by": "AI",
+  "source_sha256": {
+    "deploy/offline/render_role_config.py": "sha256:0d1b24cfbea206ef0da97d5a6233f1e7a5f06ebee834011cb6dc16d3e2c2da09",
+    "deploy/inventory/role_machine_inventory.schema.json": "sha256:64cb6fb667f1f8f47f422c81286e6ece42c5364c72f5beec05994b28d94bd6c0",
+    "deploy/inventory/role_machines.example.json": "sha256:81daacd49f5e219db0ae1e8d759be1a71554db6f32d9648658b46cdcb7046b48",
+    "nodes/workers/public/python/algoos_config/config.py": "sha256:0cce091b8b1681de21c2afb267d0a37a6fd45b859dba96f9189b6fac1d5b69d4"
+  },
+  "planner_sha256": "sha256:22401e4b2ed220fa046890f2acea95dbc7657673e4521d17fac07a4c8ea20731",
+  "positive_plan_algorithms": [
+    {
+      "algorithm": "greedy",
+      "status": "PASSED",
+      "bundle": "greedy_preview",
+      "instances": 4,
+      "existing_output_preserved": true
+    },
+    {
+      "algorithm": "anneal",
+      "status": "PASSED",
+      "bundle": "anneal_preview",
+      "instances": 4,
+      "existing_output_preserved": true
+    }
+  ],
+  "negative_scenarios": [
+    "raw_input_hash",
+    "forged_prediction",
+    "undersized_machine",
+    "existing_output"
+  ],
+  "runtime_loader": "nodes/workers/public/python/algoos_config/config.py",
+  "deployment_executed": false,
+  "activation_ready": false,
+  "not_run": [
+    "live host probing or SSH",
+    "service installation/startup",
+    "P4.2 resource enforcement/cache runtime changes",
+    "P4.3 control/registration integration",
+    "Git commit/push/merge"
+  ],
+  "date_local": "2026-12-06",
+  "repository": "innovation_training_report",
+  "branch": "Maybe-Final",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "preconditions": "P3 source/protected hashes matched verified snapshot; five baseline CTest targets passed before P4.1 work; P4 schedule recorded before implementation",
+  "checks": {
+    "python_tests": 42,
+    "ruff": "PASSED",
+    "planner_ctest_targets": 5,
+    "real_ready_plan_algorithms": 2,
+    "real_NodeConfig_instances_checked": 8,
+    "negative_cli_checks": 5,
+    "negative_cli_kinds": 4,
+    "deterministic_bundle_and_source_preservation": "PASSED"
+  },
+  "configuration_scope": "offline preview only: explicit declared host capacities, no live probing; Agent/Worker group budgets are intents, not enforced properties",
+  "known_P42_followups": [
+    "replace shared node-slots.env and hostname-derived instance identity",
+    "apply aggregate Agent+Worker+children CPU/RAM, including service overhead",
+    "zero/undersized cache must preserve transient fetched files for running jobs"
+  ],
+  "changed_files_sha256": {
+    "deploy/offline/render_role_config.py": "0d1b24cfbea206ef0da97d5a6233f1e7a5f06ebee834011cb6dc16d3e2c2da09",
+    "deploy/inventory/role_machine_inventory.schema.json": "64cb6fb667f1f8f47f422c81286e6ece42c5364c72f5beec05994b28d94bd6c0",
+    "deploy/inventory/role_machines.example.json": "81daacd49f5e219db0ae1e8d759be1a71554db6f32d9648658b46cdcb7046b48",
+    "tests/python/test_role_configuration.py": "bfa12ee8d32e1d7a2d3c44f3d9f3485bf27ed5b8f4f5a2a6ae79dfa4f2fefc44",
+    "tests/scenarios/verify_role_configuration.py": "2e8b8886747437708967452edbbc8a4638ffcb13625ff0417320f781b99c1761",
+    "planning/README.md": "82dc8f0eeec80ee1f42408a36626beeba32370869cde82d9743f0ff2e3244e9c",
+    "planning/role_planning_contract.md": "fbf60ffc0de40f0f249777fc99a9113244bcdf6eeb68a259d0c8df3abe706876",
+    "docs/development/file_structure.md": "3bc3affe18be96771ade93d9b8a552e453c16a9fb216ad4795a9e1ff045631f5",
+    "规划模块改造进度.md": "f937cb9aa0989bb82ae02c14c3d115cde82bee94a69b362026398371d09ba1b0"
+  },
+  "protected_files_sha256": {
+    "planning/CMakeLists.txt": "dfe33ee80a3839451ad5e83de39e797b0d89ded595e0ef3a4945f337af9f646c",
+    "planning/main.cpp": "1adc581d63db335d581a6e9a6e164bd6425b5ac57a12f476b7d6c4bc9c3ae659",
+    "planning/role_model.hpp": "363ea4a20bb65c5abc78c92f92dd38cffa9d21f60d035da8e69e242d3edb3057",
+    "planning/role_model.cpp": "ee17e0731da92236143a98d88f62047bf4c150402102faf78b3f40d518c2f4d3",
+    "planning/role_evaluator.cpp": "9eafae0e4ff2ec53ad6537727a4d5c7a109439f5c08ef9a5c10de6c319563819",
+    "planning/role_greedy.cpp": "1e3d594f53ed5587c2e70bd40846818c12a54ff482f6dea7178044961d728c5f",
+    "planning/role_anneal.cpp": "da1de7b51d89d179fb0d5a38f821a47c7309528eb98d961d9bf9d8481a912eed",
+    "planning/schemas/role_input_v2.schema.json": "81cc433bae8faee0ffdbea724d8ddb1aa622146a6076ffcb0857a4ffecf99061",
+    "planning/schemas/role_output_v2.schema.json": "7c976f9093e778a766944e7dc356ec4e4571240d376c3e6e01a91bfc7bf67614",
+    "deploy/offline/make_seed.py": "09e9dce8cda695065d3d3712eb7a4dbc90cf63419a0655de66b11f5a528c69cd",
+    "deploy/offline/verify_clone.py": "bb222b7d46109daf2124b36127c43c7b028bebc4e5a25ec982e8cc03b91f12e6",
+    "deploy/scripts/install_node.sh": "f16033214ea388d101930611cf1b752dae310c82f9cfb65127e47869d103c90c",
+    "deploy/inventory/nodes.example.yaml": "96e5dd615ea0bf8826aacee58048c1abe2cb57b45293367114b855b64e2b6bd4",
+    "nodes/workers/public/python/algoos_config/config.py": "0cce091b8b1681de21c2afb267d0a37a6fd45b859dba96f9189b6fac1d5b69d4",
+    "nodes/workers/public/python/algoos_nodes/cache.py": "d784259b63262c65667530b21710f54d298b862017b2089a78723a4593935ef1",
+    "nodes/control/python/algoos_control/control_service.py": "65b947a7deb3bf37187df8083ff7ae2530826f14928372e7ca752aef7d325afc",
+    "nodes/control/python/algoos_control/scheduler.py": "02af43cdaa645c708028dcf12498c4cecf46e16616fed270df86abe712ddbed2",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071",
+    "nodes/workers/eval/systemd/algoos-eval-worker@.service": "50e5b217d3016db108026187620d6298caa101c54e3a8656d04b79ca2223471d",
+    "nodes/workers/compile/systemd/algoos-compile-worker@.service": "48a512e54fbee11469fb2b5a9ecc0248f63e8c7f07074089c4355a6fc5543ded",
+    "nodes/workers/special/systemd/algoos-special-worker@.service": "8e0ad6e26d50ea11547fc22fc756a563a3c1336bab1c4a18fbc5fc478a71572b"
+  },
+  "validation_environment": {
+    "python": "3.14.4",
+    "source_resolution": "target source tree explicitly used; actual NodeConfig module path checked",
+    "dependency_environment": "existing Python development environment; no dependencies installed for this task"
+  },
+  "reproduce_commands": [
+    "uv run python -m pytest -q tests/python/test_role_configuration.py",
+    "uv run ruff check deploy/offline/render_role_config.py tests/python/test_role_configuration.py tests/scenarios/verify_role_configuration.py",
+    "ctest --test-dir build/plan --output-on-failure",
+    "uv run python tests/scenarios/verify_role_configuration.py --planner build/plan/algoos-plan --output work/planning/config_verify --actor USER"
+  ],
+  "commands_executed": {
+    "working_directory": "/tmp/algoos_planning_p41/stage",
+    "pytest": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/python/test_role_configuration.py",
+      "-o",
+      "cache_dir=/tmp/algoos_planning_p41/pytest-cache"
+    ],
+    "ruff": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "deploy/offline/render_role_config.py",
+      "tests/python/test_role_configuration.py",
+      "tests/scenarios/verify_role_configuration.py"
+    ],
+    "scenario": [
+      "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python",
+      "tests/scenarios/verify_role_configuration.py",
+      "--planner",
+      "/tmp/algoos_planning_p33/baseline-build/algoos-plan",
+      "--output",
+      "artifacts/verification/20261206T031625Z_role_configuration",
+      "--actor",
+      "AI"
+    ],
+    "planning": [
+      "ctest",
+      "--test-dir",
+      "/tmp/algoos_planning_p33/baseline-build",
+      "--output-on-failure"
+    ]
+  }
+}

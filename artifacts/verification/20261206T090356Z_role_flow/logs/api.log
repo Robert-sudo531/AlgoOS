@@ -1,0 +1,56 @@
+INFO:     Started server process [128907]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:34439 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46088 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "POST /api/v1/submissions HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:46088 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/e27f4646-b271-4a14-8a58-ae52fb5bb205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/8d2a6a78-a284-4316-bc11-9f7aa865edd1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/8d2a6a78-a284-4316-bc11-9f7aa865edd1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/8d2a6a78-a284-4316-bc11-9f7aa865edd1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/7c565f1b-2e6c-44d0-9e98-9d7f23e947f1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/submissions/28205f7a-a392-4556-9c17-780c027da686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [128907]

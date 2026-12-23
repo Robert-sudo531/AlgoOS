@@ -1,0 +1,57 @@
+{"event": "submit_intent", "source_id": "39545956", "due_s": 0.0, "prepared_s": 0.022825318000286643}
+{"event": "submit_intent", "source_id": "39545957", "due_s": 0.0, "prepared_s": 0.044501028999548}
+{"event": "submit_intent", "source_id": "39545963", "due_s": 0.0, "prepared_s": 0.05023824700037949}
+{"event": "accepted", "source_id": "39545956", "platform_id": "eff1f410-ed95-4341-a747-cdf0854d7781", "accepted_s": 0.15451878099975147, "source_hash": "sha256:b005c69d952a07649234bca1a9d97c65cf1fa262c9855bf3ac7adbbc2422feb6", "language": "gnucpp11", "due_s": 0.0, "sent_s": 0.03032052599974122}
+{"event": "accepted", "source_id": "39545957", "platform_id": "64b44858-2bec-40c5-98e5-b04060bf80b3", "accepted_s": 0.16508711599999515, "source_hash": "sha256:5e1b1119d0bdf0c656d89b97814a31393db0013df7c26deaeb7513ff8c63c570", "language": "gnucpp14", "due_s": 0.0, "sent_s": 0.04966906099980406}
+{"event": "accepted", "source_id": "39545963", "platform_id": "a5f30010-293a-433e-baab-a819d0fc8732", "accepted_s": 0.17063731899997947, "source_hash": "sha256:9e16d2262c6c787157833db78944291ae6ede1d6f8344cdcfd42f7b909956cc6", "language": "gnucpp11", "due_s": 0.0, "sent_s": 0.05577393699968525}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7308, "duration_s": 0.016733719000512792, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7312, "duration_s": 0.015147140999943076, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.017854465999334934, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.018169061000662623, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.01952271899972402, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.018127022000044235, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.02423022699986177, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.019006145000275865, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.019822491000013542, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.019407081999816, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.022113738999905763, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.020606670000233862, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.019135117000587343, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.019579626000449935, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.019888816000275256, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7316, "duration_s": 0.019140009999318863, "pending": 3}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.020845279000241135, "pending": 3}
+{"event": "terminal", "source_id": "39545956", "platform_id": "eff1f410-ed95-4341-a747-cdf0854d7781", "observed_s": 17.07299187999979, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T11:15:49.409869+00:00", "service_submit": "2026-12-12T11:15:32.656728+00:00"}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.018748327000139398, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.01873716400041303, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.020048235999638564, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.019306320000396227, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.018248850000418315, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.020185522000247147, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.023251559000527777, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.020597497000380827, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.020994136999433977, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.01864633999957732, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.019376295999791182, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.021377449000283377, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.018686672000512772, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7343, "duration_s": 0.020369109999592183, "pending": 2}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.017372872000123607, "pending": 2}
+{"event": "terminal", "source_id": "39545963", "platform_id": "a5f30010-293a-433e-baab-a819d0fc8732", "observed_s": 32.09558055300022, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T11:16:04.437356+00:00", "service_submit": "2026-12-12T11:15:32.666670+00:00"}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.01988639699993655, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.020143708000432525, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.019650343000648718, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.018657519000043976, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.02096808000078454, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.022619996000685205, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.022351462000187894, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.021250267999675998, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.022378566999577743, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.02320371600035287, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.02275451500008785, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.020537467999929504, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.021790883999528887, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.022484514999632665, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7370, "duration_s": 0.01962050200017984, "pending": 1}
+{"event": "poll_sample", "source_id": "", "request_count": 1, "response_body_bytes": 7397, "duration_s": 0.021022562999860384, "pending": 1}
+{"event": "terminal", "source_id": "39545957", "platform_id": "64b44858-2bec-40c5-98e5-b04060bf80b3", "observed_s": 48.12632310899971, "verdict": "AC", "native_verdict": "AC", "service_end": "2026-12-12T11:16:20.113297+00:00", "service_submit": "2026-12-12T11:15:32.669212+00:00"}

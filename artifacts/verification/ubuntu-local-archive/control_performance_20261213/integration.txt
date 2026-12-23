@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 14 items
+
+tests/python/integration/test_control_performance.py::test_pool_reuses_connection_and_resets_failed_transaction_and_row_factory PASSED [  7%]
+tests/python/integration/test_control_performance.py::test_commit_notifications_and_rollback_suppression PASSED [ 14%]
+tests/python/integration/test_control_performance.py::test_verdicts_with_event_dispatch_and_batch_results[a_plus_b.cpp-AC] PASSED [ 21%]
+tests/python/integration/test_control_performance.py::test_verdicts_with_event_dispatch_and_batch_results[compile_error.cpp-CE] PASSED [ 28%]
+tests/python/integration/test_control_performance.py::test_verdicts_with_event_dispatch_and_batch_results[wrong_answer.cpp-WA] PASSED [ 35%]
+tests/python/integration/test_control_performance.py::test_verdicts_with_event_dispatch_and_batch_results[runtime_error.cpp-RE] PASSED [ 42%]
+tests/python/integration/test_control_performance.py::test_verdicts_with_event_dispatch_and_batch_results[time_limit.cpp-TLE] PASSED [ 50%]
+tests/python/integration/test_control_performance.py::test_verdicts_with_event_dispatch_and_batch_results[output_limit.cpp-WA] PASSED [ 57%]
+tests/python/integration/test_control_performance.py::test_burst_and_batch_duplicate_conflict_do_not_add_rows PASSED [ 64%]
+tests/python/integration/test_control_performance.py::test_batched_failure_rolls_back_every_message PASSED [ 71%]
+tests/python/integration/test_control_performance.py::test_cancel_and_control_restart_finish_and_accept_new_work PASSED [ 78%]
+tests/python/integration/test_control_performance.py::test_special_results_keep_forwarding_and_aggregation[special_correct.cpp-AC] PASSED [ 85%]
+tests/python/integration/test_control_performance.py::test_special_results_keep_forwarding_and_aggregation[special_wrong.cpp-WA] PASSED [ 92%]
+tests/python/integration/test_control_performance.py::test_two_dispatchers_reserve_at_most_capacity_and_release_without_heartbeat PASSED [100%]
+
+============================= 14 passed in 38.06s ==============================

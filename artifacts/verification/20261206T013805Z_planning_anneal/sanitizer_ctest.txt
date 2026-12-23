@@ -1,0 +1,83 @@
+Start testing: Dec 06 09:50 CST
+----------------------------------------------------------
+1/5 Testing: algoos_plan
+1/5 Test: algoos_plan
+Command: "/tmp/algoos_planning_p33/build-sanitize/algoos-plan-tests"
+Directory: /tmp/algoos_planning_p33/build-sanitize
+"algoos_plan" start time: Dec 06 09:50 CST
+Output:
+----------------------------------------------------------
+planner dependencies, cache, roles, memory and seed passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"algoos_plan" end time: Dec 06 09:50 CST
+"algoos_plan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: algoos_role_model
+2/5 Test: algoos_role_model
+Command: "/tmp/algoos_planning_p33/build-sanitize/algoos-role-model-tests" "/tmp/algoos_planning_p33/stage/planning/examples"
+Directory: /tmp/algoos_planning_p33/build-sanitize
+"algoos_role_model" start time: Dec 06 09:50 CST
+Output:
+----------------------------------------------------------
+P2 role-model checks passed: 72
+<end of output>
+Test time =   0.45 sec
+----------------------------------------------------------
+Test Passed.
+"algoos_role_model" end time: Dec 06 09:50 CST
+"algoos_role_model" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: algoos_role_evaluator
+3/5 Test: algoos_role_evaluator
+Command: "/tmp/algoos_planning_p33/build-sanitize/algoos-role-evaluator-tests" "/tmp/algoos_planning_p33/stage/planning/examples"
+Directory: /tmp/algoos_planning_p33/build-sanitize
+"algoos_role_evaluator" start time: Dec 06 09:50 CST
+Output:
+----------------------------------------------------------
+P3.1 evaluator checks passed: 1512
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"algoos_role_evaluator" end time: Dec 06 09:50 CST
+"algoos_role_evaluator" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: algoos_role_greedy
+4/5 Test: algoos_role_greedy
+Command: "/tmp/algoos_planning_p33/build-sanitize/algoos-role-greedy-tests" "/tmp/algoos_planning_p33/stage/planning/examples"
+Directory: /tmp/algoos_planning_p33/build-sanitize
+"algoos_role_greedy" start time: Dec 06 09:50 CST
+Output:
+----------------------------------------------------------
+P3.2 role-greedy checks passed: 478
+<end of output>
+Test time =   0.40 sec
+----------------------------------------------------------
+Test Passed.
+"algoos_role_greedy" end time: Dec 06 09:50 CST
+"algoos_role_greedy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: algoos_role_anneal
+5/5 Test: algoos_role_anneal
+Command: "/tmp/algoos_planning_p33/build-sanitize/algoos-role-anneal-tests" "/tmp/algoos_planning_p33/stage/planning/examples"
+Directory: /tmp/algoos_planning_p33/build-sanitize
+"algoos_role_anneal" start time: Dec 06 09:50 CST
+Output:
+----------------------------------------------------------
+P3.3 role-anneal checks passed: 965
+<end of output>
+Test time =   2.05 sec
+----------------------------------------------------------
+Test Passed.
+"algoos_role_anneal" end time: Dec 06 09:50 CST
+"algoos_role_anneal" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 06 09:50 CST

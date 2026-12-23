@@ -1,0 +1,106 @@
+{
+  "telemetry": {
+    "sample_count": 8,
+    "t_start": null,
+    "t_end": null,
+    "host_mem_used_gib_avg": 14551.77,
+    "host_mem_used_gib_peak": 14853.3
+  },
+  "domstats_delta": {
+    "vm_count": 9,
+    "total_vm_cpu_s": 803.56,
+    "exec_cpu_s": 379.47,
+    "data_or_domserver_cpu_s": 236.88,
+    "control_cpu_s": 187.21,
+    "exec_wr_mib": 36.98,
+    "exec_rd_mib": 64.7,
+    "exec_flushes": 282,
+    "data_or_domserver_wr_mib": 971.16,
+    "data_or_domserver_rd_mib": 3.17,
+    "data_or_domserver_flushes": 49042,
+    "per_vm": {
+      "a80-data": {
+        "cpu_s": 0.24,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-s4-exec01": {
+        "cpu_s": 232.54,
+        "wr_mib": 5.7,
+        "rd_mib": 63.28,
+        "flushes": 89,
+        "rx_mib": 1.0,
+        "tx_mib": 6.09
+      },
+      "a80-s4-data": {
+        "cpu_s": 236.64,
+        "wr_mib": 971.16,
+        "rd_mib": 3.17,
+        "flushes": 49042,
+        "rx_mib": 212.82,
+        "tx_mib": 235.94
+      },
+      "a80-s4-exec03": {
+        "cpu_s": 70.96,
+        "wr_mib": 14.41,
+        "rd_mib": 0.76,
+        "flushes": 91,
+        "rx_mib": 20.41,
+        "tx_mib": 24.26
+      },
+      "a80-s4-exec04": {
+        "cpu_s": 0.91,
+        "wr_mib": 1.85,
+        "rd_mib": 0.0,
+        "flushes": 9,
+        "rx_mib": 0.08,
+        "tx_mib": 0.19
+      },
+      "a80-control": {
+        "cpu_s": 0.23,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-s4-exec02": {
+        "cpu_s": 74.82,
+        "wr_mib": 15.02,
+        "rd_mib": 0.66,
+        "flushes": 93,
+        "rx_mib": 19.81,
+        "tx_mib": 23.67
+      },
+      "a80-exec": {
+        "cpu_s": 0.23,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-s4-control": {
+        "cpu_s": 186.98,
+        "wr_mib": 6.18,
+        "rd_mib": 0.0,
+        "flushes": 86,
+        "rx_mib": 196.73,
+        "tx_mib": 169.29
+      }
+    }
+  },
+  "db_reconcile": {
+    "outbox_total": 20124,
+    "outbox_unpublished": 0,
+    "db_total": 300,
+    "db_span_s": 230.333,
+    "db_drain_s": 228.215,
+    "db_turn_p50_s": 118.351,
+    "db_turn_p95_s": 217.886
+  },
+  "dj_reconcile": {}
+}

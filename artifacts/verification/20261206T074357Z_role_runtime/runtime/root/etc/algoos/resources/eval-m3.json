@@ -1,0 +1,16 @@
+{
+  "agent_service": "algoos-eval-agent@eval-m3.service",
+  "cache_bytes": 2147483648,
+  "cpu_cores": 1.0,
+  "cpu_period_us": 1000000,
+  "cpu_quota_us": 1000000,
+  "memory_max_bytes": 201326592,
+  "node_id": "eval-m3",
+  "overhead_memory_bytes": 67108864,
+  "role": "eval",
+  "slice": "algoos_6576616c2d6d33.slice",
+  "slots": 1,
+  "staging_max_bytes_per_job": 67108864,
+  "worker_service": "algoos-eval-worker@eval-m3.service",
+  "workload_memory_bytes": 134217728
+}

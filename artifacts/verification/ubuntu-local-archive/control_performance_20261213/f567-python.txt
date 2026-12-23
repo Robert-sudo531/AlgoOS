@@ -1,0 +1,16 @@
+.........................................................s.............. [ 23%]
+........................................................................ [ 46%]
+..................s..................................................... [ 69%]
+........................................................................ [ 92%]
+....................sss                                                  [100%]
+=============================== warnings summary ===============================
+../../../.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_domjudge_adapters.py:84: CF991 archives are external local data
+SKIPPED [1] tests/python/test_protocol.py:23: heartbeat uses the standalone model, not the message codec
+SKIPPED [3] tests/python/test_role_runtime.py:415: set ALGOOS_WORKER_BIN_DIR for native capability checks
+306 passed, 5 skipped, 24 deselected, 1 warning in 12.87s

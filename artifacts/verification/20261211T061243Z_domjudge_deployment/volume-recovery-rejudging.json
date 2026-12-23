@@ -1,0 +1,6 @@
+{
+  "action": "restart_same_submission",
+  "id": 42,
+  "http_status": 200,
+  "raw_response": "{\"progress\":100,\"log\":\"s42\",\"redirect\":null}{\"progress\":100,\"log\":\"\",\"redirect\":\"/jury/rejudgings/3\"}"
+}

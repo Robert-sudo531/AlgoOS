@@ -1,0 +1,119 @@
+{
+  "status": "PASSED",
+  "scope": "P3.1 given-candidate evaluator only",
+  "cli_scenarios": 15,
+  "python_policy_snapshots": 24,
+  "synthetic_operations": 270,
+  "results": [
+    {
+      "label": "given_reference",
+      "exit_code": 0,
+      "status": "evaluated",
+      "metrics": {
+        "estimated_makespan_ms": 21284.154047999997,
+        "estimated_download_bytes": 1280256,
+        "estimated_upload_bytes": 327680,
+        "local_object_bytes": 0
+      }
+    },
+    {
+      "label": "deterministic_repeat",
+      "exit_code": 0,
+      "status": "evaluated",
+      "metrics": {
+        "estimated_makespan_ms": 21284.154047999997,
+        "estimated_download_bytes": 1280256,
+        "estimated_upload_bytes": 327680,
+        "local_object_bytes": 0
+      }
+    },
+    {
+      "label": "synthetic_trace",
+      "exit_code": 0,
+      "status": "evaluated",
+      "metrics": {
+        "estimated_makespan_ms": 21284.154047999997,
+        "estimated_download_bytes": 1280256,
+        "estimated_upload_bytes": 327680,
+        "local_object_bytes": 0
+      }
+    },
+    {
+      "label": "original_P1_sample_needs_sizes",
+      "exit_code": 2,
+      "status": "needs_information",
+      "metrics": null
+    },
+    {
+      "label": "unknown_binary",
+      "exit_code": 2,
+      "status": "needs_information",
+      "metrics": null
+    },
+    {
+      "label": "unknown_answer",
+      "exit_code": 2,
+      "status": "needs_information",
+      "metrics": null
+    },
+    {
+      "label": "unknown_checker",
+      "exit_code": 2,
+      "status": "needs_information",
+      "metrics": null
+    },
+    {
+      "label": "boolean_binary",
+      "exit_code": 1,
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "normal_with_checker",
+      "exit_code": 1,
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "shared_cpu_exceeded",
+      "exit_code": 1,
+      "status": "infeasible",
+      "metrics": null
+    },
+    {
+      "label": "missing_special_role",
+      "exit_code": 1,
+      "status": "infeasible",
+      "metrics": null
+    },
+    {
+      "label": "wrong_hash",
+      "exit_code": 1,
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "uniform_arrivals",
+      "exit_code": 0,
+      "status": "evaluated",
+      "metrics": {
+        "estimated_makespan_ms": 21284.154047999997,
+        "estimated_download_bytes": 1280256,
+        "estimated_upload_bytes": 327680,
+        "local_object_bytes": 0
+      }
+    },
+    {
+      "label": "bounded_expansion",
+      "exit_code": 1,
+      "status": "model_limit",
+      "metrics": null
+    },
+    {
+      "label": "missing_plan_argument",
+      "exit_code": 1,
+      "status": "invalid_input",
+      "metrics": null
+    }
+  ]
+}

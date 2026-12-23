@@ -1,0 +1,106 @@
+{
+  "telemetry": {
+    "sample_count": 2,
+    "t_start": null,
+    "t_end": null,
+    "host_mem_used_gib_avg": 15608.59,
+    "host_mem_used_gib_peak": 16942.83
+  },
+  "domstats_delta": {
+    "vm_count": 9,
+    "total_vm_cpu_s": 743.72,
+    "exec_cpu_s": 599.43,
+    "data_or_domserver_cpu_s": 85.64,
+    "control_cpu_s": 58.65,
+    "exec_wr_mib": 79.64,
+    "exec_rd_mib": 64.08,
+    "exec_flushes": 56,
+    "data_or_domserver_wr_mib": 599.76,
+    "data_or_domserver_rd_mib": 3.0,
+    "data_or_domserver_flushes": 6772,
+    "per_vm": {
+      "a80-data": {
+        "cpu_s": 0.12,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-s4-data": {
+        "cpu_s": 85.52,
+        "wr_mib": 599.76,
+        "rd_mib": 3.0,
+        "flushes": 6772,
+        "rx_mib": 136.76,
+        "tx_mib": 179.41
+      },
+      "a80-s4-exec01": {
+        "cpu_s": 357.73,
+        "wr_mib": 8.01,
+        "rd_mib": 62.99,
+        "flushes": 14,
+        "rx_mib": 0.97,
+        "tx_mib": 5.92
+      },
+      "a80-control": {
+        "cpu_s": 0.12,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-exec": {
+        "cpu_s": 0.11,
+        "wr_mib": 0.0,
+        "rd_mib": 0.0,
+        "flushes": 0,
+        "rx_mib": 0.0,
+        "tx_mib": 0.0
+      },
+      "a80-s4-exec02": {
+        "cpu_s": 124.2,
+        "wr_mib": 29.56,
+        "rd_mib": 0.54,
+        "flushes": 16,
+        "rx_mib": 32.59,
+        "tx_mib": 16.35
+      },
+      "a80-s4-control": {
+        "cpu_s": 58.53,
+        "wr_mib": 2.3,
+        "rd_mib": 0.25,
+        "flushes": 14,
+        "rx_mib": 112.24,
+        "tx_mib": 108.09
+      },
+      "a80-s4-exec03": {
+        "cpu_s": 116.95,
+        "wr_mib": 31.42,
+        "rd_mib": 0.54,
+        "flushes": 18,
+        "rx_mib": 34.46,
+        "tx_mib": 17.02
+      },
+      "a80-s4-exec04": {
+        "cpu_s": 0.44,
+        "wr_mib": 10.65,
+        "rd_mib": 0.0,
+        "flushes": 8,
+        "rx_mib": 0.02,
+        "tx_mib": 0.04
+      }
+    }
+  },
+  "db_reconcile": {
+    "outbox_total": 20124,
+    "outbox_unpublished": 0,
+    "db_total": 300,
+    "db_span_s": 36.353,
+    "db_drain_s": 33.608,
+    "db_turn_p50_s": 16.542,
+    "db_turn_p95_s": 32.23
+  },
+  "dj_reconcile": {}
+}

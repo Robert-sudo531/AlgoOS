@@ -1,0 +1,19 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "2.5.1")
+-- Checking for module 'json-c'
+--   Found json-c, version 0.18
+-- Checking for module 'libseccomp'
+--   Found libseccomp, version 2.6.0
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Checking for module 'json-c'
+--   Found json-c, version 0.18
+-- Configuring done (1.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/build

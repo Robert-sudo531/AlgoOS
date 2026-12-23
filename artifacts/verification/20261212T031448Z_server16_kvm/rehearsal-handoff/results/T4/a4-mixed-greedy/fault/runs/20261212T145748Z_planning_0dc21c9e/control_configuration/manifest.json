@@ -1,0 +1,12 @@
+{
+  "deployment_executed": false,
+  "destinations": {
+    "control-mode.env": "/etc/algoos/control-mode.env",
+    "role_roster.json": "/etc/algoos/role_roster.json"
+  },
+  "instance_count": 4,
+  "kind": "control_role_configuration",
+  "roster_sha256": "sha256:879c0afe777ccc3449482077670a419d935b5a6450fcad9a715eba481170968c",
+  "status": "prepared",
+  "version": 1
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "prepared"
+  },
+  {
+    "detail": {
+      "elapsed_seconds": 0.061132421999900544,
+      "samples": [
+        {
+          "busy_nodes": 0,
+          "cases": 0,
+          "inflight_submissions": 0,
+          "jobs": 0,
+          "unpublished": 0
+        }
+      ]
+    },
+    "machine_id": "local-host",
+    "phase": "drained"
+  },
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "files_applied"
+  },
+  {
+    "detail": {
+      "deployment_executed": true,
+      "error": "test-injected failure after writing new files",
+      "rollback_errors": [],
+      "status": "rolled_back",
+      "transaction_id": "96d18a59804f45849dcdf80e4c895dd0"
+    },
+    "machine_id": null,
+    "phase": "rolled_back"
+  }
+]

@@ -1,0 +1,251 @@
+{
+  "kind": "role_greedy_comparison",
+  "version": 2,
+  "status": "ready",
+  "input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+  "objective": "estimated_makespan_ms",
+  "deployment_executed": false,
+  "requested_variant": "best",
+  "evaluations_per_variant": 32,
+  "evaluations": 9,
+  "selected_variant": "balanced",
+  "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+  "estimated_metrics": {
+    "estimated_makespan_ms": 14348.345521777777,
+    "estimated_download_bytes": 1337856
+  },
+  "variants": [
+    {
+      "variant": "balanced",
+      "status": "ready",
+      "stop_reason": "no improving evaluated add/remove move",
+      "construction_steps": 3,
+      "evaluations": 3,
+      "refinement_rounds": 2,
+      "initial_metrics": {
+        "estimated_makespan_ms": 18087.45486933332,
+        "estimated_download_bytes": 870656
+      },
+      "best_metrics": {
+        "estimated_makespan_ms": 14348.345521777777,
+        "estimated_download_bytes": 1337856
+      },
+      "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+      "trials": [
+        {
+          "move": "initial",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c1963da02b531cc749f9875c0db16acd5d6c51e122044b4c18f1b9dd699f82d2",
+          "estimated_makespan_ms": 18087.45486933332
+        },
+        {
+          "move": "worker-b roles=6",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+          "estimated_makespan_ms": 14348.345521777777
+        },
+        {
+          "move": "worker-a roles=1",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c5ea038b4d5f4f81bf51956b4b486ba3e1b3b08e1d4cb537e5145722067756e2",
+          "estimated_makespan_ms": 18932.209395200007
+        }
+      ]
+    },
+    {
+      "variant": "compute_first",
+      "status": "ready",
+      "stop_reason": "no improving evaluated add/remove move",
+      "construction_steps": 3,
+      "evaluations": 3,
+      "refinement_rounds": 2,
+      "initial_metrics": {
+        "estimated_makespan_ms": 18087.45486933332,
+        "estimated_download_bytes": 870656
+      },
+      "best_metrics": {
+        "estimated_makespan_ms": 14348.345521777777,
+        "estimated_download_bytes": 1337856
+      },
+      "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+      "trials": [
+        {
+          "move": "initial",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c1963da02b531cc749f9875c0db16acd5d6c51e122044b4c18f1b9dd699f82d2",
+          "estimated_makespan_ms": 18087.45486933332
+        },
+        {
+          "move": "worker-b roles=6",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+          "estimated_makespan_ms": 14348.345521777777
+        },
+        {
+          "move": "worker-a roles=1",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c5ea038b4d5f4f81bf51956b4b486ba3e1b3b08e1d4cb537e5145722067756e2",
+          "estimated_makespan_ms": 18932.209395200007
+        }
+      ]
+    },
+    {
+      "variant": "network_first",
+      "status": "ready",
+      "stop_reason": "no improving evaluated add/remove move",
+      "construction_steps": 3,
+      "evaluations": 3,
+      "refinement_rounds": 2,
+      "initial_metrics": {
+        "estimated_makespan_ms": 18087.45486933332,
+        "estimated_download_bytes": 870656
+      },
+      "best_metrics": {
+        "estimated_makespan_ms": 14348.345521777777,
+        "estimated_download_bytes": 1337856
+      },
+      "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+      "trials": [
+        {
+          "move": "initial",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c1963da02b531cc749f9875c0db16acd5d6c51e122044b4c18f1b9dd699f82d2",
+          "estimated_makespan_ms": 18087.45486933332
+        },
+        {
+          "move": "worker-b roles=6",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+          "estimated_makespan_ms": 14348.345521777777
+        },
+        {
+          "move": "worker-a roles=1",
+          "status": "evaluated",
+          "configuration_sha256": "sha256:c5ea038b4d5f4f81bf51956b4b486ba3e1b3b08e1d4cb537e5145722067756e2",
+          "estimated_makespan_ms": 18932.209395200007
+        }
+      ]
+    }
+  ],
+  "plan": {
+    "kind": "role_deployment_plan",
+    "version": 2,
+    "example_only": false,
+    "input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+    "algorithm": "greedy",
+    "variant": "balanced",
+    "seed": 0,
+    "iterations": 9,
+    "runtime_policy": "cache_aware",
+    "status": "ready",
+    "machines": [
+      {
+        "machine_id": "control-host",
+        "fixed_roles": [
+          "control"
+        ],
+        "allocations": []
+      },
+      {
+        "machine_id": "data-host",
+        "fixed_roles": [
+          "data"
+        ],
+        "allocations": []
+      },
+      {
+        "machine_id": "worker-a",
+        "fixed_roles": [],
+        "allocations": [
+          {
+            "role": "compile",
+            "node_id": "compile-m3",
+            "cpu_cores": 1.5,
+            "memory_bytes": 536870912,
+            "slots": 2,
+            "cache_bytes": 0
+          },
+          {
+            "role": "eval",
+            "node_id": "eval-m3",
+            "cpu_cores": 1.0,
+            "memory_bytes": 134217728,
+            "slots": 1,
+            "cache_bytes": 2147483648
+          }
+        ]
+      },
+      {
+        "machine_id": "worker-b",
+        "fixed_roles": [],
+        "allocations": [
+          {
+            "role": "eval",
+            "node_id": "eval-m4",
+            "cpu_cores": 1.0,
+            "memory_bytes": 134217728,
+            "slots": 1,
+            "cache_bytes": 1514173881
+          },
+          {
+            "role": "special",
+            "node_id": "special-m4",
+            "cpu_cores": 0.5,
+            "memory_bytes": 33554432,
+            "slots": 1,
+            "cache_bytes": 633309767
+          }
+        ]
+      }
+    ],
+    "estimated_metrics": {
+      "estimated_makespan_ms": 14348.345521777777,
+      "estimated_download_bytes": 1337856
+    },
+    "assumptions": [
+      {
+        "path": "/workload",
+        "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+        "value": "synthetic_all_cases"
+      },
+      {
+        "path": "/runtime_policy",
+        "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+        "value": "ideal_heartbeat"
+      },
+      {
+        "path": "/machines",
+        "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+        "value": "processor_sharing"
+      },
+      {
+        "path": "/workload/cache_state",
+        "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+        "value": "cold_fifo"
+      },
+      {
+        "path": "/machines",
+        "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+        "value": "shared_data_link"
+      },
+      {
+        "path": "/machines",
+        "basis": "P3.2 deterministic greedy: minimal role cover, CPU growth then bounded add/remove improvement; predictions require P4 environment checks",
+        "value": {
+          "selection": "best",
+          "evaluations_per_variant": 32,
+          "construction_steps": 4096,
+          "refinement_rounds": 4,
+          "max_operations": 20000,
+          "max_dispatch_comparisons": 5000000,
+          "cpu_growth_cores": 0.5,
+          "cache_policy": "per-host working-set weights; compile gets zero cache"
+        }
+      }
+    ],
+    "missing_fields": [],
+    "diagnostics": [
+      "search_status=ready; runtime control remains cache_aware; P3.3 annealing and P4 deployment integration not run"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "agent_service": "algoos-eval-agent@eval-m6-p16.service",
+  "cache_bytes": 984781592,
+  "cpu_cores": 0.5,
+  "cpu_period_us": 1000000,
+  "cpu_quota_us": 500000,
+  "memory_max_bytes": 201326592,
+  "node_id": "eval-m6-p16",
+  "overhead_memory_bytes": 134217728,
+  "role": "eval",
+  "slice": "algoos_6576616c2d6d362d703136.slice",
+  "slots": 1,
+  "staging_max_bytes_per_job": 67108864,
+  "worker_service": "algoos-eval-worker@eval-m6-p16.service",
+  "workload_memory_bytes": 67108864
+}

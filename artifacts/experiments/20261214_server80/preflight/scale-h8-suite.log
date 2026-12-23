@@ -1,0 +1,2531 @@
+=== PART 1: 4-VM SATURATED SCALING CURVE (X8 -> X16 -> X32 -> X56) + A4 ON W300 BURST (speed=1000) ===
+--- Building 4-VM topology vcpu=2 (scale-X8) ---
+{"domain": "a80-s4-control", "cpus": [6, 7, 46, 47], "memory_gib": 12, "ip": "10.77.0.10", "data_gb": 0}
+{"domain": "a80-s4-data", "cpus": [8, 9, 10, 11, 48, 49, 50, 51], "memory_gib": 28, "ip": "10.77.0.20", "data_gb": 40}
+{"domain": "a80-s4-exec01", "cpus": [12, 52], "memory_gib": 32, "ip": "10.77.0.51", "data_gb": 0}
+{"domain": "a80-s4-exec02", "cpus": [19, 59], "memory_gib": 32, "ip": "10.77.0.52", "data_gb": 0}
+{"domain": "a80-s4-exec03", "cpus": [26, 66], "memory_gib": 32, "ip": "10.77.0.53", "data_gb": 0}
+{"domain": "a80-s4-exec04", "cpus": [33, 73], "memory_gib": 32, "ip": "10.77.0.54", "data_gb": 0}
+Domain 'a80-s4-control' started
+
+Domain 'a80-s4-data' started
+
+Domain 'a80-s4-exec01' started
+
+Domain 'a80-s4-exec02' started
+
+Domain 'a80-s4-exec03' started
+
+Domain 'a80-s4-exec04' started
+
+a80-s4-exec04
+2
+a80-s4-exec03
+2
+a80-s4-exec01
+2
+a80-s4-control
+a80-s4-data
+4
+8
+a80-s4-exec02
+2
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/10485760                 done                            
+Creating filesystem with 10485760 4k blocks and 2621440 inodes
+Filesystem UUID: e8c4b592-4ced-48a9-87cc-73f0fe7abf68
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624
+
+Allocating group tables:   0/320       done                            
+Writing inode tables:   0/320       done                            
+Creating journal (65536 blocks): done
+Writing superblocks and filesystem accounting information:   0/320       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: postgres:17-alpine
+Loaded image: redis:7.4-alpine
+Loaded image: nats:2.11-alpine
+Loaded image ID: sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c
+Loaded image ID: sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0
+Loaded image ID: sha256:b2c7ef2d2b735068633f2dc9012ce5189e5f006096b6dad5ecff36dd3c6eb9b6
+Loaded image ID: sha256:946e5066864985749a8b3e478e354194c22cadecab5dce241fd2792b4d3f7bd4
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-nats-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-minio-1  Started
+ Container algoos-data-postgres-1  Started
+=== APPLY PROFILE scale-X8 (execs=4, overrides=) ===
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Volume algoos-data_pgdata  Removing
+ Volume algoos-data_miniodata  Removing
+ Volume algoos-data_natsdata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_natsdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-minio-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Started
+ Container algoos-data-minio-1  Started
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-nats-1  Started
+{
+  "mode": "fixed",
+  "solve_s": 4.778,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 33981.77646399993,
+    "estimated_download_bytes": 4376881
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-s-01",
+        "slots": 1,
+        "cpu_cores": 1,
+        "memory_bytes": 25769803776,
+        "cache_bytes": 2147483648
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-01",
+        "slots": 1,
+        "cpu_cores": 1,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec03": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-02",
+        "slots": 1,
+        "cpu_cores": 1,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec04": [
+      {
+        "role": "special",
+        "node_id": "special-80-s-01",
+        "slots": 1,
+        "cpu_cores": 1,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 2147483648
+      }
+    ]
+  }
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-s-01.service' → '/etc/systemd/system/algoos-special-worker@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-s-01.service' → '/etc/systemd/system/algoos-special-agent@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-02.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:a46779fa59b50bfa44ca1e41a37839dc2a3c54fabc4670f8859390ade8561a15", "machine_id": "exec01", "node_ids": ["compile-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:65681a94d620661030ec22122b91622a7df57f39298da3616c3e9c3e44ec6e3c", "machine_id": "exec02", "node_ids": ["eval-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:cfc7682179f21bd6ecb7cc5d2ab1631caafff855787368df8e3fd7f4408a7855", "machine_id": "exec04", "node_ids": ["special-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:37c540d1649fa6f8eae952700817862657772f69f30eebdb45bfb99db2f54916", "machine_id": "exec03", "node_ids": ["eval-80-s-02"], "deployment_executed": true}
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+AssertionError: obs={} expected={'compile-80-s-01': ('compile', 1), 'eval-80-s-01': ('eval', 1), 'eval-80-s-02': ('eval', 1), 'special-80-s-01': ('special', 1)}
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "/opt/algoos/.venv/lib/python3.13/site-packages/psycopg/connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.errors.ConnectionTimeout: connection timeout expired
+READY_OK nodes=4 total_slots=4
+Running as unit: algoos-telemetry-scale-burst300-01-X8.service; invocation ID: 1b6c968de2cc4f218f556d43a48358e4
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "RE": 2, "WA": 12, "CE": 2}, "points_by_eval_node": {"eval-80-s-01": 9712, "eval-80-s-02": 10112}, "algoos_point_cache_hits": {"False": 1135, "True": 18689}, "first_send_to_last_observed_s": 231.3657674549977, "drain_s": 229.20025464399805, "points_s": 85.68251136744294, "first_half_points_s": 82.53413490310463, "second_half_points_s": 89.08631982169017, "send_lateness_p95_s": 1.9822723040069685, "turnaround_p50_s": 119.1328593520011, "turnaround_p95_s": 218.29588669500663, "turnaround_p99_s": 226.21608558899607, "post_drain_export_s": 2.190762390004238}
+=== COMPLETED scale-burst300-01-X8 ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "RE": 2,
+    "WA": 12,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-80-s-01": 9712,
+    "eval-80-s-02": 10112
+  },
+  "algoos_point_cache_hits": {
+    "False": 1135,
+    "True": 18689
+  },
+  "first_send_to_last_observed_s": 231.3657674549977,
+  "drain_s": 229.20025464399805,
+  "points_s": 85.68251136744294,
+  "first_half_points_s": 82.53413490310463,
+  "second_half_points_s": 89.08631982169017,
+  "send_lateness_p95_s": 1.9822723040069685,
+  "turnaround_p50_s": 119.1328593520011,
+  "turnaround_p95_s": 218.29588669500663,
+  "turnaround_p99_s": 226.21608558899607,
+  "post_drain_export_s": 2.190762390004238
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     2
+ FINAL  | WA      |    12
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |   230.333 |    228.215 |       118.351 |       217.886
+(1 row)
+
+--- Building 4-VM topology vcpu=4 (scale-X16) ---
+{"domain": "a80-s4-control", "cpus": [6, 7, 46, 47], "memory_gib": 12, "ip": "10.77.0.10", "data_gb": 0}
+{"domain": "a80-s4-data", "cpus": [8, 9, 10, 11, 48, 49, 50, 51], "memory_gib": 28, "ip": "10.77.0.20", "data_gb": 40}
+{"domain": "a80-s4-exec01", "cpus": [12, 52, 13, 53], "memory_gib": 32, "ip": "10.77.0.51", "data_gb": 0}
+{"domain": "a80-s4-exec02", "cpus": [19, 59, 20, 60], "memory_gib": 32, "ip": "10.77.0.52", "data_gb": 0}
+{"domain": "a80-s4-exec03", "cpus": [26, 66, 27, 67], "memory_gib": 32, "ip": "10.77.0.53", "data_gb": 0}
+{"domain": "a80-s4-exec04", "cpus": [33, 73, 34, 74], "memory_gib": 32, "ip": "10.77.0.54", "data_gb": 0}
+Domain 'a80-s4-control' started
+
+Domain 'a80-s4-data' started
+
+Domain 'a80-s4-exec01' started
+
+Domain 'a80-s4-exec02' started
+
+Domain 'a80-s4-exec03' started
+
+Domain 'a80-s4-exec04' started
+
+a80-s4-exec03
+4
+a80-s4-exec04
+4
+a80-s4-data
+8
+a80-s4-control
+4
+a80-s4-exec01
+4
+a80-s4-exec02
+4
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/10485760                 done                            
+Creating filesystem with 10485760 4k blocks and 2621440 inodes
+Filesystem UUID: 0c159378-c87f-426c-9e76-1dc20618c37a
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624
+
+Allocating group tables:   0/320       done                            
+Writing inode tables:   0/320       done                            
+Creating journal (65536 blocks): done
+Writing superblocks and filesystem accounting information:   0/320       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: postgres:17-alpine
+Loaded image: redis:7.4-alpine
+Loaded image: nats:2.11-alpine
+Loaded image ID: sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c
+Loaded image ID: sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0
+Loaded image ID: sha256:b2c7ef2d2b735068633f2dc9012ce5189e5f006096b6dad5ecff36dd3c6eb9b6
+Loaded image ID: sha256:946e5066864985749a8b3e478e354194c22cadecab5dce241fd2792b4d3f7bd4
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-minio-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-postgres-1  Started
+=== APPLY PROFILE scale-X16 (execs=4, overrides=) ===
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Volume algoos-data_miniodata  Removing
+ Volume algoos-data_natsdata  Removing
+ Volume algoos-data_pgdata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_natsdata  Removed
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_miniodata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-postgres-1  Started
+{
+  "mode": "fixed",
+  "solve_s": 4.566,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 11514.214415999995,
+    "estimated_download_bytes": 12151837
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-s-01",
+        "slots": 3,
+        "cpu_cores": 3,
+        "memory_bytes": 25769803776,
+        "cache_bytes": 2147483648
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-01",
+        "slots": 3,
+        "cpu_cores": 3,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec03": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-02",
+        "slots": 3,
+        "cpu_cores": 3,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec04": [
+      {
+        "role": "special",
+        "node_id": "special-80-s-01",
+        "slots": 3,
+        "cpu_cores": 3,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 2147483648
+      }
+    ]
+  }
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-s-01.service' → '/etc/systemd/system/algoos-special-worker@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-s-01.service' → '/etc/systemd/system/algoos-special-agent@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-01.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:20017b7c94c5fc45775cd6eeff4cd768b107a96c7e8e2fd37248ef1e688a0a67", "machine_id": "exec03", "node_ids": ["eval-80-s-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:d07c7f0113b8198c99dc22e6dc71ad780bdfece48008925216cda6d0dfdf8cb5", "machine_id": "exec04", "node_ids": ["special-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:dc1f8b2ab82ffdf9752f9f295084af0e90fcbdd8986f0644a2893dc1586f8313", "machine_id": "exec01", "node_ids": ["compile-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:af8c46fb0c3f2a806385ee90eb0c9a9b6e144e78511e06ecb91e54bff1155164", "machine_id": "exec02", "node_ids": ["eval-80-s-01"], "deployment_executed": true}
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+AssertionError: obs={} expected={'compile-80-s-01': ('compile', 3), 'eval-80-s-01': ('eval', 3), 'eval-80-s-02': ('eval', 3), 'special-80-s-01': ('special', 3)}
+READY_OK nodes=4 total_slots=12
+Running as unit: algoos-telemetry-scale-burst300-01-X16.service; invocation ID: b23de0f7ed4d4c8bba0767da7248ff14
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "WA": 11, "RE": 3, "CE": 2}, "points_by_eval_node": {"eval-80-s-01": 8653, "eval-80-s-02": 11171}, "algoos_point_cache_hits": {"False": 1945, "True": 17879}, "first_send_to_last_observed_s": 105.16514703699795, "drain_s": 102.86406980500033, "points_s": 188.50351621745708, "first_half_points_s": 180.49655495801926, "second_half_points_s": 197.3113140811335, "send_lateness_p95_s": 2.1042221089974045, "turnaround_p50_s": 54.010856528999284, "turnaround_p95_s": 98.04120517199772, "turnaround_p99_s": 101.95590144100424, "post_drain_export_s": 2.2956220889973338}
+=== COMPLETED scale-burst300-01-X16 ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "WA": 11,
+    "RE": 3,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-80-s-01": 8653,
+    "eval-80-s-02": 11171
+  },
+  "algoos_point_cache_hits": {
+    "False": 1945,
+    "True": 17879
+  },
+  "first_send_to_last_observed_s": 105.16514703699795,
+  "drain_s": 102.86406980500033,
+  "points_s": 188.50351621745708,
+  "first_half_points_s": 180.49655495801926,
+  "second_half_points_s": 197.3113140811335,
+  "send_lateness_p95_s": 2.1042221089974045,
+  "turnaround_p50_s": 54.010856528999284,
+  "turnaround_p95_s": 98.04120517199772,
+  "turnaround_p99_s": 101.95590144100424,
+  "post_drain_export_s": 2.2956220889973338
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     3
+ FINAL  | WA      |    11
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |   104.641 |    102.393 |        53.294 |        97.816
+(1 row)
+
+--- Building 4-VM topology vcpu=8 (scale-X32) ---
+{"domain": "a80-s4-control", "cpus": [6, 7, 46, 47], "memory_gib": 12, "ip": "10.77.0.10", "data_gb": 0}
+{"domain": "a80-s4-data", "cpus": [8, 9, 10, 11, 48, 49, 50, 51], "memory_gib": 28, "ip": "10.77.0.20", "data_gb": 40}
+{"domain": "a80-s4-exec01", "cpus": [12, 52, 13, 53, 14, 54, 15, 55], "memory_gib": 32, "ip": "10.77.0.51", "data_gb": 0}
+{"domain": "a80-s4-exec02", "cpus": [19, 59, 20, 60, 21, 61, 22, 62], "memory_gib": 32, "ip": "10.77.0.52", "data_gb": 0}
+{"domain": "a80-s4-exec03", "cpus": [26, 66, 27, 67, 28, 68, 29, 69], "memory_gib": 32, "ip": "10.77.0.53", "data_gb": 0}
+{"domain": "a80-s4-exec04", "cpus": [33, 73, 34, 74, 35, 75, 36, 76], "memory_gib": 32, "ip": "10.77.0.54", "data_gb": 0}
+Domain 'a80-s4-control' started
+
+Domain 'a80-s4-data' started
+
+Domain 'a80-s4-exec01' started
+
+Domain 'a80-s4-exec02' started
+
+Domain 'a80-s4-exec03' started
+
+Domain 'a80-s4-exec04' started
+
+a80-s4-exec04
+8
+a80-s4-exec03
+8
+a80-s4-exec02
+8
+a80-s4-data
+8
+a80-s4-exec01
+8
+a80-s4-control
+4
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/10485760                 done                            
+Creating filesystem with 10485760 4k blocks and 2621440 inodes
+Filesystem UUID: e40150e3-f75d-496c-b708-7fbae77206e7
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624
+
+Allocating group tables:   0/320       done                            
+Writing inode tables:   0/320       done                            
+Creating journal (65536 blocks): done
+Writing superblocks and filesystem accounting information:   0/320       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: postgres:17-alpine
+Loaded image: redis:7.4-alpine
+Loaded image: nats:2.11-alpine
+Loaded image ID: sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c
+Loaded image ID: sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0
+Loaded image ID: sha256:b2c7ef2d2b735068633f2dc9012ce5189e5f006096b6dad5ecff36dd3c6eb9b6
+Loaded image ID: sha256:946e5066864985749a8b3e478e354194c22cadecab5dce241fd2792b4d3f7bd4
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-minio-1  Started
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-nats-1  Started
+=== APPLY PROFILE scale-X32 (execs=4, overrides=) ===
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Volume algoos-data_miniodata  Removing
+ Volume algoos-data_natsdata  Removing
+ Volume algoos-data_pgdata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_natsdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-minio-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-nats-1  Started
+{
+  "mode": "fixed",
+  "solve_s": 4.496,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 5332.109223999946,
+    "estimated_download_bytes": 26160282
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-s-01",
+        "slots": 7,
+        "cpu_cores": 7,
+        "memory_bytes": 25769803776,
+        "cache_bytes": 2147483648
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-01",
+        "slots": 7,
+        "cpu_cores": 7,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec03": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-02",
+        "slots": 7,
+        "cpu_cores": 7,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec04": [
+      {
+        "role": "special",
+        "node_id": "special-80-s-01",
+        "slots": 7,
+        "cpu_cores": 7,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 2147483648
+      }
+    ]
+  }
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-s-01.service' → '/etc/systemd/system/algoos-special-worker@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-s-01.service' → '/etc/systemd/system/algoos-special-agent@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-01.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:e2fcd4ffb1afe7c717c3d70677cf1727631516879697810adbf08152bc914872", "machine_id": "exec01", "node_ids": ["compile-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:37c3ae13a1741124e60ae8c56d5d8cd3799d9b25ac511f3d48919ba5833a22b8", "machine_id": "exec03", "node_ids": ["eval-80-s-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:17b34961322a7ecfa00dd666132bd4adfd33e2b3a58a3b259b5df4ef7b7d0b15", "machine_id": "exec04", "node_ids": ["special-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:2af2e0dcfcee946c6802211c47acc871e5dae2dd47bb06cf2e596222a1a0ad0f", "machine_id": "exec02", "node_ids": ["eval-80-s-01"], "deployment_executed": true}
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+AssertionError: obs={'compile-80-s-01': ('compile', 7), 'eval-80-s-02': ('eval', 7)} expected={'compile-80-s-01': ('compile', 7), 'eval-80-s-01': ('eval', 7), 'eval-80-s-02': ('eval', 7), 'special-80-s-01': ('special', 7)}
+READY_OK nodes=4 total_slots=28
+Running as unit: algoos-telemetry-scale-burst300-01-X32.service; invocation ID: f39a9393c47b44f9a9cdb41b6fe6049c
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "WA": 12, "RE": 2, "CE": 2}, "points_by_eval_node": {"eval-80-s-01": 9302, "eval-80-s-02": 10522}, "algoos_point_cache_hits": {"False": 2558, "True": 17266}, "first_send_to_last_observed_s": 52.08665032900171, "drain_s": 49.34077147600328, "points_s": 380.59656120681746, "first_half_points_s": 367.0474933538866, "second_half_points_s": 395.2332455099206, "send_lateness_p95_s": 2.5455898300005937, "turnaround_p50_s": 26.691553324999404, "turnaround_p95_s": 47.42075678399851, "turnaround_p99_s": 48.44878499000333, "post_drain_export_s": 2.2939009420006187}
+=== COMPLETED scale-burst300-01-X32 ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "WA": 12,
+    "RE": 2,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-80-s-01": 9302,
+    "eval-80-s-02": 10522
+  },
+  "algoos_point_cache_hits": {
+    "False": 2558,
+    "True": 17266
+  },
+  "first_send_to_last_observed_s": 52.08665032900171,
+  "drain_s": 49.34077147600328,
+  "points_s": 380.59656120681746,
+  "first_half_points_s": 367.0474933538866,
+  "second_half_points_s": 395.2332455099206,
+  "send_lateness_p95_s": 2.5455898300005937,
+  "turnaround_p50_s": 26.691553324999404,
+  "turnaround_p95_s": 47.42075678399851,
+  "turnaround_p99_s": 48.44878499000333,
+  "post_drain_export_s": 2.2939009420006187
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     2
+ FINAL  | WA      |    12
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |    51.522 |     48.818 |        25.691 |        46.683
+(1 row)
+
+--- Building 4-VM topology vcpu=14 (scale-X56) ---
+{"domain": "a80-s4-control", "cpus": [6, 7, 46, 47], "memory_gib": 12, "ip": "10.77.0.10", "data_gb": 0}
+{"domain": "a80-s4-data", "cpus": [8, 9, 10, 11, 48, 49, 50, 51], "memory_gib": 28, "ip": "10.77.0.20", "data_gb": 40}
+{"domain": "a80-s4-exec01", "cpus": [12, 52, 13, 53, 14, 54, 15, 55, 16, 56, 17, 57, 18, 58], "memory_gib": 32, "ip": "10.77.0.51", "data_gb": 0}
+{"domain": "a80-s4-exec02", "cpus": [19, 59, 20, 60, 21, 61, 22, 62, 23, 63, 24, 64, 25, 65], "memory_gib": 32, "ip": "10.77.0.52", "data_gb": 0}
+{"domain": "a80-s4-exec03", "cpus": [26, 66, 27, 67, 28, 68, 29, 69, 30, 70, 31, 71, 32, 72], "memory_gib": 32, "ip": "10.77.0.53", "data_gb": 0}
+{"domain": "a80-s4-exec04", "cpus": [33, 73, 34, 74, 35, 75, 36, 76, 37, 77, 38, 78, 39, 79], "memory_gib": 32, "ip": "10.77.0.54", "data_gb": 0}
+Domain 'a80-s4-control' started
+
+Domain 'a80-s4-data' started
+
+Domain 'a80-s4-exec01' started
+
+Domain 'a80-s4-exec02' started
+
+Domain 'a80-s4-exec03' started
+
+Domain 'a80-s4-exec04' started
+
+a80-s4-exec03
+14
+a80-s4-exec01
+14
+a80-s4-data
+8
+a80-s4-exec04
+a80-s4-control
+14
+4
+a80-s4-exec02
+14
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/10485760                 done                            
+Creating filesystem with 10485760 4k blocks and 2621440 inodes
+Filesystem UUID: dc5f7431-14a5-4d8c-83df-cbdb11a414f7
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624
+
+Allocating group tables:   0/320       done                            
+Writing inode tables:   0/320       done                            
+Creating journal (65536 blocks): done
+Writing superblocks and filesystem accounting information:   0/320       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: postgres:17-alpine
+Loaded image: redis:7.4-alpine
+Loaded image: nats:2.11-alpine
+Loaded image ID: sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c
+Loaded image ID: sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0
+Loaded image ID: sha256:b2c7ef2d2b735068633f2dc9012ce5189e5f006096b6dad5ecff36dd3c6eb9b6
+Loaded image ID: sha256:946e5066864985749a8b3e478e354194c22cadecab5dce241fd2792b4d3f7bd4
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-minio-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Started
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-minio-1  Started
+=== APPLY PROFILE scale-X56 (execs=4, overrides=) ===
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Volume algoos-data_pgdata  Removing
+ Volume algoos-data_miniodata  Removing
+ Volume algoos-data_natsdata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_natsdata  Removed
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_pgdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-minio-1  Started
+ Container algoos-data-postgres-1  Started
+{
+  "mode": "fixed",
+  "solve_s": 5.12,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 4670.992975999954,
+    "estimated_download_bytes": 46234778
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-s-01",
+        "slots": 12,
+        "cpu_cores": 12,
+        "memory_bytes": 25769803776,
+        "cache_bytes": 2147483648
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-01",
+        "slots": 12,
+        "cpu_cores": 12,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec03": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-s-02",
+        "slots": 12,
+        "cpu_cores": 12,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 4294967296
+      }
+    ],
+    "exec04": [
+      {
+        "role": "special",
+        "node_id": "special-80-s-01",
+        "slots": 12,
+        "cpu_cores": 12,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 2147483648
+      }
+    ]
+  }
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-s-01.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-s-01.service' → '/etc/systemd/system/algoos-special-worker@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-s-01.service' → '/etc/systemd/system/algoos-special-agent@special-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-02.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-s-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-s-01.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-s-01.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:92bb0d1442f181db82b16158ea89b28b90da4ad1ad773b6aa50fefbdeaec4b81", "machine_id": "exec01", "node_ids": ["compile-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:d43f76d1c3cf818a9277b227dd83cb3e1d42d193b79653cf97f049eb66d3d09c", "machine_id": "exec04", "node_ids": ["special-80-s-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:d11b9920cc23c237ca402787b8129527501f53d082495cce0ee0b95a18ad4143", "machine_id": "exec03", "node_ids": ["eval-80-s-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:4f725640c7b116797ea8f5662e2eb5490b743e9b22b47c36c764d83d51ab2ba8", "machine_id": "exec02", "node_ids": ["eval-80-s-01"], "deployment_executed": true}
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+AssertionError: obs={'compile-80-s-01': ('compile', 12)} expected={'compile-80-s-01': ('compile', 12), 'eval-80-s-01': ('eval', 12), 'eval-80-s-02': ('eval', 12), 'special-80-s-01': ('special', 12)}
+READY_OK nodes=4 total_slots=48
+Running as unit: algoos-telemetry-scale-burst300-01-X56.service; invocation ID: f2b5ca65b733436c9c8814bebb7c23f7
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "WA": 11, "RE": 3, "CE": 2}, "points_by_eval_node": {"eval-80-s-01": 9702, "eval-80-s-02": 10122}, "algoos_point_cache_hits": {"False": 2769, "True": 17055}, "first_send_to_last_observed_s": 37.05799445700541, "drain_s": 34.26040397200268, "points_s": 534.9453010199933, "first_half_points_s": 550.8192122045893, "second_half_points_s": 519.9047541321255, "send_lateness_p95_s": 2.5690725569966015, "turnaround_p50_s": 17.558552239002893, "turnaround_p95_s": 32.408029452002665, "turnaround_p99_s": 34.31277659600164, "post_drain_export_s": 2.2403934079993633}
+=== COMPLETED scale-burst300-01-X56 ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "WA": 11,
+    "RE": 3,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-80-s-01": 9702,
+    "eval-80-s-02": 10122
+  },
+  "algoos_point_cache_hits": {
+    "False": 2769,
+    "True": 17055
+  },
+  "first_send_to_last_observed_s": 37.05799445700541,
+  "drain_s": 34.26040397200268,
+  "points_s": 534.9453010199933,
+  "first_half_points_s": 550.8192122045893,
+  "second_half_points_s": 519.9047541321255,
+  "send_lateness_p95_s": 2.5690725569966015,
+  "turnaround_p50_s": 17.558552239002893,
+  "turnaround_p95_s": 32.408029452002665,
+  "turnaround_p99_s": 34.31277659600164,
+  "post_drain_export_s": 2.2403934079993633
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     3
+ FINAL  | WA      |    11
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |    36.353 |     33.608 |        16.542 |        32.230
+(1 row)
+
+=== APPLY PROFILE a4-fixed (execs=4, overrides=) ===
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-redis-1  Removed
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Volume algoos-data_miniodata  Removing
+ Volume algoos-data_natsdata  Removing
+ Volume algoos-data_pgdata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_natsdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-minio-1  Started
+{
+  "mode": "fixed",
+  "solve_s": 5.265,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 5287.07281599997,
+    "estimated_download_bytes": 50120926
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-a4-01",
+        "slots": 12,
+        "cpu_cores": 12,
+        "memory_bytes": 25769803776,
+        "cache_bytes": 2147483648
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-a4-01",
+        "slots": 12,
+        "cpu_cores": 12,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 3436183552
+      }
+    ],
+    "exec03": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-a4-02",
+        "slots": 12,
+        "cpu_cores": 12,
+        "memory_bytes": 27917287424,
+        "cache_bytes": 3436183552
+      }
+    ],
+    "exec04": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-a4-03",
+        "slots": 6,
+        "cpu_cores": 6,
+        "memory_bytes": 15032385536,
+        "cache_bytes": 1717567488
+      },
+      {
+        "role": "special",
+        "node_id": "special-80-a4-01",
+        "slots": 6,
+        "cpu_cores": 6,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 2147483648
+      }
+    ]
+  }
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-a4-01.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-a4-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-a4-01.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-a4-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-a4-02.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-a4-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-a4-02.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-a4-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-a4-01.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-a4-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-a4-01.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-a4-01.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:add85a95c5d6b5fe244a25d79562abdbe24956768a32250e9f0461bdf8b9709d", "machine_id": "exec01", "node_ids": ["compile-80-a4-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:9a5081eb9d98902bb870c3faae4a4282dce453ef25fef14ec44cacdfdb73d09b", "machine_id": "exec03", "node_ids": ["eval-80-a4-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:6d74cf5286097a228972bc1375f373996af339f38187c7ff7067b3a9768aebe8", "machine_id": "exec02", "node_ids": ["eval-80-a4-01"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-a4-03.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-a4-03.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-a4-03.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-a4-03.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-a4-01.service' → '/etc/systemd/system/algoos-special-worker@special-80-a4-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-a4-01.service' → '/etc/systemd/system/algoos-special-agent@special-80-a4-01.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:35087e3102167d0e065226cc19399acc423325a5d1eaae9e39071af11169dc2b", "machine_id": "exec04", "node_ids": ["eval-80-a4-03", "special-80-a4-01"], "deployment_executed": true}
+READY_OK nodes=5 total_slots=48
+Running as unit: algoos-telemetry-burst300-01-A4.service; invocation ID: c6f740f4966146cba2a1f03d56fbf743
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "RE": 2, "WA": 12, "CE": 2}, "points_by_eval_node": {"eval-80-a4-01": 7618, "eval-80-a4-02": 7927, "eval-80-a4-03": 4279}, "algoos_point_cache_hits": {"False": 3739, "True": 16085}, "first_send_to_last_observed_s": 33.05415242000163, "drain_s": 30.27566147500329, "points_s": 599.7431048331514, "first_half_points_s": 583.8597740638613, "second_half_points_s": 616.6229816232992, "send_lateness_p95_s": 2.523748039000551, "turnaround_p50_s": 15.823592034001194, "turnaround_p95_s": 29.361227706001955, "turnaround_p99_s": 30.349897324005724, "post_drain_export_s": 2.3286386399995536}
+=== COMPLETED burst300-01-A4 ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "RE": 2,
+    "WA": 12,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-80-a4-01": 7618,
+    "eval-80-a4-02": 7927,
+    "eval-80-a4-03": 4279
+  },
+  "algoos_point_cache_hits": {
+    "False": 3739,
+    "True": 16085
+  },
+  "first_send_to_last_observed_s": 33.05415242000163,
+  "drain_s": 30.27566147500329,
+  "points_s": 599.7431048331514,
+  "first_half_points_s": 583.8597740638613,
+  "second_half_points_s": 616.6229816232992,
+  "send_lateness_p95_s": 2.523748039000551,
+  "turnaround_p50_s": 15.823592034001194,
+  "turnaround_p95_s": 29.361227706001955,
+  "turnaround_p99_s": 30.349897324005724,
+  "post_drain_export_s": 2.3286386399995536
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     2
+ FINAL  | WA      |    12
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |    32.574 |     29.832 |        15.481 |        28.462
+(1 row)
+
+=== PART 2: MIXED-SPEC H8 (2x14/16 + 2x8/16 + 4x3/16) FIXED vs ANNEAL (W1000 + BURST300) ===
+{"domain": "a80-h8-control", "cpus": [6, 7, 46, 47], "memory_gib": 12, "ip": "10.77.0.10", "data_gb": 0}
+{"domain": "a80-h8-data", "cpus": [8, 9, 10, 11, 48, 49, 50, 51], "memory_gib": 28, "ip": "10.77.0.20", "data_gb": 60}
+{"domain": "a80-h8-exec01", "cpus": [20, 21, 22, 23, 24, 25, 26, 60, 61, 62, 63, 64, 65, 66], "memory_gib": 16, "ip": "10.77.0.51", "data_gb": 0}
+{"domain": "a80-h8-exec02", "cpus": [27, 28, 29, 30, 31, 32, 33, 67, 68, 69, 70, 71, 72, 73], "memory_gib": 16, "ip": "10.77.0.52", "data_gb": 0}
+{"domain": "a80-h8-exec03", "cpus": [12, 13, 14, 15, 52, 53, 54, 55], "memory_gib": 16, "ip": "10.77.0.53", "data_gb": 0}
+{"domain": "a80-h8-exec04", "cpus": [16, 17, 18, 19, 56, 57, 58, 59], "memory_gib": 16, "ip": "10.77.0.54", "data_gb": 0}
+{"domain": "a80-h8-exec05", "cpus": [34, 74, 35], "memory_gib": 16, "ip": "10.77.0.55", "data_gb": 0}
+{"domain": "a80-h8-exec06", "cpus": [75, 36, 76], "memory_gib": 16, "ip": "10.77.0.56", "data_gb": 0}
+{"domain": "a80-h8-exec07", "cpus": [37, 77, 38], "memory_gib": 16, "ip": "10.77.0.57", "data_gb": 0}
+{"domain": "a80-h8-exec08", "cpus": [78, 39, 79], "memory_gib": 16, "ip": "10.77.0.58", "data_gb": 0}
+Domain 'a80-h8-control' started
+
+Domain 'a80-h8-data' started
+
+Domain 'a80-h8-exec01' started
+
+Domain 'a80-h8-exec02' started
+
+Domain 'a80-h8-exec03' started
+
+Domain 'a80-h8-exec04' started
+
+Domain 'a80-h8-exec05' started
+
+Domain 'a80-h8-exec06' started
+
+Domain 'a80-h8-exec07' started
+
+Domain 'a80-h8-exec08' started
+
+a80-h8-data
+a80-h8-control
+8
+4
+a80-h8-exec03
+8
+a80-h8-exec04
+8
+a80-h8-exec07
+3
+a80-h8-exec06
+3
+a80-h8-exec05
+3
+a80-h8-exec02
+14
+a80-h8-exec08
+3
+a80-h8-exec01
+14
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/15728640                 done                            
+Creating filesystem with 15728640 4k blocks and 3932160 inodes
+Filesystem UUID: e198cbf3-8980-4b0d-b1bb-0e107c035226
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424
+
+Allocating group tables:   0/480       done                            
+Writing inode tables:   0/480       done                            
+Creating journal (65536 blocks): done
+Writing superblocks and filesystem accounting information:   0/480       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: postgres:17-alpine
+Loaded image: redis:7.4-alpine
+Loaded image: nats:2.11-alpine
+Loaded image ID: sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c
+Loaded image ID: sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0
+Loaded image ID: sha256:b2c7ef2d2b735068633f2dc9012ce5189e5f006096b6dad5ecff36dd3c6eb9b6
+Loaded image ID: sha256:946e5066864985749a8b3e478e354194c22cadecab5dce241fd2792b4d3f7bd4
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-redis-1  Started
+ Container algoos-data-minio-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-postgres-1  Started
+=== APPLY PROFILE h8-fixed (execs=8, overrides=) ===
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Volume algoos-data_pgdata  Removing
+ Volume algoos-data_natsdata  Removing
+ Volume algoos-data_miniodata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_natsdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-nats-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-minio-1  Started
+{
+  "mode": "fixed",
+  "solve_s": 5.33,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 5228.48727999993,
+    "estimated_download_bytes": 51297736
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04",
+    "exec05",
+    "exec06",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-01",
+        "slots": 13,
+        "cpu_cores": 13,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 3721396224
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-02",
+        "slots": 13,
+        "cpu_cores": 13,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 3721396224
+      }
+    ],
+    "exec03": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-h8-01",
+        "slots": 5,
+        "cpu_cores": 5,
+        "memory_bytes": 8589934592,
+        "cache_bytes": 894435328
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-03",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 573571072
+      }
+    ],
+    "exec04": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-h8-02",
+        "slots": 5,
+        "cpu_cores": 5,
+        "memory_bytes": 8589934592,
+        "cache_bytes": 894435328
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-04",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 573571072
+      }
+    ],
+    "exec05": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-h8-03",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 358612992
+      }
+    ],
+    "exec06": [
+      {
+        "role": "special",
+        "node_id": "special-80-h8-01",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 716177408
+      }
+    ],
+    "exec07": [
+      {
+        "role": "special",
+        "node_id": "special-80-h8-02",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 716177408
+      }
+    ],
+    "exec08": [
+      {
+        "role": "special",
+        "node_id": "special-80-h8-03",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 715128832
+      }
+    ]
+  }
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-h8-01.service' → '/etc/systemd/system/algoos-special-worker@special-80-h8-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-h8-01.service' → '/etc/systemd/system/algoos-special-agent@special-80-h8-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-h8-02.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-h8-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-h8-02.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-h8-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-h8-02.service' → '/etc/systemd/system/algoos-special-worker@special-80-h8-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-h8-02.service' → '/etc/systemd/system/algoos-special-agent@special-80-h8-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-h8-01.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-h8-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-h8-01.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-h8-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-h8-03.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-h8-03.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-h8-03.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-h8-03.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-80-h8-03.service' → '/etc/systemd/system/algoos-special-worker@special-80-h8-03.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-80-h8-03.service' → '/etc/systemd/system/algoos-special-agent@special-80-h8-03.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:f08d7192b35bf79ad88b988b83160d77c5aff9839bac861a01e2dbecc2cb7b7a", "machine_id": "exec02", "node_ids": ["eval-80-h8-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:5ea69d32a6b70d5ab04527d96313be2d2f3c6b6878d653c17dd5fcc0572fed9e", "machine_id": "exec01", "node_ids": ["eval-80-h8-01"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-h8-01.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-h8-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-h8-01.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-h8-01.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-h8-03.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-h8-03.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-h8-03.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-h8-03.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:550e583c0a8ca74b29d77ab1c4b565b8e44e8b951d540465d3d92f8c79c1c2db", "machine_id": "exec07", "node_ids": ["special-80-h8-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:93f4d68d1ef0f67b881414563fb1eedf3c40970e2b90cc76f21f0297c47432b6", "machine_id": "exec05", "node_ids": ["compile-80-h8-03"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:b25b411f086f697f757ea4fa9857ebdf53620a664d3b9ec141b6985335c6731a", "machine_id": "exec06", "node_ids": ["special-80-h8-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:f65d24d8dc7d62c624cddbdb96ccf4df868da030785ea4b1fcf5a413a69e5829", "machine_id": "exec08", "node_ids": ["special-80-h8-03"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-80-h8-02.service' → '/etc/systemd/system/algoos-compile-worker@compile-80-h8-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-80-h8-02.service' → '/etc/systemd/system/algoos-compile-agent@compile-80-h8-02.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-80-h8-04.service' → '/etc/systemd/system/algoos-eval-worker@eval-80-h8-04.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-80-h8-04.service' → '/etc/systemd/system/algoos-eval-agent@eval-80-h8-04.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:c03f0c459f8539ccea516a946d7b6f283de1c9f55a8b58bd266c76f360f083c8", "machine_id": "exec03", "node_ids": ["compile-80-h8-01", "eval-80-h8-03"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:4a8e5af43d725e4eb4dce08aef1f966245f3c61da162877f851ab1fdcb47f073", "machine_id": "exec04", "node_ids": ["compile-80-h8-02", "eval-80-h8-04"], "deployment_executed": true}
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+AssertionError: obs={'compile-80-h8-01': ('compile', 5), 'compile-80-h8-02': ('compile', 5), 'compile-80-h8-03': ('compile', 2), 'eval-80-h8-01': ('eval', 13), 'eval-80-h8-02': ('eval', 13), 'eval-80-h8-03': ('eval', 2), 'special-80-h8-01': ('special', 2), 'special-80-h8-02': ('special', 2), 'special-80-h8-03': ('special', 2)} expected={'compile-80-h8-01': ('compile', 5), 'compile-80-h8-02': ('compile', 5), 'compile-80-h8-03': ('compile', 2), 'eval-80-h8-01': ('eval', 13), 'eval-80-h8-02': ('eval', 13), 'eval-80-h8-03': ('eval', 2), 'eval-80-h8-04': ('eval', 2), 'special-80-h8-01': ('special', 2), 'special-80-h8-02': ('special', 2), 'special-80-h8-03': ('special', 2)}
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "/opt/algoos/.venv/lib/python3.13/site-packages/psycopg/connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.errors.ConnectionTimeout: connection timeout expired
+READY_OK nodes=10 total_slots=48
+Running as unit: algoos-telemetry-place-01-H8.service; invocation ID: 8e417969f7114d35bfeb5ec51ddb9fa6
+{"accepted": 1000, "terminal": 1000, "actual_points": 67861, "verdicts": {"AC": 930, "WA": 49, "TLE": 2, "CE": 13, "RE": 6}, "points_by_eval_node": {"eval-80-h8-01": 27444, "eval-80-h8-02": 27199, "eval-80-h8-03": 6681, "eval-80-h8-04": 6537}, "algoos_point_cache_hits": {"False": 16524, "True": 51337}, "first_send_to_last_observed_s": 1048.3434747080028, "drain_s": 1.3845259020017693, "points_s": 64.7316472484378, "first_half_points_s": 70.44385926042133, "second_half_points_s": 59.840883684848436, "send_lateness_p95_s": 0.00830526999925496, "turnaround_p50_s": 1.3511475989944302, "turnaround_p95_s": 2.223871341004269, "turnaround_p99_s": 2.448452777003695, "post_drain_export_s": 7.5732807280001}
+=== COMPLETED place-01-H8 ===
+{
+  "accepted": 1000,
+  "terminal": 1000,
+  "actual_points": 67861,
+  "verdicts": {
+    "AC": 930,
+    "WA": 49,
+    "TLE": 2,
+    "CE": 13,
+    "RE": 6
+  },
+  "points_by_eval_node": {
+    "eval-80-h8-01": 27444,
+    "eval-80-h8-02": 27199,
+    "eval-80-h8-03": 6681,
+    "eval-80-h8-04": 6537
+  },
+  "algoos_point_cache_hits": {
+    "False": 16524,
+    "True": 51337
+  },
+  "first_send_to_last_observed_s": 1048.3434747080028,
+  "drain_s": 1.3845259020017693,
+  "points_s": 64.7316472484378,
+  "first_half_points_s": 70.44385926042133,
+  "second_half_points_s": 59.840883684848436,
+  "send_lateness_p95_s": 0.00830526999925496,
+  "turnaround_p50_s": 1.3511475989944302,
+  "turnaround_p95_s": 2.223871341004269,
+  "turnaround_p99_s": 2.448452777003695,
+  "post_drain_export_s": 7.5732807280001
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |    13
+ FINAL  | AC      |   930
+ FINAL  | RE      |     6
+ FINAL  | TLE     |     2
+ FINAL  | WA      |    49
+(5 rows)
+
+ state | count 
+-------+-------
+ DONE  | 67861
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        68861 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+  1000 |  1047.470 |      0.533 |         1.022 |         1.400
+(1 row)
+
+=== APPLY PROFILE h8-fixed (execs=8, overrides=) ===
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Volume algoos-data_pgdata  Removing
+ Volume algoos-data_miniodata  Removing
+ Volume algoos-data_natsdata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_natsdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-minio-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-postgres-1  Started
+{
+  "mode": "fixed",
+  "solve_s": 5.319,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 5228.48727999993,
+    "estimated_download_bytes": 51297736
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04",
+    "exec05",
+    "exec06",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-01",
+        "slots": 13,
+        "cpu_cores": 13,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 3721396224
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-02",
+        "slots": 13,
+        "cpu_cores": 13,
+        "memory_bytes": 12884901888,
+        "cache_bytes": 3721396224
+      }
+    ],
+    "exec03": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-h8-01",
+        "slots": 5,
+        "cpu_cores": 5,
+        "memory_bytes": 8589934592,
+        "cache_bytes": 894435328
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-03",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 573571072
+      }
+    ],
+    "exec04": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-h8-02",
+        "slots": 5,
+        "cpu_cores": 5,
+        "memory_bytes": 8589934592,
+        "cache_bytes": 894435328
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-80-h8-04",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 573571072
+      }
+    ],
+    "exec05": [
+      {
+        "role": "compile",
+        "node_id": "compile-80-h8-03",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 358612992
+      }
+    ],
+    "exec06": [
+      {
+        "role": "special",
+        "node_id": "special-80-h8-01",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 716177408
+      }
+    ],
+    "exec07": [
+      {
+        "role": "special",
+        "node_id": "special-80-h8-02",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 716177408
+      }
+    ],
+    "exec08": [
+      {
+        "role": "special",
+        "node_id": "special-80-h8-03",
+        "slots": 2,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "cache_bytes": 715128832
+      }
+    ]
+  }
+}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:5ea69d32a6b70d5ab04527d96313be2d2f3c6b6878d653c17dd5fcc0572fed9e", "machine_id": "exec01", "node_ids": ["eval-80-h8-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:f08d7192b35bf79ad88b988b83160d77c5aff9839bac861a01e2dbecc2cb7b7a", "machine_id": "exec02", "node_ids": ["eval-80-h8-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:550e583c0a8ca74b29d77ab1c4b565b8e44e8b951d540465d3d92f8c79c1c2db", "machine_id": "exec07", "node_ids": ["special-80-h8-02"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:f65d24d8dc7d62c624cddbdb96ccf4df868da030785ea4b1fcf5a413a69e5829", "machine_id": "exec08", "node_ids": ["special-80-h8-03"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:93f4d68d1ef0f67b881414563fb1eedf3c40970e2b90cc76f21f0297c47432b6", "machine_id": "exec05", "node_ids": ["compile-80-h8-03"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:b25b411f086f697f757ea4fa9857ebdf53620a664d3b9ec141b6985335c6731a", "machine_id": "exec06", "node_ids": ["special-80-h8-01"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:c03f0c459f8539ccea516a946d7b6f283de1c9f55a8b58bd266c76f360f083c8", "machine_id": "exec03", "node_ids": ["compile-80-h8-01", "eval-80-h8-03"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:4a8e5af43d725e4eb4dce08aef1f966245f3c61da162877f851ab1fdcb47f073", "machine_id": "exec04", "node_ids": ["compile-80-h8-02", "eval-80-h8-04"], "deployment_executed": true}
+READY_OK nodes=10 total_slots=48
+Running as unit: algoos-telemetry-burst300-01-H8-fixed.service; invocation ID: 6420026d6d59466181ec57ef8be1a5fa
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "WA": 12, "RE": 2, "CE": 2}, "points_by_eval_node": {"eval-80-h8-03": 1328, "eval-80-h8-04": 1291, "eval-80-h8-01": 8515, "eval-80-h8-02": 8690}, "algoos_point_cache_hits": {"False": 3967, "True": 15857}, "first_send_to_last_observed_s": 35.06267970200133, "drain_s": 32.23728195000149, "points_s": 565.3874766128748, "first_half_points_s": 583.6771623282207, "second_half_points_s": 548.1046964666117, "send_lateness_p95_s": 2.5777965489996713, "turnaround_p50_s": 16.693812379999144, "turnaround_p95_s": 30.31557313799567, "turnaround_p99_s": 32.28376991899859, "post_drain_export_s": 2.278550297996844}
+=== COMPLETED burst300-01-H8-fixed ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "WA": 12,
+    "RE": 2,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-80-h8-03": 1328,
+    "eval-80-h8-04": 1291,
+    "eval-80-h8-01": 8515,
+    "eval-80-h8-02": 8690
+  },
+  "algoos_point_cache_hits": {
+    "False": 3967,
+    "True": 15857
+  },
+  "first_send_to_last_observed_s": 35.06267970200133,
+  "drain_s": 32.23728195000149,
+  "points_s": 565.3874766128748,
+  "first_half_points_s": 583.6771623282207,
+  "second_half_points_s": 548.1046964666117,
+  "send_lateness_p95_s": 2.5777965489996713,
+  "turnaround_p50_s": 16.693812379999144,
+  "turnaround_p95_s": 30.31557313799567,
+  "turnaround_p99_s": 32.28376991899859,
+  "post_drain_export_s": 2.278550297996844
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     2
+ FINAL  | WA      |    12
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |    34.527 |     31.745 |        15.751 |        29.363
+(1 row)
+
+=== APPLY PROFILE h8-anneal (execs=8, overrides=) ===
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-redis-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Volume algoos-data_pgdata  Removing
+ Volume algoos-data_miniodata  Removing
+ Volume algoos-data_natsdata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_natsdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-minio-1  Started
+ Container algoos-data-postgres-1  Started
+{
+  "mode": "anneal",
+  "solve_s": 129.925,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 3511.453922551722,
+    "estimated_download_bytes": 10352190
+  },
+  "active_machines": [
+    "exec01",
+    "exec03",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-m3",
+        "slots": 11,
+        "cpu_cores": 9.0,
+        "memory_bytes": 5905580032,
+        "cache_bytes": 0
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-m3",
+        "slots": 4,
+        "cpu_cores": 2.0,
+        "memory_bytes": 1073741824,
+        "cache_bytes": 2684354560
+      },
+      {
+        "role": "special",
+        "node_id": "special-m3",
+        "slots": 4,
+        "cpu_cores": 2.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 1610612736
+      }
+    ],
+    "exec03": [
+      {
+        "role": "compile",
+        "node_id": "compile-m5",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      }
+    ],
+    "exec07": [
+      {
+        "role": "eval",
+        "node_id": "eval-m9",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 268435456,
+        "cache_bytes": 2147483648
+      }
+    ],
+    "exec08": [
+      {
+        "role": "compile",
+        "node_id": "compile-m10",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      }
+    ]
+  },
+  "greedy_metrics": {
+    "estimated_makespan_ms": 4317.62470933346,
+    "estimated_download_bytes": 4264289,
+    "estimated_upload_bytes": 2099372
+  },
+  "anneal_metrics": {
+    "estimated_makespan_ms": 3511.453922551722,
+    "estimated_download_bytes": 10352190,
+    "estimated_upload_bytes": 2099372
+  },
+  "anneal_evaluations": 200,
+  "greedy_evaluations": 66,
+  "same_as_greedy": false
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-m5.service' → '/etc/systemd/system/algoos-compile-worker@compile-m5.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-m5.service' → '/etc/systemd/system/algoos-compile-agent@compile-m5.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-m10.service' → '/etc/systemd/system/algoos-compile-worker@compile-m10.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-m10.service' → '/etc/systemd/system/algoos-compile-agent@compile-m10.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-m9.service' → '/etc/systemd/system/algoos-eval-worker@eval-m9.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-m9.service' → '/etc/systemd/system/algoos-eval-agent@eval-m9.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:a6d2efc9125d5f8f26e62879a209ed1f895df530035ba55e4fd3e24f709cb2f9", "machine_id": "exec03", "node_ids": ["compile-m5"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:1ea49029fdb4262ff1222c9de9ce391cefdb83b63ce77d467c1d08e2865c93ac", "machine_id": "exec08", "node_ids": ["compile-m10"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:84eefb4d60a0feb574b1e5c8a30c1a9aa6908d96c0997c711b64c0ab1e8252e2", "machine_id": "exec07", "node_ids": ["eval-m9"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-m3.service' → '/etc/systemd/system/algoos-compile-worker@compile-m3.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-m3.service' → '/etc/systemd/system/algoos-compile-agent@compile-m3.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-m3.service' → '/etc/systemd/system/algoos-eval-worker@eval-m3.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-m3.service' → '/etc/systemd/system/algoos-eval-agent@eval-m3.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-m3.service' → '/etc/systemd/system/algoos-special-worker@special-m3.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-m3.service' → '/etc/systemd/system/algoos-special-agent@special-m3.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:64b6e739f319f3c139ca665a46503224a58541af66790ae3f6af90713eeed030", "machine_id": "exec01", "node_ids": ["compile-m3", "eval-m3", "special-m3"], "deployment_executed": true}
+READY_OK nodes=6 total_slots=22
+Running as unit: algoos-telemetry-h8w1000-01-H8-anneal.service; invocation ID: 403e1ffead504a6aae2c74bf4bc5667f
+{"accepted": 1000, "terminal": 1000, "actual_points": 67861, "verdicts": {"AC": 930, "WA": 49, "TLE": 2, "CE": 13, "RE": 6}, "points_by_eval_node": {"eval-m3": 56687, "eval-m9": 11174}, "algoos_point_cache_hits": {"False": 4935, "True": 62926}, "first_send_to_last_observed_s": 1048.2596306030027, "drain_s": 1.3003521270002238, "points_s": 64.73682475110056, "first_half_points_s": 70.4470664156835, "second_half_points_s": 59.847435499410324, "send_lateness_p95_s": 0.008091376002994366, "turnaround_p50_s": 1.6025703609993798, "turnaround_p95_s": 2.7762589050034876, "turnaround_p99_s": 9.458644288999494, "post_drain_export_s": 7.564824619999854}
+=== COMPLETED h8w1000-01-H8-anneal ===
+{
+  "accepted": 1000,
+  "terminal": 1000,
+  "actual_points": 67861,
+  "verdicts": {
+    "AC": 930,
+    "WA": 49,
+    "TLE": 2,
+    "CE": 13,
+    "RE": 6
+  },
+  "points_by_eval_node": {
+    "eval-m3": 56687,
+    "eval-m9": 11174
+  },
+  "algoos_point_cache_hits": {
+    "False": 4935,
+    "True": 62926
+  },
+  "first_send_to_last_observed_s": 1048.2596306030027,
+  "drain_s": 1.3003521270002238,
+  "points_s": 64.73682475110056,
+  "first_half_points_s": 70.4470664156835,
+  "second_half_points_s": 59.847435499410324,
+  "send_lateness_p95_s": 0.008091376002994366,
+  "turnaround_p50_s": 1.6025703609993798,
+  "turnaround_p95_s": 2.7762589050034876,
+  "turnaround_p99_s": 9.458644288999494,
+  "post_drain_export_s": 7.564824619999854
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |    13
+ FINAL  | AC      |   930
+ FINAL  | RE      |     6
+ FINAL  | TLE     |     2
+ FINAL  | WA      |    49
+(5 rows)
+
+ state | count 
+-------+-------
+ DONE  | 67861
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        68861 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+  1000 |  1047.554 |      0.620 |         1.154 |         2.137
+(1 row)
+
+=== APPLY PROFILE h8-anneal (execs=8, overrides=) ===
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Volume algoos-data_pgdata  Removing
+ Volume algoos-data_natsdata  Removing
+ Volume algoos-data_miniodata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_natsdata  Removed
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_pgdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-minio-1  Started
+ Container algoos-data-redis-1  Started
+{
+  "mode": "anneal",
+  "solve_s": 129.921,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 3511.453922551722,
+    "estimated_download_bytes": 10352190
+  },
+  "active_machines": [
+    "exec01",
+    "exec03",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-m3",
+        "slots": 11,
+        "cpu_cores": 9.0,
+        "memory_bytes": 5905580032,
+        "cache_bytes": 0
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-m3",
+        "slots": 4,
+        "cpu_cores": 2.0,
+        "memory_bytes": 1073741824,
+        "cache_bytes": 2684354560
+      },
+      {
+        "role": "special",
+        "node_id": "special-m3",
+        "slots": 4,
+        "cpu_cores": 2.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 1610612736
+      }
+    ],
+    "exec03": [
+      {
+        "role": "compile",
+        "node_id": "compile-m5",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      }
+    ],
+    "exec07": [
+      {
+        "role": "eval",
+        "node_id": "eval-m9",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 268435456,
+        "cache_bytes": 2147483648
+      }
+    ],
+    "exec08": [
+      {
+        "role": "compile",
+        "node_id": "compile-m10",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      }
+    ]
+  },
+  "greedy_metrics": {
+    "estimated_makespan_ms": 4317.62470933346,
+    "estimated_download_bytes": 4264289,
+    "estimated_upload_bytes": 2099372
+  },
+  "anneal_metrics": {
+    "estimated_makespan_ms": 3511.453922551722,
+    "estimated_download_bytes": 10352190,
+    "estimated_upload_bytes": 2099372
+  },
+  "anneal_evaluations": 200,
+  "greedy_evaluations": 66,
+  "same_as_greedy": false
+}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:a6d2efc9125d5f8f26e62879a209ed1f895df530035ba55e4fd3e24f709cb2f9", "machine_id": "exec03", "node_ids": ["compile-m5"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:1ea49029fdb4262ff1222c9de9ce391cefdb83b63ce77d467c1d08e2865c93ac", "machine_id": "exec08", "node_ids": ["compile-m10"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:84eefb4d60a0feb574b1e5c8a30c1a9aa6908d96c0997c711b64c0ab1e8252e2", "machine_id": "exec07", "node_ids": ["eval-m9"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:64b6e739f319f3c139ca665a46503224a58541af66790ae3f6af90713eeed030", "machine_id": "exec01", "node_ids": ["compile-m3", "eval-m3", "special-m3"], "deployment_executed": true}
+READY_OK nodes=6 total_slots=22
+Running as unit: algoos-telemetry-burst300-01-H8-anneal.service; invocation ID: 9ed3fac2148440f6b27dfe0aadf4f539
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "RE": 3, "WA": 11, "CE": 2}, "points_by_eval_node": {"eval-m3": 15924, "eval-m9": 3900}, "algoos_point_cache_hits": {"False": 1445, "True": 18379}, "first_send_to_last_observed_s": 85.13559085499583, "drain_s": 82.86115264199907, "points_s": 232.8520868994088, "first_half_points_s": 165.80253228900565, "second_half_points_s": 385.00533069725316, "send_lateness_p95_s": 2.0935913260054657, "turnaround_p50_s": 58.92470986900298, "turnaround_p95_s": 80.95132980299968, "turnaround_p99_s": 82.86115264199907, "post_drain_export_s": 2.1963633459963603}
+=== COMPLETED burst300-01-H8-anneal ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "RE": 3,
+    "WA": 11,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-m3": 15924,
+    "eval-m9": 3900
+  },
+  "algoos_point_cache_hits": {
+    "False": 1445,
+    "True": 18379
+  },
+  "first_send_to_last_observed_s": 85.13559085499583,
+  "drain_s": 82.86115264199907,
+  "points_s": 232.8520868994088,
+  "first_half_points_s": 165.80253228900565,
+  "second_half_points_s": 385.00533069725316,
+  "send_lateness_p95_s": 2.0935913260054657,
+  "turnaround_p50_s": 58.92470986900298,
+  "turnaround_p95_s": 80.95132980299968,
+  "turnaround_p99_s": 82.86115264199907,
+  "post_drain_export_s": 2.1963633459963603
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     3
+ FINAL  | WA      |    11
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |    84.577 |     82.350 |        57.961 |        80.124
+(1 row)
+
+=== APPLY PROFILE h8-anneal-cal (execs=8, overrides=) ===
+ Container algoos-data-postgres-1  Stopping
+ Container algoos-data-minio-1  Stopping
+ Container algoos-data-redis-1  Stopping
+ Container algoos-data-nats-1  Stopping
+ Container algoos-data-nats-1  Stopped
+ Container algoos-data-nats-1  Removing
+ Container algoos-data-minio-1  Stopped
+ Container algoos-data-minio-1  Removing
+ Container algoos-data-nats-1  Removed
+ Container algoos-data-minio-1  Removed
+ Container algoos-data-redis-1  Stopped
+ Container algoos-data-redis-1  Removing
+ Container algoos-data-redis-1  Removed
+ Container algoos-data-postgres-1  Stopped
+ Container algoos-data-postgres-1  Removing
+ Container algoos-data-postgres-1  Removed
+ Volume algoos-data_natsdata  Removing
+ Volume algoos-data_pgdata  Removing
+ Volume algoos-data_miniodata  Removing
+ Network algoos-data_default  Removing
+ Volume algoos-data_pgdata  Removed
+ Volume algoos-data_miniodata  Removed
+ Volume algoos-data_natsdata  Removed
+ Network algoos-data_default  Removed
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-minio-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-nats-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-redis-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-minio-1  Started
+{
+  "mode": "anneal",
+  "solve_s": 172.78,
+  "estimated_metrics": {
+    "estimated_makespan_ms": 9300.913019032412,
+    "estimated_download_bytes": 37973875
+  },
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04",
+    "exec05",
+    "exec06",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "role": "compile",
+        "node_id": "compile-m3",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-m3",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 268435456,
+        "cache_bytes": 0
+      }
+    ],
+    "exec02": [
+      {
+        "role": "eval",
+        "node_id": "eval-m4",
+        "slots": 15,
+        "cpu_cores": 13.0,
+        "memory_bytes": 4026531840,
+        "cache_bytes": 3221225472
+      }
+    ],
+    "exec03": [
+      {
+        "role": "compile",
+        "node_id": "compile-m5",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-m5",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 268435456,
+        "cache_bytes": 0
+      },
+      {
+        "role": "special",
+        "node_id": "special-m5",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 134217728,
+        "cache_bytes": 0
+      }
+    ],
+    "exec04": [
+      {
+        "role": "compile",
+        "node_id": "compile-m6",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      },
+      {
+        "role": "special",
+        "node_id": "special-m6",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 134217728,
+        "cache_bytes": 268435456
+      }
+    ],
+    "exec05": [
+      {
+        "role": "compile",
+        "node_id": "compile-m7",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-m7",
+        "slots": 2,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 268435456
+      }
+    ],
+    "exec06": [
+      {
+        "role": "compile",
+        "node_id": "compile-m8",
+        "slots": 1,
+        "cpu_cores": 0.41666666666666663,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-m8",
+        "slots": 1,
+        "cpu_cores": 0.9166666666666666,
+        "memory_bytes": 268435456,
+        "cache_bytes": 805306368
+      }
+    ],
+    "exec07": [
+      {
+        "role": "eval",
+        "node_id": "eval-m9",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 268435456,
+        "cache_bytes": 0
+      }
+    ],
+    "exec08": [
+      {
+        "role": "compile",
+        "node_id": "compile-m10",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "cache_bytes": 0
+      },
+      {
+        "role": "eval",
+        "node_id": "eval-m10",
+        "slots": 1,
+        "cpu_cores": 1.0,
+        "memory_bytes": 268435456,
+        "cache_bytes": 0
+      }
+    ]
+  },
+  "greedy_metrics": {
+    "estimated_makespan_ms": 12707.022812090456,
+    "estimated_download_bytes": 3309921,
+    "estimated_upload_bytes": 2099372
+  },
+  "anneal_metrics": {
+    "estimated_makespan_ms": 9300.913019032412,
+    "estimated_download_bytes": 37973875,
+    "estimated_upload_bytes": 2099372
+  },
+  "anneal_evaluations": 200,
+  "greedy_evaluations": 96,
+  "same_as_greedy": false
+}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-m4.service' → '/etc/systemd/system/algoos-eval-worker@eval-m4.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-m4.service' → '/etc/systemd/system/algoos-eval-agent@eval-m4.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:f158a62e90641065df02b2bcf0608c0e841e24f827d08e9c42314c91aa968f38", "machine_id": "exec02", "node_ids": ["eval-m4"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:893ba640a480850d49a0b44984e754c2c1b16cb663c7c5c34f03f6e7601c2f64", "machine_id": "exec07", "node_ids": ["eval-m9"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-m6.service' → '/etc/systemd/system/algoos-compile-worker@compile-m6.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-m6.service' → '/etc/systemd/system/algoos-compile-agent@compile-m6.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-m6.service' → '/etc/systemd/system/algoos-special-worker@special-m6.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-m6.service' → '/etc/systemd/system/algoos-special-agent@special-m6.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:d4ddcecd4e62842ffdf02ad3e38d658c7558e12f5c66f7b8d43d1b607da74b87", "machine_id": "exec04", "node_ids": ["compile-m6", "special-m6"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-m7.service' → '/etc/systemd/system/algoos-compile-worker@compile-m7.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-m7.service' → '/etc/systemd/system/algoos-compile-agent@compile-m7.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-m7.service' → '/etc/systemd/system/algoos-eval-worker@eval-m7.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-m7.service' → '/etc/systemd/system/algoos-eval-agent@eval-m7.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:6a1653aadadc5fd61e23c6f939977c58dd38344bb79f9085a1d174612762d1fa", "machine_id": "exec01", "node_ids": ["compile-m3", "eval-m3"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-m5.service' → '/etc/systemd/system/algoos-eval-worker@eval-m5.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-m5.service' → '/etc/systemd/system/algoos-eval-agent@eval-m5.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-worker@special-m5.service' → '/etc/systemd/system/algoos-special-worker@special-m5.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-special-agent@special-m5.service' → '/etc/systemd/system/algoos-special-agent@special-m5.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-m10.service' → '/etc/systemd/system/algoos-eval-worker@eval-m10.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-m10.service' → '/etc/systemd/system/algoos-eval-agent@eval-m10.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:e73298234259e47ce09f3c8475702df24b458dfbb0aad1e2bc655cc5ed26ab96", "machine_id": "exec05", "node_ids": ["compile-m7", "eval-m7"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:044a04fcaea9e4367522dcd6c86040513902816d21a6a27cc08c2bd8c6366d37", "machine_id": "exec03", "node_ids": ["compile-m5", "eval-m5", "special-m5"], "deployment_executed": true}
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:a067695dfdd25d216b54d9d3b89941f4b3dd876848c1727e586d4927cf1dfb12", "machine_id": "exec08", "node_ids": ["compile-m10", "eval-m10"], "deployment_executed": true}
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-worker@compile-m8.service' → '/etc/systemd/system/algoos-compile-worker@compile-m8.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-compile-agent@compile-m8.service' → '/etc/systemd/system/algoos-compile-agent@compile-m8.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-worker@eval-m8.service' → '/etc/systemd/system/algoos-eval-worker@eval-m8.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/algoos-eval-agent@eval-m8.service' → '/etc/systemd/system/algoos-eval-agent@eval-m8.service'.
+{"kind": "role_runtime_receipt", "version": 1, "status": "activated", "package_sha256": "sha256:f745b5776d579c094b2967440b5d358bd422686aa0a6d1517d417ae17b822ea9", "machine_id": "exec06", "node_ids": ["compile-m8", "eval-m8"], "deployment_executed": true}
+READY_OK nodes=15 total_slots=30
+Running as unit: algoos-telemetry-burst300-01-H8-anneal-cal.service; invocation ID: 4c3b9b2c55324f4089b516c029e27e9b
+{"accepted": 300, "terminal": 300, "actual_points": 19824, "verdicts": {"AC": 284, "RE": 3, "WA": 11, "CE": 2}, "points_by_eval_node": {"eval-m3": 1060, "eval-m5": 1086, "eval-m8": 1056, "eval-m7": 2070, "eval-m10": 900, "eval-m9": 951, "eval-m4": 12701}, "algoos_point_cache_hits": {"False": 6634, "True": 13190}, "first_send_to_last_observed_s": 48.08526495899423, "drain_s": 45.58213548599451, "points_s": 412.26766696420106, "first_half_points_s": 397.4918583393096, "second_half_points_s": 428.33860584857587, "send_lateness_p95_s": 2.3164869740012217, "turnaround_p50_s": 23.877029588998994, "turnaround_p95_s": 42.70346456799598, "turnaround_p99_s": 44.603053619001, "post_drain_export_s": 2.287317203001294}
+=== COMPLETED burst300-01-H8-anneal-cal ===
+{
+  "accepted": 300,
+  "terminal": 300,
+  "actual_points": 19824,
+  "verdicts": {
+    "AC": 284,
+    "RE": 3,
+    "WA": 11,
+    "CE": 2
+  },
+  "points_by_eval_node": {
+    "eval-m3": 1060,
+    "eval-m5": 1086,
+    "eval-m8": 1056,
+    "eval-m7": 2070,
+    "eval-m10": 900,
+    "eval-m9": 951,
+    "eval-m4": 12701
+  },
+  "algoos_point_cache_hits": {
+    "False": 6634,
+    "True": 13190
+  },
+  "first_send_to_last_observed_s": 48.08526495899423,
+  "drain_s": 45.58213548599451,
+  "points_s": 412.26766696420106,
+  "first_half_points_s": 397.4918583393096,
+  "second_half_points_s": 428.33860584857587,
+  "send_lateness_p95_s": 2.3164869740012217,
+  "turnaround_p50_s": 23.877029588998994,
+  "turnaround_p95_s": 42.70346456799598,
+  "turnaround_p99_s": 44.603053619001,
+  "post_drain_export_s": 2.287317203001294
+}
+ status | verdict | count 
+--------+---------+-------
+ CE     | CE      |     2
+ FINAL  | AC      |   284
+ FINAL  | RE      |     3
+ FINAL  | WA      |    11
+(4 rows)
+
+ state | count 
+-------+-------
+ DONE  | 19824
+(1 row)
+
+ outbox_total | outbox_unpublished 
+--------------+--------------------
+        20124 |                  0
+(1 row)
+
+ total | db_span_s | db_drain_s | db_turn_p50_s | db_turn_p95_s 
+-------+-----------+------------+---------------+---------------
+   300 |    47.635 |     45.169 |        23.336 |        42.369
+(1 row)
+
+SCALE_AND_H8_SUITE_DONE

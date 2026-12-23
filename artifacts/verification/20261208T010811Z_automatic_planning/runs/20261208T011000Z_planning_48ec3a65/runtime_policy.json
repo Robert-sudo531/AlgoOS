@@ -1,0 +1,16 @@
+{
+  "description": "configured service headroom for automatic rollout",
+  "example_only": true,
+  "kind": "role_runtime_policy",
+  "machines": [
+    {
+      "disk_reserve_bytes": 67108864,
+      "instance_overhead_memory_bytes": 134217728,
+      "machine_id": "local-host",
+      "outside_instances_memory_bytes": 268435456,
+      "source": "one-time configured headroom; actual performance calibration remains separate",
+      "staging_max_bytes_per_job": 67108864
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,16 @@
+{
+  "agent_service": "algoos-compile-agent@compile-80-a1.service",
+  "cache_bytes": 2147483648,
+  "cpu_cores": 12,
+  "cpu_period_us": 1000000,
+  "cpu_quota_us": 12000000,
+  "memory_max_bytes": 26038239232,
+  "node_id": "compile-80-a1",
+  "overhead_memory_bytes": 268435456,
+  "role": "compile",
+  "slice": "algoos_636f6d70696c652d38302d6131.slice",
+  "slots": 12,
+  "staging_max_bytes_per_job": 134217728,
+  "worker_service": "algoos-compile-worker@compile-80-a1.service",
+  "workload_memory_bytes": 25769803776
+}

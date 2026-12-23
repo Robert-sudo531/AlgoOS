@@ -1,0 +1,46 @@
+INFO:     Started server process [69386]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:46925 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38676 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "POST /api/v1/submissions HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:38676 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/542c2aa4-5e59-40df-8db7-ad1aa0127327 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/542c2aa4-5e59-40df-8db7-ad1aa0127327 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/542c2aa4-5e59-40df-8db7-ad1aa0127327 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/542c2aa4-5e59-40df-8db7-ad1aa0127327 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/542c2aa4-5e59-40df-8db7-ad1aa0127327 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/542c2aa4-5e59-40df-8db7-ad1aa0127327 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/542c2aa4-5e59-40df-8db7-ad1aa0127327 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/7638f072-4789-4c68-b471-e0ba783114fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/7638f072-4789-4c68-b471-e0ba783114fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/7638f072-4789-4c68-b471-e0ba783114fb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/80802355-3eea-4745-983e-bbc50f11ccea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/3ab56177-fda6-4466-99df-be597781f95d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/3ab56177-fda6-4466-99df-be597781f95d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/3ab56177-fda6-4466-99df-be597781f95d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/3ab56177-fda6-4466-99df-be597781f95d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/3ab56177-fda6-4466-99df-be597781f95d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/3ab56177-fda6-4466-99df-be597781f95d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/submissions/3ab56177-fda6-4466-99df-be597781f95d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38676 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [69386]

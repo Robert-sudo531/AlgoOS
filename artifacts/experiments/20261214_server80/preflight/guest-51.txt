@@ -1,0 +1,19 @@
+[{"dst":"10.77.0.0/16","dev":"lab0","protocol":"kernel","scope":"link","prefsrc":"10.77.0.51","flags":[]}]
+Filesystem     Type      Size  Used Avail Use% Mounted on
+udev           devtmpfs   63G     0   63G   0% /dev
+tmpfs          tmpfs      13G  848K   13G   1% /run
+/dev/vda2      ext4       26G  2.1G   22G   9% /
+tmpfs          tmpfs      63G     0   63G   0% /dev/shm
+efivarfs       efivarfs  256K   48K  204K  20% /sys/firmware/efi/efivars
+tmpfs          tmpfs     5.0M     0  5.0M   0% /run/lock
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs          tmpfs      63G     0   63G   0% /tmp
+/dev/vda1      vfat      975M  9.1M  966M   1% /boot/efi
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyS0.service
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+/dev/vda4      ext4       20G  2.2M   19G   1% /var/cache/algoos
+tmpfs          tmpfs      13G  4.0K   13G   1% /run/user/0
+               total        used        free      shared  buff/cache   available
+Mem:          128737        1502      127960           0         216      127235
+Swap:           1485           0        1485
+2026-12-13T15:04:42,393007384+00:00

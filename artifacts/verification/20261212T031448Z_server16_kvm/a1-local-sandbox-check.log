@@ -1,0 +1,15 @@
+Observed 2026-12-12 17:51 Asia/Shanghai
+
+Source SHA-256
+ce68f54b75c57e4494fd5c57dfc2af0aaceb8f9afd0ca81615523b8a6ef36c9b  sandbox.cpp
+7c5c360626db12f5e24082fcf7858c7e936fb515ea497dc30eda8db6062db207  core_tests.cpp
+
+Local C++23 launcher compiled with GCC and -fsanitize=address,undefined.
+Two local launcher threads each completed 64 /bin/cat cases. All stdout matched.
+The trusted socketpair probe succeeded outside the sandbox and got EPERM under the new seccomp filter.
+The local launcher explicitly disabled PID/mount namespaces and the test cgroup.
+Attempt to enter private user, PID, mount, net, UTS and IPC namespaces failed at uid_map with EPERM.
+
+Remote observation
+SSH to the last authorized EC2 hostname and the same public IPv4 closed or timed out before exchanging keys.
+The client did not reach user or SSH key authentication. Current VM and background task states were unavailable.

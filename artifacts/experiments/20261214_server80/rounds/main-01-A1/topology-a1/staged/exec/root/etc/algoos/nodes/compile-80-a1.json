@@ -1,0 +1,12 @@
+{
+  "cache_max_bytes": 2147483648,
+  "cache_root": "/var/cache/algoos/compile-80-a1",
+  "machine_id": "exec80",
+  "max_parallel": 12,
+  "native_socket": "/run/algoos/compile-80-a1.sock",
+  "node_id": "compile-80-a1",
+  "resource_profile": "/etc/algoos/resources/compile-80-a1.json",
+  "role": "compile",
+  "staging_max_bytes_per_job": 134217728,
+  "work_root": "/var/lib/algoos/compile/compile-80-a1"
+}

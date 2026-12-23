@@ -1,0 +1,21 @@
+[{"dst":"10.77.0.0/16","dev":"lab0","protocol":"kernel","scope":"link","prefsrc":"10.77.0.21","flags":[]},{"dst":"172.17.0.0/16","dev":"docker0","protocol":"kernel","scope":"link","prefsrc":"172.17.0.1","flags":["linkdown"]},{"dst":"172.18.0.0/16","dev":"br-fca5e3a9c222","protocol":"kernel","scope":"link","prefsrc":"172.18.0.1","flags":[]}]
+Filesystem     Type      Size  Used Avail Use% Mounted on
+udev           devtmpfs   20G     0   20G   0% /dev
+tmpfs          tmpfs     4.0G  828K  4.0G   1% /run
+/dev/vda2      ext4       26G  3.1G   21G  13% /
+tmpfs          tmpfs      20G     0   20G   0% /dev/shm
+efivarfs       efivarfs  256K   48K  204K  20% /sys/firmware/efi/efivars
+tmpfs          tmpfs     5.0M     0  5.0M   0% /run/lock
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs          tmpfs      20G     0   20G   0% /tmp
+/dev/vda1      vfat      975M  9.1M  966M   1% /boot/efi
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyS0.service
+/dev/vdb       ext4       98G  3.5G   90G   4% /var/lib/docker
+overlay        overlay    98G  3.5G   90G   4% /var/lib/docker/overlay2/0ad882640c859a48e10cc4a2fef0b4ac59d2b0381e3c2dec601ea9a31c3a831d/merged
+overlay        overlay    98G  3.5G   90G   4% /var/lib/docker/overlay2/ddce978a17fe9225682f8e3948c3b6d30069bffbe1083c0181064f31a772ee44/merged
+tmpfs          tmpfs     4.0G  4.0K  4.0G   1% /run/user/0
+               total        used        free      shared  buff/cache   available
+Mem:           40047        1282       34315          33        5004       38764
+Swap:           1485           0        1485
+2026-12-13T16:44:23,095129165+00:00

@@ -1,0 +1,25 @@
+{
+  "capacity_source": "同预算对照模板，非实测主机",
+  "declared_capacity": {
+    "cache_bytes": 2147483648,
+    "cpu_cores": 8,
+    "memory_bytes": 15032385536
+  },
+  "execution_budgets": {
+    "cache_bytes": 2147483648,
+    "cpu_cores": 7.5,
+    "memory_bytes": 13958643712
+  },
+  "fixed_roles": [],
+  "host": "worker-host.example.invalid",
+  "machine_id": "worker-host",
+  "node_ids": [
+    "compile-pair",
+    "eval-pair",
+    "special-pair"
+  ],
+  "reserved_resources": {
+    "cpu_cores": 0.5,
+    "memory_bytes": 268435456
+  }
+}

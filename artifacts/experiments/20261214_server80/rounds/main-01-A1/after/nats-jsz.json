@@ -1,0 +1,84 @@
+{
+  "stream": {
+    "name": "ALGOOS",
+    "messages": 200000,
+    "bytes": 629216054,
+    "first_seq": 492713,
+    "last_seq": 692712,
+    "consumer_count": 9
+  },
+  "consumers": [
+    {
+      "name": "cancel-eval-80-a1",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 0,
+      "ack_floor_stream_seq": 0
+    },
+    {
+      "name": "compile-workers",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 692065,
+      "ack_floor_stream_seq": 692065
+    },
+    {
+      "name": "control-compile-control-80",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 692130,
+      "ack_floor_stream_seq": 692130
+    },
+    {
+      "name": "control-eval-control-80",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 692274,
+      "ack_floor_stream_seq": 692274
+    },
+    {
+      "name": "control-fallback-control-80",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 0,
+      "ack_floor_stream_seq": 0
+    },
+    {
+      "name": "control-heartbeat-control-80",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 692712,
+      "ack_floor_stream_seq": 692712
+    },
+    {
+      "name": "eval-eval-80-a1",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 692238,
+      "ack_floor_stream_seq": 692238
+    },
+    {
+      "name": "special-result-eval-80-a1",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 674936,
+      "ack_floor_stream_seq": 674936
+    },
+    {
+      "name": "special-workers",
+      "num_pending": 0,
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "delivered_stream_seq": 674931,
+      "ack_floor_stream_seq": 674931
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+[
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "prepared"
+  },
+  {
+    "detail": {
+      "elapsed_seconds": 3.1535375549997298,
+      "samples": [
+        {
+          "busy_nodes": 0,
+          "cases": 2,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 0,
+          "cases": 2,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 1
+        },
+        {
+          "busy_nodes": 0,
+          "cases": 2,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 0,
+          "cases": 2,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 0,
+          "cases": 2,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 1,
+          "cases": 1,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 1,
+          "cases": 1,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 1,
+          "cases": 1,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 1,
+          "cases": 1,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 1,
+          "cases": 1,
+          "inflight_submissions": 0,
+          "jobs": 1,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 1,
+          "cases": 0,
+          "inflight_submissions": 0,
+          "jobs": 0,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 1,
+          "cases": 0,
+          "inflight_submissions": 0,
+          "jobs": 0,
+          "unpublished": 0
+        },
+        {
+          "busy_nodes": 0,
+          "cases": 0,
+          "inflight_submissions": 0,
+          "jobs": 0,
+          "unpublished": 0
+        }
+      ]
+    },
+    "machine_id": "local-host",
+    "phase": "drained"
+  },
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "started"
+  },
+  {
+    "detail": {
+      "local-host": {
+        "health": {
+          "deployment_pause_supported": true,
+          "deployment_paused": true,
+          "node": "control-r2-7f13413a",
+          "planning_mode": "roles",
+          "role_roster_sha256": "sha256:f40546eabf65f3998b32e5baf712ba16e6bdc933b77f6966f689de615ddcfa56",
+          "status": "ok",
+          "submission_inflight": 0
+        },
+        "nodes": [
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 0,
+            "last_heartbeat": "2026-12-08T01:10:29.050597+00:00",
+            "load_score": 0.0,
+            "machine_id": "local-host",
+            "node_id": "compile-m1-r2-7f13413a",
+            "resource_profile_sha256": "sha256:b01fe1cd6e2e09fbbd854aa2c4958dc3ac9cd05425526a7a94830271937c2a2d",
+            "role": "compile",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 750000,
+            "runtime_memory_max_bytes": 402653184,
+            "slots_total": 1,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          },
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 6,
+            "last_heartbeat": "2026-12-08T01:10:30.192887+00:00",
+            "load_score": 0.0,
+            "machine_id": "local-host",
+            "node_id": "eval-m1-r2-7f13413a",
+            "resource_profile_sha256": "sha256:ae8c74f8b453694aa781a2138631a2c053ffe3a85cda2c14ca52b9105044a9dc",
+            "role": "eval",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 750000,
+            "runtime_memory_max_bytes": 402653184,
+            "slots_total": 2,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          },
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 0,
+            "last_heartbeat": "2026-12-08T01:10:29.029911+00:00",
+            "load_score": 0.0,
+            "machine_id": "local-host",
+            "node_id": "special-m1-r2-7f13413a",
+            "resource_profile_sha256": "sha256:25524853dcd0d9fd449699ed2090b8758c155a0074ceb35cb9bf2b007406743e",
+            "role": "special",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 500000,
+            "runtime_memory_max_bytes": 167772160,
+            "slots_total": 1,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          }
+        ]
+      }
+    },
+    "machine_id": null,
+    "phase": "ready"
+  },
+  {
+    "detail": null,
+    "machine_id": "local-host",
+    "phase": "commit_decided"
+  },
+  {
+    "detail": null,
+    "machine_id": null,
+    "phase": "applied"
+  }
+]

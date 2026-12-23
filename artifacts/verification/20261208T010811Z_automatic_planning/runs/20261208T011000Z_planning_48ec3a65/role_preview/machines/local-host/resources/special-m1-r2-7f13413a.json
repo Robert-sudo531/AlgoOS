@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 4514773,
+    "cpu_cores": 0.5,
+    "memory_bytes": 33554432,
+    "slots": 1
+  },
+  "machine_id": "local-host",
+  "node_id": "special-m1-r2-7f13413a",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-special-agent@special-m1-r2-7f13413a.service",
+    "algoos-special-worker@special-m1-r2-7f13413a.service"
+  ]
+}

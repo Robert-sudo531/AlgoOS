@@ -1,0 +1,12 @@
+{
+  "deployment": "failed_before_change",
+  "deployment_executed": false,
+  "elapsed_seconds": 18.457132,
+  "kind": "automatic_planning_workflow",
+  "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73",
+  "planning_report": "planning_report.json",
+  "planning_status": "ready",
+  "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning_report.md",
+  "status": "failed",
+  "version": 1
+}

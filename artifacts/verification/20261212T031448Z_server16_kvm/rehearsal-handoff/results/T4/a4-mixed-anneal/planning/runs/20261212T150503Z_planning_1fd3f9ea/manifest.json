@@ -1,0 +1,12 @@
+{
+  "deployment": "applied",
+  "deployment_executed": true,
+  "elapsed_seconds": 88.410374,
+  "kind": "automatic_planning_workflow",
+  "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T150503Z_planning_1fd3f9ea",
+  "planning_report": "planning_report.json",
+  "planning_status": "ready",
+  "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T150503Z_planning_1fd3f9ea/planning_report.md",
+  "status": "ready",
+  "version": 1
+}

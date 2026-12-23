@@ -1,0 +1,26 @@
+{
+  "exit_code": 1,
+  "accepted": 299,
+  "terminal": 299,
+  "submit_errors": 1,
+  "sample_errors": [
+    {
+      "event": "submit_error",
+      "source_id": "39558401",
+      "error": "HTTPStatusError",
+      "http_status": 500,
+      "sent_s": 1.0122216240015405
+    }
+  ],
+  "verdicts": {
+    "AC": 283,
+    "WA": 11,
+    "RE": 3,
+    "CE": 2
+  },
+  "first_send_to_last_observed_s": 226.569,
+  "drain_s": 95.601,
+  "turnaround_p50_s": 67.448,
+  "turnaround_p95_s": 101.512,
+  "turnaround_p99_s": 104.587
+}

@@ -1,0 +1,4 @@
+<network>
+  <name>algoos-lab</name>
+  <bridge name="virbr-alab" stp="on" delay="0"/>
+</network>

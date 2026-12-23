@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "layout": [
+    "nodes/control",
+    "nodes/data",
+    "nodes/workers/public",
+    "nodes/workers/compile",
+    "nodes/workers/eval",
+    "nodes/workers/special",
+    "planning"
+  ],
+  "data_clients": {
+    "Database": "nodes/data/python/algoos_data/database.py",
+    "ObjectStore": "nodes/data/python/algoos_data/object_store.py",
+    "Broker": "nodes/data/python/algoos_data/broker.py"
+  },
+  "submission_persistence": {
+    "source": "MinIO content-addressed object",
+    "metadata": "PostgreSQL submissions",
+    "compilation": "PostgreSQL compile_jobs",
+    "queue_outbox": "PostgreSQL outbox in the same transaction as submission",
+    "test_cases": "PostgreSQL submission_cases",
+    "results": "PostgreSQL eval_results"
+  },
+  "checks": {
+    "python_unit_passed": 44,
+    "python_unit_skipped": 1,
+    "integration_passed": 10,
+    "integration_seconds": 156.07,
+    "asan_ubsan_ctest_passed": 3,
+    "installed_wheel": true,
+    "control_data_eval_release_layout_and_hashes": true,
+    "postgres_language_and_hash_match_source": true,
+    "minio_source_byte_equality": true,
+    "active_documentation_links": true
+  },
+  "limits": [
+    "PostgreSQL transactions do not include MinIO writes; unreferenced objects may remain after a failure.",
+    "HTTP submission retries create a new file_id."
+  ]
+}

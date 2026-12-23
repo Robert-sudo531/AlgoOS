@@ -1,0 +1,46 @@
+algoos-data.tar: OK
+/dev/vdb: LABEL="algoos-data" UUID="db54c3b0-b0d1-4af7-b9f0-ebfc5c936a7d" BLOCK_SIZE="4096" TYPE="ext4"
+Loaded image: postgres:17-alpine
+Loaded image: redis:7.4-alpine
+Loaded image: nats:2.11-alpine
+Loaded image ID: sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c
+Loaded image ID: sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0
+Loaded image ID: sha256:b2c7ef2d2b735068633f2dc9012ce5189e5f006096b6dad5ecff36dd3c6eb9b6
+Loaded image ID: sha256:946e5066864985749a8b3e478e354194c22cadecab5dce241fd2792b4d3f7bd4
+ Network algoos-data_default  Creating
+ Network algoos-data_default  Created
+ Volume "algoos-data_natsdata"  Creating
+ Volume "algoos-data_natsdata"  Created
+ Volume "algoos-data_pgdata"  Creating
+ Volume "algoos-data_pgdata"  Created
+ Volume "algoos-data_miniodata"  Creating
+ Volume "algoos-data_miniodata"  Created
+ Container algoos-data-redis-1  Creating
+ Container algoos-data-postgres-1  Creating
+ Container algoos-data-minio-1  Creating
+ Container algoos-data-nats-1  Creating
+ Container algoos-data-nats-1  Created
+ Container algoos-data-postgres-1  Created
+ Container algoos-data-minio-1  Created
+ Container algoos-data-redis-1  Created
+ Container algoos-data-nats-1  Starting
+ Container algoos-data-postgres-1  Starting
+ Container algoos-data-redis-1  Starting
+ Container algoos-data-minio-1  Starting
+ Container algoos-data-minio-1  Started
+ Container algoos-data-nats-1  Started
+ Container algoos-data-postgres-1  Started
+ Container algoos-data-redis-1  Started
+NAME                     IMAGE                           COMMAND                  SERVICE    CREATED        STATUS                                     PORTS
+algoos-data-minio-1      algoos-offline/minio:verified   "/usr/bin/minio serv…"   minio      1 second ago   Up Less than a second                      10.77.0.20:9000->9000/tcp, 127.0.0.1:9001->9001/tcp
+algoos-data-nats-1       nats:2.11-alpine                "docker-entrypoint.s…"   nats       1 second ago   Up Less than a second                      6222/tcp, 10.77.0.20:4222->4222/tcp, 8222/tcp
+algoos-data-postgres-1   postgres:17-alpine              "docker-entrypoint.s…"   postgres   1 second ago   Up Less than a second (health: starting)   10.77.0.20:5432->5432/tcp
+algoos-data-redis-1      redis:7.4-alpine                "docker-entrypoint.s…"   redis      1 second ago   Up Less than a second (health: starting)   10.77.0.20:6379->6379/tcp
+Traceback (most recent call last):
+  File "/root/roles-a1.py", line 6, in <module>
+    from deploy.offline.prepare_role_control import prepare_control
+  File "/opt/algoos/deploy/offline/prepare_role_control.py", line 12, in <module>
+    from deploy.offline.render_role_config import json_bytes, prepare_bundle, read_document, require
+  File "/opt/algoos/deploy/offline/render_role_config.py", line 21, in <module>
+    from jsonschema import Draft202012Validator
+ModuleNotFoundError: No module named 'jsonschema'

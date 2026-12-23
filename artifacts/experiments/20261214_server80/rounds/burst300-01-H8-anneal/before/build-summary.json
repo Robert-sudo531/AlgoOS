@@ -1,0 +1,85 @@
+{
+  "active_machines": [
+    "exec01",
+    "exec03",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 9.0,
+        "memory_bytes": 5905580032,
+        "node_id": "compile-m3",
+        "role": "compile",
+        "slots": 11
+      },
+      {
+        "cache_bytes": 2684354560,
+        "cpu_cores": 2.0,
+        "memory_bytes": 1073741824,
+        "node_id": "eval-m3",
+        "role": "eval",
+        "slots": 4
+      },
+      {
+        "cache_bytes": 1610612736,
+        "cpu_cores": 2.0,
+        "memory_bytes": 536870912,
+        "node_id": "special-m3",
+        "role": "special",
+        "slots": 4
+      }
+    ],
+    "exec03": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "node_id": "compile-m5",
+        "role": "compile",
+        "slots": 1
+      }
+    ],
+    "exec07": [
+      {
+        "cache_bytes": 2147483648,
+        "cpu_cores": 1.0,
+        "memory_bytes": 268435456,
+        "node_id": "eval-m9",
+        "role": "eval",
+        "slots": 1
+      }
+    ],
+    "exec08": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "node_id": "compile-m10",
+        "role": "compile",
+        "slots": 1
+      }
+    ]
+  },
+  "anneal_evaluations": 200,
+  "anneal_metrics": {
+    "estimated_download_bytes": 10352190,
+    "estimated_makespan_ms": 3511.453922551722,
+    "estimated_upload_bytes": 2099372
+  },
+  "estimated_metrics": {
+    "estimated_download_bytes": 10352190,
+    "estimated_makespan_ms": 3511.453922551722
+  },
+  "greedy_evaluations": 66,
+  "greedy_metrics": {
+    "estimated_download_bytes": 4264289,
+    "estimated_makespan_ms": 4317.62470933346,
+    "estimated_upload_bytes": 2099372
+  },
+  "mode": "anneal",
+  "same_as_greedy": false,
+  "solve_s": 129.921
+}

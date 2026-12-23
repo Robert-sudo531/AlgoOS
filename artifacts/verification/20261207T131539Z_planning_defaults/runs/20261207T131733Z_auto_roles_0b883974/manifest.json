@@ -1,0 +1,86 @@
+{
+  "R2_report_and_automatic_deployment": "not implemented in this batch",
+  "attempts": [
+    {
+      "category": "completed",
+      "command": [
+        "/tmp/algoos_r1/build/planning/algoos-plan",
+        "roles-greedy",
+        "--input",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131733Z_auto_roles_0b883974/inputs/baseline.json",
+        "--report",
+        "/tmp/algoos_r1/stage/artifacts/verification/20261207T131539Z_planning_defaults/runs/20261207T131733Z_auto_roles_0b883974/search_reports/baseline_greedy_4.json",
+        "--budget",
+        "4"
+      ],
+      "elapsed_seconds": 0.004205,
+      "logs": "attempts/000_baseline_greedy_4",
+      "returncode": 1
+    }
+  ],
+  "deployment_executed": false,
+  "error": {
+    "message": "no validated role plan after bounded recovery; {\"status\": \"infeasible\", \"diagnostics\": [\"no machine can host required role compile with one slot\", \"logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).\", \"search_status=infeasible; runtime policy=cache_aware; offline role plan; activation requires validated runtime packages and control roster\"]}",
+    "next_action": "check identities, fixed locations and budgets; inspect attempts/default records",
+    "type": "CompletionError"
+  },
+  "fallbacks": [
+    {
+      "reason": [
+        "no machine can host required role compile with one slot",
+        "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+        "search_status=infeasible; runtime policy=cache_aware; offline role plan; activation requires validated runtime packages and control roster"
+      ],
+      "result": "infeasible",
+      "stage": "baseline_greedy_4"
+    }
+  ],
+  "input_profiles": [
+    {
+      "changes": "inputs/baseline.changes.json",
+      "profile": "baseline"
+    },
+    {
+      "changes": "inputs/compact.changes.json",
+      "profile": "compact"
+    }
+  ],
+  "kind": "automatic_role_planning_run",
+  "options": {
+    "algorithm": "anneal",
+    "budget": 4,
+    "iterations": 12,
+    "seed": 7,
+    "timeout_s": 30.0
+  },
+  "original_input_sha256": "sha256:e64ac7628959c3c237c76b209788ca42b02de5a255904347900e4e9e0752a7d9",
+  "parameter_adjustments": [
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/seed",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/solver/timeout_s",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 30.0
+    }
+  ],
+  "phase": "R1",
+  "planner": "/tmp/algoos_r1/build/planning/algoos-plan",
+  "planner_sha256": "sha256:2c6a3ba294ec3b96e580116238ec4e6a505b66af315dec7bb87c75850a66c51c",
+  "policy_id": "conservative-v1",
+  "policy_sha256": "sha256:403c43e950cf6e0d76d7d85235b1eed3ed2274c69eb958e693155920b56f499d",
+  "status": "failed",
+  "version": 1
+}

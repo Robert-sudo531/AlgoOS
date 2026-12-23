@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="7"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="2"
+	timestamp="2026-12-06T21:29:59"
+	>
+	<testcase name="algoos_core" classname="algoos_core" time="0.00497177" status="run">
+		<properties/>
+		<system-out>ok: sha256 abc
+ok: sha256 empty
+ok: hash wire format
+ok: json int
+ok: json utf-8
+ok: duplicate keys rejected
+ok: overflowing integer rejected
+ok: NaN rejected
+ok: normalize crlf + trailing blanks
+ok: preserve leading space
+ok: read bounded exact
+ok: read bounded truncated
+ok: cancel attach lower sequence
+ok: cancel attach higher sequence
+ok: cancel registry tracks two active cases
+ok: short circuit keeps lower sequence
+ok: short circuit cancels higher sequence
+ok: short circuit kills only higher sequence
+ok: short circuit reason
+ok: submission cancel covers lower sequence
+ok: submission cancel reason
+ok: submission cancel kills every active case
+ok: narrowed boundary keeps seq 2
+ok: narrowed boundary still cancels seq 4
+ok: healthy needs compare
+ok: OOM takes priority
+ok: wall timeout
+ok: crash signal
+ok: non-zero exit
+ok: memory peak
+ok: cpu time over
+ok: output size over
+ok: verdict name
+skip: sandbox test requires root
+all unit tests passed
+</system-out>
+	</testcase>
+	<testcase name="algoos_compiler_profiles" classname="algoos_compiler_profiles" time="1.646" status="run">
+		<properties/>
+		<system-out>24 native language-standard profiles passed
+</system-out>
+	</testcase>
+	<testcase name="algoos_plan" classname="algoos_plan" time="0.00399658" status="run">
+		<properties/>
+		<system-out>planner dependencies, cache, roles, memory and seed passed
+</system-out>
+	</testcase>
+	<testcase name="algoos_role_model" classname="algoos_role_model" time="0.0368453" status="run">
+		<properties/>
+		<system-out>P2 role-model checks passed: 72
+</system-out>
+	</testcase>
+	<testcase name="algoos_role_evaluator" classname="algoos_role_evaluator" time="0.104415" status="run">
+		<properties/>
+		<system-out>P3.1 evaluator checks passed: 1512
+</system-out>
+	</testcase>
+	<testcase name="algoos_role_greedy" classname="algoos_role_greedy" time="0.0385292" status="run">
+		<properties/>
+		<system-out>P3.2 role-greedy checks passed: 478
+</system-out>
+	</testcase>
+	<testcase name="algoos_role_anneal" classname="algoos_role_anneal" time="0.189788" status="run">
+		<properties/>
+		<system-out>P3.3 role-anneal checks passed: 965
+</system-out>
+	</testcase>
+</testsuite>

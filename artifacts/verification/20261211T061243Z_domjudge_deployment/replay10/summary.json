@@ -1,0 +1,13 @@
+{
+  "planned": 10,
+  "sent": 10,
+  "accepted": 10,
+  "terminal": 10,
+  "unique_source_ids": 10,
+  "unresolved": [],
+  "actual_runs": 760,
+  "verdicts": {
+    "AC": 10
+  },
+  "formal_pair_completed": false
+}

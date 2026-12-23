@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 1073741824,
+    "cpu_cores": 4.0,
+    "memory_bytes": 6442450944,
+    "slots": 4
+  },
+  "machine_id": "worker-host",
+  "node_id": "eval-pair",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-eval-agent@eval-pair.service",
+    "algoos-eval-worker@eval-pair.service"
+  ]
+}

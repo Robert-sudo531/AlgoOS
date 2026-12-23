@@ -1,0 +1,12 @@
+[1/17] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_evaluator.cpp for CXX dependencies
+[2/17] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_evaluator_tests.cpp for CXX dependencies
+[3/17] Generating CXX dyndep file planning/CMakeFiles/algoos_role_model.dir/CXX.dd
+[4/12] Generating CXX dyndep file planning/CMakeFiles/algoos-role-evaluator-tests.dir/CXX.dd
+[5/12] Building CXX object planning/CMakeFiles/algoos-role-evaluator-tests.dir/role_evaluator_tests.cpp.o
+[6/12] Building CXX object planning/CMakeFiles/algoos_role_model.dir/role_evaluator.cpp.o
+[7/12] Linking CXX static library planning/libalgoos_role_model.a
+[8/12] Linking CXX executable planning/algoos-role-model-tests
+[9/12] Linking CXX executable planning/algoos-role-evaluator-tests
+[10/12] Linking CXX executable planning/algoos-role-greedy-tests
+[11/12] Linking CXX executable planning/algoos-plan
+[12/12] Linking CXX executable planning/algoos-role-anneal-tests

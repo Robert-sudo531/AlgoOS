@@ -1,0 +1,23 @@
+{
+  "capacity_source": "configured envelope checked against target probe",
+  "declared_capacity": {
+    "cache_bytes": 1073741824,
+    "cpu_cores": 1,
+    "memory_bytes": 3497005056
+  },
+  "execution_budgets": {
+    "cache_bytes": 0,
+    "cpu_cores": 0.75,
+    "memory_bytes": 268435456
+  },
+  "fixed_roles": [],
+  "host": "10.77.2.2",
+  "machine_id": "p16-eval02",
+  "node_ids": [
+    "compile-m5-p16"
+  ],
+  "reserved_resources": {
+    "cpu_cores": 0.25,
+    "memory_bytes": 805306368
+  }
+}

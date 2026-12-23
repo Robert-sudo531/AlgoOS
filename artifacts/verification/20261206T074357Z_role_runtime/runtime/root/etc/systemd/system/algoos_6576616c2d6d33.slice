@@ -1,0 +1,10 @@
+[Unit]
+Description=AlgoOS shared Agent/Worker budget for eval-m3
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+CPUQuota=100%
+CPUQuotaPeriodSec=1s
+MemoryMax=201326592
+MemorySwapMax=0

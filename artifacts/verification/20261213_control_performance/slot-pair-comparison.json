@@ -1,0 +1,15 @@
+{
+  "baseline_slots": 2,
+  "deployment_executed": false,
+  "input_sha256": "sha256:1bb076e543076e34a0464931a4912614f8ec5a31635cd83bd7faaf6495ec3f86",
+  "inventory_sha256": "sha256:62b3e161bc0fb8b51d42444484a3b887bd67828c1097d5e70633379039568325",
+  "kind": "eval_slot_pair",
+  "only_changed_allocation_field": "eval.slots",
+  "performance_measured": false,
+  "profiles": [
+    "eval2",
+    "eval4"
+  ],
+  "target_slots": 4,
+  "version": 1
+}

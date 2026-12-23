@@ -1,0 +1,28 @@
+{
+  "base": "f4c2c5d",
+  "actor": "AI",
+  "scope": "local only",
+  "cloud": false,
+  "python_passed": 316,
+  "python_skipped": 1,
+  "integration_selected_passed": 19,
+  "ctest_passed": 7,
+  "sha256": {
+    "nodes/data/migrations/006_dispatch_notifications.sql": "f38b4294ab3ae92786cc607a765af7a0eeac2ba33b06b946533d768131eddb59",
+    "nodes/control/python/algoos_api/app.py": "6dea11ee22b1d55caf89735a55f50350313d3ad24d1ed51fa5143c13485bcb80",
+    "nodes/control/python/algoos_control/aggregator.py": "3f57ceaaba779475e23d06b9069407fe3d614472edea335e9cf0232fec66ecb6",
+    "nodes/control/python/algoos_control/control_service.py": "c985b7a68ac367406c4c0a545746fd6e49bcf622794dfd6d2545c84d10c780fc",
+    "nodes/control/python/algoos_control/submissions.py": "60614295f54b62518dcaaa8043b271cf7c3ecc70765a31cab7e16c36e3a326b5",
+    "tests/python/test_automatic_planning.py": "cea77d9b1c117844cf933883eb551a1fa9f2209af7484394786d4ad8d36159f7",
+    "tests/python/test_pending_poll.py": "dc6decf2307bd66394fae67f06678273a31c136ea8c0bd8a0e26ad13e78f3eac",
+    "tests/scenarios/measure_dispatch.py": "a25ee8e1d84ef34b5219cfaa7aca78852b27841ee27252e9f277f911e2703782",
+    "tests/python/integration/test_control_performance.py": "d4764fd266f3579a4b538654bf2d2f379ce05b5490c8de6d19b7a1e3dbe3c504",
+    "experiments/runner/replay_paired.py": "d0e448d796a9f82e8e9bdf71aab172234e46c681304f01ec8dd58511f949b720",
+    "planning/role_evaluator.cpp": "193785c97865547f8f839366a89fa569d2c010f8ab06e324ff299bfc2d0f6606",
+    "planning/role_evaluator_tests.cpp": "ae739ee090e8146db07c9582edea4f6931bcfedf30b02e85f5115c5af6c7de6e",
+    "experiments/profiles/eval_slot_pair/baseline_plan.json": "6290e6f72403453c054edffdbb51ebd77f739b9d0d1c14984581373c7ee4373c",
+    "性能改进进度.md": "d05245c7fcddeb60b63f4a0d68ddf914c08d3adc5dfcb23b3e97f8dd8f82ecbc",
+    "docs/records/progress.md": "07c42ee7529df4868a6a1fea4370d69ee425febb5d497bc24e8f4598f9769a76",
+    "docs/status/implementation_status.md": "1c178d59a819d425a8cbdf84ec9a28613fa7e47369fcd33db3258717f012d891"
+  }
+}

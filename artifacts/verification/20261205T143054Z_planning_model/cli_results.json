@@ -1,0 +1,1129 @@
+{
+  "scope": "P2 CLI/model only; no role optimization or deployment",
+  "passed_scenarios": 15,
+  "results": [
+    {
+      "label": "complete",
+      "exit_code": 0,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "model_ready",
+        "input_sha256": "sha256:da936eb80d40a005d53413c30c3481c111e543d02b019b54531dc5c34d856e8b",
+        "runtime_policy": "cache_aware",
+        "deployment_ready": false,
+        "candidate_status": "not_provided",
+        "required_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "missing_fields": [],
+        "assumptions": [],
+        "diagnostics": [
+          "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+          "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded)."
+        ],
+        "machine_resources": [
+          {
+            "machine_id": "control-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 3221225472,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "data-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 4294967296,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "compile-host",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "eval-host-1",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "eval-host-2",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 100.0
+          },
+          {
+            "machine_id": "special-host",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          }
+        ],
+        "role_workloads": [
+          {
+            "role": "compile",
+            "operations": 50,
+            "reference_cpu_work_ms": 21000.0,
+            "peak_memory_per_slot": 268435456
+          },
+          {
+            "role": "eval",
+            "operations": 190,
+            "reference_cpu_work_ms": 17300.0,
+            "peak_memory_per_slot": 134217728
+          },
+          {
+            "role": "special",
+            "operations": 30,
+            "reference_cpu_work_ms": 750.0,
+            "peak_memory_per_slot": 33554432
+          }
+        ],
+        "problem_workloads": [
+          {
+            "problem_id": "demo_normal",
+            "submissions": 40,
+            "test_runs": 160,
+            "logical_io_bytes": 10496000
+          },
+          {
+            "problem_id": "demo_special",
+            "submissions": 10,
+            "test_runs": 30,
+            "logical_io_bytes": 1105920
+          }
+        ]
+      }
+    },
+    {
+      "label": "partial",
+      "exit_code": 2,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "needs_information",
+        "input_sha256": "sha256:fe5cc43eaf140db25cc6679841ad83362aa8e4803d87cc972ed402d608e16be5",
+        "runtime_policy": "cache_aware",
+        "deployment_ready": false,
+        "candidate_status": "not_provided",
+        "required_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "missing_fields": [
+          {
+            "path": "/machines/4/memory_bytes",
+            "reason": "machine RAM capacity is unknown"
+          },
+          {
+            "path": "/workload/arrival_pattern",
+            "reason": "arrival scenario is unknown"
+          },
+          {
+            "path": "/problems/0/expected_submissions",
+            "reason": "submission volume is unknown"
+          },
+          {
+            "path": "/problems/0/test_case_count",
+            "reason": "test count is unknown"
+          },
+          {
+            "path": "/problems/0/input_bytes_per_case",
+            "reason": "input volume is unknown"
+          },
+          {
+            "path": "/problems/0/costs/eval/cpu_ms",
+            "reason": "need a calibrated/estimated CPU cost; complexity or time limit alone is not milliseconds"
+          },
+          {
+            "path": "/reference_cpu",
+            "reason": "CPU costs and relative speed need the same reference"
+          },
+          {
+            "path": "/machines/4/cpu_score",
+            "reason": "execution speed is unknown"
+          },
+          {
+            "path": "/machines/4/network/bandwidth_mbps",
+            "reason": "shared effective bandwidth is unknown"
+          }
+        ],
+        "assumptions": [
+          {
+            "path": "/workload/cache_state",
+            "basis": "evaluate an explicit cold application-cache scenario",
+            "value": "cold"
+          }
+        ],
+        "diagnostics": [
+          "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+          "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded)."
+        ],
+        "machine_resources": [
+          {
+            "machine_id": "control-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 3221225472,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "data-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 4294967296,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "compile-host",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "eval-host-1",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "eval-host-2",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": null,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": null
+          },
+          {
+            "machine_id": "special-host",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          }
+        ],
+        "role_workloads": [
+          {
+            "role": "compile",
+            "operations": null,
+            "reference_cpu_work_ms": null,
+            "peak_memory_per_slot": 268435456
+          },
+          {
+            "role": "eval",
+            "operations": null,
+            "reference_cpu_work_ms": null,
+            "peak_memory_per_slot": 134217728
+          },
+          {
+            "role": "special",
+            "operations": 30,
+            "reference_cpu_work_ms": 750.0,
+            "peak_memory_per_slot": 33554432
+          }
+        ],
+        "problem_workloads": [
+          {
+            "problem_id": "demo_normal",
+            "submissions": null,
+            "test_runs": null,
+            "logical_io_bytes": null
+          },
+          {
+            "problem_id": "demo_special",
+            "submissions": 10,
+            "test_runs": 30,
+            "logical_io_bytes": 1105920
+          }
+        ]
+      }
+    },
+    {
+      "label": "multi_input",
+      "exit_code": 0,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "model_ready",
+        "input_sha256": "sha256:e98bd9ca65a71d4dfa10af1466161398e6f282905cdccd25208ff8434c2eef25",
+        "runtime_policy": "cache_aware",
+        "deployment_ready": false,
+        "candidate_status": "not_provided",
+        "required_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "missing_fields": [],
+        "assumptions": [],
+        "diagnostics": [
+          "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+          "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded)."
+        ],
+        "machine_resources": [
+          {
+            "machine_id": "control-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 3221225472,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "data-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 4294967296,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-a",
+            "available_cpu_cores": 2.5,
+            "available_memory_bytes": 4026531840,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-b",
+            "available_cpu_cores": 1.5,
+            "available_memory_bytes": 2952790016,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 100.0
+          }
+        ],
+        "role_workloads": [
+          {
+            "role": "compile",
+            "operations": 50,
+            "reference_cpu_work_ms": 21000.0,
+            "peak_memory_per_slot": 268435456
+          },
+          {
+            "role": "eval",
+            "operations": 190,
+            "reference_cpu_work_ms": 17300.0,
+            "peak_memory_per_slot": 134217728
+          },
+          {
+            "role": "special",
+            "operations": 30,
+            "reference_cpu_work_ms": 750.0,
+            "peak_memory_per_slot": 33554432
+          }
+        ],
+        "problem_workloads": [
+          {
+            "problem_id": "demo_normal",
+            "submissions": 40,
+            "test_runs": 160,
+            "logical_io_bytes": 10496000
+          },
+          {
+            "problem_id": "demo_special",
+            "submissions": 10,
+            "test_runs": 30,
+            "logical_io_bytes": 1105920
+          }
+        ]
+      }
+    },
+    {
+      "label": "multi_reference",
+      "exit_code": 0,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "model_ready",
+        "input_sha256": "sha256:e98bd9ca65a71d4dfa10af1466161398e6f282905cdccd25208ff8434c2eef25",
+        "runtime_policy": "cache_aware",
+        "deployment_ready": false,
+        "candidate_status": "reference_only",
+        "required_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "missing_fields": [],
+        "assumptions": [],
+        "diagnostics": [
+          "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+          "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+          "Candidate resource checks do not verify prediction accuracy and never deploy services."
+        ],
+        "machine_resources": [
+          {
+            "machine_id": "control-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 3221225472,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "data-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 4294967296,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-a",
+            "available_cpu_cores": 2.5,
+            "available_memory_bytes": 4026531840,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-b",
+            "available_cpu_cores": 1.5,
+            "available_memory_bytes": 2952790016,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 100.0
+          }
+        ],
+        "role_workloads": [
+          {
+            "role": "compile",
+            "operations": 50,
+            "reference_cpu_work_ms": 21000.0,
+            "peak_memory_per_slot": 268435456
+          },
+          {
+            "role": "eval",
+            "operations": 190,
+            "reference_cpu_work_ms": 17300.0,
+            "peak_memory_per_slot": 134217728
+          },
+          {
+            "role": "special",
+            "operations": 30,
+            "reference_cpu_work_ms": 750.0,
+            "peak_memory_per_slot": 33554432
+          }
+        ],
+        "problem_workloads": [
+          {
+            "problem_id": "demo_normal",
+            "submissions": 40,
+            "test_runs": 160,
+            "logical_io_bytes": 10496000
+          },
+          {
+            "problem_id": "demo_special",
+            "submissions": 10,
+            "test_runs": 30,
+            "logical_io_bytes": 1105920
+          }
+        ]
+      }
+    },
+    {
+      "label": "unknown_uniform_window",
+      "exit_code": 2,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "needs_information",
+        "input_sha256": "sha256:b8a39ce4df45c79c256fc92bab17ad892174e03b2b40f1bb34c098cfb8cb2401",
+        "runtime_policy": "cache_aware",
+        "deployment_ready": false,
+        "candidate_status": "not_provided",
+        "required_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "missing_fields": [
+          {
+            "path": "/workload/window_ms",
+            "reason": "uniform arrivals need a window"
+          }
+        ],
+        "assumptions": [],
+        "diagnostics": [
+          "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+          "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded)."
+        ],
+        "machine_resources": [
+          {
+            "machine_id": "control-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 3221225472,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "data-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 4294967296,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "compile-host",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "eval-host-1",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "eval-host-2",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 100.0
+          },
+          {
+            "machine_id": "special-host",
+            "available_cpu_cores": 3.5,
+            "available_memory_bytes": 8321499136,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          }
+        ],
+        "role_workloads": [
+          {
+            "role": "compile",
+            "operations": 50,
+            "reference_cpu_work_ms": 21000.0,
+            "peak_memory_per_slot": 268435456
+          },
+          {
+            "role": "eval",
+            "operations": 190,
+            "reference_cpu_work_ms": 17300.0,
+            "peak_memory_per_slot": 134217728
+          },
+          {
+            "role": "special",
+            "operations": 30,
+            "reference_cpu_work_ms": 750.0,
+            "peak_memory_per_slot": 33554432
+          }
+        ],
+        "problem_workloads": [
+          {
+            "problem_id": "demo_normal",
+            "submissions": 40,
+            "test_runs": 160,
+            "logical_io_bytes": 10496000
+          },
+          {
+            "problem_id": "demo_special",
+            "submissions": 10,
+            "test_runs": 30,
+            "logical_io_bytes": 1105920
+          }
+        ]
+      }
+    },
+    {
+      "label": "shared_cpu_over_budget",
+      "exit_code": 1,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "infeasible",
+        "input_sha256": "sha256:e98bd9ca65a71d4dfa10af1466161398e6f282905cdccd25208ff8434c2eef25",
+        "runtime_policy": "cache_aware",
+        "deployment_ready": false,
+        "candidate_status": "reference_only",
+        "required_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "missing_fields": [],
+        "assumptions": [],
+        "diagnostics": [
+          "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+          "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+          "worker-a: co-located CPU budgets exceed machine capacity after reservation",
+          "Candidate resource checks do not verify prediction accuracy and never deploy services."
+        ],
+        "machine_resources": [
+          {
+            "machine_id": "control-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 3221225472,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "data-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 4294967296,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-a",
+            "available_cpu_cores": 2.5,
+            "available_memory_bytes": 4026531840,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-b",
+            "available_cpu_cores": 1.5,
+            "available_memory_bytes": 2952790016,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 100.0
+          }
+        ],
+        "role_workloads": [
+          {
+            "role": "compile",
+            "operations": 50,
+            "reference_cpu_work_ms": 21000.0,
+            "peak_memory_per_slot": 268435456
+          },
+          {
+            "role": "eval",
+            "operations": 190,
+            "reference_cpu_work_ms": 17300.0,
+            "peak_memory_per_slot": 134217728
+          },
+          {
+            "role": "special",
+            "operations": 30,
+            "reference_cpu_work_ms": 750.0,
+            "peak_memory_per_slot": 33554432
+          }
+        ],
+        "problem_workloads": [
+          {
+            "problem_id": "demo_normal",
+            "submissions": 40,
+            "test_runs": 160,
+            "logical_io_bytes": 10496000
+          },
+          {
+            "problem_id": "demo_special",
+            "submissions": 10,
+            "test_runs": 30,
+            "logical_io_bytes": 1105920
+          }
+        ]
+      }
+    },
+    {
+      "label": "fixed_control_moved",
+      "exit_code": 1,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "invalid_input",
+        "deployment_ready": false,
+        "error": "/machines/control-host: fixed control/data roles changed"
+      }
+    },
+    {
+      "label": "wrong_input_hash",
+      "exit_code": 1,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "invalid_input",
+        "deployment_ready": false,
+        "error": "/input_sha256: candidate does not match raw input bytes"
+      }
+    },
+    {
+      "label": "raw_bytes_hash_binding",
+      "exit_code": 1,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "invalid_input",
+        "deployment_ready": false,
+        "error": "/input_sha256: candidate does not match raw input bytes"
+      }
+    },
+    {
+      "label": "unknown_cache_capacity",
+      "exit_code": 2,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "needs_information",
+        "input_sha256": "sha256:9448afd8498a11dda7a304496496e7952e82a3eedb87fd46a99bad6c04780428",
+        "runtime_policy": "cache_aware",
+        "deployment_ready": false,
+        "candidate_status": "reference_only",
+        "required_roles": [
+          "compile",
+          "eval",
+          "special"
+        ],
+        "missing_fields": [
+          {
+            "path": "/machines/2/cache_bytes",
+            "reason": "candidate requests disk cache but physical cache capacity is unknown"
+          }
+        ],
+        "assumptions": [
+          {
+            "path": "/machines/2/cache_bytes",
+            "basis": "unknown disk-cache capacity: reserve no cache in this model",
+            "value": 0
+          }
+        ],
+        "diagnostics": [
+          "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+          "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+          "Candidate resource checks do not verify prediction accuracy and never deploy services."
+        ],
+        "machine_resources": [
+          {
+            "machine_id": "control-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 3221225472,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "data-host",
+            "available_cpu_cores": 1.0,
+            "available_memory_bytes": 4294967296,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-a",
+            "available_cpu_cores": 2.5,
+            "available_memory_bytes": 4026531840,
+            "effective_cache_bytes": 0,
+            "shared_bandwidth_mbps": 1000.0
+          },
+          {
+            "machine_id": "worker-b",
+            "available_cpu_cores": 1.5,
+            "available_memory_bytes": 2952790016,
+            "effective_cache_bytes": 2147483648,
+            "shared_bandwidth_mbps": 100.0
+          }
+        ],
+        "role_workloads": [
+          {
+            "role": "compile",
+            "operations": 50,
+            "reference_cpu_work_ms": 21000.0,
+            "peak_memory_per_slot": 268435456
+          },
+          {
+            "role": "eval",
+            "operations": 190,
+            "reference_cpu_work_ms": 17300.0,
+            "peak_memory_per_slot": 134217728
+          },
+          {
+            "role": "special",
+            "operations": 30,
+            "reference_cpu_work_ms": 750.0,
+            "peak_memory_per_slot": 33554432
+          }
+        ],
+        "problem_workloads": [
+          {
+            "problem_id": "demo_normal",
+            "submissions": 40,
+            "test_runs": 160,
+            "logical_io_bytes": 10496000
+          },
+          {
+            "problem_id": "demo_special",
+            "submissions": 10,
+            "test_runs": 30,
+            "logical_io_bytes": 1105920
+          }
+        ]
+      }
+    },
+    {
+      "label": "boolean_capacity",
+      "exit_code": 1,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "invalid_input",
+        "deployment_ready": false,
+        "error": "/machines/2/cpu_cores: expected integer, not boolean/string"
+      }
+    },
+    {
+      "label": "duplicate_keys",
+      "exit_code": 1,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "invalid_input",
+        "deployment_ready": false,
+        "error": "/: duplicate JSON key: kind"
+      }
+    },
+    {
+      "label": "nonfinite_number",
+      "exit_code": 1,
+      "response": {
+        "kind": "role_model_inspection",
+        "version": 2,
+        "status": "invalid_input",
+        "deployment_ready": false,
+        "error": "/: /: non-finite JSON number"
+      }
+    },
+    {
+      "label": "legacy_greedy",
+      "exit_code": 0,
+      "response": {
+        "version": 1,
+        "algorithm": "greedy",
+        "seed": 7,
+        "iterations": 20,
+        "estimated_makespan_ms": 1086.078848,
+        "estimated_download_bytes": 11578432.0,
+        "input": {
+          "machines": [
+            {
+              "name": "compile-01",
+              "role": "compile",
+              "slots": 2,
+              "speed": 1,
+              "mbps": 1000,
+              "rtt_ms": 1,
+              "memory_bytes": 2147483648
+            },
+            {
+              "name": "eval-01",
+              "role": "eval",
+              "slots": 2,
+              "speed": 1,
+              "mbps": 1000,
+              "rtt_ms": 1,
+              "memory_bytes": 2147483648,
+              "cache_bytes": 104857600
+            },
+            {
+              "name": "eval-02",
+              "role": "eval",
+              "slots": 2,
+              "speed": 1.5,
+              "mbps": 100,
+              "rtt_ms": 10,
+              "memory_bytes": 2147483648,
+              "cache_bytes": 104857600
+            },
+            {
+              "name": "special-01",
+              "role": "special",
+              "slots": 1,
+              "speed": 1,
+              "mbps": 1000,
+              "rtt_ms": 1,
+              "memory_bytes": 1073741824
+            }
+          ],
+          "tasks": [
+            {
+              "id": "compile",
+              "problem_id": "a_plus_b",
+              "role": "compile",
+              "cpu_ms": 500,
+              "memory_bytes": 536870912,
+              "objects": [
+                {
+                  "hash": "source",
+                  "bytes": 4096
+                }
+              ]
+            },
+            {
+              "id": "case-01",
+              "problem_id": "a_plus_b",
+              "test_id": "01",
+              "role": "eval",
+              "cpu_ms": 50,
+              "memory_bytes": 268435456,
+              "dependencies": [
+                "compile"
+              ],
+              "objects": [
+                {
+                  "hash": "binary",
+                  "bytes": 20000
+                },
+                {
+                  "hash": "input-01",
+                  "bytes": 1048576
+                }
+              ]
+            },
+            {
+              "id": "case-02",
+              "problem_id": "a_plus_b",
+              "test_id": "02",
+              "role": "eval",
+              "cpu_ms": 500,
+              "memory_bytes": 268435456,
+              "dependencies": [
+                "compile"
+              ],
+              "objects": [
+                {
+                  "hash": "binary",
+                  "bytes": 20000
+                },
+                {
+                  "hash": "input-02",
+                  "bytes": 10485760
+                }
+              ]
+            }
+          ]
+        },
+        "assignments": [
+          {
+            "task_id": "compile",
+            "problem_id": "a_plus_b",
+            "test_id": "",
+            "role": "compile",
+            "source_hash": "",
+            "node_id": "compile-01",
+            "start_ms": 0.0,
+            "finish_ms": 501.032768,
+            "download_bytes": 4096.0
+          },
+          {
+            "task_id": "case-02",
+            "problem_id": "a_plus_b",
+            "test_id": "02",
+            "role": "eval",
+            "source_hash": "",
+            "node_id": "eval-01",
+            "start_ms": 501.032768,
+            "finish_ms": 1086.078848,
+            "download_bytes": 10505760.0
+          },
+          {
+            "task_id": "case-01",
+            "problem_id": "a_plus_b",
+            "test_id": "01",
+            "role": "eval",
+            "source_hash": "",
+            "node_id": "eval-02",
+            "start_ms": 501.032768,
+            "finish_ms": 629.8521813333333,
+            "download_bytes": 1068576.0
+          }
+        ],
+        "machines": [
+          {
+            "node_id": "compile-01",
+            "role": "compile",
+            "slots": 2
+          },
+          {
+            "node_id": "eval-01",
+            "role": "eval",
+            "slots": 2
+          },
+          {
+            "node_id": "eval-02",
+            "role": "eval",
+            "slots": 2
+          },
+          {
+            "node_id": "special-01",
+            "role": "special",
+            "slots": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "legacy_anneal",
+      "exit_code": 0,
+      "response": {
+        "version": 1,
+        "algorithm": "anneal",
+        "seed": 7,
+        "iterations": 20,
+        "estimated_makespan_ms": 1086.078848,
+        "estimated_download_bytes": 11578432.0,
+        "input": {
+          "machines": [
+            {
+              "name": "compile-01",
+              "role": "compile",
+              "slots": 2,
+              "speed": 1,
+              "mbps": 1000,
+              "rtt_ms": 1,
+              "memory_bytes": 2147483648
+            },
+            {
+              "name": "eval-01",
+              "role": "eval",
+              "slots": 2,
+              "speed": 1,
+              "mbps": 1000,
+              "rtt_ms": 1,
+              "memory_bytes": 2147483648,
+              "cache_bytes": 104857600
+            },
+            {
+              "name": "eval-02",
+              "role": "eval",
+              "slots": 2,
+              "speed": 1.5,
+              "mbps": 100,
+              "rtt_ms": 10,
+              "memory_bytes": 2147483648,
+              "cache_bytes": 104857600
+            },
+            {
+              "name": "special-01",
+              "role": "special",
+              "slots": 1,
+              "speed": 1,
+              "mbps": 1000,
+              "rtt_ms": 1,
+              "memory_bytes": 1073741824
+            }
+          ],
+          "tasks": [
+            {
+              "id": "compile",
+              "problem_id": "a_plus_b",
+              "role": "compile",
+              "cpu_ms": 500,
+              "memory_bytes": 536870912,
+              "objects": [
+                {
+                  "hash": "source",
+                  "bytes": 4096
+                }
+              ]
+            },
+            {
+              "id": "case-01",
+              "problem_id": "a_plus_b",
+              "test_id": "01",
+              "role": "eval",
+              "cpu_ms": 50,
+              "memory_bytes": 268435456,
+              "dependencies": [
+                "compile"
+              ],
+              "objects": [
+                {
+                  "hash": "binary",
+                  "bytes": 20000
+                },
+                {
+                  "hash": "input-01",
+                  "bytes": 1048576
+                }
+              ]
+            },
+            {
+              "id": "case-02",
+              "problem_id": "a_plus_b",
+              "test_id": "02",
+              "role": "eval",
+              "cpu_ms": 500,
+              "memory_bytes": 268435456,
+              "dependencies": [
+                "compile"
+              ],
+              "objects": [
+                {
+                  "hash": "binary",
+                  "bytes": 20000
+                },
+                {
+                  "hash": "input-02",
+                  "bytes": 10485760
+                }
+              ]
+            }
+          ]
+        },
+        "assignments": [
+          {
+            "task_id": "compile",
+            "problem_id": "a_plus_b",
+            "test_id": "",
+            "role": "compile",
+            "source_hash": "",
+            "node_id": "compile-01",
+            "start_ms": 0.0,
+            "finish_ms": 501.032768,
+            "download_bytes": 4096.0
+          },
+          {
+            "task_id": "case-02",
+            "problem_id": "a_plus_b",
+            "test_id": "02",
+            "role": "eval",
+            "source_hash": "",
+            "node_id": "eval-01",
+            "start_ms": 501.032768,
+            "finish_ms": 1086.078848,
+            "download_bytes": 10505760.0
+          },
+          {
+            "task_id": "case-01",
+            "problem_id": "a_plus_b",
+            "test_id": "01",
+            "role": "eval",
+            "source_hash": "",
+            "node_id": "eval-02",
+            "start_ms": 501.032768,
+            "finish_ms": 629.8521813333333,
+            "download_bytes": 1068576.0
+          }
+        ],
+        "machines": [
+          {
+            "node_id": "compile-01",
+            "role": "compile",
+            "slots": 2
+          },
+          {
+            "node_id": "eval-01",
+            "role": "eval",
+            "slots": 2
+          },
+          {
+            "node_id": "eval-02",
+            "role": "eval",
+            "slots": 2
+          },
+          {
+            "node_id": "special-01",
+            "role": "special",
+            "slots": 1
+          }
+        ]
+      }
+    }
+  ]
+}

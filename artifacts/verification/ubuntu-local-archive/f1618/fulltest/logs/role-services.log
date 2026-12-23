@@ -1,0 +1,105 @@
+Dec 13 17:06:58 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-c246c32d.service - AlgoOS native compile worker compile-m3-c246c32d.
+Dec 13 17:06:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:06:59 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160171]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:06:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:06:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 1.
+Dec 13 17:07:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:01 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160175]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 2.
+Dec 13 17:07:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:03 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160178]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:03 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 3.
+Dec 13 17:07:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:05 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160214]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 4.
+Dec 13 17:07:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:08 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160217]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 5.
+Dec 13 17:07:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:10 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160230]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:12 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 6.
+Dec 13 17:07:12 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:12 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160232]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:12 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:12 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:14 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 7.
+Dec 13 17:07:14 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:14 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160291]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:14 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:14 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 8.
+Dec 13 17:07:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:17 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160323]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:17 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 9.
+Dec 13 17:07:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:19 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160328]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 10.
+Dec 13 17:07:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:21 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160336]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:23 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 11.
+Dec 13 17:07:23 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:23 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160339]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:23 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:23 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:26 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 12.
+Dec 13 17:07:26 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:26 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160368]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:26 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:26 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 13.
+Dec 13 17:07:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:28 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160370]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:28 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 14.
+Dec 13 17:07:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:30 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160373]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 15.
+Dec 13 17:07:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:32 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160376]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 16.
+Dec 13 17:07:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:35 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160407]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:37 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 17.
+Dec 13 17:07:37 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:37 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160412]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:37 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:37 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:39 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 18.
+Dec 13 17:07:39 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:39 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160418]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:39 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:39 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 19.
+Dec 13 17:07:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:41 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160422]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.
+Dec 13 17:07:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Scheduled restart job, restart counter is at 20.
+Dec 13 17:07:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-eval-worker@eval-m3-c246c32d.service - AlgoOS native eval worker eval-m3-c246c32d.
+Dec 13 17:07:44 robert-OMEN-Gaming-Laptop-16-am0xxx unshare[160429]: unshare: write failed /proc/self/uid_map: Operation not permitted
+Dec 13 17:07:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:07:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-eval-worker@eval-m3-c246c32d.service: Failed with result 'exit-code'.

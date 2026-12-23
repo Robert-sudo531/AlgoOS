@@ -1,0 +1,71 @@
+{
+  "ver": 1,
+  "items": [
+    {
+      "node_id": "compile-01",
+      "role": "compile",
+      "version": "1.0.0",
+      "slots_total": 2,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "last_heartbeat": "2026-11-24T10:35:37.733708+00:00"
+    },
+    {
+      "node_id": "compile-02",
+      "role": "compile",
+      "version": "1.0.0",
+      "slots_total": 2,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "last_heartbeat": "2026-11-24T10:35:37.714659+00:00"
+    },
+    {
+      "node_id": "eval-01",
+      "role": "eval",
+      "version": "1.0.0",
+      "slots_total": 2,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "last_heartbeat": "2026-11-24T10:35:37.670830+00:00"
+    },
+    {
+      "node_id": "eval-02",
+      "role": "eval",
+      "version": "1.0.0",
+      "slots_total": 2,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "last_heartbeat": "2026-11-24T10:35:37.752737+00:00"
+    },
+    {
+      "node_id": "special-01",
+      "role": "special",
+      "version": "1.0.0",
+      "slots_total": 2,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "last_heartbeat": "2026-11-24T10:35:37.647649+00:00"
+    },
+    {
+      "node_id": "special-02",
+      "role": "special",
+      "version": "1.0.0",
+      "slots_total": 2,
+      "slots_used": 0,
+      "load_score": 0.0,
+      "status": "ALIVE",
+      "cached_hashes": 0,
+      "last_heartbeat": "2026-11-24T10:35:37.693584+00:00"
+    }
+  ]
+}

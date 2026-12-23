@@ -1,0 +1,31 @@
+{
+  "submissions": 100,
+  "verdicts": {
+    "AC": 99,
+    "CE": 1
+  },
+  "tests_done_by_node": {
+    "eval-01": 3729,
+    "eval-02": 3780
+  },
+  "median_latency_s": 812.329514,
+  "completion_span_s": 1527.600907,
+  "original_verdicts": {
+    "OK": 100
+  },
+  "languages": {
+    "gnucpp17": 23,
+    "gnucpp11": 18,
+    "gnucpp14": 56,
+    "gnucpp98": 2,
+    "cpp17": 1
+  },
+  "verdict_differences": [
+    {
+      "submission_id": "39545536",
+      "file_id": "53b9a674-7b79-4f01-8558-78494eaa65e8",
+      "local_verdict": "CE",
+      "original_verdict": "OK"
+    }
+  ]
+}

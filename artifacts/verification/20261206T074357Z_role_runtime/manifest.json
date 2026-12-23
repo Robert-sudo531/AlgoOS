@@ -1,0 +1,171 @@
+{
+  "business_deployment_executed": false,
+  "executed_by": "AI",
+  "live_probe": {
+    "agent_cgroup": "/user.slice/user-1000.slice/user@1000.service/algoos_6576616c2d7034322d39303563623632623965.slice/algoos-eval-agent@eval-p42-905cb62b9e.service",
+    "cache_eviction_snapshot": true,
+    "child_returncode": -9,
+    "cpu_max": [
+      500000,
+      1000000
+    ],
+    "cpu_stat": {
+      "burst_usec": "0",
+      "core_sched.force_idle_usec": "0",
+      "nice_usec": "0",
+      "nr_bursts": "0",
+      "nr_periods": "6",
+      "nr_throttled": "5",
+      "system_usec": "576763",
+      "throttled_usec": "3062302",
+      "usage_usec": "3228047",
+      "user_usec": "2651284"
+    },
+    "memory_events": {
+      "high": "0",
+      "low": "0",
+      "max": "37",
+      "oom": "1",
+      "oom_group_kill": "0",
+      "oom_kill": "1",
+      "sock_throttled": "0"
+    },
+    "memory_max": 402653184,
+    "real_native_ping": true,
+    "scope": "private user slice; real eval Worker, probe Agent and child memory workload",
+    "service_memberships": {
+      "algoos-eval-agent@eval-p42-905cb62b9e.service": "/user.slice/user-1000.slice/user@1000.service/algoos_6576616c2d7034322d39303563623632623965.slice/algoos-eval-agent@eval-p42-905cb62b9e.service",
+      "algoos-eval-worker@eval-p42-905cb62b9e.service": "/user.slice/user-1000.slice/user@1000.service/algoos_6576616c2d7034322d39303563623632623965.slice/algoos-eval-worker@eval-p42-905cb62b9e.service"
+    },
+    "snapshot_cleanup": true,
+    "status": "PASSED",
+    "worker_job_root": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/algoos_6576616c2d7034322d39303563623632623965.slice/algoos-eval-worker@eval-p42-905cb62b9e.service/jobs",
+    "zero_cache": true
+  },
+  "native_worker_capabilities": {
+    "compile": {
+      "delegated_cgroup_root": false,
+      "kind": "worker_runtime_capabilities",
+      "resource_api": 1,
+      "role": "compile"
+    },
+    "eval": {
+      "delegated_cgroup_root": true,
+      "kind": "worker_runtime_capabilities",
+      "resource_api": 1,
+      "role": "eval"
+    },
+    "special": {
+      "delegated_cgroup_root": true,
+      "kind": "worker_runtime_capabilities",
+      "resource_api": 1,
+      "role": "special"
+    }
+  },
+  "not_run": [
+    "P4.3 control integration and AC/CE/special business flow",
+    "P5 recovery/performance matrix"
+  ],
+  "prepared_instances": 2,
+  "scope": "P4.2 runtime packaging/cache/shared resource enforcement",
+  "staged_receipt": {
+    "deployment_executed": false,
+    "kind": "role_runtime_receipt",
+    "machine_id": "worker-a",
+    "node_ids": [
+      "compile-m3",
+      "eval-m3"
+    ],
+    "package_sha256": "sha256:bf6368ab91b777f7a3e8caccd1cb7d663138669196d17f791a3d6d1a5ee30175",
+    "status": "staged",
+    "version": 1
+  },
+  "status": "PASSED",
+  "date_local": "2026-12-06",
+  "repository": "innovation_training_report",
+  "branch": "Maybe-Final",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "checks": {
+    "runtime_python_tests": 41,
+    "P41_regression_tests": 42,
+    "python_total": 83,
+    "ruff": "PASSED",
+    "native_workers_built": 3,
+    "native_runtime_api_queries": 3,
+    "real_user_systemd_shared_cpu_memory": "PASSED",
+    "native_eval_ping_after_child_OOM": "PASSED",
+    "cache_snapshots_during_eviction_zero_cache_cancellation_and_native_call": "PASSED"
+  },
+  "preconditions": "P4.1 source hashes matched recorded evidence; 42 baseline configuration tests passed",
+  "sandbox_note": "Asyncio executor shutdown stalled inside the execution sandbox, including a minimal stdlib-only reproducer. Same reproducer and all 83 checks passed outside sandbox. Owned stalled test process stopped.",
+  "validation_scope": "Private user-systemd slice with real eval Worker plus probe Agent/child workloads; no business broker/database traffic. Root target-VM application remains explicit, not executed.",
+  "changed_files_sha256": {
+    "nodes/workers/public/python/algoos_nodes/cache.py": "0375a109a95181360e2f61d1e10aa707a39f9a9885a7c74f7a4762cbfd8afe59",
+    "nodes/workers/public/python/algoos_nodes/agent_base.py": "1aed5f9333ccf77edaf105bcc507b07fd14d9226d73144d0dcff407523beb9f5",
+    "nodes/workers/public/python/algoos_config/config.py": "e0a7c583e75e0cd7b84b397f21544946e383957e6d9ac104202ef8f30fc15589",
+    "nodes/workers/compile/cpp/main.cpp": "dde863e1f28ed3bac1f7cbf317f8d6ed0189fda6d827cbc8689b5623ca0b14a1",
+    "nodes/workers/eval/cpp/main.cpp": "1295bdb737844def072eafaecd2c4898f2ab265b6e625a4524bf49d3a3c9e765",
+    "nodes/workers/special/cpp/main.cpp": "ad499418d30e7a40773e59ecbed4a3614aa7eda9b32bed102acfaa247a2add69",
+    "deploy/offline/stage_release.py": "fc9b96948b64e212241d61ea1f4610458eb2a3aa8cc158117c8187a7442d2f7d",
+    "deploy/scripts/install_node.sh": "84f18c0e75807ac61d373ddca5aeca5f82f600a1ab37445a541a5d1f3e80cf23",
+    "planning/README.md": "24a78c8092c1fb618b45ddacddcb2f7ce46796f86bed90e0e370f5fed501d950",
+    "planning/role_planning_contract.md": "91b2cd19683a0f5c77e94a739da0f26daa6fe827ef488b050368fc8cca3e974e",
+    "docs/development/file_structure.md": "017e1c8e445da38b3f2aad5759e8dac10a450baa725e5e03a3eecd6e9bfe8245",
+    "规划模块改造进度.md": "8a4c00ff4f543083c0b61e5156f5665267e06c2af3af880f9afeafbde63bfe77",
+    "nodes/workers/public/python/algoos_nodes/native_client.py": "0c68f16f1219c5d246b28400098638e715c40f6fddb5e652bb076643e31c79e8",
+    "nodes/workers/public/python/algoos_nodes/resource_runtime.py": "84f2a8b3759a686c1cf6b5b07cf5329ebc899cd64e9472325e7eca32617ea5c2",
+    "deploy/scripts/run_role_worker.py": "f09de9bd111438bc437721ddcbecc678ce8660691c3b6689e030e387195e5199",
+    "deploy/offline/prepare_role_runtime.py": "ad5d22f7f0acb79fc61ac7d43308f21d6912356d178adc17ae6b3be75d0c3628",
+    "deploy/scripts/install_role_runtime.py": "e244f4b5e2fd28e65d8adb0fbd8f6b46fe2d92a5297f30432027afd1e9fe09b3",
+    "deploy/inventory/role_runtime_policy.schema.json": "ad5f50a8576d75e718fd28d84993d0ebffaf57f34655489a109add3ad6b23e07",
+    "deploy/inventory/role_runtime_policy.example.json": "106ef2f58d0de6c3d5dd204bc38fedbece5c745cf6d09d216efac6e0973dfe2c",
+    "tests/python/test_role_runtime.py": "93bd75a9dceaca5b6b891a0a27b423df1e075ff9d4c2fe828fb833d7c823112f",
+    "tests/scenarios/role_runtime_probe_agent.py": "b394b48c0d279db1dbcd3ee793c962bf0c549d2e97df3bb6cb7f0371bc854e42",
+    "tests/scenarios/verify_role_runtime.py": "f1364cc6832666b344fa25357fd40b535a3dcb8a4e7c9cf7278d297f1062c245"
+  },
+  "protected_files_sha256": {
+    "deploy/offline/render_role_config.py": "0d1b24cfbea206ef0da97d5a6233f1e7a5f06ebee834011cb6dc16d3e2c2da09",
+    "deploy/offline/make_seed.py": "09e9dce8cda695065d3d3712eb7a4dbc90cf63419a0655de66b11f5a528c69cd",
+    "deploy/offline/verify_clone.py": "bb222b7d46109daf2124b36127c43c7b028bebc4e5a25ec982e8cc03b91f12e6",
+    "deploy/inventory/role_machine_inventory.schema.json": "64cb6fb667f1f8f47f422c81286e6ece42c5364c72f5beec05994b28d94bd6c0",
+    "planning/role_model.cpp": "ee17e0731da92236143a98d88f62047bf4c150402102faf78b3f40d518c2f4d3",
+    "planning/role_evaluator.cpp": "9eafae0e4ff2ec53ad6537727a4d5c7a109439f5c08ef9a5c10de6c319563819",
+    "planning/role_greedy.cpp": "1e3d594f53ed5587c2e70bd40846818c12a54ff482f6dea7178044961d728c5f",
+    "planning/role_anneal.cpp": "da1de7b51d89d179fb0d5a38f821a47c7309528eb98d961d9bf9d8481a912eed",
+    "nodes/control/python/algoos_control/control_service.py": "65b947a7deb3bf37187df8083ff7ae2530826f14928372e7ca752aef7d325afc",
+    "nodes/control/python/algoos_control/scheduler.py": "02af43cdaa645c708028dcf12498c4cecf46e16616fed270df86abe712ddbed2",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071",
+    "nodes/workers/eval/agent/algoos_eval/agent.py": "0cf8917d54158d3e4c1cd7112228cb8298ee5f629127353040f88101c1789ec2",
+    "nodes/workers/special/agent/algoos_special/agent.py": "5cb408bd892729c6683b6afa526011ec46f6e7303e84521ce72fb78bdffd9e30",
+    "nodes/workers/public/cpp/src/sandbox/sandbox.cpp": "9af703ac1df32f6c4fc8c51bb760bd55a7c52de215ef7bd9f9ee0dae372b35fa",
+    "nodes/workers/compile/systemd/algoos-compile-agent@.service": "892d63fa7a5d9beec6555ac992127dd5834d5cc356ddaeb91410214fa8830444",
+    "nodes/workers/compile/systemd/algoos-compile-worker@.service": "48a512e54fbee11469fb2b5a9ecc0248f63e8c7f07074089c4355a6fc5543ded",
+    "nodes/workers/eval/systemd/algoos-eval-agent@.service": "78ef5971aa9d517ad90ea0aaceda19d823106ba649ae9208c2c5073558c820a9",
+    "nodes/workers/eval/systemd/algoos-eval-worker@.service": "50e5b217d3016db108026187620d6298caa101c54e3a8656d04b79ca2223471d",
+    "nodes/workers/special/systemd/algoos-special-agent@.service": "ad340f45e6b7e26685d3c316934337353560f0865974a4c4f1e12547a62c89a0",
+    "nodes/workers/special/systemd/algoos-special-worker@.service": "8e0ad6e26d50ea11547fc22fc756a563a3c1336bab1c4a18fbc5fc478a71572b"
+  },
+  "worker_binaries_sha256": {
+    "compile": "fa25a0665d088bb3234b4e26c1743b9b8fb580729d7a7006b659b008aa6dbf6c",
+    "eval": "796c7237e0155816ee6ed69c249fd8c49f5b49fa60e75fba9bcec3ae8837700c",
+    "special": "91bfddb19a6536a4fa4bd8efb4f8226621e99741eb20a777c96013e5778962b0"
+  },
+  "commands": [
+    "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug",
+    "cmake --build build --target algoos-compile algoos-eval algoos-special --parallel 2",
+    "ALGOOS_PLANNER_BINARY=build/plan/algoos-plan ALGOOS_WORKER_BIN_DIR=build/cpp uv run pytest -q tests/python/test_role_runtime.py tests/python/test_role_configuration.py",
+    "uv run python tests/scenarios/verify_role_runtime.py --planner build/plan/algoos-plan --worker-bin-dir build/cpp --output work/planning/runtime_verify --actor USER --live-user"
+  ],
+  "deployment_actions": {
+    "existing_business_services_modified": false,
+    "control_modified": false,
+    "private_test_units_removed": true,
+    "target_vm_apply_or_activation": false,
+    "git_mutations": false
+  },
+  "remaining": [
+    "P4.3 business node migration/activation, registration, control boundary and minimum verdict flow",
+    "P5 real workload calibration and recovery matrix, including forced-kill orphan staging handling",
+    "P6 documentation/review per later Git instructions"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "enforcement_status": "not_applied",
+  "limits": {
+    "cache_bytes": 536870912,
+    "cpu_cores": 1.5,
+    "memory_bytes": 3221225472,
+    "slots": 1
+  },
+  "machine_id": "worker-host",
+  "node_id": "special-pair",
+  "scope": "agent_worker_children",
+  "services": [
+    "algoos-special-agent@special-pair.service",
+    "algoos-special-worker@special-pair.service"
+  ]
+}

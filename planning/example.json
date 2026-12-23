@@ -1,0 +1,13 @@
+{
+  "machines": [
+    {"name":"compile-01","role":"compile","slots":2,"speed":1,"mbps":1000,"rtt_ms":1,"memory_bytes":2147483648},
+    {"name":"eval-01","role":"eval","slots":2,"speed":1,"mbps":1000,"rtt_ms":1,"memory_bytes":2147483648,"cache_bytes":104857600},
+    {"name":"eval-02","role":"eval","slots":2,"speed":1.5,"mbps":100,"rtt_ms":10,"memory_bytes":2147483648,"cache_bytes":104857600},
+    {"name":"special-01","role":"special","slots":1,"speed":1,"mbps":1000,"rtt_ms":1,"memory_bytes":1073741824}
+  ],
+  "tasks": [
+    {"id":"compile","problem_id":"a_plus_b","role":"compile","cpu_ms":500,"memory_bytes":536870912,"objects":[{"hash":"source","bytes":4096}]},
+    {"id":"case-01","problem_id":"a_plus_b","test_id":"01","role":"eval","cpu_ms":50,"memory_bytes":268435456,"dependencies":["compile"],"objects":[{"hash":"binary","bytes":20000},{"hash":"input-01","bytes":1048576}]},
+    {"id":"case-02","problem_id":"a_plus_b","test_id":"02","role":"eval","cpu_ms":500,"memory_bytes":268435456,"dependencies":["compile"],"objects":[{"hash":"binary","bytes":20000},{"hash":"input-02","bytes":10485760}]}
+  ]
+}

@@ -1,0 +1,9 @@
+
+Per-node process memory usage (in MBs)
+PID              Node 0 Node 1 Total
+---------------  ------ ------ -----
+11835 (qemu-syst   1100      6  1106
+22417 (qemu-syst   7840      6  7846
+22479 (qemu-syst   3362   6805 10167
+---------------  ------ ------ -----
+Total             12302   6817 19120

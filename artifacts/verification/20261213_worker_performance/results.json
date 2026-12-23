@@ -1,0 +1,106 @@
+{
+  "worker_limits_excluding_eval_slots": {
+    "compile-m3": {
+      "role": "compile",
+      "cpu_max": [
+        1500000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 0,
+      "slots": 2
+    },
+    "eval-m3": {
+      "role": "eval",
+      "cpu_max": [
+        1000000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 2147483648
+    },
+    "eval-m4": {
+      "role": "eval",
+      "cpu_max": [
+        1000000,
+        1000000
+      ],
+      "memory_max": 671088640,
+      "cache_max": 1514173881
+    },
+    "special-m4": {
+      "role": "special",
+      "cpu_max": [
+        500000,
+        1000000
+      ],
+      "memory_max": 167772160,
+      "cache_max": 633309767,
+      "slots": 1
+    }
+  },
+  "slots_2": {
+    "global_peak": 2,
+    "medians": {
+      "eval_span_s": 3.700573,
+      "submission_span_s": 4.001946,
+      "agent_busy_fraction": 0.3037776986278147,
+      "cache_hits": 452
+    }
+  },
+  "slots_4": {
+    "global_peak": 4,
+    "medians": {
+      "eval_span_s": 2.385689,
+      "submission_span_s": 2.666733,
+      "agent_busy_fraction": 0.2519009212237424,
+      "cache_hits": 450
+    }
+  },
+  "versions": {
+    "base": {
+      "submission_span_s": [
+        21.799724,
+        22.809689,
+        21.031569
+      ],
+      "median_s": 21.799724
+    },
+    "final": {
+      "submission_span_s": [
+        3.925375,
+        4.259182,
+        3.852557
+      ],
+      "median_s": 3.925375
+    },
+    "ratio_of_medians": 5.553539215998472,
+    "reduction_pct": 81.99346468790155
+  },
+  "cf991": {
+    "base": {
+      "submission_span_s": [
+        23.705537,
+        23.730026,
+        23.922415
+      ],
+      "median_s": 23.730026
+    },
+    "final": {
+      "submission_span_s": [
+        4.47205,
+        4.49019,
+        4.357829
+      ],
+      "median_s": 4.47205
+    },
+    "ratio_of_medians": 5.3062971120627,
+    "reduction_pct": 81.15446649742398
+  },
+  "cf991_diagnostic": {
+    "hits": 297,
+    "median_cache_us_all_hit": 356,
+    "median_cache_us_some_miss": 2810,
+    "median_idle_same_submission_us": 11270
+  }
+}

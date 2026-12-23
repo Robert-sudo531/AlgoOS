@@ -1,0 +1,6 @@
+{
+  "bundles_reuploaded": 7,
+  "internal_error_id": 1,
+  "resolve_status": 200,
+  "resolve_response": "{\"progress\":100,\"log\":\"s1\",\"message\":null}{\"progress\":100,\"log\":\"\",\"message\":\"Rejudging <a href=\\\"/jury/rejudgings/1\\\">r1</a> created for internal error <a href=\\\"/jury/internal-errors/1\\\">1</a>.\"}"
+}

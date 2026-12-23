@@ -1,0 +1,28 @@
+{
+  "capacity_source": "configured envelope checked against target probe",
+  "declared_capacity": {
+    "cache_bytes": 16777216,
+    "cpu_cores": 3,
+    "memory_bytes": 4294967296
+  },
+  "execution_budgets": {
+    "cache_bytes": 14680064,
+    "cpu_cores": 2.0,
+    "memory_bytes": 570425344
+  },
+  "fixed_roles": [
+    "control",
+    "data"
+  ],
+  "host": "localhost",
+  "machine_id": "local-host",
+  "node_ids": [
+    "compile-m1-r2-7f13413a",
+    "eval-m1-r2-7f13413a",
+    "special-m1-r2-7f13413a"
+  ],
+  "reserved_resources": {
+    "cpu_cores": 1.0,
+    "memory_bytes": 1073741824
+  }
+}

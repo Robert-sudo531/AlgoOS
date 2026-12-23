@@ -1,0 +1,303 @@
+{
+  "kind": "role_planning_input",
+  "version": 2,
+  "reference_cpu": "pilot16 eval-01 OpenSSL SHA-256 single vCPU",
+  "description": "11 rehearsal calibration inputs outside the timed window, with a 16 MiB reboot margin per machine",
+  "runtime_policy": "cache_aware",
+  "machines": [
+    {
+      "machine_id": "control",
+      "cpu_cores": 2,
+      "memory_bytes": 4025208832,
+      "cpu_score": 1.0,
+      "cache_bytes": 0,
+      "reserved_resources": {
+        "cpu_cores": 1.75,
+        "memory_bytes": 3958099968
+      },
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 0
+      },
+      "fixed_roles": [
+        "control"
+      ],
+      "allowed_roles": []
+    },
+    {
+      "machine_id": "data",
+      "cpu_cores": 3,
+      "memory_bytes": 6132572160,
+      "cpu_score": 1.0,
+      "cache_bytes": 0,
+      "reserved_resources": {
+        "cpu_cores": 2.75,
+        "memory_bytes": 6065463296
+      },
+      "network": {
+        "bandwidth_mbps": 1000,
+        "rtt_ms": 0
+      },
+      "fixed_roles": [
+        "data"
+      ],
+      "allowed_roles": []
+    },
+    {
+      "machine_id": "p16-compile01",
+      "cpu_cores": 4,
+      "memory_bytes": 3496173568,
+      "cpu_score": 1.0023579471643356,
+      "cache_bytes": 1073741824,
+      "reserved_resources": {
+        "cpu_cores": 0.25,
+        "memory_bytes": 805306368
+      },
+      "network": {
+        "bandwidth_mbps": 9254.888467295727,
+        "rtt_ms": 0.87
+      },
+      "fixed_roles": [],
+      "allowed_roles": [
+        "compile"
+      ]
+    },
+    {
+      "machine_id": "p16-eval01",
+      "cpu_cores": 2,
+      "memory_bytes": 3496722432,
+      "cpu_score": 1.0,
+      "cache_bytes": 1073741824,
+      "reserved_resources": {
+        "cpu_cores": 0.25,
+        "memory_bytes": 805306368
+      },
+      "network": {
+        "bandwidth_mbps": 10002.75601641599,
+        "rtt_ms": 0.828
+      },
+      "fixed_roles": [],
+      "allowed_roles": [
+        "special"
+      ]
+    },
+    {
+      "machine_id": "p16-eval02",
+      "cpu_cores": 1,
+      "memory_bytes": 3497005056,
+      "cpu_score": 0.9982940423842228,
+      "cache_bytes": 1073741824,
+      "reserved_resources": {
+        "cpu_cores": 0.25,
+        "memory_bytes": 805306368
+      },
+      "network": {
+        "bandwidth_mbps": 10224.998119626374,
+        "rtt_ms": 0.846
+      },
+      "fixed_roles": [],
+      "allowed_roles": [
+        "compile"
+      ]
+    },
+    {
+      "machine_id": "p16-special01",
+      "cpu_cores": 1,
+      "memory_bytes": 3497005056,
+      "cpu_score": 0.9976420528356643,
+      "cache_bytes": 1073741824,
+      "reserved_resources": {
+        "cpu_cores": 0.25,
+        "memory_bytes": 805306368
+      },
+      "network": {
+        "bandwidth_mbps": 9693.12558992668,
+        "rtt_ms": 0.783
+      },
+      "fixed_roles": [],
+      "allowed_roles": [
+        "eval"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "problem_id": "cf991A",
+      "judge_mode": "normal",
+      "test_case_count": 76,
+      "expected_submissions": 2,
+      "size_parameters": {},
+      "input_bytes_per_case": 11,
+      "output_bytes_per_case": 1,
+      "time_complexity": null,
+      "space_complexity": null,
+      "limits": {
+        "time_ms": 1000,
+        "memory_bytes": 268435456
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 284.5,
+          "memory_bytes": null,
+          "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+        },
+        "eval": {
+          "cpu_ms": 1.0,
+          "memory_bytes": null,
+          "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+        },
+        "special": null
+      }
+    },
+    {
+      "problem_id": "cf991B",
+      "judge_mode": "normal",
+      "test_case_count": 61,
+      "expected_submissions": 2,
+      "size_parameters": {},
+      "input_bytes_per_case": 126,
+      "output_bytes_per_case": 3,
+      "time_complexity": null,
+      "space_complexity": null,
+      "limits": {
+        "time_ms": 1000,
+        "memory_bytes": 268435456
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 407.5,
+          "memory_bytes": null,
+          "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+        },
+        "eval": {
+          "cpu_ms": 1.0,
+          "memory_bytes": null,
+          "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+        },
+        "special": null
+      }
+    },
+    {
+      "problem_id": "cf991C",
+      "judge_mode": "normal",
+      "test_case_count": 69,
+      "expected_submissions": 2,
+      "size_parameters": {},
+      "input_bytes_per_case": 12,
+      "output_bytes_per_case": 11,
+      "time_complexity": null,
+      "space_complexity": null,
+      "limits": {
+        "time_ms": 1000,
+        "memory_bytes": 268435456
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 747.0,
+          "memory_bytes": null,
+          "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+        },
+        "eval": {
+          "cpu_ms": 1.0,
+          "memory_bytes": null,
+          "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+        },
+        "special": null
+      }
+    },
+    {
+      "problem_id": "cf991D",
+      "judge_mode": "normal",
+      "test_case_count": 72,
+      "expected_submissions": 2,
+      "size_parameters": {},
+      "input_bytes_per_case": 100,
+      "output_bytes_per_case": 1,
+      "time_complexity": null,
+      "space_complexity": null,
+      "limits": {
+        "time_ms": 1000,
+        "memory_bytes": 268435456
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 672.5,
+          "memory_bytes": null,
+          "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+        },
+        "eval": {
+          "cpu_ms": 1.0,
+          "memory_bytes": null,
+          "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+        },
+        "special": null
+      }
+    },
+    {
+      "problem_id": "cf991E",
+      "judge_mode": "normal",
+      "test_case_count": 61,
+      "expected_submissions": 2,
+      "size_parameters": {},
+      "input_bytes_per_case": 13,
+      "output_bytes_per_case": 8,
+      "time_complexity": null,
+      "space_complexity": null,
+      "limits": {
+        "time_ms": 1000,
+        "memory_bytes": 268435456
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 808.5,
+          "memory_bytes": null,
+          "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+        },
+        "eval": {
+          "cpu_ms": 1.0,
+          "memory_bytes": 262144,
+          "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+        },
+        "special": null
+      }
+    },
+    {
+      "problem_id": "special_pair",
+      "judge_mode": "special",
+      "test_case_count": 3,
+      "expected_submissions": 1,
+      "size_parameters": {},
+      "input_bytes_per_case": 5,
+      "output_bytes_per_case": 7,
+      "time_complexity": null,
+      "space_complexity": null,
+      "limits": {
+        "time_ms": 3000,
+        "memory_bytes": 268435456
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 218,
+          "memory_bytes": null,
+          "source": "pilot16 read-only compile_jobs CPU; compiler peak RSS unavailable"
+        },
+        "eval": {
+          "cpu_ms": 1,
+          "memory_bytes": null,
+          "source": "pilot16 per-point CPU and max recorded memory; zero means timer resolution"
+        },
+        "special": {
+          "cpu_ms": null,
+          "memory_bytes": null,
+          "source": "checker separately unmeasured"
+        }
+      }
+    }
+  ],
+  "workload": {
+    "problem_count": 6,
+    "arrival_pattern": "batch",
+    "window_ms": null,
+    "cache_state": "cold"
+  }
+}

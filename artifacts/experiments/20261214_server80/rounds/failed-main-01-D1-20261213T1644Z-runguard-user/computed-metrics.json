@@ -1,0 +1,12 @@
+{
+  "telemetry": {
+    "sample_count": 6,
+    "t_start": null,
+    "t_end": null,
+    "host_mem_used_gib_avg": 24609.19,
+    "host_mem_used_gib_peak": 26354.16
+  },
+  "domstats_delta": {},
+  "db_reconcile": {},
+  "dj_reconcile": {}
+}

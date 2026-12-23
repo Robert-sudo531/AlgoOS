@@ -1,0 +1,10 @@
+[Unit]
+Description=AlgoOS shared Agent/Worker budget for compile-m3
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+CPUQuota=150%
+CPUQuotaPeriodSec=1s
+MemoryMax=603979776
+MemorySwapMax=0

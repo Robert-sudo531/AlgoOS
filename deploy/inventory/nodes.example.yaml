@@ -1,0 +1,20 @@
+# Static private network; all business services run inside VMs.
+version: 1
+network:
+  name: algoos-lab
+  bridge: virbr-alab
+  subnet: 10.77.0.0/16
+  dhcp: false
+  default_route: false
+nodes:
+  - {node_id: control-01, hostname: control, role: control, host: 10.77.0.10, vcpus: 2, memory_mib: 3072}
+  - {node_id: data-01, hostname: data, role: data, host: 10.77.0.20, vcpus: 2, memory_mib: 6144}
+  - {node_id: compile-01, hostname: compile-01, role: compile, host: 10.77.1.1, slots: 2, memory_mib: 3072}
+  - {node_id: eval-01, hostname: eval-01, role: eval, host: 10.77.2.1, slots: 2, memory_mib: 3072}
+  - {node_id: eval-02, hostname: eval-02, role: eval, host: 10.77.2.2, slots: 2, memory_mib: 3072}
+  - {node_id: special-01, hostname: special-01, role: special, host: 10.77.3.1, slots: 1, memory_mib: 2048}
+infrastructure:
+  postgres: 10.77.0.20:5432
+  redis: 10.77.0.20:6379
+  nats: 10.77.0.20:4222
+  s3: 10.77.0.20:9000

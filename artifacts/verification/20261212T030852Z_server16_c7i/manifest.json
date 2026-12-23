@@ -1,0 +1,38 @@
+{
+  "kind": "server16_ec2_preflight",
+  "data_source": "ssh_remote_preflight",
+  "recorded_at_utc": "2026-12-12T03:08:52Z",
+  "repository_commit": "6170d7af7df1",
+  "remote": {
+    "login_verified": true,
+    "instance_type": "c7i.4xlarge",
+    "availability_zone": "ap-southeast-2b",
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1021-aws",
+    "cpu_model": "Intel Xeon Platinum 8488C",
+    "vcpu": 16,
+    "mem_total_kib": 32305716,
+    "root_disk_gib": 200,
+    "root_available_df": "191G",
+    "previous_ebs_mount_present": false,
+    "dev_kvm_present": false,
+    "vmx_visible": false,
+    "virtual_machines_started": 0
+  },
+  "staging": {
+    "local_manifest": "work/server16-prep/SHA256SUMS",
+    "upload_directory": "/home/ubuntu/algoos-pilot/staging/prep-6170d7af7df1.yy7PTUX0",
+    "upload_status": "interrupted_before_checksum",
+    "observed_before_disconnect_df": "31M",
+    "iso_download_status": "ssh_disconnected_before_checksum"
+  },
+  "checkpoint": {
+    "status": "blocked_on_ec2_nested_virtualization",
+    "last_confirmed_vmx_visible": false,
+    "ssh_after_transfer_disconnect": "closed_before_key_exchange",
+    "measurements_completed": []
+  },
+  "references": {
+    "ec2_nested_virtualization": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.html"
+  }
+}

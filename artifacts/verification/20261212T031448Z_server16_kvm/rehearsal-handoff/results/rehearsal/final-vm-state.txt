@@ -1,0 +1,22 @@
+ Id    Name            State
+---------------------------------
+ 1     p16-loadgen     running
+ 104   p16-domserver   running
+ 105   p16-d4-01       running
+ 106   p16-d4-02       running
+ 107   p16-d4-03       running
+ 108   p16-d4-04       running
+ -     p16-a1-01       shut off
+ -     p16-a2-01       shut off
+ -     p16-a2-02       shut off
+ -     p16-compile01   shut off
+ -     p16-control     shut off
+ -     p16-d2-01       shut off
+ -     p16-d2-02       shut off
+ -     p16-data        shut off
+ -     p16-eval01      shut off
+ -     p16-eval02      shut off
+ -     p16-initial     shut off
+ -     p16-judge01     shut off
+ -     p16-special01   shut off
+

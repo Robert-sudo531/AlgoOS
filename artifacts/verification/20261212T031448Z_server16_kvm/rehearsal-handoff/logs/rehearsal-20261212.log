@@ -1,0 +1,510 @@
+true
+2026-12-12T11:12:57Z start T3-paired-replay
+Domain 'p16-a2-01' is being shutdown
+
+Domain 'p16-a2-02' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-data' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4/p16-data-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.aU3jGj.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4/p16-data-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.FVtxkP.xml
+
+Domain 'p16-control' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4/p16-control-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-control' defined from /home/ubuntu/algoos-pilot/continuation/domain.DzO6Rh.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4/p16-compile01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-compile01' defined from /home/ubuntu/algoos-pilot/continuation/domain.J2olQi.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4/p16-eval01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval01' defined from /home/ubuntu/algoos-pilot/continuation/domain.akIKeA.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4/p16-eval02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval02' defined from /home/ubuntu/algoos-pilot/continuation/domain.ULP8fE.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4/p16-special01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-special01' defined from /home/ubuntu/algoos-pilot/continuation/domain.brt0Cj.xml
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+{"accepted": 3, "terminal": 3, "actual_points": 228, "verdicts": {"AC": 3}, "points_by_eval_node": {"eval-01": 120, "eval-02": 108}, "algoos_point_cache_hits": {"False": 6, "True": 222}, "first_send_to_last_observed_s": 48.09600258299997, "drain_s": 48.07054917200003, "points_s": 4.740518707485868, "first_half_points_s": 4.459394799170507, "second_half_points_s": 4.894804968880473, "send_lateness_p95_s": 0.05577393699968525, "turnaround_p50_s": 32.03980661600053, "turnaround_p95_s": 48.07665404799991, "turnaround_p99_s": 48.07665404799991, "post_drain_export_s": 0.08958388800056127}
+{"accepted": 10, "terminal": 10, "actual_points": 760, "verdicts": {"AC": 10}, "points_by_eval_node": {"eval-01": 403, "eval-02": 357}, "algoos_point_cache_hits": {"True": 760}, "first_send_to_last_observed_s": 163.29391366399977, "drain_s": 130.31629572099973, "points_s": 4.654184488246188, "first_half_points_s": 4.359504447381467, "second_half_points_s": 4.991590274579675, "send_lateness_p95_s": 0.029600406999634288, "turnaround_p50_s": 57.1881440140005, "turnaround_p95_s": 130.31934843099953, "turnaround_p99_s": 130.31934843099953, "post_drain_export_s": 0.3004231679997247}
+true
+Domain 'p16-data' is being shutdown
+
+Domain 'p16-control' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-domserver' started
+
+Domain 'p16-domserver' is being shutdown
+
+Domain 'p16-d4-01' is being shutdown
+
+Domain 'p16-d4-02' is being shutdown
+
+Domain 'p16-d4-03' is being shutdown
+
+Domain 'p16-d4-04' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-d4/p16-domserver-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-domserver' defined from /home/ubuntu/algoos-pilot/continuation/domain.ZH1sdb.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-d4/p16-domserver-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-domserver' defined from /home/ubuntu/algoos-pilot/continuation/domain.4U0DmX.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-d4/p16-d4-01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-01' defined from /home/ubuntu/algoos-pilot/continuation/domain.MSsQrC.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-d4/p16-d4-02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-02' defined from /home/ubuntu/algoos-pilot/continuation/domain.kqV0cU.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-d4/p16-d4-03-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-03.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-03' defined from /home/ubuntu/algoos-pilot/continuation/domain.sKj8YK.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-d4/p16-d4-04-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-04.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-04' defined from /home/ubuntu/algoos-pilot/continuation/domain.0mDcFx.xml
+
+Domain 'p16-domserver' started
+
+{"accepted": 3, "terminal": 3, "actual_points": 228, "verdicts": {"AC": 3}, "points_by_eval_node": {}, "algoos_point_cache_hits": {}, "first_send_to_last_observed_s": 17.099102272999517, "drain_s": 17.071329859999423, "points_s": 13.334033352150033, "first_half_points_s": 6.2801507314877485, "second_half_points_s": 30.41531772581562, "send_lateness_p95_s": 0.05986385800042626, "turnaround_p50_s": 16.071613217999584, "turnaround_p95_s": 17.07787885899961, "turnaround_p99_s": 17.07787885899961, "post_drain_export_s": 0.1984014780000507}
+{"accepted": 10, "terminal": 10, "actual_points": 760, "verdicts": {"AC": 10}, "points_by_eval_node": {}, "algoos_point_cache_hits": {}, "first_send_to_last_observed_s": 57.152018879000025, "drain_s": 24.167012247000457, "points_s": 13.297867947745498, "first_half_points_s": 9.46937480966318, "second_half_points_s": 22.323193978880035, "send_lateness_p95_s": 0.028524220000690548, "turnaround_p50_s": 10.152340096000444, "turnaround_p95_s": 24.173301065000487, "turnaround_p99_s": 24.173301065000487, "post_drain_export_s": 0.6204768899997362}
+true
+2026-12-12T11:23:15Z passed T3-paired-replay
+2026-12-12T11:23:15Z start T4-mixed-planning
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-cal-a4-mixed/p16-data-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.K7EraX.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-cal-a4-mixed/p16-data-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.JJROEm.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-cal-a4-mixed/p16-control-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-control' defined from /home/ubuntu/algoos-pilot/continuation/domain.64XrzF.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-cal-a4-mixed/p16-compile01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-compile01' defined from /home/ubuntu/algoos-pilot/continuation/domain.y4P1Jx.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-cal-a4-mixed/p16-eval01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval01' defined from /home/ubuntu/algoos-pilot/continuation/domain.FmjgbC.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-cal-a4-mixed/p16-eval02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval02' defined from /home/ubuntu/algoos-pilot/continuation/domain.vN0KeL.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-cal-a4-mixed/p16-special01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-special01' defined from /home/ubuntu/algoos-pilot/continuation/domain.23MT6P.xml
+
+Domain 'p16-domserver' is being shutdown
+
+Domain 'p16-d4-01' is being shutdown
+
+Domain 'p16-d4-02' is being shutdown
+
+Domain 'p16-d4-03' is being shutdown
+
+Domain 'p16-d4-04' is being shutdown
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+KeyError: '10.77.2.1'
+2026-12-12T11:26:41Z start T3-paired-replay
+2026-12-12T11:26:41Z passed T3-paired-replay
+2026-12-12T11:26:41Z start T4-mixed-planning
+Domain 'p16-data' is being shutdown
+
+Domain 'p16-control' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+2026-12-12T11:30:58Z start T3-paired-replay
+2026-12-12T11:30:58Z passed T3-paired-replay
+2026-12-12T11:30:58Z start T4-mixed-planning
+Domain 'p16-data' is being shutdown
+
+Domain 'p16-control' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+Domain 'p16-data' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-fixed/p16-data-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.2lhNcO.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-fixed/p16-data-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.QxXE4r.xml
+
+Domain 'p16-control' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-fixed/p16-control-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-control' defined from /home/ubuntu/algoos-pilot/continuation/domain.EbdIFh.xml
+
+Domain 'p16-compile01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-fixed/p16-compile01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-compile01' defined from /home/ubuntu/algoos-pilot/continuation/domain.oqXDWo.xml
+
+Domain 'p16-eval01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-fixed/p16-eval01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval01' defined from /home/ubuntu/algoos-pilot/continuation/domain.175cvg.xml
+
+Domain 'p16-eval02' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-fixed/p16-eval02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval02' defined from /home/ubuntu/algoos-pilot/continuation/domain.npcR0Q.xml
+
+Domain 'p16-special01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-fixed/p16-special01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-special01' defined from /home/ubuntu/algoos-pilot/continuation/domain.G4Z5O5.xml
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+Domain 'p16-data' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-greedy/p16-data-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.9pwOsi.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-greedy/p16-data-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.tQ4d15.xml
+
+Domain 'p16-control' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-greedy/p16-control-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-control' defined from /home/ubuntu/algoos-pilot/continuation/domain.YWyOdl.xml
+
+Domain 'p16-compile01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-greedy/p16-compile01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-compile01' defined from /home/ubuntu/algoos-pilot/continuation/domain.t9qak7.xml
+
+Domain 'p16-eval01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-greedy/p16-eval01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval01' defined from /home/ubuntu/algoos-pilot/continuation/domain.nFdM3N.xml
+
+Domain 'p16-eval02' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-greedy/p16-eval02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval02' defined from /home/ubuntu/algoos-pilot/continuation/domain.iIKVYc.xml
+
+Domain 'p16-special01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-greedy/p16-special01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-special01' defined from /home/ubuntu/algoos-pilot/continuation/domain.c6G52c.xml
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+{"status": "failed", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T113824Z_planning_287d3c4a", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T113824Z_planning_287d3c4a/planning_report.md", "planning_status": "ready", "deployment": "failed_before_change", "deployment_executed": false}
+Traceback (most recent call last):
+  File "/home/pilot/rehearsal-planning-input.py", line 270, in <module>
+    main()
+    ~~~~^^
+  File "/home/pilot/rehearsal-planning-input.py", line 266, in main
+    execute(args.directory, args.mode)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pilot/rehearsal-planning-input.py", line 251, in execute
+    assert out["status"] == "ready" and out["deployment"] in {"applied", "unchanged"}, out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'status': 'failed', 'output': '/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T113824Z_planning_287d3c4a', 'report': '/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T113824Z_planning_287d3c4a/planning_report.md', 'planning_status': 'ready', 'deployment': 'failed_before_change', 'deployment_executed': False}
+2026-12-12T11:38:33+00:00 rehearsal exit 1
+2026-12-12T11:41:26Z start T3-paired-replay
+2026-12-12T11:41:26Z passed T3-paired-replay
+2026-12-12T11:41:26Z start T4-mixed-planning
+Domain 'p16-data' is being shutdown
+
+Domain 'p16-control' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+Traceback (most recent call last):
+{"status": "failed", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning_report.md", "planning_status": "ready", "deployment": "failed_before_change", "deployment_executed": false}
+  File "/home/pilot/rehearsal-planning-input.py", line 270, in <module>
+    main()
+    ~~~~^^
+  File "/home/pilot/rehearsal-planning-input.py", line 266, in main
+    execute(args.directory, args.mode)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pilot/rehearsal-planning-input.py", line 251, in execute
+    assert out["status"] == "ready" and out["deployment"] in {"applied", "unchanged"}, out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'status': 'failed', 'output': '/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73', 'report': '/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T114246Z_planning_c2405c73/planning_report.md', 'planning_status': 'ready', 'deployment': 'failed_before_change', 'deployment_executed': False}
+2026-12-12T11:43:06+00:00 rehearsal exit 1
+2026-12-12T14:55:18Z start T3-paired-replay
+2026-12-12T14:55:18Z passed T3-paired-replay
+2026-12-12T14:55:18Z start T4-mixed-planning
+Domain 'p16-data' is being shutdown
+
+Domain 'p16-control' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+{"status": "ready", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T145637Z_planning_ed3202cc", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T145637Z_planning_ed3202cc/planning_report.md", "planning_status": "ready", "deployment": "applied", "deployment_executed": true}
+{"status": "ready", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T145729Z_planning_a08ad206", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/greedy/runs/20261212T145729Z_planning_a08ad206/planning_report.md", "planning_status": "ready", "deployment": "unchanged", "deployment_executed": false}
+true
+{"status": "failed", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/fault/runs/20261212T145748Z_planning_0dc21c9e", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/fault/runs/20261212T145748Z_planning_0dc21c9e/planning_report.md", "planning_status": "ready", "deployment": "rolled_back", "deployment_executed": true}
+Domain 'p16-data' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-anneal/p16-data-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.fJbyEh.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-anneal/p16-data-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.sDQcqm.xml
+
+Domain 'p16-control' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-anneal/p16-control-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-control' defined from /home/ubuntu/algoos-pilot/continuation/domain.eSoBFG.xml
+
+Domain 'p16-compile01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-anneal/p16-compile01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-compile01' defined from /home/ubuntu/algoos-pilot/continuation/domain.6MSxIx.xml
+
+Domain 'p16-eval01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-anneal/p16-eval01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval01' defined from /home/ubuntu/algoos-pilot/continuation/domain.AiXTbG.xml
+
+Domain 'p16-eval02' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-anneal/p16-eval02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval02' defined from /home/ubuntu/algoos-pilot/continuation/domain.TLyX4l.xml
+
+Domain 'p16-special01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t4-a4-mixed-anneal/p16-special01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-special01' defined from /home/ubuntu/algoos-pilot/continuation/domain.vEOHGk.xml
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+Traceback (most recent call last):
+{"status": "failed", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T145949Z_planning_83be3d9e", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T145949Z_planning_83be3d9e/planning_report.md", "planning_status": "ready", "deployment": "rolled_back", "deployment_executed": true}
+  File "/home/pilot/rehearsal-planning-input.py", line 270, in <module>
+    main()
+    ~~~~^^
+  File "/home/pilot/rehearsal-planning-input.py", line 266, in main
+    execute(args.directory, args.mode)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pilot/rehearsal-planning-input.py", line 251, in execute
+    assert out["status"] == "ready" and out["deployment"] in {"applied", "unchanged"}, out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'status': 'failed', 'output': '/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T145949Z_planning_83be3d9e', 'report': '/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T145949Z_planning_83be3d9e/planning_report.md', 'planning_status': 'ready', 'deployment': 'rolled_back', 'deployment_executed': True}
+2026-12-12T15:01:06+00:00 rehearsal exit 1
+2026-12-12T15:03:42Z start T3-paired-replay
+2026-12-12T15:03:42Z passed T3-paired-replay
+2026-12-12T15:03:42Z start T4-mixed-planning
+Domain 'p16-data' is being shutdown
+
+Domain 'p16-control' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+{"status": "ready", "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T150503Z_planning_1fd3f9ea", "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/anneal/runs/20261212T150503Z_planning_1fd3f9ea/planning_report.md", "planning_status": "ready", "deployment": "applied", "deployment_executed": true}
+2026-12-12T15:06:36Z passed T4-mixed-planning
+2026-12-12T15:06:36Z start T5-network-and-quota
+Domain 'p16-data' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-network/p16-data-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.4KeWtQ.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-network/p16-data-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.jVB84R.xml
+
+Domain 'p16-control' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-network/p16-control-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-control' defined from /home/ubuntu/algoos-pilot/continuation/domain.IVbbbh.xml
+
+Domain 'p16-compile01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-network/p16-compile01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-compile01' defined from /home/ubuntu/algoos-pilot/continuation/domain.c7jzYU.xml
+
+Domain 'p16-eval01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-network/p16-eval01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval01' defined from /home/ubuntu/algoos-pilot/continuation/domain.dUy3Uf.xml
+
+Domain 'p16-eval02' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-network/p16-eval02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval02' defined from /home/ubuntu/algoos-pilot/continuation/domain.0N4TCc.xml
+
+Domain 'p16-special01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-network/p16-special01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-special01' defined from /home/ubuntu/algoos-pilot/continuation/domain.1p1NPz.xml
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+AssertionError: {'baseline': {'forward_mbps': 969.8040976884, 'reverse_mbps': 956.66828508905, 'mean_rtt_ms': 0.86825}, 'low-bandwidth': {'forward_mbps': 112.2243707654402, 'reverse_mbps': 97.48008105914556, 'mean_rtt_ms': 0.81175}, 'latency': {'forward_mbps': 941.6372331760327, 'reverse_mbps': 945.4707939983368, 'mean_rtt_ms': 10.8225}, 'restored': {'forward_mbps': 42657.91031716332, 'reverse_mbps': 51078.14284192482, 'mean_rtt_ms': 0.8645}, 'rtt_added_ms': 9.95425}
+2026-12-12T15:11:22+00:00 rehearsal exit 1
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+2026-12-12T15:12:29Z start T3-paired-replay
+2026-12-12T15:12:29Z passed T3-paired-replay
+2026-12-12T15:12:29Z start T4-mixed-planning
+2026-12-12T15:12:30Z passed T4-mixed-planning
+2026-12-12T15:12:30Z start T5-network-and-quota
+2026-12-12T15:12:31Z passed T5-network-and-quota
+2026-12-12T15:12:31Z start T6-windows-and-recovery
+true
+true
+Domain 'p16-data' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-a4/p16-data-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.TXqaIa.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-a4/p16-data-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-data' defined from /home/ubuntu/algoos-pilot/continuation/domain.HtZN2m.xml
+
+Domain 'p16-control' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-a4/p16-control-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-control' defined from /home/ubuntu/algoos-pilot/continuation/domain.N9Bk4q.xml
+
+Domain 'p16-compile01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-a4/p16-compile01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-compile01' defined from /home/ubuntu/algoos-pilot/continuation/domain.nP2nYZ.xml
+
+Domain 'p16-eval01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-a4/p16-eval01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval01' defined from /home/ubuntu/algoos-pilot/continuation/domain.mk9RdM.xml
+
+Domain 'p16-eval02' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-a4/p16-eval02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-eval02' defined from /home/ubuntu/algoos-pilot/continuation/domain.HzR8jw.xml
+
+Domain 'p16-special01' is being shutdown
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-a4/p16-special01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-special01' defined from /home/ubuntu/algoos-pilot/continuation/domain.zEAc1N.xml
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+{"accepted": 10, "terminal": 10, "actual_points": 760, "verdicts": {"AC": 10}, "points_by_eval_node": {"eval-01": 363, "eval-02": 397}, "algoos_point_cache_hits": {"True": 760}, "first_send_to_last_observed_s": 148.0242984710021, "drain_s": 115.04325896100272, "points_s": 5.1342921929056375, "first_half_points_s": 4.941322136934248, "second_half_points_s": 5.3429466134172605, "send_lateness_p95_s": 0.030161253998812754, "turnaround_p50_s": 46.91565261999858, "turnaround_p95_s": 115.04708493600265, "turnaround_p99_s": 115.04708493600265, "post_drain_export_s": 0.2705155149997154}
+true
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-d4/p16-domserver-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-domserver' defined from /home/ubuntu/algoos-pilot/continuation/domain.FR7KwZ.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-d4/p16-domserver-vdb.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver-data.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-domserver' defined from /home/ubuntu/algoos-pilot/continuation/domain.N7W8wU.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-d4/p16-d4-01-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-01.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-01' defined from /home/ubuntu/algoos-pilot/continuation/domain.QdrX4Q.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-d4/p16-d4-02-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-02.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-02' defined from /home/ubuntu/algoos-pilot/continuation/domain.udXYrV.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-d4/p16-d4-03-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-03.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-03' defined from /home/ubuntu/algoos-pilot/continuation/domain.BTPZ5Y.xml
+
+Formatting '/var/lib/libvirt/images/algoos-pilot/disks/rounds/t6-recover-d4/p16-d4-04-vda.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-04.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Domain 'p16-d4-04' defined from /home/ubuntu/algoos-pilot/continuation/domain.78dAoE.xml
+
+Domain 'p16-data' is being shutdown
+
+Domain 'p16-control' is being shutdown
+
+Domain 'p16-compile01' is being shutdown
+
+Domain 'p16-eval01' is being shutdown
+
+Domain 'p16-eval02' is being shutdown
+
+Domain 'p16-special01' is being shutdown
+
+Domain 'p16-domserver' started
+
+{"accepted": 10, "terminal": 10, "actual_points": 760, "verdicts": {"AC": 10}, "points_by_eval_node": {}, "algoos_point_cache_hits": {}, "first_send_to_last_observed_s": 57.05034539900225, "drain_s": 24.07434376099991, "points_s": 13.32156702443543, "first_half_points_s": 9.995320618317582, "second_half_points_s": 19.965789749956862, "send_lateness_p95_s": 0.033023430998582626, "turnaround_p50_s": 10.111499236001691, "turnaround_p95_s": 24.07434376099991, "turnaround_p99_s": 24.07434376099991, "post_drain_export_s": 0.5643236280011479}
+true
+2026-12-12T15:18:14Z passed T6-windows-and-recovery

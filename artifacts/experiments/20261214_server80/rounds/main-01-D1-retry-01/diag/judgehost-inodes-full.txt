@@ -1,0 +1,56 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        26G  3.1G   21G  13% /
+/dev/vdb         79G   22G   53G  29% /var/lib/docker
+Filesystem      Inodes   IUsed   IFree IUse% Mounted on
+/dev/vda2      1679360   49238 1630122    3% /
+/dev/vdb       5242880 5242880       0  100% /var/lib/docker
+[Dec 13 18:04:44.532] judgedaemon[41]: error: chroot validation check exited with exitcode 1
+[..] Setting timezone
+
+Current default time zone: 'Etc/UTC'
+Local time is now:      Sun Dec 13 18:04:48 UTC 2026.
+Universal Time is now:  Sun Dec 13 18:04:48 UTC 2026.
+
+[ok] Container timezone set to: UTC
+
+[..] Setting up restapi file
+[ok] Restapi file set up
+
+[..] Setting up cgroups
+[ok] cgroups set up
+
+[..] Copying resolv.conf to chroot
+[ok] resolv.conf copied
+
+[Dec 13 18:04:48.627] judgedaemon[41]: Judge started on a80-d1-judge01-17 [DOMjudge/9.0.1]
+[Dec 13 18:04:48.628] judgedaemon[41]: 🔏 Executing chroot script: 'chroot-startstop.sh check'
+mktemp: failed to create directory via template ‘/tmp/tmp.XXXXXXXXXX’: No space left on device
+[Dec 13 18:04:48.631] judgedaemon[41]: error: chroot validation check exited with exitcode 1
+[..] Setting timezone
+
+Current default time zone: 'Etc/UTC'
+Local time is now:      Sun Dec 13 18:04:49 UTC 2026.
+Universal Time is now:  Sun Dec 13 18:04:49 UTC 2026.
+
+[ok] Container timezone set to: UTC
+
+[..] Setting up restapi file
+[ok] Restapi file set up
+
+[..] Setting up cgroups
+[ok] cgroups set up
+
+[..] Copying resolv.conf to chroot
+[ok] resolv.conf copied
+
+[Dec 13 18:04:49.507] judgedaemon[41]: Judge started on a80-d1-judge01-17 [DOMjudge/9.0.1]
+[Dec 13 18:04:49.507] judgedaemon[41]: 🔏 Executing chroot script: 'chroot-startstop.sh check'
+[Dec 13 18:04:49.517] judgedaemon[41]: Registering judgehost on endpoint default: http://10.77.0.21:12345/api/v4
+[Dec 13 18:04:49.635] judgedaemon[41]: ⇝ Received 7 'judging_run' judge tasks (endpoint default)
+[Dec 13 18:04:49.635] judgedaemon[41]:   Working directory: /opt/domjudge/judgehost/judgings/a80-d1-judge01-17/endpoint-default/4369/4370
+[Dec 13 18:04:49.636] judgedaemon[41]:   🔒 Executing chroot script: 'chroot-startstop.sh start'
+ln: failed to create symbolic link 'lib': No space left on device
+[Dec 13 18:04:49.671] judgedaemon[41]: chroot script exited with exitcode 1
+[Dec 13 18:04:49.692] judgedaemon[41]: => internal error 54
+[Dec 13 18:04:49.710] judgedaemon[41]: No submissions in queue (for endpoint default), waiting...
+[Dec 13 18:04:49.727] judgedaemon[41]: Judgehost needs to be enabled in web interface.

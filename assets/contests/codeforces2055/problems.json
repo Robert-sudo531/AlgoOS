@@ -1,0 +1,79 @@
+{
+  "contest_id": 2055,
+  "source": "https://huggingface.co/datasets/open-r1/codeforces/tree/fbe3f6e903ee854eec2e69e9d96d0306cde59baf/data",
+  "source_file_sha256": "f3e241f6a111822aed1ee6800d3d3f73917ea4d10e70e264b47a7bcdba4cbf31",
+  "problems": [
+    {
+      "index": "A",
+      "title": "Two Frogs",
+      "url": "https://codeforces.com/contest/2055/problem/A",
+      "time_limit_seconds": 1.0,
+      "memory_limit_mb": 256.0,
+      "samples": 1,
+      "official_tests_collected": 1,
+      "official_testset_size_estimated": 4,
+      "official_tests_complete": false,
+      "has_dataset_checker": false
+    },
+    {
+      "index": "B",
+      "title": "Crafting",
+      "url": "https://codeforces.com/contest/2055/problem/B",
+      "time_limit_seconds": 1.0,
+      "memory_limit_mb": 256.0,
+      "samples": 1,
+      "official_tests_collected": 1,
+      "official_testset_size_estimated": 21,
+      "official_tests_complete": false,
+      "has_dataset_checker": false
+    },
+    {
+      "index": "C",
+      "title": "The Trail",
+      "url": "https://codeforces.com/contest/2055/problem/C",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mb": 256.0,
+      "samples": 1,
+      "official_tests_collected": 1,
+      "official_testset_size_estimated": 21,
+      "official_tests_complete": false,
+      "has_dataset_checker": false
+    },
+    {
+      "index": "D",
+      "title": "Scarecrow",
+      "url": "https://codeforces.com/contest/2055/problem/D",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mb": 256.0,
+      "samples": 1,
+      "official_tests_collected": 2,
+      "official_testset_size_estimated": 31,
+      "official_tests_complete": false,
+      "has_dataset_checker": false
+    },
+    {
+      "index": "E",
+      "title": "Haystacks",
+      "url": "https://codeforces.com/contest/2055/problem/E",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mb": 256.0,
+      "samples": 1,
+      "official_tests_collected": 1,
+      "official_testset_size_estimated": 115,
+      "official_tests_complete": false,
+      "has_dataset_checker": false
+    },
+    {
+      "index": "F",
+      "title": "Cosmic Divide",
+      "url": "https://codeforces.com/contest/2055/problem/F",
+      "time_limit_seconds": 4.0,
+      "memory_limit_mb": 256.0,
+      "samples": 1,
+      "official_tests_collected": 1,
+      "official_testset_size_estimated": 82,
+      "official_tests_complete": false,
+      "has_dataset_checker": false
+    }
+  ]
+}

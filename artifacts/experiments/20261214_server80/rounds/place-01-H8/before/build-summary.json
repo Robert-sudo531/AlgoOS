@@ -1,0 +1,116 @@
+{
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04",
+    "exec05",
+    "exec06",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "cache_bytes": 3721396224,
+        "cpu_cores": 13,
+        "memory_bytes": 12884901888,
+        "node_id": "eval-80-h8-01",
+        "role": "eval",
+        "slots": 13
+      }
+    ],
+    "exec02": [
+      {
+        "cache_bytes": 3721396224,
+        "cpu_cores": 13,
+        "memory_bytes": 12884901888,
+        "node_id": "eval-80-h8-02",
+        "role": "eval",
+        "slots": 13
+      }
+    ],
+    "exec03": [
+      {
+        "cache_bytes": 894435328,
+        "cpu_cores": 5,
+        "memory_bytes": 8589934592,
+        "node_id": "compile-80-h8-01",
+        "role": "compile",
+        "slots": 5
+      },
+      {
+        "cache_bytes": 573571072,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "node_id": "eval-80-h8-03",
+        "role": "eval",
+        "slots": 2
+      }
+    ],
+    "exec04": [
+      {
+        "cache_bytes": 894435328,
+        "cpu_cores": 5,
+        "memory_bytes": 8589934592,
+        "node_id": "compile-80-h8-02",
+        "role": "compile",
+        "slots": 5
+      },
+      {
+        "cache_bytes": 573571072,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "node_id": "eval-80-h8-04",
+        "role": "eval",
+        "slots": 2
+      }
+    ],
+    "exec05": [
+      {
+        "cache_bytes": 358612992,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "node_id": "compile-80-h8-03",
+        "role": "compile",
+        "slots": 2
+      }
+    ],
+    "exec06": [
+      {
+        "cache_bytes": 716177408,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "node_id": "special-80-h8-01",
+        "role": "special",
+        "slots": 2
+      }
+    ],
+    "exec07": [
+      {
+        "cache_bytes": 716177408,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "node_id": "special-80-h8-02",
+        "role": "special",
+        "slots": 2
+      }
+    ],
+    "exec08": [
+      {
+        "cache_bytes": 715128832,
+        "cpu_cores": 2,
+        "memory_bytes": 4294967296,
+        "node_id": "special-80-h8-03",
+        "role": "special",
+        "slots": 2
+      }
+    ]
+  },
+  "estimated_metrics": {
+    "estimated_download_bytes": 51297736,
+    "estimated_makespan_ms": 5228.48727999993
+  },
+  "mode": "fixed",
+  "solve_s": 5.33
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=AlgoOS shared Agent/Worker budget for compile-m4-p16
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+CPUQuota=125%
+CPUQuotaPeriodSec=1s
+MemoryMax=671088640
+MemorySwapMax=0

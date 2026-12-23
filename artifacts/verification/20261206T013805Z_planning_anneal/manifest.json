@@ -1,0 +1,139 @@
+{
+  "scope": "P3.3 role simulated annealing and offline synthetic acceptance; P1-P3 offline loop complete, P4-P6 NOT STARTED",
+  "status": "PASSED",
+  "executed_by": "AI",
+  "date_local": "2026-12-06",
+  "repository": "innovation_training_report",
+  "branch": "Maybe-Final",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "preconditions": "P3.2 source hashes matched verified snapshot; reconstructed baseline build passed four CTest targets before P3.3 changes",
+  "checks": {
+    "anneal_assertions_including_trajectory_invariants": 965,
+    "cli_scenarios": 28,
+    "schema_validation": true,
+    "ctest_targets": 5,
+    "sanitized_ctest_targets": 5,
+    "p32_cli_regression": 22,
+    "p31_cli_regression": 15,
+    "p2_cli_regression": 15,
+    "existing_Python_policy_snapshots": 24,
+    "matrix_independent_plan_checks": 9
+  },
+  "matrix": {
+    "scope": "synthetic offline model only; added SA search cost shown separately",
+    "scenarios": 3,
+    "seeds": [
+      7,
+      42,
+      2026
+    ],
+    "runs": 9,
+    "independent_plan_checks": 9,
+    "worsened_runs": 0,
+    "improved_runs": 5,
+    "tied_runs": 4,
+    "cli_elapsed_scope": "startup + greedy initialization + SA + serialization; not judge runtime or a statistical performance benchmark"
+  },
+  "sample_forecast_only": {
+    "seed": 7,
+    "requested_iterations": 200,
+    "actual_iterations": 200,
+    "greedy_evaluations": 9,
+    "anneal_evaluations": 200,
+    "greedy_metrics": {
+      "estimated_makespan_ms": 14348.345521777777,
+      "estimated_download_bytes": 1337856,
+      "estimated_upload_bytes": 327680
+    },
+    "anneal_metrics": {
+      "estimated_makespan_ms": 10856.685663332848,
+      "estimated_download_bytes": 1567232,
+      "estimated_upload_bytes": 327680
+    },
+    "accepted": 76,
+    "accepted_worse": 13,
+    "unique_evaluated_configurations": 160
+  },
+  "algorithm": {
+    "rng": "mt19937_64 integer stream; explicitly defined bounded index and 53-bit probability draws",
+    "objective": "estimated_makespan_ms",
+    "final_ties": [
+      "download_bytes",
+      "configuration_sha256"
+    ],
+    "initial_temperature": "max(1ms, greedy_cost * 0.1)",
+    "cooling_ratio": 0.001,
+    "default_iterations": 200,
+    "maximum_iterations": 5000,
+    "maximum_generation_attempts_per_iteration": 16,
+    "neighborhoods": [
+      "add_role",
+      "remove_role",
+      "migrate_role",
+      "cpu_quota",
+      "slots_ram",
+      "cache_quota"
+    ],
+    "retention": "best including original greedy seed; current trajectory may accept worse proposals",
+    "quota_model": "one instance per role/host; fixed control/data; shared CPU/RAM/disk-cache budgets; all P3.1 model assumptions retained"
+  },
+  "reproducibility": "same input, parameters, seed and build yields identical plan/search report; CLI timing is measured separately and varies",
+  "commands": [
+    "cmake -S planning -B build/plan -DALGOOS_SANITIZE=ON",
+    "cmake --build build/plan --parallel 2",
+    "ctest --test-dir build/plan --output-on-failure",
+    "mkdir -p work/planning",
+    "python3 artifacts/verification/20261206T013805Z_planning_anneal/verify_anneal.py --binary build/plan/algoos-plan --schema-check",
+    "python3 artifacts/verification/20261206T013805Z_planning_anneal/verify_anneal.py --binary build/plan/algoos-plan --schema-check --matrix-dir work/planning/p33_matrix",
+    "build/plan/algoos-plan roles-anneal --input planning/examples/role_input_evaluation.json --seed 7 --iterations 200 --report work/planning/anneal_comparison.json --trace > work/planning/deployment_plan.json"
+  ],
+  "changed_files_sha256": {
+    "planning/main.cpp": "1adc581d63db335d581a6e9a6e164bd6425b5ac57a12f476b7d6c4bc9c3ae659",
+    "planning/CMakeLists.txt": "dfe33ee80a3839451ad5e83de39e797b0d89ded595e0ef3a4945f337af9f646c",
+    "planning/README.md": "ff2e142b621027b46bd60aafb6e67c643eeb6f38fb630c5e05aa177cdeacc34e",
+    "planning/role_planning_contract.md": "6caf405e1be644ab37a87eb1b1111fb3209877f89e150f2be2151d39a83a87e2",
+    "planning/schemas/role_output_v2.schema.json": "7c976f9093e778a766944e7dc356ec4e4571240d376c3e6e01a91bfc7bf67614",
+    "规划模块改造进度.md": "468eeda64c25d6d33e89e1032039c1c81acd088e7467cb8b662b92cf87f88708",
+    "planning/role_anneal.hpp": "2524d7bd914fef330afeeac032f26318db1128f51786c7fa2f2d449f5bc85921",
+    "planning/role_anneal.cpp": "da1de7b51d89d179fb0d5a38f821a47c7309528eb98d961d9bf9d8481a912eed",
+    "planning/role_anneal_tests.cpp": "51b06a7c391da40638d372536b60da00be9a1fd4354883e0b7220ea5e19b7219"
+  },
+  "protected_files_sha256": {
+    "planning/model.cpp": "54794308ddef1acf73892ad09bc49b0ce3d32ce012b01c9d1d8a1b2b3c75470c",
+    "planning/model.hpp": "a997f255dc767b4e2be762d1ec7c78fd1f242afe55f758a4b87f725c42943044",
+    "planning/solver.cpp": "5c4ab33fd955334f5fa90258b6295215a5254608b7dea64fa5cef400553ec42d",
+    "planning/solver.hpp": "44e4e7c6ae600756bbd7e3db7542a036daedbe00ba3497865f5305df8ebeada9",
+    "planning/tests.cpp": "772685278fa8ad035b7de853af5e702a144cb791b639fb6718e75fe2e011df9f",
+    "planning/role_model.cpp": "ee17e0731da92236143a98d88f62047bf4c150402102faf78b3f40d518c2f4d3",
+    "planning/role_model.hpp": "363ea4a20bb65c5abc78c92f92dd38cffa9d21f60d035da8e69e242d3edb3057",
+    "planning/role_model_tests.cpp": "df6c85db8f0335156121e302f6711ebd1000fb36018449650176bd07ede7fd14",
+    "planning/role_evaluator.cpp": "9eafae0e4ff2ec53ad6537727a4d5c7a109439f5c08ef9a5c10de6c319563819",
+    "planning/role_evaluator.hpp": "519e6eeab2fdf872c3618787ae0f9361d6358e59a24da48acf38e7f9db1345ba",
+    "planning/role_evaluator_tests.cpp": "ff3b45a3194606c23f10d895dfca461b4b8d12210c0d34bbb7a3bc33ee5e330a",
+    "planning/role_greedy.cpp": "1e3d594f53ed5587c2e70bd40846818c12a54ff482f6dea7178044961d728c5f",
+    "planning/role_greedy.hpp": "d2912a6067690b04e6483731eb7301ef35f7dd9b7a96f553f7b39f0a98b9459e",
+    "planning/role_greedy_tests.cpp": "12a9a62c7a647a55b1ac592595c434a2691602a2394518ee0d2f365bbc303b03",
+    "planning/examples/role_input_evaluation.json": "303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+    "planning/examples/role_candidate_evaluation.json": "accb033c0300a6a83dcd2e2abd5ab811f695f542fcba8a13547c579d87c601af",
+    "nodes/control/python/algoos_control/scheduler.py": "02af43cdaa645c708028dcf12498c4cecf46e16616fed270df86abe712ddbed2",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071",
+    "nodes/control/python/algoos_algorithms/policies.py": "68f101ba8583be9db7030a29ea22a44c8d86522cdaa211e5627dc606bb588c2d",
+    "deploy/scripts/install_node.sh": "f16033214ea388d101930611cf1b752dae310c82f9cfb65127e47869d103c90c",
+    "deploy/offline/make_seed.py": "09e9dce8cda695065d3d3712eb7a4dbc90cf63419a0655de66b11f5a528c69cd"
+  },
+  "matrix_input_snapshots_sha256": {
+    "matrix/inputs/shared_host_uniform.json": "57c1c9a94cb0e49bd5f523daa28aa5d683cca0d2891e7628c4cdfe3437c44eeb",
+    "matrix/inputs/cpu_network_tradeoff.json": "2815623a4aeab7de4a0ff3b02c7c43363b9ae138189223d3a0d5a05f811cbaae",
+    "matrix/inputs/two_host_mixed.json": "303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29"
+  },
+  "validation_environment": {
+    "compiler": "GCC 15.2.0",
+    "json_c": "0.18",
+    "sanitizers": "address,undefined and leak detection outside sandbox due known ptrace limitation"
+  },
+  "not_run": [
+    "P4 control/deployment integration",
+    "VM/real-cluster calibration or performance/failure matrix",
+    "Git commit/push/merge"
+  ]
+}

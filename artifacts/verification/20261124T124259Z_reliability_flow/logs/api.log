@@ -1,0 +1,65 @@
+INFO:     Started server process [35954]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:48535 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48272 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/fad9fc56-e06e-4583-84af-4e01a3c4f557 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/fad9fc56-e06e-4583-84af-4e01a3c4f557 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/fad9fc56-e06e-4583-84af-4e01a3c4f557 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/fad9fc56-e06e-4583-84af-4e01a3c4f557 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/fad9fc56-e06e-4583-84af-4e01a3c4f557 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/fad9fc56-e06e-4583-84af-4e01a3c4f557 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/fad9fc56-e06e-4583-84af-4e01a3c4f557 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/b94af57f-ad63-463d-95c2-3b8cd8b200a8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/50a0bdb0-ae6a-4da2-bbd8-20843ec8cf03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "POST /api/v1/submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/85fe64cc-649b-4895-a3f8-09cca2a3e7fc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/85fe64cc-649b-4895-a3f8-09cca2a3e7fc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/85fe64cc-649b-4895-a3f8-09cca2a3e7fc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/85fe64cc-649b-4895-a3f8-09cca2a3e7fc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48272 - "GET /api/v1/submissions/85fe64cc-649b-4895-a3f8-09cca2a3e7fc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45740 - "GET /api/v1/submissions/85fe64cc-649b-4895-a3f8-09cca2a3e7fc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45740 - "GET /api/v1/submissions/85fe64cc-649b-4895-a3f8-09cca2a3e7fc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45740 - "GET /api/v1/submissions/42f9e683-8961-4097-b058-586469a9a0d4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45740 - "GET /api/v1/submissions/42f9e683-8961-4097-b058-586469a9a0d4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45740 - "GET /api/v1/submissions/42f9e683-8961-4097-b058-586469a9a0d4 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35954]

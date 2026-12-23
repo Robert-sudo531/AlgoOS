@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "event_journal_unchanged": true,
+  "accepted_ids": 10,
+  "unique_platform_ids": 10,
+  "readonly_export": "exported-results.json"
+}

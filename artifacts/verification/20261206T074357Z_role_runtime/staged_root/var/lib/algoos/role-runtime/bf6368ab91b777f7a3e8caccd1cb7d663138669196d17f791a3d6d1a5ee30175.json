@@ -1,0 +1,12 @@
+{
+  "deployment_executed": false,
+  "kind": "role_runtime_receipt",
+  "machine_id": "worker-a",
+  "node_ids": [
+    "compile-m3",
+    "eval-m3"
+  ],
+  "package_sha256": "sha256:bf6368ab91b777f7a3e8caccd1cb7d663138669196d17f791a3d6d1a5ee30175",
+  "status": "staged",
+  "version": 1
+}

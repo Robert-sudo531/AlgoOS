@@ -1,0 +1,40 @@
+{
+  "kind": "role_runtime_policy",
+  "version": 1,
+  "description": "P4.2合成策略。示例服务内存按实例64MiB记入原reserve；真实主机须实测并填写非示例策略。",
+  "example_only": true,
+  "machines": [
+    {
+      "machine_id": "control-host",
+      "outside_instances_memory_bytes": 1073741824,
+      "instance_overhead_memory_bytes": 67108864,
+      "staging_max_bytes_per_job": 67108864,
+      "disk_reserve_bytes": 268435456,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测"
+    },
+    {
+      "machine_id": "data-host",
+      "outside_instances_memory_bytes": 2147483648,
+      "instance_overhead_memory_bytes": 67108864,
+      "staging_max_bytes_per_job": 67108864,
+      "disk_reserve_bytes": 268435456,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测"
+    },
+    {
+      "machine_id": "worker-a",
+      "outside_instances_memory_bytes": 134217728,
+      "instance_overhead_memory_bytes": 67108864,
+      "staging_max_bytes_per_job": 67108864,
+      "disk_reserve_bytes": 268435456,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测"
+    },
+    {
+      "machine_id": "worker-b",
+      "outside_instances_memory_bytes": 134217728,
+      "instance_overhead_memory_bytes": 67108864,
+      "staging_max_bytes_per_job": 67108864,
+      "disk_reserve_bytes": 268435456,
+      "source": "P4.2离线示例，实际服务开销与磁盘空间待测"
+    }
+  ]
+}

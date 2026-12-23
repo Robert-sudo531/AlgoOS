@@ -1,0 +1,485 @@
+=== DEFINE & BOOT D8 (domserver 12/40 + 8x 7/16 judgehosts, 6 daemons each = 48) ===
+{"domain": "a80-d8-domserver", "cpus": [6, 7, 8, 9, 10, 11, 46, 47, 48, 49, 50, 51], "memory_gib": 40, "ip": "10.77.0.21", "data_gb": 60}
+{"domain": "a80-d8-judge01", "cpus": [12, 52, 13, 53, 14, 54, 15], "memory_gib": 16, "ip": "10.77.0.61", "data_gb": 24}
+{"domain": "a80-d8-judge02", "cpus": [55, 16, 56, 17, 57, 18, 58], "memory_gib": 16, "ip": "10.77.0.62", "data_gb": 24}
+{"domain": "a80-d8-judge03", "cpus": [19, 59, 20, 60, 21, 61, 22], "memory_gib": 16, "ip": "10.77.0.63", "data_gb": 24}
+{"domain": "a80-d8-judge04", "cpus": [62, 23, 63, 24, 64, 25, 65], "memory_gib": 16, "ip": "10.77.0.64", "data_gb": 24}
+{"domain": "a80-d8-judge05", "cpus": [26, 66, 27, 67, 28, 68, 29], "memory_gib": 16, "ip": "10.77.0.65", "data_gb": 24}
+{"domain": "a80-d8-judge06", "cpus": [69, 30, 70, 31, 71, 32, 72], "memory_gib": 16, "ip": "10.77.0.66", "data_gb": 24}
+{"domain": "a80-d8-judge07", "cpus": [33, 73, 34, 74, 35, 75, 36], "memory_gib": 16, "ip": "10.77.0.67", "data_gb": 24}
+{"domain": "a80-d8-judge08", "cpus": [76, 37, 77, 38, 78, 39, 79], "memory_gib": 16, "ip": "10.77.0.68", "data_gb": 24}
+Domain 'a80-d8-domserver' started
+
+Domain 'a80-d8-judge01' started
+
+Domain 'a80-d8-judge02' started
+
+Domain 'a80-d8-judge03' started
+
+Domain 'a80-d8-judge04' started
+
+Domain 'a80-d8-judge05' started
+
+Domain 'a80-d8-judge06' started
+
+Domain 'a80-d8-judge07' started
+
+Domain 'a80-d8-judge08' started
+
+a80-d8-judge08
+7
+a80-d8-domserver
+12
+a80-d8-judge01
+7
+a80-d8-judge02
+7
+a80-d8-judge07
+7
+a80-d8-judge04
+a80-d8-judge03
+7
+7
+a80-d8-judge05
+7
+a80-d8-judge06
+7
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:        0/15728640                 done                            
+Creating filesystem with 15728640 4k blocks and 3932160 inodes
+Filesystem UUID: 1a647410-ac8d-41e6-ac14-1b25af7270f0
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424
+
+Allocating group tables:   0/480       done                            
+Writing inode tables:   0/480       done                            
+Creating journal (65536 blocks): done
+Writing superblocks and filesystem accounting information:   0/480       done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: mariadb:11.4
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/judgehost:9.0.1
+Selecting previously unselected package docker-cli.
+Selecting previously unselected package docker-cli.
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/6291456               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: d2cb032f-71eb-483a-896e-957573eea437
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192mke2fs 1.47.2 (1-Jan-2025)
+       done                            
+Discarding device blocks:       0/6291456               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: 56882400-3efc-4608-bb48-0e53a9f3ec0c
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192       done                            
+Writing inode tables:   0/192Writing inode tables:   0/192       done                            
+       done                            
+Creating journal (32768 blocks): Creating journal (32768 blocks): mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/6291456               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: 454a9bfb-a4ad-44a2-99eb-2f8f0c94bf03
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192       done                            
+done
+done
+Writing superblocks and filesystem accounting information:   0/192       Writing superblocks and filesystem accounting information:   0/192Writing inode tables:   0/192       mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/6291456               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: f0ffb204-b585-4da6-bddf-85558b7efd3d
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192       done                            
+       done                            
+Creating journal (32768 blocks): Writing inode tables:   0/192done
+       done                            
+Writing superblocks and filesystem accounting information:   0/192Creating journal (32768 blocks):        done
+Writing superblocks and filesystem accounting information:   0/192       done
+
+done
+
+done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: mariadb:11.4
+Loaded image: mariadb:11.4
+Loaded image: mariadb:11.4
+Loaded image: mariadb:11.4
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/judgehost:9.0.1
+4af43a4fe9af919a8237ba07befc3ecd344d8445d115890c72fda08ea9c9c892
+Loaded image: domjudge/judgehost:9.0.1
+254aae0f5969e5db4dd1df712f9ac823bea8ae2ef8b7d069580893d760cc5c92
+Loaded image: domjudge/judgehost:9.0.1
+b231e9d15d589480005d803fc00f974eac56dd65a955788a77b37dce1cb1f869
+Loaded image: domjudge/judgehost:9.0.1
+ec87ef94f8c65c18f20057012a10cca977fc4c985698cfa52a605b05d3e95221
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Selecting previously unselected package docker-cli.
+Selecting previously unselected package docker-cli.
+Selecting previously unselected package docker-cli.
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+(Reading database ... 36565 files and directories currently installed.)
+(Reading database ... 36565 files and directories currently installed.)
+Preparing to unpack /root/docker-cli.deb ...
+Preparing to unpack /root/docker-cli.deb ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Unpacking docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+Setting up docker-cli (26.1.5+dfsg1-9+deb13u1+b1) ...
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/6291456               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: 64a91dcc-0c44-4608-9032-669520773fbf
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192       done                            
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/6291456               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: 3fbee279-4b0b-4a0e-b7de-35dd86640e2e
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192       done                            
+Writing inode tables:   0/192mke2fs 1.47.2 (1-Jan-2025)
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/6291456               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: 1754d700-83fa-48df-9117-3281887da609
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, Discarding device blocks:       0/6291456294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192               done                            
+Creating filesystem with 6291456 4k blocks and 6291456 inodes
+Filesystem UUID: 428f7e9b-2be1-4a68-abd8-d19358798e57
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000
+
+Allocating group tables:   0/192       done                            
+Writing inode tables:   0/192       done                            
+       done                            
+Creating journal (32768 blocks): Writing inode tables:   0/192Writing inode tables:   0/192       done                            
+Creating journal (32768 blocks): done
+       done                            
+       done                            
+Writing superblocks and filesystem accounting information:   0/192Creating journal (32768 blocks):        done
+Creating journal (32768 blocks): Writing superblocks and filesystem accounting information:   0/192       done
+Writing superblocks and filesystem accounting information:   0/192       done
+Writing superblocks and filesystem accounting information:   0/192       done
+
+done
+
+done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+done
+
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Loaded image: mariadb:11.4
+Loaded image: mariadb:11.4
+Loaded image: mariadb:11.4
+Loaded image: mariadb:11.4
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/domserver:9.0.1
+Loaded image: domjudge/judgehost:9.0.1
+857ae57d2dad89d4746f404594f6fe356523dd642d6e4dff1a9c9c96b4435f31
+Loaded image: domjudge/judgehost:9.0.1
+14c19dd4f9dbdd6a9b4971fedccab597a253266b8658151f1acfe32e4239a5ab
+Loaded image: domjudge/judgehost:9.0.1
+Loaded image: domjudge/judgehost:9.0.1
+dfaedc190c1cb708f13e4d488af08684589d4d57eaade6dce65af19b3cfb1807
+28e2cb669203bafbef2253c7d4d9e43449364748f201d5e8a0bff91eef7640f0
+=== RESET D8 COLD (cf991-d8-base) ===
+ Network dj-baseline_default  Creating
+ Network dj-baseline_default  Created
+ Volume "dj-baseline_domserver-config"  Creating
+ Volume "dj-baseline_domserver-config"  Created
+ Volume "dj-baseline_mariadb-data"  Creating
+ Volume "dj-baseline_mariadb-data"  Created
+ Container dj-baseline-mariadb-1  Creating
+ Container dj-baseline-mariadb-1  Created
+ Container dj-baseline-domserver-1  Creating
+ Container dj-baseline-domserver-1  Created
+ Container dj-baseline-mariadb-1  Starting
+ Container dj-baseline-mariadb-1  Started
+ Container dj-baseline-mariadb-1  Waiting
+ Container dj-baseline-mariadb-1  Healthy
+ Container dj-baseline-domserver-1  Starting
+ Container dj-baseline-domserver-1  Started
+CF991 baseline verified: 561 official cases
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Creating
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Created
+ Container dj-d8-00-judgehost-1  Starting
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-00-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-05-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Creating
+ Container dj-d8-03-judgehost-1  Creating
+ Container dj-d8-02-judgehost-1  Creating
+ Container dj-d8-04-judgehost-1  Creating
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-01-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-01-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Created
+ Container dj-d8-04-judgehost-1  Created
+ Container dj-d8-03-judgehost-1  Created
+ Container dj-d8-02-judgehost-1  Starting
+ Container dj-d8-04-judgehost-1  Starting
+ Container dj-d8-05-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Starting
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-02-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-01-judgehost-1  Started
+ Container dj-d8-05-judgehost-1  Started
+ Container dj-d8-03-judgehost-1  Started
+ Container dj-d8-04-judgehost-1  Started
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: waiting: 11/48
+D8_READY_48_DAEMONS
+Running as unit: algoos-telemetry-factor-01-D8.service; invocation ID: 648161aaf827467b9c28d8ed51ce3c66

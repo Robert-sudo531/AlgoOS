@@ -1,0 +1,64 @@
+{
+  "assumptions": [],
+  "candidate_status": "resource_checks_only",
+  "deployment_ready": false,
+  "diagnostics": [
+    "P2 model inspection only: no role optimization, makespan prediction, task assignment or deployment.",
+    "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+    "Candidate resource checks do not verify prediction accuracy and never deploy services."
+  ],
+  "input_sha256": "sha256:bc188ffb59c30cf960aa823c88e7cd6f2d02b056b4b23fa8f4b6526fe3e20083",
+  "kind": "role_model_inspection",
+  "machine_resources": [
+    {
+      "available_cpu_cores": 2.0,
+      "available_memory_bytes": 3221225472,
+      "effective_cache_bytes": 16777216,
+      "machine_id": "local-host",
+      "shared_bandwidth_mbps": 100.0
+    }
+  ],
+  "missing_fields": [],
+  "problem_workloads": [
+    {
+      "logical_io_bytes": 524800,
+      "problem_id": "demo_normal",
+      "submissions": 2,
+      "test_runs": 8
+    },
+    {
+      "logical_io_bytes": 221184,
+      "problem_id": "demo_special",
+      "submissions": 2,
+      "test_runs": 6
+    }
+  ],
+  "required_roles": [
+    "compile",
+    "eval",
+    "special"
+  ],
+  "role_workloads": [
+    {
+      "operations": 4,
+      "peak_memory_per_slot": 268435456,
+      "reference_cpu_work_ms": 1800.0,
+      "role": "compile"
+    },
+    {
+      "operations": 14,
+      "peak_memory_per_slot": 134217728,
+      "reference_cpu_work_ms": 1540.0,
+      "role": "eval"
+    },
+    {
+      "operations": 6,
+      "peak_memory_per_slot": 33554432,
+      "reference_cpu_work_ms": 150.0,
+      "role": "special"
+    }
+  ],
+  "runtime_policy": "cache_aware",
+  "status": "model_ready",
+  "version": 2
+}

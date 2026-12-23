@@ -1,0 +1,1 @@
+{"kind":"role_planning_error","version":2,"status":"invalid_input","error":"\/machines\/2\/cpu_cores: expected integer, not boolean\/string"}

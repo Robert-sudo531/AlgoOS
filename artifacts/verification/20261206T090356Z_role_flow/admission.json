@@ -1,0 +1,21 @@
+{
+  "rejected": {
+    "node_id": "eval-m3-259cdc25",
+    "role": "eval",
+    "version": "1.0.0",
+    "slots_total": 1,
+    "slots_used": 0,
+    "load_score": 0.0,
+    "status": "DEAD",
+    "cached_hashes": 0,
+    "machine_id": "worker-a",
+    "resource_profile_sha256": null,
+    "runtime_api": 1,
+    "runtime_cpu_quota_us": 1000000,
+    "runtime_cpu_period_us": 1000000,
+    "runtime_memory_max_bytes": 268435456,
+    "admission_error": "Agent/Worker slot capacity differs from roster",
+    "admitted": false,
+    "last_heartbeat": "2026-12-06T09:04:31.720666+00:00"
+  }
+}

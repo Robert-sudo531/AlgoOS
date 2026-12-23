@@ -1,0 +1,76 @@
+{
+  "description": "Autocompleted offline role-planning scenario",
+  "kind": "role_planning_input",
+  "machines": [
+    {
+      "allowed_roles": [
+        "compile",
+        "eval",
+        "special"
+      ],
+      "cache_bytes": 0,
+      "cpu_cores": 2,
+      "cpu_score": 1.0,
+      "fixed_roles": [
+        "control",
+        "data"
+      ],
+      "machine_id": "host",
+      "memory_bytes": 4294967296,
+      "network": {
+        "bandwidth_mbps": 100.0,
+        "rtt_ms": 10.0
+      },
+      "reserved_resources": {
+        "cpu_cores": 0.5,
+        "memory_bytes": 536870912
+      }
+    }
+  ],
+  "problems": [
+    {
+      "artifacts": {
+        "answer_bytes_per_case": 64,
+        "binary_bytes": 262144,
+        "checker_bytes": null,
+        "source": "conservative-v1: object-size estimates",
+        "source_bytes": 4096
+      },
+      "costs": {
+        "compile": {
+          "cpu_ms": 400.0,
+          "memory_bytes": 268435456,
+          "source": "conservative-v1: baseline estimates"
+        },
+        "eval": {
+          "cpu_ms": 100.0,
+          "memory_bytes": 67108864,
+          "source": "conservative-v1: baseline estimates"
+        },
+        "special": null
+      },
+      "expected_submissions": 10,
+      "input_bytes_per_case": 65536,
+      "judge_mode": "normal",
+      "limits": {
+        "memory_bytes": 268435456,
+        "time_ms": 1000.0
+      },
+      "output_bytes_per_case": 64,
+      "problem_id": "problem-default-1",
+      "size_parameters": {},
+      "space_complexity": "unknown (cost estimates used)",
+      "test_case_count": 2,
+      "time_complexity": "unknown (cost estimates used)"
+    }
+  ],
+  "reference_cpu": "Estimated reference single core, cpu_score=1; calibration pending",
+  "runtime_policy": "cache_aware",
+  "version": 2,
+  "workload": {
+    "arrival_pattern": "batch",
+    "cache_state": "cold",
+    "problem_count": 1,
+    "window_ms": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "cache_max_bytes": 0,
+  "cache_root": "/var/cache/algoos/compile-m3",
+  "max_parallel": 2,
+  "native_socket": "/run/algoos/compile-m3.sock",
+  "node_id": "compile-m3",
+  "role": "compile",
+  "work_root": "/var/lib/algoos/compile/compile-m3"
+}

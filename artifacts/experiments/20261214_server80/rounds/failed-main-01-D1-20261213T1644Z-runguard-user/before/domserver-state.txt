@@ -1,0 +1,29 @@
+REPOSITORY           TAG       DIGEST    IMAGE ID       CREATED       SIZE
+domjudge/judgehost   9.0.1     <none>    92dc1022530e   7 days ago    2.43GB
+domjudge/domserver   9.0.1     <none>    3dcfd47c1a6a   7 days ago    664MB
+mariadb              11.4      <none>    5ffa632eb4ea   11 days ago   334MB
+CONTAINER ID                                                       IMAGE                      COMMAND                                            CREATED         STATUS                   PORTS                      NAMES
+65f4aa5b048463832ba8dc02ac0536b3d895026053b00de7ecf47d6ae9647a19   domjudge/domserver:9.0.1   "/scripts/start.sh"                                4 minutes ago   Up 4 minutes (healthy)   10.77.0.21:12345->80/tcp   dj-baseline-domserver-1
+8b0e4a5a7ecaa0cabbfa6b2c9c2a9bb9fa8dde7aa50f4ba2c8e037862e3e3db9   mariadb:11.4               "docker-entrypoint.sh --max-allowed-packet=512M"   5 minutes ago   Up 4 minutes (healthy)   3306/tcp                   dj-baseline-mariadb-1
+Filesystem        1B-blocks       Used   Available Use% Mounted on
+/dev/vda2       26868903936 3247108096 22230966272  13% /
+/dev/vdb       105089261568 3707629568 95996145664   4% /var/lib/docker
+/etc/php/8.3/fpm/pool.d/www.conf:;   static  - a fixed number (pm.max_children) of child processes;
+/etc/php/8.3/fpm/pool.d/www.conf:;             pm.max_children      - the maximum number of children that can
+/etc/php/8.3/fpm/pool.d/www.conf:;             pm.max_children           - the maximum number of children that
+/etc/php/8.3/fpm/pool.d/www.conf:pm.max_children = 5
+/etc/php/8.3/fpm/pool.d/domjudge.conf:pm.max_children = 40
+Variable_name	Value
+max_connections	151
+Variable_name	Value
+max_allowed_packet	536870912
+langid	externalid
+a_c17	c17
+a_cpp17	cpp17
+a_gnuc99	gnuc99
+a_gnucpp11	gnucpp11
+a_gnucpp14	gnucpp14
+a_gnucpp17	gnucpp17
+a_gnucpp98	gnucpp98
+submissions
+0

@@ -1,0 +1,57 @@
+{
+  "id": 478,
+  "name": "Codeforces Round 273 (Div. 2)",
+  "start": "2014-10-16T23:40+08:00",
+  "dataset": "https://huggingface.co/datasets/open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "problems": [
+    {
+      "index": "A",
+      "title": "Initial Bet",
+      "url": "https://codeforces.com/contest/478/problem/A",
+      "open_r1_problem_id": "478/A",
+      "sample_pairs": 2,
+      "official_test_pairs": 19,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "B",
+      "title": "Random Teams",
+      "url": "https://codeforces.com/contest/478/problem/B",
+      "open_r1_problem_id": "478/B",
+      "sample_pairs": 3,
+      "official_test_pairs": 26,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "C",
+      "title": "Table Decorations",
+      "url": "https://codeforces.com/contest/478/problem/C",
+      "open_r1_problem_id": "478/C",
+      "sample_pairs": 3,
+      "official_test_pairs": 42,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "D",
+      "title": "Red-Green Towers",
+      "url": "https://codeforces.com/contest/478/problem/D",
+      "open_r1_problem_id": "478/D",
+      "sample_pairs": 3,
+      "official_test_pairs": 32,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "E",
+      "title": "Wavy numbers",
+      "url": "https://codeforces.com/contest/478/problem/E",
+      "open_r1_problem_id": "478/E",
+      "sample_pairs": 3,
+      "official_test_pairs": 50,
+      "open_r1_generated_checker": false
+    }
+  ],
+  "source_parquet_files": [
+    "data/train-00005-of-00011.parquet"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "hostname": "judgehost",
+  "login": "judgehost",
+  "uid": 1000,
+  "home": "/home/judgehost",
+  "kernel": "6.12.117+deb13-amd64",
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "cpu_count": 2,
+  "machine_id_sha256": "09f80ac21051ed0f2c1dd2bffc18e52a832272d6a88ce5e8fb50de972b8aca8b",
+  "boot_id_sha256": "7aa4e12526bb9d89771aa8ac4a5703a586222afca501eecb544f8e00a78f93cc",
+  "boot_uptime_seconds": 69.7,
+  "groups": [
+    "cdrom",
+    "floppy",
+    "sudo",
+    "audio",
+    "dip",
+    "video",
+    "plugdev",
+    "users",
+    "netdev",
+    "docker"
+  ],
+  "docker": "Docker version 26.1.5+dfsg1, build a72d7cd",
+  "compose": "Docker Compose version 2.26.1-4",
+  "unit_active": "active",
+  "unit_enabled": "enabled",
+  "cgroup_version": "2",
+  "containers": [
+    {
+      "name": "/dj-worker-judgehost-1",
+      "image": "domjudge/judgehost:9.0.1",
+      "image_id": "sha256:92dc1022530e80a106d55c837b649553a36499b9157e2485f07b118389a2d01c",
+      "hostname": "judgehost",
+      "status": "running",
+      "started_at": "2026-12-11T06:29:33.640670191Z",
+      "restart_policy": "unless-stopped",
+      "cpuset": "0",
+      "privileged": true,
+      "cgroupns": "host",
+      "volumes": [
+        {
+          "type": "volume",
+          "destination": "/opt/domjudge/judgehost/judgings",
+          "name": "dj-worker_judgehost-state"
+        },
+        {
+          "type": "bind",
+          "destination": "/sys/fs/cgroup",
+          "name": null
+        }
+      ]
+    }
+  ],
+  "chroot_compiler_probe": {
+    "exit_code": 127,
+    "stdout": "",
+    "stderr": "chroot: failed to run command '/usr/bin/g++': No such file or directory\n"
+  }
+}

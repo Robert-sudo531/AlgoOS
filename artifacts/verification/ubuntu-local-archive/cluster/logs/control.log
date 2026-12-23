@@ -1,0 +1,4 @@
+[control] migrations: ['001_init.sql', '002_dispatch_generation.sql', '003_reaper_and_sessions.sql']
+[control] problems ready: a_plus_b, lazy_gold, short_circuit_probe, special_pair
+[control] connected to nats://127.0.0.1:4222
+[control] stopped

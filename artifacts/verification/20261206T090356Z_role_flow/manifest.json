@@ -1,0 +1,151 @@
+{
+  "scope": "P4.3 real isolated local role deployment and online dispatch",
+  "status": "PASSED",
+  "executed_by": "AI",
+  "data_source": "cluster",
+  "cluster_type": "local_isolated_user_systemd",
+  "object_store": {
+    "mode": "minio",
+    "image": "cgr.dev/chainguard/minio@sha256:9158c67aa441627c366442e84656f689e16bec4809851ec64318561a365b69e4"
+  },
+  "policy": "cache_aware",
+  "cases": 4,
+  "registered_execution_instances": 4,
+  "real_CXX_workers": true,
+  "shared_and_per_job_cgroups": true,
+  "namespaces": false,
+  "seccomp": false,
+  "admission_revocation_and_readmission": true,
+  "legacy_preferred_task_positions_used": false,
+  "containers_owned_and_cleaned": [
+    "algoos-e2e-pg-536b9082",
+    "algoos-e2e-redis-536b9082",
+    "algoos-e2e-nats-536b9082",
+    "algoos-e2e-minio-536b9082"
+  ],
+  "existing_KVM_migration": "NOT_RUN per user scope decision",
+  "not_run": [
+    "real six-VM rollout",
+    "P5 performance/recovery matrix",
+    "Git commit/push/merge"
+  ],
+  "base_branch": "Maybe-Final",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "date_local": "2026-12-06 Asia/Shanghai",
+  "source_files_sha256": {
+    "nodes/control/python/algoos_control/control_service.py": "e615279c345725c9a66f77d3aaee04767a241913117387b1448cb442303e6667",
+    "nodes/control/python/algoos_control/scheduler.py": "09d50e25f4030410d5b4890ec7cc8095ee23d2e7d64fa550fe5b967b497cc411",
+    "nodes/control/python/algoos_control/heartbeat.py": "b2df13856e9f5e080ddd6669024594c46275f34a29b60390ee045e2007f403d4",
+    "nodes/control/python/algoos_api/app.py": "4a2ef8b3e1a9b5faf8e58fe4dbd2aead890e34f6a86e13c297c6595876e9c069",
+    "nodes/workers/public/python/algoos_config/config.py": "8da017c56184ece6ee748fae2f1761f7aa581d2e9f3b8a7dd18602a7cf135168",
+    "nodes/workers/public/python/algoos_nodes/agent_base.py": "4dec59eda012cce3642057f4988a6d28bdccb0ed160b13ceb565beb7c0e7ad83",
+    "nodes/workers/public/python/algoos_nodes/resource_runtime.py": "4bce0ab160de5d36b702a61a8936768185d808b63f7378d9da4c11dba4be7cb9",
+    "nodes/workers/eval/agent/algoos_eval/agent.py": "a5c77ce4a402b09f6386fe3e3c0d91d59af9313c1764f1c41854d28e68a8880b",
+    "deploy/offline/prepare_role_runtime.py": "f99d3380ad8dc10f4fb7ddcc84e359e0c3793b7996c26768eeda147594e586c3",
+    "deploy/scripts/install_role_runtime.py": "8702b7273a34032d556f015d3acdf1203fac0a5b6c3d420610acb6f5d0294b8c",
+    "nodes/control/systemd/algoos-control.service": "eeb095a35addd6b5e134db174c9f0980873f22cbe3176565b3c4f797e37f47e0",
+    "nodes/control/systemd/algoos-api.service": "e524372f9385eff28a0a2fa1b5418ba5c30bed50f189f0585750323fd2f22db3",
+    "tests/support/algoos_testing/local_cluster.py": "bc959e9c955a075eddf4139060b0b5bc0abedfcfb3ccbbd887fe5a3a83930041",
+    "tests/python/integration/test_judge_flow.py": "03abbc1483de52bd4aa89ac72aacc5dfb86f40b8fad1176a3f4cd8979244a4db",
+    "planning/README.md": "40caef7b96f62c7ec14af7aed29f0679141685f0d6b9e11713fadf08fdebb0ac",
+    "planning/role_planning_contract.md": "72781c5afc9dc36665e179d84cec744d8fd92f9c2be3419436b667dfdaee1969",
+    "docs/development/file_structure.md": "4b1ecaf909e08f6a6cab31482f621158fb8adebc948d720739ada7f805ced31d",
+    "规划模块改造进度.md": "495f44f7f62a1b123d37c66dfe3c0f02fcc352b0aac6f0774dad11cf2236ac98",
+    "nodes/workers/public/cpp/src/sandbox/sandbox.cpp": "17fa43a85a85fcf886e759f9771678a544bf5d2baeddea79eebc248d75da2486",
+    "nodes/workers/eval/cpp/main.cpp": "03a0081c06c9fc2b47ccbbe3904ae048bee7439bde4d783066346e10a5daa1e4",
+    "nodes/workers/special/cpp/main.cpp": "051b996c8ce890e62ecea4bbc3b7ad6e15be2870aa52b49cdacdb541a50493e8",
+    "nodes/control/python/algoos_control/deployment_mode.py": "7a51b0a81d074e4734769e7b31a6e03f039d5122d5e22bdbd0e2d3504a0a3e81",
+    "nodes/control/python/algoos_control/role_binding.py": "44c90105675dc88b481effe0f18209e14b736d2797acf34e63f7a74c3ec42e63",
+    "nodes/data/migrations/004_role_admission.sql": "ee9b3b28945755dbcefa6f2d41aca2c850556362e5c00ca39938158c6c838430",
+    "deploy/offline/prepare_role_control.py": "bcdc8e7b72f8574b8e491f50ef49d318ddf2f0ff343a61ec6f86c649858a15db",
+    "tests/support/algoos_testing/role_cluster.py": "06836bd3cc02352ba9c80118bde12893dcc05d914f7e96dbac6efbec01076857",
+    "tests/python/test_role_admission.py": "dc32955e3c9d6b7068cb9c2e2b4174868e5269f3d97a91fdd97e807057fea4fa",
+    "tests/scenarios/verify_role_flow.py": "fdd71b22a6447e48d3073fa4514edc2eba6ba679fec22e93d0e1fd223822afcc"
+  },
+  "protected_files_sha256": {
+    "planning/role_model.cpp": "ee17e0731da92236143a98d88f62047bf4c150402102faf78b3f40d518c2f4d3",
+    "planning/role_evaluator.cpp": "9eafae0e4ff2ec53ad6537727a4d5c7a109439f5c08ef9a5c10de6c319563819",
+    "planning/role_greedy.cpp": "1e3d594f53ed5587c2e70bd40846818c12a54ff482f6dea7178044961d728c5f",
+    "planning/role_anneal.cpp": "da1de7b51d89d179fb0d5a38f821a47c7309528eb98d961d9bf9d8481a912eed",
+    "nodes/workers/public/python/algoos_nodes/cache.py": "0375a109a95181360e2f61d1e10aa707a39f9a9885a7c74f7a4762cbfd8afe59",
+    "nodes/workers/public/python/algoos_nodes/native_client.py": "0c68f16f1219c5d246b28400098638e715c40f6fddb5e652bb076643e31c79e8",
+    "nodes/workers/compile/cpp/main.cpp": "dde863e1f28ed3bac1f7cbf317f8d6ed0189fda6d827cbc8689b5623ca0b14a1",
+    "deploy/offline/render_role_config.py": "0d1b24cfbea206ef0da97d5a6233f1e7a5f06ebee834011cb6dc16d3e2c2da09",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071"
+  },
+  "checks": {
+    "python_nonintegration": {
+      "passed": 148,
+      "skipped": 1,
+      "deselected_integration": 10,
+      "skip_reason": "Existing heartbeat golden roundtrip uses standalone model instead of message codec; standalone schema test runs",
+      "log": "python-tests.txt"
+    },
+    "cpp_ctest": {
+      "passed": 7,
+      "failed": 0,
+      "log": "ctest.txt"
+    },
+    "ruff_changed_python": {
+      "status": "PASSED",
+      "log": "ruff.txt"
+    },
+    "diff_whitespace": "PASSED",
+    "live_role_flow": {
+      "cases": [
+        "normal AC",
+        "CE with zero eval tasks",
+        "special AC",
+        "special WA"
+      ],
+      "status": "PASSED",
+      "details": "cases.json"
+    }
+  },
+  "commands": {
+    "build_reproduce": "cmake -S . -B /tmp/algoos_planning_p43/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DALGOOS_BUILD_TESTS=ON -DALGOOS_SANITIZE=OFF; cmake --build /tmp/algoos_planning_p43/build --parallel 2",
+    "python": "PYTHONDONTWRITEBYTECODE=1 ALGOOS_PLANNER_BINARY=/tmp/algoos_planning_p43/build/planning/algoos-plan ALGOOS_WORKER_BIN_DIR=/tmp/algoos_planning_p43/build/cpp ALGOOS_TEST_NATIVE_BUILD=/tmp/algoos_planning_p43/build/cpp timeout 120 <dependency-venv>/bin/python -m pytest -q -rs tests/python -o cache_dir=/tmp/algoos_planning_p43/pytest-all-cache",
+    "ctest": "ctest --test-dir /tmp/algoos_planning_p43/build --output-on-failure",
+    "integration": "PYTHONDONTWRITEBYTECODE=1 ALGOOS_TEST_NATIVE_BUILD=/tmp/algoos_planning_p43/build/cpp ALGOOS_PG_IMAGE=postgres:17-alpine ALGOOS_REDIS_IMAGE=redis:7.4-alpine ALGOOS_NATS_IMAGE=nats:2.11-alpine <dependency-venv>/bin/python tests/scenarios/verify_role_flow.py --planner /tmp/algoos_planning_p33/baseline-build/algoos-plan --output artifacts/verification/20261206T090356Z_role_flow --actor AI"
+  },
+  "execution_notes": [
+    "Implementation verified in a /tmp staging checkout because active report repository is outside writable root; exact source hashes recorded.",
+    "Only the Python dependency environment was reused from innovation_training; all application sources resolve to the report/staging tree.",
+    "Docker/DBus and async regressions ran outside sandbox; in-sandbox default executor shutdown is blocked.",
+    "First isolated run exposed tmpfs mount wrongly depending on use_cgroup; fixed to depend on use_namespaces and reran complete flow successfully.",
+    "Logical worker machines share one local host; this run supplies functional evidence, not measured cross-machine speedups.",
+    "Build configuration: Debug, ALGOOS_BUILD_TESTS=ON, ALGOOS_SANITIZE=OFF, GCC 15.2; all three Worker targets, native core/profile tests, planner and five planner test targets built."
+  ],
+  "scope_decisions": {
+    "cluster": "local isolated only",
+    "new_online_policy": "cache_aware",
+    "other_policies": "explicit legacy only"
+  },
+  "evidence_files_sha256": {
+    "admission.json": "19a1f310b290a9a64f0b6b46941a59670a2574c5fd1deecc32c4c97e0ffc8209",
+    "cases.json": "8168dfc73ddb2936b105d253d21d76c97ba4ca1c06e27e488ad029f70f5f30cf",
+    "ctest.txt": "1c2736cf35753ae2f1d1c542f2d54770c24e1f2e6de36c0a04dc21246082c4c9",
+    "deployment_plan.json": "bf6fc4088e57ad426488255a0ab08e50c655e99106dc29497ce48865438d6659",
+    "diff-check.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "installation.json": "9dd22f510db37f9c1b6a817d2168a53faccf5258acd4778768c74a5f99cf4620",
+    "limits.json": "2ca50271de777418d7a3cef4c17f9d366a88caaa78496a1c6dacefb7bb2b577f",
+    "logs/api.log": "872b7cc0f67adc93effb7a35561861336b9904dcccbc332e71f8c6fc9d0e301f",
+    "logs/control.log": "643617470caec84e8e73af4e949e0c1b878d642f0ef67879ad1de24f3d6beb3f",
+    "logs/role-services.log": "a9d9a276cff28edd5b7729114ba13ae609375f8780b21ca6340c0d83381bd5ce",
+    "nodes.json": "9dc090666afda744fd332b23388b2bdd38cbd59a5ba89ad0a093aff32286fbf4",
+    "python-installed.txt": "1d43750566be9b93b3721b4ae6f7a564ad0fa90bdcf0c60b17e0199f3432ed1e",
+    "python-tests.txt": "504303aa3885d75e927cbf6cf10d80a7ef1f8b031748326fc0aa5f9be0d37dd4",
+    "role_input.json": "8429b701c94d9cb6f5ffc3c7d5bb466b02e0e9589fd7de6c7460b5e5e5c26f30",
+    "role_roster.json": "9665b2e51b806b4da019c297ad887b51f59084ff8618f05294c44753bf7055ba",
+    "ruff-installed.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "runtime_policy.json": "c9bf86d382c1f686b933db26e474cdb78bf65bb39129ee283cee43b45add7429"
+  },
+  "installed_verification": {
+    "status": "PASSED",
+    "details": "installation.json",
+    "python": "148 passed, 1 skipped, 10 deselected",
+    "ruff": "PASSED",
+    "git_diff_check": "PASSED"
+  }
+}

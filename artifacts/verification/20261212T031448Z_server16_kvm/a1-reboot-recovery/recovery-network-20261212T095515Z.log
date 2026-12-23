@@ -1,0 +1,24 @@
+Network p16-svc started
+
+Network p16-exec started
+
+Domain 'p16-loadgen' started
+
+Domain 'p16-data' started
+
+Domain 'p16-control' started
+
+Domain 'p16-a1-01' started
+
+p16-loadgen
+p16-data
+p16-control
+p16-a1-01
+
+virbr-p16-svc    UP             10.77.0.254/16 
+6: p16-back-exec@p16-back-svc: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr-p16-exec state forwarding priority 32 cost 2 
+7: p16-back-svc@p16-back-exec: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr-p16-svc state forwarding priority 32 cost 2 
+8: vnet0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr-p16-svc state forwarding priority 32 cost 2 
+9: vnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr-p16-svc state forwarding priority 32 cost 2 
+10: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr-p16-svc state forwarding priority 32 cost 2 
+11: vnet3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbr-p16-exec state forwarding priority 32 cost 2 

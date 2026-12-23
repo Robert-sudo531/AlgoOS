@@ -1,0 +1,48 @@
+{
+  "configuration_sha256": "sha256:8ba0aab1cfd3c4ce5a73109131e93e92a2bf0620efd6f7cc01f3808564f2d0f3",
+  "control_node_id": "control-r2-7f13413a",
+  "example_only": true,
+  "input_sha256": "sha256:576f996e17239d7f44fc0f1b3bb43e5d953b5956027a1a5cf2c4ebdd5caad892",
+  "kind": "control_role_roster",
+  "nodes": [
+    {
+      "cache_bytes": 0,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 1500000,
+      "machine_id": "local-host",
+      "memory_max_bytes": 671088640,
+      "node_id": "compile-m1-r2-7f13413a",
+      "profile_sha256": "sha256:5c19133f60ca7a1855633d3c9d5dc71e9b9f2f0cdd8dc781764e1eda7b92237c",
+      "role": "compile",
+      "runtime_api": 1,
+      "slots_total": 2
+    },
+    {
+      "cache_bytes": 12262443,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 1000000,
+      "machine_id": "local-host",
+      "memory_max_bytes": 268435456,
+      "node_id": "eval-m1-r2-7f13413a",
+      "profile_sha256": "sha256:3c8c0eef5bfb38fa4e723790f3020c86418d86768915b571f9b5b7d6831bd60f",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 1
+    },
+    {
+      "cache_bytes": 4514773,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 500000,
+      "machine_id": "local-host",
+      "memory_max_bytes": 167772160,
+      "node_id": "special-m1-r2-7f13413a",
+      "profile_sha256": "sha256:ceddc74552f03bc044223f3bc3fcfd55b4c4fe319e6615ca1a68966f79761270",
+      "role": "special",
+      "runtime_api": 1,
+      "slots_total": 1
+    }
+  ],
+  "plan_sha256": "sha256:2b19382e8dbef346b5f3e39da95ac3d1db919dcd0800ac85fc8d8730bee4da26",
+  "runtime_policy": "cache_aware",
+  "version": 1
+}

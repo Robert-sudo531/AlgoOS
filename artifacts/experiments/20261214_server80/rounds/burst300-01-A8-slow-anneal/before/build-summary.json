@@ -1,0 +1,137 @@
+{
+  "active_machines": [
+    "exec01",
+    "exec02",
+    "exec03",
+    "exec04",
+    "exec05",
+    "exec06",
+    "exec07",
+    "exec08"
+  ],
+  "allocations": {
+    "exec01": [
+      {
+        "cache_bytes": 1610612736,
+        "cpu_cores": 2.0,
+        "memory_bytes": 1342177280,
+        "node_id": "eval-m3",
+        "role": "eval",
+        "slots": 5
+      }
+    ],
+    "exec02": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "node_id": "compile-m4",
+        "role": "compile",
+        "slots": 1
+      },
+      {
+        "cache_bytes": 268435456,
+        "cpu_cores": 1.0,
+        "memory_bytes": 134217728,
+        "node_id": "special-m4",
+        "role": "special",
+        "slots": 1
+      }
+    ],
+    "exec03": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "node_id": "compile-m5",
+        "role": "compile",
+        "slots": 1
+      }
+    ],
+    "exec04": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 1.0,
+        "memory_bytes": 134217728,
+        "node_id": "special-m6",
+        "role": "special",
+        "slots": 1
+      }
+    ],
+    "exec05": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 0.125,
+        "memory_bytes": 134217728,
+        "node_id": "special-m7",
+        "role": "special",
+        "slots": 1
+      }
+    ],
+    "exec06": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 6.0,
+        "memory_bytes": 3758096384,
+        "node_id": "compile-m8",
+        "role": "compile",
+        "slots": 7
+      }
+    ],
+    "exec07": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "node_id": "compile-m9",
+        "role": "compile",
+        "slots": 1
+      },
+      {
+        "cache_bytes": 268435456,
+        "cpu_cores": 1.5,
+        "memory_bytes": 536870912,
+        "node_id": "eval-m9",
+        "role": "eval",
+        "slots": 2
+      },
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 0.5,
+        "memory_bytes": 134217728,
+        "node_id": "special-m9",
+        "role": "special",
+        "slots": 1
+      }
+    ],
+    "exec08": [
+      {
+        "cache_bytes": 0,
+        "cpu_cores": 1.0,
+        "memory_bytes": 536870912,
+        "node_id": "compile-m10",
+        "role": "compile",
+        "slots": 1
+      }
+    ]
+  },
+  "anneal_evaluations": 200,
+  "anneal_metrics": {
+    "estimated_download_bytes": 13589493,
+    "estimated_makespan_ms": 4085.6881589724917,
+    "estimated_upload_bytes": 2099372
+  },
+  "estimated_metrics": {
+    "estimated_download_bytes": 13589493,
+    "estimated_makespan_ms": 4085.6881589724917
+  },
+  "greedy_evaluations": 96,
+  "greedy_metrics": {
+    "estimated_download_bytes": 5378401,
+    "estimated_makespan_ms": 5953.651031999998,
+    "estimated_upload_bytes": 2099372
+  },
+  "mode": "anneal",
+  "same_as_greedy": false,
+  "solve_s": 142.591
+}

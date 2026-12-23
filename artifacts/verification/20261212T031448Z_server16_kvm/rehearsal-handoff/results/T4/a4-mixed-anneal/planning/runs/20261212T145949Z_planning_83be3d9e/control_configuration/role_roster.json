@@ -1,0 +1,72 @@
+{
+  "configuration_sha256": "sha256:d8a47c3b1df54c85a8e2dd63dbeba38132adc3e4aa547e39e4d1a962a48a54f4",
+  "control_node_id": "control-01",
+  "example_only": false,
+  "input_sha256": "sha256:f584047df2915f58db69a4bac8de18496dbe8985a2e68ab2bf0d90aacfa920b7",
+  "kind": "control_role_roster",
+  "nodes": [
+    {
+      "cache_bytes": 0,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 3750000,
+      "machine_id": "p16-compile01",
+      "memory_max_bytes": 1476395008,
+      "node_id": "compile-m3-p16",
+      "profile_sha256": "sha256:3d4a084dede9b1be63ea3ae8fe5baa11529a6257c17cb425bf53acdfb3e1b1fa",
+      "role": "compile",
+      "runtime_api": 1,
+      "slots_total": 5
+    },
+    {
+      "cache_bytes": 0,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 750000,
+      "machine_id": "p16-eval02",
+      "memory_max_bytes": 402653184,
+      "node_id": "compile-m5-p16",
+      "profile_sha256": "sha256:ba81a4e010e7b9076f5ba3ec209ca5cdb03f053966fa9363bdb8d891e25e511d",
+      "role": "compile",
+      "runtime_api": 1,
+      "slots_total": 1
+    },
+    {
+      "cache_bytes": 0,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 750000,
+      "machine_id": "p16-special01",
+      "memory_max_bytes": 671088640,
+      "node_id": "compile-m6-p16",
+      "profile_sha256": "sha256:23936877030d0daf4963c1a27f06fb4a3c31f5657b24adbef131bd1ce764534c",
+      "role": "compile",
+      "runtime_api": 1,
+      "slots_total": 2
+    },
+    {
+      "cache_bytes": 402653184,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 1656250,
+      "machine_id": "p16-eval01",
+      "memory_max_bytes": 268435456,
+      "node_id": "eval-m4-p16",
+      "profile_sha256": "sha256:a2998b9d23c9573947f36aff7460722059e76667f79e59ffd14653ae46d75a6d",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 2
+    },
+    {
+      "cache_bytes": 0,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 54687,
+      "machine_id": "p16-eval01",
+      "memory_max_bytes": 167772160,
+      "node_id": "special-m4-p16",
+      "profile_sha256": "sha256:52516860a737e80a4c0d16e2673b2befd9b3da8fbb27ff02acc838a7eb8c2efd",
+      "role": "special",
+      "runtime_api": 1,
+      "slots_total": 1
+    }
+  ],
+  "plan_sha256": "sha256:7620a389fb9d9beed01bd436fe08686206bd93c6ac4018b18c251f6c66eec6a6",
+  "runtime_policy": "cache_aware",
+  "version": 1
+}

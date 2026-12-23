@@ -1,0 +1,188 @@
+{
+  "status": "PASSED",
+  "scope": "P3.2 role greedy only; no annealing or deployment",
+  "cli_scenarios": 22,
+  "schema_validation": true,
+  "results": [
+    {
+      "label": "best_three_variants",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready",
+      "metrics": {
+        "estimated_makespan_ms": 14348.345521777777,
+        "estimated_download_bytes": 1337856
+      }
+    },
+    {
+      "label": "deterministic_repeat",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready",
+      "metrics": {
+        "estimated_makespan_ms": 14348.345521777777,
+        "estimated_download_bytes": 1337856
+      }
+    },
+    {
+      "label": "P2_roundtrip_validation",
+      "exit_code": 0,
+      "kind": "role_model_inspection",
+      "status": "model_ready",
+      "metrics": null
+    },
+    {
+      "label": "P31_independent_evaluation",
+      "exit_code": 0,
+      "kind": "role_plan_evaluation",
+      "status": "evaluated",
+      "metrics": {
+        "estimated_makespan_ms": 14348.345521777777,
+        "estimated_download_bytes": 1337856,
+        "estimated_upload_bytes": 327680,
+        "local_object_bytes": 0
+      }
+    },
+    {
+      "label": "one_evaluation_balanced",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready",
+      "metrics": {
+        "estimated_makespan_ms": 18087.45486933332,
+        "estimated_download_bytes": 870656
+      }
+    },
+    {
+      "label": "one_evaluation_compute_first",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready",
+      "metrics": {
+        "estimated_makespan_ms": 18087.45486933332,
+        "estimated_download_bytes": 870656
+      }
+    },
+    {
+      "label": "one_evaluation_network_first",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready",
+      "metrics": {
+        "estimated_makespan_ms": 18087.45486933332,
+        "estimated_download_bytes": 870656
+      }
+    },
+    {
+      "label": "incomplete_input",
+      "exit_code": 2,
+      "kind": "role_deployment_plan",
+      "status": "needs_information",
+      "metrics": null
+    },
+    {
+      "label": "missing_artifact_sizes",
+      "exit_code": 2,
+      "kind": "role_deployment_plan",
+      "status": "needs_information",
+      "metrics": null
+    },
+    {
+      "label": "expansion_model_limit",
+      "exit_code": 1,
+      "kind": "role_deployment_plan",
+      "status": "draft",
+      "metrics": null
+    },
+    {
+      "label": "unknown_demand_no_hosts_is_not_proven_infeasible",
+      "exit_code": 2,
+      "kind": "role_deployment_plan",
+      "status": "needs_information",
+      "metrics": null
+    },
+    {
+      "label": "exhaustive_joint_RAM_infeasible",
+      "exit_code": 1,
+      "kind": "role_deployment_plan",
+      "status": "infeasible",
+      "metrics": null
+    },
+    {
+      "label": "unknown_cache_explicit_zero",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready",
+      "metrics": {
+        "estimated_makespan_ms": 14346.833109333335,
+        "estimated_download_bytes": 7315072
+      }
+    },
+    {
+      "label": "zero_load",
+      "exit_code": 0,
+      "kind": "role_deployment_plan",
+      "status": "ready",
+      "metrics": {
+        "estimated_makespan_ms": 0.0,
+        "estimated_download_bytes": 0
+      }
+    },
+    {
+      "label": "zero_budget",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "fraction_budget",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "unknown_variant",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "no_random_seed_flag",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "duplicate_input",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "report_cannot_overwrite_input",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "report_cannot_overwrite_hardlink_input",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    },
+    {
+      "label": "report_parent_absent",
+      "exit_code": 1,
+      "kind": "role_planning_error",
+      "status": "invalid_input",
+      "metrics": null
+    }
+  ]
+}

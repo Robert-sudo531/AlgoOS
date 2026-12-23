@@ -1,0 +1,212 @@
+{
+  "assumptions": [
+    {
+      "basis": "successful all_cases pipeline; distinct source/bin/output per synthetic submission; input/answer/checker shared by problem/case",
+      "path": "/workload",
+      "value": "synthetic_all_cases"
+    },
+    {
+      "basis": "eval snapshot score mirrors cache_aware; instantaneous heartbeat with 1500ms/busy slot; compile/special shared consumers modelled FCFS with node-ID tie",
+      "path": "/runtime_policy",
+      "value": "ideal_heartbeat"
+    },
+    {
+      "basis": "each job is single-threaded; active compute slots equally share their role CPU quota, capped at one core per job; no quota borrowing",
+      "path": "/machines",
+      "value": "processor_sharing"
+    },
+    {
+      "basis": "per-instance cache, write-time FIFO eviction matching LocalCache; concurrent misses can duplicate transfers; no content dedup across submissions",
+      "path": "/workload/cache_state",
+      "value": "cold_fifo"
+    },
+    {
+      "basis": "serialized data and machine links in both directions; co-located data access has no NIC cost; disk and message/DB/heartbeat latency omitted",
+      "path": "/machines",
+      "value": "shared_data_link"
+    }
+  ],
+  "candidate_status": "resource_checks_only",
+  "configuration_sha256": "sha256:c01f9f362299d5daf5150588cd0b937907213074f4a491f6f8cbca9fc29dc5ce",
+  "deployment_ready": false,
+  "diagnostics": [
+    "logical_io_bytes counts problem input plus output only; it is not total S3/download traffic (source/bin/checker excluded).",
+    "Candidate resource checks do not verify prediction accuracy and never deploy services.",
+    "P3.1 given-candidate simulation only; no role search, greedy construction, annealing or deployment."
+  ],
+  "estimated_metrics": {
+    "estimated_download_bytes": 1337856,
+    "estimated_makespan_ms": 14348.345521777777,
+    "estimated_upload_bytes": 327680,
+    "local_object_bytes": 0
+  },
+  "evaluated_configuration": {
+    "input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+    "machines": [
+      {
+        "allocations": [],
+        "fixed_roles": [
+          "control"
+        ],
+        "machine_id": "control-host"
+      },
+      {
+        "allocations": [],
+        "fixed_roles": [
+          "data"
+        ],
+        "machine_id": "data-host"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 0,
+            "cpu_cores": 1.5,
+            "memory_bytes": 536870912,
+            "node_id": "compile-m3",
+            "role": "compile",
+            "slots": 2
+          },
+          {
+            "cache_bytes": 2147483648,
+            "cpu_cores": 1.0,
+            "memory_bytes": 134217728,
+            "node_id": "eval-m3",
+            "role": "eval",
+            "slots": 1
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "worker-a"
+      },
+      {
+        "allocations": [
+          {
+            "cache_bytes": 1514173881,
+            "cpu_cores": 1.0,
+            "memory_bytes": 134217728,
+            "node_id": "eval-m4",
+            "role": "eval",
+            "slots": 1
+          },
+          {
+            "cache_bytes": 633309767,
+            "cpu_cores": 0.5,
+            "memory_bytes": 33554432,
+            "node_id": "special-m4",
+            "role": "special",
+            "slots": 1
+          }
+        ],
+        "fixed_roles": [],
+        "machine_id": "worker-b"
+      }
+    ],
+    "runtime_policy": "cache_aware"
+  },
+  "evaluated_roles": [
+    {
+      "download_bytes": 51200,
+      "object_cache_hits": 0,
+      "object_cache_misses": 50,
+      "operations": 50,
+      "reference_cpu_work_ms": 21000.0,
+      "role": "compile",
+      "upload_bytes": 204800
+    },
+    {
+      "download_bytes": 1044992,
+      "object_cache_hits": 448,
+      "object_cache_misses": 122,
+      "operations": 190,
+      "reference_cpu_work_ms": 17300.0,
+      "role": "eval",
+      "upload_bytes": 122880
+    },
+    {
+      "download_bytes": 241664,
+      "object_cache_hits": 83,
+      "object_cache_misses": 37,
+      "operations": 30,
+      "reference_cpu_work_ms": 750.0,
+      "role": "special",
+      "upload_bytes": 0
+    }
+  ],
+  "input_sha256": "sha256:303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+  "kind": "role_plan_evaluation",
+  "machine_resources": [
+    {
+      "available_cpu_cores": 1.0,
+      "available_memory_bytes": 3221225472,
+      "effective_cache_bytes": 0,
+      "machine_id": "control-host",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 1.0,
+      "available_memory_bytes": 4294967296,
+      "effective_cache_bytes": 0,
+      "machine_id": "data-host",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 2.5,
+      "available_memory_bytes": 4026531840,
+      "effective_cache_bytes": 2147483648,
+      "machine_id": "worker-a",
+      "shared_bandwidth_mbps": 1000.0
+    },
+    {
+      "available_cpu_cores": 1.5,
+      "available_memory_bytes": 2952790016,
+      "effective_cache_bytes": 2147483648,
+      "machine_id": "worker-b",
+      "shared_bandwidth_mbps": 100.0
+    }
+  ],
+  "missing_fields": [],
+  "objective": "estimated_makespan_ms",
+  "problem_workloads": [
+    {
+      "logical_io_bytes": 10496000,
+      "problem_id": "demo_normal",
+      "submissions": 40,
+      "test_runs": 160
+    },
+    {
+      "logical_io_bytes": 1105920,
+      "problem_id": "demo_special",
+      "submissions": 10,
+      "test_runs": 30
+    }
+  ],
+  "required_roles": [
+    "compile",
+    "eval",
+    "special"
+  ],
+  "role_workloads": [
+    {
+      "operations": 50,
+      "peak_memory_per_slot": 268435456,
+      "reference_cpu_work_ms": 21000.0,
+      "role": "compile"
+    },
+    {
+      "operations": 190,
+      "peak_memory_per_slot": 134217728,
+      "reference_cpu_work_ms": 17300.0,
+      "role": "eval"
+    },
+    {
+      "operations": 30,
+      "peak_memory_per_slot": 33554432,
+      "reference_cpu_work_ms": 750.0,
+      "role": "special"
+    }
+  ],
+  "runtime_policy": "cache_aware",
+  "status": "evaluated",
+  "version": 2
+}

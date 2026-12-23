@@ -1,0 +1,39 @@
+2026-12-12T11:15:33Z
+   1B-blocks        Used        Avail Mounted on
+207071854592 69508050944 137547026432 /
+               total        used        free      shared  buff/cache   available
+Mem:     33081061376  8289902592 19871698944     3571712  5372915712 24791158784
+Swap:              0           0           0
+TARGET          SOURCE   FSTYPE OPTIONS
+/var/lib/docker /dev/vdb ext4   rw,relatime
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/vda2      38759989248 7719833600 29038268416  22% /
+/dev/vdb       67049664512  747929600 62848987136   2% /var/lib/docker
+25829376	/var/lib/libvirt/images/algoos-pilot/disks/p16-a1-01.qcow2
+81272832	/var/lib/libvirt/images/algoos-pilot/disks/p16-a2-01.qcow2
+81862656	/var/lib/libvirt/images/algoos-pilot/disks/p16-a2-02.qcow2
+85925888	/var/lib/libvirt/images/algoos-pilot/disks/p16-compile01.qcow2
+53092352	/var/lib/libvirt/images/algoos-pilot/disks/p16-control.qcow2
+1288642560	/var/lib/libvirt/images/algoos-pilot/disks/p16-d2-01.qcow2
+1285103616	/var/lib/libvirt/images/algoos-pilot/disks/p16-d2-02.qcow2
+1119035392	/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-01.qcow2
+1121198080	/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-02.qcow2
+1112940544	/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-03.qcow2
+1108353024	/var/lib/libvirt/images/algoos-pilot/disks/p16-d4-04.qcow2
+1692495872	/var/lib/libvirt/images/algoos-pilot/disks/p16-data-data.qcow2
+250683392	/var/lib/libvirt/images/algoos-pilot/disks/p16-data.qcow2
+2599596032	/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver-data.qcow2
+320544768	/var/lib/libvirt/images/algoos-pilot/disks/p16-domserver.qcow2
+93986816	/var/lib/libvirt/images/algoos-pilot/disks/p16-eval01.qcow2
+93528064	/var/lib/libvirt/images/algoos-pilot/disks/p16-eval02.qcow2
+12942004224	/var/lib/libvirt/images/algoos-pilot/disks/p16-golden.qcow2
+12956688384	/var/lib/libvirt/images/algoos-pilot/disks/p16-initial.qcow2
+3176222720	/var/lib/libvirt/images/algoos-pilot/disks/p16-judge01.qcow2
+12950134784	/var/lib/libvirt/images/algoos-pilot/disks/p16-loadgen.qcow2
+91168768	/var/lib/libvirt/images/algoos-pilot/disks/p16-special01.qcow2
+544051200	/var/lib/libvirt/images/algoos-pilot/disks/rounds/t2-a1-sandbox-v2
+691060736	/var/lib/libvirt/images/algoos-pilot/disks/rounds/t2-a2-sandbox-v2
+841650176	/var/lib/libvirt/images/algoos-pilot/disks/rounds/t2-a1
+259035136	/var/lib/libvirt/images/algoos-pilot/disks/rounds/t2-patch-w10-a1
+500260864	/var/lib/libvirt/images/algoos-pilot/disks/rounds/rehearsal-pair-a4
+2836062208	/var/lib/libvirt/images/algoos-pilot/disks/rounds

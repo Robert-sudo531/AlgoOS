@@ -1,0 +1,9 @@
+{
+  "cache_max_bytes": 1073741824,
+  "cache_root": "/var/cache/algoos/eval-pair",
+  "max_parallel": 2,
+  "native_socket": "/run/algoos/eval-pair.sock",
+  "node_id": "eval-pair",
+  "role": "eval",
+  "work_root": "/var/lib/algoos/eval/eval-pair"
+}

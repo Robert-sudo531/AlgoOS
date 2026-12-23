@@ -1,0 +1,521 @@
+[
+  {
+    "action": "header_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/kind",
+    "policy_id": "conservative-v1",
+    "reason": "v2 role-input header",
+    "value": "role_planning_input"
+  },
+  {
+    "action": "header_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/version",
+    "policy_id": "conservative-v1",
+    "reason": "v2 role-input header",
+    "value": 2
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/description",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "Autocompleted offline role-planning scenario"
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/reference_cpu",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "Estimated reference single core, cpu_score=1; calibration pending"
+  },
+  {
+    "action": "policy_normalized",
+    "original": {
+      "absent": true
+    },
+    "path": "/runtime_policy",
+    "policy_id": "conservative-v1",
+    "reason": "new role planning uses cache_aware",
+    "value": "cache_aware"
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/cpu_cores",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 2
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/cpu_score",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 1.0
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/memory_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 4294967296
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/cache_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 0
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/network",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/network/bandwidth_mbps",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 100.0
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/network/rtt_ms",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 10.0
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/reserved_resources",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/reserved_resources/cpu_cores",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 0.5
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/reserved_resources/memory_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 536870912
+  },
+  {
+    "action": "infrastructure_assumed",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/fixed_roles",
+    "policy_id": "conservative-v1",
+    "reason": "fixed location inferred from machine identity/order; verify against inventory",
+    "value": [
+      "control"
+    ]
+  },
+  {
+    "action": "infrastructure_assumed",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/fixed_roles",
+    "policy_id": "conservative-v1",
+    "reason": "fixed location inferred from machine identity/order; verify against inventory",
+    "value": [
+      "control",
+      "data"
+    ]
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/machines/0/allowed_roles",
+    "policy_id": "conservative-v1",
+    "reason": "allow execution on unassigned hosts; co-locate when it is the only inferred option",
+    "value": [
+      "compile",
+      "eval",
+      "special"
+    ]
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/workload",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/workload/problem_count",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 1
+  },
+  {
+    "action": "identity_assumed",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/problem_id",
+    "policy_id": "conservative-v1",
+    "reason": "placeholder problem identity for offline estimation",
+    "value": "problem-default-1"
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/judge_mode",
+    "policy_id": "conservative-v1",
+    "reason": "normal unless special mode is supplied",
+    "value": "normal"
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/test_case_count",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 2
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/expected_submissions",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 10
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/input_bytes_per_case",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 65536
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/output_bytes_per_case",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 64
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/size_parameters",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/time_complexity",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "unknown (cost estimates used)"
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/space_complexity",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "unknown (cost estimates used)"
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/limits",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/limits/time_ms",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 1000.0
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/limits/memory_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 268435456
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/compile",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/compile/cpu_ms",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 400.0
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/compile/memory_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 268435456
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/compile/source",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "conservative-v1: baseline estimates"
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/eval",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/eval/cpu_ms",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 100.0
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/eval/memory_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 67108864
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/eval/source",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "conservative-v1: baseline estimates"
+  },
+  {
+    "action": "not_applicable",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/costs/special",
+    "policy_id": "conservative-v1",
+    "reason": "normal problem has no checker workload",
+    "value": null
+  },
+  {
+    "action": "object_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts",
+    "policy_id": "conservative-v1",
+    "reason": "missing group expanded before field completion",
+    "value": {}
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/source_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 4096
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/binary_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 262144
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/answer_bytes_per_case",
+    "policy_id": "conservative-v1",
+    "reason": "value is missing",
+    "value": 64
+  },
+  {
+    "action": "not_applicable",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/checker_bytes",
+    "policy_id": "conservative-v1",
+    "reason": "normal problem needs no checker object",
+    "value": null
+  },
+  {
+    "action": "text_defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/problems/0/artifacts/source",
+    "policy_id": "conservative-v1",
+    "reason": "missing or invalid descriptive text",
+    "value": "conservative-v1: object-size estimates"
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/workload/arrival_pattern",
+    "policy_id": "conservative-v1",
+    "reason": "use supported deterministic workload scenario",
+    "value": "batch"
+  },
+  {
+    "action": "defaulted",
+    "original": {
+      "absent": true
+    },
+    "path": "/workload/cache_state",
+    "policy_id": "conservative-v1",
+    "reason": "use supported deterministic workload scenario",
+    "value": "cold"
+  },
+  {
+    "action": "not_applicable",
+    "original": {
+      "absent": true
+    },
+    "path": "/workload/window_ms",
+    "policy_id": "conservative-v1",
+    "reason": "batch arrivals have no window",
+    "value": null
+  }
+]

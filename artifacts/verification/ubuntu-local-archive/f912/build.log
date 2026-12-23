@@ -1,0 +1,100 @@
+[1/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/sandbox/classify.cpp for CXX dependencies
+[2/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/runner/comparator.cpp for CXX dependencies
+[3/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/digest.cpp for CXX dependencies
+[4/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/messages.cpp for CXX dependencies
+[5/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/json.cpp for CXX dependencies
+[6/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/worker/cancel_registry.cpp for CXX dependencies
+[7/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/sandbox/sandbox.cpp for CXX dependencies
+[8/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/worker/socket_server.cpp for CXX dependencies
+[9/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/solver.cpp for CXX dependencies
+[10/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/model.cpp for CXX dependencies
+[11/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_model.cpp for CXX dependencies
+[12/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_evaluator.cpp for CXX dependencies
+[13/90] Generating CXX dyndep file cpp/CMakeFiles/algoos_core.dir/CXX.dd
+[14/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_greedy.cpp for CXX dependencies
+[15/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_anneal.cpp for CXX dependencies
+[16/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/digest.cpp for CXX dependencies
+[17/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/json.cpp for CXX dependencies
+[18/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/tests/native/core_tests.cpp for CXX dependencies
+[19/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/compile/cpp/main.cpp for CXX dependencies
+[20/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/compile/cpp/profile_tests.cpp for CXX dependencies
+[21/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/compile/cpp/compile_service.cpp for CXX dependencies
+[22/90] Generating CXX dyndep file planning/CMakeFiles/algoos_plan_core.dir/CXX.dd
+[23/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/eval/cpp/main.cpp for CXX dependencies
+[24/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/compile/cpp/compile_service.cpp for CXX dependencies
+[25/90] Generating CXX dyndep file planning/CMakeFiles/algoos_role_model.dir/CXX.dd
+[26/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/main.cpp for CXX dependencies
+[27/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/eval/cpp/eval_service.cpp for CXX dependencies
+[28/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/tests.cpp for CXX dependencies
+[29/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/special/cpp/main.cpp for CXX dependencies
+[30/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/special/cpp/special_service.cpp for CXX dependencies
+[31/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_model_tests.cpp for CXX dependencies
+[32/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_evaluator_tests.cpp for CXX dependencies
+[33/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_greedy_tests.cpp for CXX dependencies
+[34/90] Scanning /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/planning/role_anneal_tests.cpp for CXX dependencies
+[35/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/sandbox/classify.cpp.o
+[36/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/runner/comparator.cpp.o
+[37/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/messages.cpp.o
+/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/messages.cpp:29:28: warning: ‘std::optional<std::__cxx11::basic_string<char> > algoos::protocol::{anonymous}::optional_string(json_object*, const char*)’ defined but not used [-Wunused-function]
+   29 | std::optional<std::string> optional_string(json_object* object, const char* key) {
+      |                            ^~~~~~~~~~~~~~~
+[38/90] Generating CXX dyndep file cpp/CMakeFiles/algoos_core_tests.dir/CXX.dd
+[39/90] Generating CXX dyndep file cpp/workers/compile/CMakeFiles/algoos_compile.dir/CXX.dd
+[40/90] Generating CXX dyndep file cpp/workers/compile/CMakeFiles/algoos-profile-tests.dir/CXX.dd
+[41/90] Generating CXX dyndep file cpp/workers/eval/CMakeFiles/algoos_eval.dir/CXX.dd
+[42/90] Generating CXX dyndep file cpp/workers/special/CMakeFiles/algoos_special.dir/CXX.dd
+[43/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/json.cpp.o
+/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/json.cpp: In function ‘void algoos::protocol::{anonymous}::check_tokens(std::string_view)’:
+/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/json.cpp:102:35: warning: conversion from ‘long unsigned int’ to ‘unsigned int’ may change value [-Wconversion]
+  102 |         unsigned unit = std::stoul(std::string(wire.substr(i + 2, 4)), nullptr, 16);
+      |                         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f912/project/nodes/workers/public/cpp/src/protocol/json.cpp:106:36: warning: conversion from ‘long unsigned int’ to ‘unsigned int’ may change value [-Wconversion]
+  106 |           unsigned low = std::stoul(std::string(wire.substr(i + 2, 4)), nullptr, 16);
+      |                          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[44/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/worker/socket_server.cpp.o
+[45/90] Generating CXX dyndep file planning/CMakeFiles/algoos-plan.dir/CXX.dd
+[46/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/worker/cancel_registry.cpp.o
+[47/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/sandbox/sandbox.cpp.o
+[48/90] Building CXX object planning/CMakeFiles/algoos_plan_core.dir/solver.cpp.o
+[49/90] Building CXX object cpp/CMakeFiles/algoos_core.dir/src/protocol/digest.cpp.o
+[50/90] Building CXX object planning/CMakeFiles/algoos_role_model.dir/__/nodes/workers/public/cpp/src/protocol/json.cpp.o
+[51/90] Building CXX object planning/CMakeFiles/algoos_role_model.dir/role_evaluator.cpp.o
+[52/90] Generating CXX dyndep file planning/CMakeFiles/algoos-plan-tests.dir/CXX.dd
+[53/90] Generating CXX dyndep file planning/CMakeFiles/algoos-role-model-tests.dir/CXX.dd
+[54/90] Building CXX object planning/CMakeFiles/algoos_role_model.dir/role_model.cpp.o
+[55/90] Generating CXX dyndep file planning/CMakeFiles/algoos-role-evaluator-tests.dir/CXX.dd
+[56/90] Generating CXX dyndep file planning/CMakeFiles/algoos-role-greedy-tests.dir/CXX.dd
+[57/90] Generating CXX dyndep file planning/CMakeFiles/algoos-role-anneal-tests.dir/CXX.dd
+[58/90] Building CXX object planning/CMakeFiles/algoos_plan_core.dir/model.cpp.o
+[59/90] Linking CXX static library cpp/libalgoos_core.a
+[60/90] Building CXX object planning/CMakeFiles/algoos_role_model.dir/role_greedy.cpp.o
+[61/90] Building CXX object planning/CMakeFiles/algoos_role_model.dir/role_anneal.cpp.o
+[62/90] Building CXX object cpp/workers/compile/CMakeFiles/algoos_compile.dir/main.cpp.o
+[63/90] Building CXX object cpp/CMakeFiles/algoos_core_tests.dir/__/__/__/__/tests/native/core_tests.cpp.o
+[64/90] Building CXX object cpp/workers/compile/CMakeFiles/algoos_compile.dir/compile_service.cpp.o
+[65/90] Building CXX object planning/CMakeFiles/algoos_role_model.dir/__/nodes/workers/public/cpp/src/protocol/digest.cpp.o
+[66/90] Building CXX object cpp/workers/compile/CMakeFiles/algoos-profile-tests.dir/profile_tests.cpp.o
+[67/90] Linking CXX static library planning/libalgoos_plan_core.a
+[68/90] Building CXX object cpp/workers/compile/CMakeFiles/algoos-profile-tests.dir/compile_service.cpp.o
+[69/90] Linking CXX static library planning/libalgoos_role_model.a
+[70/90] Building CXX object cpp/workers/eval/CMakeFiles/algoos_eval.dir/main.cpp.o
+[71/90] Building CXX object cpp/workers/special/CMakeFiles/algoos_special.dir/main.cpp.o
+[72/90] Building CXX object planning/CMakeFiles/algoos-plan.dir/main.cpp.o
+[73/90] Building CXX object cpp/workers/eval/CMakeFiles/algoos_eval.dir/eval_service.cpp.o
+[74/90] Building CXX object cpp/workers/special/CMakeFiles/algoos_special.dir/special_service.cpp.o
+[75/90] Linking CXX executable cpp/algoos-core-tests
+[76/90] Linking CXX executable cpp/algoos-compile
+[77/90] Building CXX object planning/CMakeFiles/algoos-plan-tests.dir/tests.cpp.o
+[78/90] Linking CXX executable cpp/workers/compile/algoos-profile-tests
+[79/90] Linking CXX executable cpp/algoos-eval
+[80/90] Linking CXX executable cpp/algoos-special
+[81/90] Linking CXX executable planning/algoos-plan-tests
+[82/90] Linking CXX executable planning/algoos-plan
+[83/90] Building CXX object planning/CMakeFiles/algoos-role-model-tests.dir/role_model_tests.cpp.o
+[84/90] Building CXX object planning/CMakeFiles/algoos-role-anneal-tests.dir/role_anneal_tests.cpp.o
+[85/90] Linking CXX executable planning/algoos-role-model-tests
+[86/90] Linking CXX executable planning/algoos-role-anneal-tests
+[87/90] Building CXX object planning/CMakeFiles/algoos-role-greedy-tests.dir/role_greedy_tests.cpp.o
+[88/90] Linking CXX executable planning/algoos-role-greedy-tests
+[89/90] Building CXX object planning/CMakeFiles/algoos-role-evaluator-tests.dir/role_evaluator_tests.cpp.o
+[90/90] Linking CXX executable planning/algoos-role-evaluator-tests

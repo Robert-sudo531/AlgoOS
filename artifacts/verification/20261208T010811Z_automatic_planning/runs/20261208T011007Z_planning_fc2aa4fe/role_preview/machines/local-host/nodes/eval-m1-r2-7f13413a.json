@@ -1,0 +1,9 @@
+{
+  "cache_max_bytes": 12262443,
+  "cache_root": "/var/cache/algoos/eval-m1-r2-7f13413a",
+  "max_parallel": 2,
+  "native_socket": "/run/algoos/eval-m1-r2-7f13413a.sock",
+  "node_id": "eval-m1-r2-7f13413a",
+  "role": "eval",
+  "work_root": "/var/lib/algoos/eval/eval-m1-r2-7f13413a"
+}

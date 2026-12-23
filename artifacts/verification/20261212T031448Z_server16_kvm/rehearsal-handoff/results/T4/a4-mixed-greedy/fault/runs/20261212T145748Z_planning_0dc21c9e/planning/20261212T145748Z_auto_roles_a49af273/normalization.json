@@ -1,0 +1,568 @@
+{
+  "changes": [
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/0/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 0,
+      "path": "/machines/0/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 0.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/machines/1/network/bandwidth_mbps",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 0,
+      "path": "/machines/1/network/rtt_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 0.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/0/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/0/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/0/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 1
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/0/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/1/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/1/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/1/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 3
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/1/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/2/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/2/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/2/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 11
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/2/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/3/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/3/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/3/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 1
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/3/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1000,
+      "path": "/problems/4/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1000.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/4/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 8
+    },
+    {
+      "action": "not_applicable",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "normal problem needs no checker object",
+      "value": null
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/4/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 3000,
+      "path": "/problems/5/limits/time_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 3000.0
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 218,
+      "path": "/problems/5/costs/compile/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 218.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/compile/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 268435456
+    },
+    {
+      "action": "numeric_normalized",
+      "original": 1,
+      "path": "/problems/5/costs/eval/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "explicit numeric/unit conversion",
+      "value": 1.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/eval/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 67108864
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/special/cpu_ms",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 20.0
+    },
+    {
+      "action": "defaulted",
+      "original": null,
+      "path": "/problems/5/costs/special/memory_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 33554432
+    },
+    {
+      "action": "object_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts",
+      "policy_id": "conservative-v1",
+      "reason": "missing group expanded before field completion",
+      "value": {}
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/source_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 4096
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/binary_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/answer_bytes_per_case",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 7
+    },
+    {
+      "action": "defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/checker_bytes",
+      "policy_id": "conservative-v1",
+      "reason": "value is missing",
+      "value": 262144
+    },
+    {
+      "action": "text_defaulted",
+      "original": {
+        "absent": true
+      },
+      "path": "/problems/5/artifacts/source",
+      "policy_id": "conservative-v1",
+      "reason": "missing or invalid descriptive text",
+      "value": "conservative-v1: object-size estimates"
+    }
+  ],
+  "completed_input_sha256": "sha256:fd187d8cae1b96811dbb9dde65aa05ecf368b2333e4c4be6be2f0aef6996dadf",
+  "original_input_sha256": "sha256:68b5f41e40c1fa0e3e84a1ea72f5dd518238e7504d9735229c54cf927c27f986",
+  "policy_id": "conservative-v1",
+  "profile": "baseline"
+}

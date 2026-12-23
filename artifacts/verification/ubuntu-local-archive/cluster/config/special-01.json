@@ -1,0 +1,9 @@
+{
+  "node_id": "special-01",
+  "role": "special",
+  "native_socket": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/cluster/run/special-01.sock",
+  "work_root": "/tmp/algoos/special-01-agent",
+  "cache_root": "/tmp/algoos-cache/special-01",
+  "cache_max_bytes": 2147483648,
+  "max_parallel": 2
+}

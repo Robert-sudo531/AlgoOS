@@ -1,0 +1,42 @@
+E501 Line too long (123 > 120)
+  --> domjudge/adapters/languages.py:35:121
+   |
+33 |                      "archive": path.name, "sha256": sha(path.read_bytes())})
+34 |     save(output / "manifest.json", {"kind": "domjudge_compiler_profiles", "version": 1, "profiles": rows,
+35 |         "note": "Flags frozen; record and compare actual compiler/ISA/libc inside each judge chroot before formal pairs."})
+   |                                                                                                                         ^^^
+36 |     return rows
+   |
+
+E501 Line too long (121 > 120)
+  --> domjudge/adapters/replay.py:44:121
+   |
+42 |         manifest = json.loads((output / "manifest.json").read_text())
+43 |         if any(manifest.get(k) != v for k, v in config.items()):
+44 |             raise ValueError("resume needs identical trace/config/client boot; use read-only export after a host reboot")
+   |                                                                                                                         ^
+45 |     else:
+46 |         if resume:
+   |
+
+E501 Line too long (128 > 120)
+  --> domjudge/adapters/replay.py:68:121
+   |
+66 |         ambiguous = intents - set(accepted)
+67 |         if ambiguous:
+68 |             raise RuntimeError("POST outcome needs server reconciliation; no automatic resubmission: " + str(sorted(ambiguous)))
+   |                                                                                                                         ^^^^^^^^
+69 |         pending = {key: value for key, value in accepted.items() if key not in finished}
+   |
+
+E501 Line too long (130 > 120)
+   --> domjudge/adapters/replay.py:109:121
+    |
+108 |         tasks = [asyncio.create_task(send(row)) for row in rows]
+109 |         deadline = time.monotonic() + timeout + max(0, (rows[-1]["creationTimeSeconds"] - rows[0]["creationTimeSeconds"]) / speed)
+    |                                                                                                                         ^^^^^^^^^^
+110 |         try:
+111 |             while not all(task.done() for task in tasks) or pending:
+    |
+
+Found 5 errors (1 fixed, 4 remaining).

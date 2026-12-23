@@ -1,0 +1,9 @@
+active_daemons	completed_runs
+48	67861
+result	count(*)
+compiler-error	13
+correct	930
+no-output	10
+run-error	5
+timelimit	2
+wrong-answer	40

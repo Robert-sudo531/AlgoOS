@@ -1,0 +1,71 @@
+{
+  "activation_ready": true,
+  "configuration_sha256": "sha256:d8a47c3b1df54c85a8e2dd63dbeba38132adc3e4aa547e39e4d1a962a48a54f4",
+  "cpu_overhead_policy": "Agent/Worker service CPU shares the assigned role CPU quota; no extra CPU added",
+  "deployment_executed": false,
+  "disk_reserve_bytes": 268435456,
+  "example_only": false,
+  "file_modes": {
+    "etc/algoos/instances/compile-m3-p16.env": 416,
+    "etc/algoos/nodes/compile-m3-p16.json": 416,
+    "etc/algoos/resources/compile-m3-p16.json": 416,
+    "etc/systemd/system/algoos-compile-agent@compile-m3-p16.service": 420,
+    "etc/systemd/system/algoos-compile-worker@compile-m3-p16.service": 420,
+    "etc/systemd/system/algoos_636f6d70696c652d6d332d703136.slice": 420
+  },
+  "files_sha256": {
+    "etc/algoos/instances/compile-m3-p16.env": "sha256:3796574b604feff864b0ce5305bcf32ea0095e2aca1312448c1f972c0671c22b",
+    "etc/algoos/nodes/compile-m3-p16.json": "sha256:93702972074546789f06e6497a33580386d448bb4355a1570c3347f80c2799eb",
+    "etc/algoos/resources/compile-m3-p16.json": "sha256:3d4a084dede9b1be63ea3ae8fe5baa11529a6257c17cb425bf53acdfb3e1b1fa",
+    "etc/systemd/system/algoos-compile-agent@compile-m3-p16.service": "sha256:977212e62ffe1608d31a5cd93566ce24436f907181fa9c414b9df0e763d9d760",
+    "etc/systemd/system/algoos-compile-worker@compile-m3-p16.service": "sha256:8fe84862c090da7d29811bc45ee466065995f2afbcd3855a1d401fb7023aec37",
+    "etc/systemd/system/algoos_636f6d70696c652d6d332d703136.slice": "sha256:e2a55e779fae7e84592f047e2e54c2e071af6d4c0f853dc3fe0b6c4881fc3d4f"
+  },
+  "host": "10.77.1.1",
+  "host_required_cpu_cores": 4.0,
+  "host_required_memory_bytes": 1744830464,
+  "input_sha256": "sha256:f584047df2915f58db69a4bac8de18496dbe8985a2e68ab2bf0d90aacfa920b7",
+  "instances": [
+    {
+      "agent_service": "algoos-compile-agent@compile-m3-p16.service",
+      "cache_bytes": 0,
+      "cpu_cores": 3.75,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 3750000,
+      "memory_max_bytes": 1476395008,
+      "node_id": "compile-m3-p16",
+      "overhead_memory_bytes": 134217728,
+      "role": "compile",
+      "slice": "algoos_636f6d70696c652d6d332d703136.slice",
+      "slots": 5,
+      "staging_max_bytes_per_job": 67108864,
+      "worker_service": "algoos-compile-worker@compile-m3-p16.service",
+      "workload_memory_bytes": 1342177280
+    }
+  ],
+  "kind": "role_runtime_package",
+  "machine_id": "p16-compile01",
+  "not_run": [
+    "P4.3 control integration and business verdict smoke",
+    "P5 full cluster/recovery matrix"
+  ],
+  "outside_cpu_cores": 0.25,
+  "outside_memory_floor_bytes": 268435456,
+  "persistent_cache_bytes": 0,
+  "plan_sha256": "sha256:7620a389fb9d9beed01bd436fe08686206bd93c6ac4018b18c251f6c66eec6a6",
+  "registration_api": 1,
+  "reservation": {
+    "instance_overhead_total_bytes": 134217728,
+    "planning_reserved_memory_bytes": 805306368,
+    "remaining_outside_instances_bytes": 671088640
+  },
+  "runtime_api": 1,
+  "runtime_policy": "cache_aware",
+  "shared_environment_file": "/etc/algoos/algoos.env",
+  "source_policy_sha256": "sha256:f08e4e292068da292f471af6d01dbef161e78969b7916725759a06d58cd4171e",
+  "source_preview_sha256": "sha256:02e7185e410868d63f8fff0834d89e662b583cffc65c5ecff17c3402763d16b6",
+  "stage": "P4.2",
+  "staging_bytes": 335544320,
+  "status": "prepared",
+  "version": 1
+}

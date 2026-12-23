@@ -1,0 +1,15 @@
+/var/lib/libvirt/images/algoos80/media/debian-13.8.0-amd64-DVD-1.iso.part: OK
+WARNING  /var/lib/libvirt/images/algoos80/media/debian-13.8.0-amd64-DVD-1.iso may not be accessible by the hypervisor. You will need to grant the 'libvirt-qemu' user search permissions for the following directories: ['/var/lib/libvirt/images/algoos80', '/var/lib/libvirt/images/algoos80/media']
+WARNING  /var/lib/libvirt/images/algoos80/initial.qcow2 may not be accessible by the hypervisor. You will need to grant the 'libvirt-qemu' user search permissions for the following directories: ['/var/lib/libvirt/images/algoos80']
+WARNING  /var/lib/libvirt/images/algoos80/media/debian-13.8.0-amd64-DVD-1.iso may not be accessible by the hypervisor. You will need to grant the 'libvirt-qemu' user search permissions for the following directories: ['/var/lib/libvirt/images/algoos80', '/var/lib/libvirt/images/algoos80/media']
+
+Starting install...
+Retrieving 'vmlinuz'                                        |  12 MB  00:00     
+Retrieving 'initrd.gz'                                      |  24 MB  00:00     
+Allocating 'initial.qcow2' 100% [================]  84 GB/s |  28 GB  00:00 ETA Allocating 'initial.qcow2'                                  |  28 GB  00:00     
+Removing disk 'initial.qcow2'                               |         00:00     
+ERROR    Cannot access storage file '/var/lib/libvirt/images/algoos80/initial.qcow2' (as uid:64055, gid:992): Permission denied
+Domain installation does not appear to have been successful.
+If it was, you can restart your domain by running:
+  virsh --connect qemu:///system start a80-initial
+otherwise, please restart your installation.

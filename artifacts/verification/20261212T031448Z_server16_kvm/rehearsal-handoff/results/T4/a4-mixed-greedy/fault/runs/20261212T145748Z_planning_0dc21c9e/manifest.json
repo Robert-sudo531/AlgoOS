@@ -1,0 +1,12 @@
+{
+  "deployment": "rolled_back",
+  "deployment_executed": true,
+  "elapsed_seconds": 37.885191,
+  "kind": "automatic_planning_workflow",
+  "output": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/fault/runs/20261212T145748Z_planning_0dc21c9e",
+  "planning_report": "planning_report.json",
+  "planning_status": "ready",
+  "report": "/home/pilot/pilot16-planning/rehearsal-a4-mixed/fault/runs/20261212T145748Z_planning_0dc21c9e/planning_report.md",
+  "status": "failed",
+  "version": 1
+}

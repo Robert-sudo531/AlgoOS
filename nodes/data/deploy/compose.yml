@@ -1,0 +1,56 @@
+name: algoos-data
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:17-alpine}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-algoos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      POSTGRES_DB: ${POSTGRES_DB:-algoos}
+    ports:
+      - "${ALGOOS_DATA_BIND:?set the data VM private IP}:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7.4-alpine}
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "${ALGOOS_DATA_BIND:?set the data VM private IP}:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: ${MINIO_IMAGE:-cgr.dev/chainguard/minio@sha256:9158c67aa441627c366442e84656f689e16bec4809851ec64318561a365b69e4}
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-algoos}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?required}
+      MINIO_BROWSER: "off"
+      MINIO_UPDATE: "off"
+    ports:
+      - "${ALGOOS_DATA_BIND:?set the data VM private IP}:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - miniodata:/data
+
+  nats:
+    image: ${NATS_IMAGE:-nats:2.11-alpine}
+    command: ["-js", "-sd", "/data", "--auth", "${NATS_TOKEN:?required}"]
+    ports:
+      - "${ALGOOS_DATA_BIND:?set the data VM private IP}:4222:4222"
+    volumes:
+      - natsdata:/data
+
+volumes:
+  pgdata:
+  miniodata:
+  natsdata:

@@ -1,0 +1,122 @@
+{
+  "burst_2_slots_s": {
+    "rounds": {
+      "base": [
+        4.712996,
+        4.569399
+      ],
+      "new": [
+        3.108282,
+        3.383516
+      ]
+    },
+    "median": {
+      "base": 4.6411975000000005,
+      "new": 3.245899,
+      "reduction_pct": 30.06
+    }
+  },
+  "burst_4_slots_s": {
+    "rounds": {
+      "base": [
+        3.063132,
+        3.136911
+      ],
+      "new": [
+        2.672781,
+        2.60288
+      ]
+    },
+    "median": {
+      "base": 3.1000215,
+      "new": 2.6378304999999997,
+      "reduction_pct": 14.91
+    }
+  },
+  "base_diagnostic": {
+    "median_gap_us": 11399.0,
+    "hits": 298
+  },
+  "new_diagnostic": {
+    "median_gap_us": 6806.5,
+    "hits": 298
+  },
+  "w100": {
+    "submission_span_s": {
+      "rounds": [
+        {
+          "base": 114.501928,
+          "new": 106.059087,
+          "reduction_pct": 7.37
+        },
+        {
+          "base": 114.483694,
+          "new": 105.976481,
+          "reduction_pct": 7.43
+        }
+      ],
+      "median": {
+        "base": 114.492811,
+        "new": 106.017784,
+        "reduction_pct": 7.4
+      }
+    },
+    "turnaround_p50_s": {
+      "rounds": [
+        {
+          "base": 2.5095539999999996,
+          "new": 1.7517749999999999,
+          "reduction_pct": 30.2
+        },
+        {
+          "base": 2.5530885000000003,
+          "new": 1.6802394999999999,
+          "reduction_pct": 34.19
+        }
+      ],
+      "median": {
+        "base": 2.53132125,
+        "new": 1.7160072499999999,
+        "reduction_pct": 32.21
+      }
+    },
+    "turnaround_p95_s": {
+      "rounds": [
+        {
+          "base": 11.179197,
+          "new": 3.816813,
+          "reduction_pct": 65.86
+        },
+        {
+          "base": 11.225888,
+          "new": 3.677669,
+          "reduction_pct": 67.24
+        }
+      ],
+      "median": {
+        "base": 11.2025425,
+        "new": 3.747241,
+        "reduction_pct": 66.55
+      }
+    },
+    "drain_s": {
+      "rounds": [
+        {
+          "base": 12.489953,
+          "new": 4.0419,
+          "reduction_pct": 67.64
+        },
+        {
+          "base": 12.472988,
+          "new": 3.958934,
+          "reduction_pct": 68.26
+        }
+      ],
+      "median": {
+        "base": 12.4814705,
+        "new": 4.0004170000000006,
+        "reduction_pct": 67.95
+      }
+    }
+  }
+}

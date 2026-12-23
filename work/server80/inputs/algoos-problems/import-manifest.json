@@ -1,0 +1,19 @@
+{
+  "contest": "991",
+  "modes": {
+    "A": "common",
+    "B": "common",
+    "C": "common",
+    "D": "common",
+    "E": "common",
+    "F": "cf991f"
+  },
+  "problem_metadata_sha256": {
+    "A": "31b5296ad845ef8935a2f2147fe869ffe2c1eea90017a1d44aff4265a3690bdd",
+    "B": "bea36f282acb80ba893edf0f817b495aadfdeacc77c20d8a194260a0cf2c537b",
+    "C": "1cf02b24d1d5484e44427b1898686ee43f6eec2278dcd2d6193b7985f3b1c5ee",
+    "D": "cce0a2f7a02d7ef22fa7dcc350f98679061d54c85f74535d6001664fa8d50b8b",
+    "E": "74736d8a387c83fcbcac180286ed672b5c58673e92264d68bfc3e90b4db1db28",
+    "F": "d147350f67ec2601e87189d1476826608802da6027239ecec38eb2529859fd57"
+  }
+}

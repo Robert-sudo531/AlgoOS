@@ -1,0 +1,58 @@
+{
+  "id": 94,
+  "name": "Codeforces Beta Round 76 (Div. 2 Only)",
+  "start": "2011-06-30T23:00+08:00",
+  "dataset": "https://huggingface.co/datasets/open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "problems": [
+    {
+      "index": "A",
+      "title": "Restoring Password",
+      "url": "https://codeforces.com/contest/94/problem/A",
+      "open_r1_problem_id": "94/A",
+      "sample_pairs": 2,
+      "official_test_pairs": 50,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "B",
+      "title": "Friends",
+      "url": "https://codeforces.com/contest/94/problem/B",
+      "open_r1_problem_id": "94/B",
+      "sample_pairs": 2,
+      "official_test_pairs": 85,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "C",
+      "title": "Frames",
+      "url": "https://codeforces.com/contest/94/problem/C",
+      "open_r1_problem_id": "93/A",
+      "sample_pairs": 2,
+      "official_test_pairs": 170,
+      "open_r1_generated_checker": false
+    },
+    {
+      "index": "D",
+      "title": "End of Exams",
+      "url": "https://codeforces.com/contest/94/problem/D",
+      "open_r1_problem_id": "93/B",
+      "sample_pairs": 4,
+      "official_test_pairs": 102,
+      "open_r1_generated_checker": true
+    },
+    {
+      "index": "E",
+      "title": "Azembler",
+      "url": "https://codeforces.com/contest/94/problem/E",
+      "open_r1_problem_id": "93/C",
+      "sample_pairs": 3,
+      "official_test_pairs": 255,
+      "open_r1_generated_checker": true
+    }
+  ],
+  "source_parquet_files": [
+    "data/train-00000-of-00011.parquet",
+    "data/train-00008-of-00011.parquet"
+  ]
+}

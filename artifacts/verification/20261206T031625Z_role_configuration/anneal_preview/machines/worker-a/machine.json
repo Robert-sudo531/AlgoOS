@@ -1,0 +1,24 @@
+{
+  "capacity_source": "沿用P3合成输入，非实测主机",
+  "declared_capacity": {
+    "cache_bytes": 2147483648,
+    "cpu_cores": 3,
+    "memory_bytes": 4294967296
+  },
+  "execution_budgets": {
+    "cache_bytes": 1879048192,
+    "cpu_cores": 2.5,
+    "memory_bytes": 1207959552
+  },
+  "fixed_roles": [],
+  "host": "worker-a.example.invalid",
+  "machine_id": "worker-a",
+  "node_ids": [
+    "compile-m3",
+    "eval-m3"
+  ],
+  "reserved_resources": {
+    "cpu_cores": 0.5,
+    "memory_bytes": 268435456
+  }
+}

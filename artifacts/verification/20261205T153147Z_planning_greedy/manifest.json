@@ -1,0 +1,97 @@
+{
+  "scope": "P3.2 deterministic role construction and greedy improvement only; P3.3 NOT STARTED",
+  "status": "PASSED",
+  "executed_by": "AI",
+  "date_local": "2026-12-05",
+  "repository": "innovation_training_report",
+  "branch": "Maybe-Final",
+  "base_commit": "87a41d19da1710826a46070e3723d330621b6a0e",
+  "preconditions": "P3.1 completed source hashes verified and its three CTest targets passed before P3.2 implementation",
+  "checks": {
+    "greedy_assertions": 478,
+    "cli_scenarios": 22,
+    "cli_output_schema_validation": true,
+    "independent_P2_P31_plan_roundtrip": true,
+    "ctest_targets": 4,
+    "sanitized_ctest_targets": 4,
+    "p2_cli_regression": 15,
+    "p31_cli_regression": 15,
+    "python_policy_regression_snapshots": 24
+  },
+  "variants": [
+    "balanced",
+    "compute_first",
+    "network_first"
+  ],
+  "sample_forecast_only": {
+    "all_variants_tied": true,
+    "selected_variant": "balanced",
+    "estimated_metrics": {
+      "estimated_makespan_ms": 14348.345521777777,
+      "estimated_download_bytes": 1337856
+    },
+    "total_evaluations": 9
+  },
+  "algorithm_limits": {
+    "evaluations_per_variant_default": 32,
+    "construction_steps_default": 4096,
+    "refinement_rounds_default": 4,
+    "max_roles_per_machine": 3,
+    "max_instances_per_role_per_machine": 1,
+    "max_slots_per_instance": 1024,
+    "cpu_growth_cores": 0.5,
+    "proof_of_infeasibility": "only necessary static resource failure or exhausted exact one-slot RAM/allowed-role cover; construction limit remains draft"
+  },
+  "commands": [
+    "cmake -S planning -B build/plan -DALGOOS_SANITIZE=ON",
+    "cmake --build build/plan --parallel 2",
+    "ctest --test-dir build/plan --output-on-failure",
+    "python3 artifacts/verification/20261205T153147Z_planning_greedy/verify_greedy.py --binary build/plan/algoos-plan",
+    "build/plan/algoos-plan roles-greedy --input planning/examples/role_input_evaluation.json --variant best --budget 32 --report work/planning/greedy_comparison.json > work/planning/deployment_plan.json",
+    "build/plan/algoos-plan evaluate --input planning/examples/role_input_evaluation.json --plan work/planning/deployment_plan.json"
+  ],
+  "model_scope": "All P3.1 assumptions remain; predicted makespan is primary, download bytes then configuration fingerprint break ties. No claim of global optimality or real cluster speedup.",
+  "validation_environment": {
+    "compiler": "GCC 15.2.0",
+    "json_c": "0.18",
+    "sanitizers": "address,undefined and leak detection, tests run outside sandbox due known ptrace limitation"
+  },
+  "changed_files_sha256": {
+    "planning/CMakeLists.txt": "c3ca4730d017c435c934c89f6780182cc3a34415b67c588c6eff3da5de796167",
+    "planning/main.cpp": "e7f90ed08dca5e2959bde795f925b5226a4a94d519be41e7da84c8938a4d4902",
+    "planning/role_evaluator.hpp": "519e6eeab2fdf872c3618787ae0f9361d6358e59a24da48acf38e7f9db1345ba",
+    "planning/role_evaluator.cpp": "9eafae0e4ff2ec53ad6537727a4d5c7a109439f5c08ef9a5c10de6c319563819",
+    "planning/role_greedy.hpp": "d2912a6067690b04e6483731eb7301ef35f7dd9b7a96f553f7b39f0a98b9459e",
+    "planning/role_greedy.cpp": "1e3d594f53ed5587c2e70bd40846818c12a54ff482f6dea7178044961d728c5f",
+    "planning/role_greedy_tests.cpp": "12a9a62c7a647a55b1ac592595c434a2691602a2394518ee0d2f365bbc303b03",
+    "planning/README.md": "865fbbece23d56317cb76e24dd56a6dc4c71c6e4f1e9d16287269aa60dcfd3e9",
+    "planning/role_planning_contract.md": "b1b5df070f2be0bf4db1f1ea64d396d69207c7f1e347c6a35befc8f85f1bab41",
+    "planning/schemas/role_output_v2.schema.json": "ee7ca060891977c5e743d20ba2fe11dd3c41b7f24fcac7c2b173ed3d4ab2917f",
+    "规划模块改造进度.md": "727a0a5a56ea755d0655d681673ec75cb38f23ffba695e2c77795587443b2bc1",
+    "planning/role_model.cpp": "ee17e0731da92236143a98d88f62047bf4c150402102faf78b3f40d518c2f4d3"
+  },
+  "protected_files_sha256": {
+    "planning/model.hpp": "a997f255dc767b4e2be762d1ec7c78fd1f242afe55f758a4b87f725c42943044",
+    "planning/model.cpp": "54794308ddef1acf73892ad09bc49b0ce3d32ce012b01c9d1d8a1b2b3c75470c",
+    "planning/solver.hpp": "44e4e7c6ae600756bbd7e3db7542a036daedbe00ba3497865f5305df8ebeada9",
+    "planning/solver.cpp": "5c4ab33fd955334f5fa90258b6295215a5254608b7dea64fa5cef400553ec42d",
+    "planning/tests.cpp": "772685278fa8ad035b7de853af5e702a144cb791b639fb6718e75fe2e011df9f",
+    "planning/role_model.hpp": "363ea4a20bb65c5abc78c92f92dd38cffa9d21f60d035da8e69e242d3edb3057",
+    "planning/role_model_tests.cpp": "df6c85db8f0335156121e302f6711ebd1000fb36018449650176bd07ede7fd14",
+    "planning/role_evaluator_tests.cpp": "ff3b45a3194606c23f10d895dfca461b4b8d12210c0d34bbb7a3bc33ee5e330a",
+    "planning/examples/role_input_evaluation.json": "303ff2cfa1fe38e0d4f5e2c35a80342ea30e792f2a6141d029e0d60c9564dd29",
+    "planning/examples/role_candidate_evaluation.json": "accb033c0300a6a83dcd2e2abd5ab811f695f542fcba8a13547c579d87c601af",
+    "nodes/control/python/algoos_algorithms/policies.py": "68f101ba8583be9db7030a29ea22a44c8d86522cdaa211e5627dc606bb588c2d",
+    "nodes/control/python/algoos_control/scheduler.py": "02af43cdaa645c708028dcf12498c4cecf46e16616fed270df86abe712ddbed2",
+    "nodes/control/python/algoos_control/placement_plan.py": "0a25e78317096a346d6c8bc851bbd00a3c1adc52d65f4829cfff1bd9c6830071",
+    "deploy/scripts/install_node.sh": "f16033214ea388d101930611cf1b752dae310c82f9cfb65127e47869d103c90c",
+    "deploy/offline/make_seed.py": "09e9dce8cda695065d3d3712eb7a4dbc90cf63419a0655de66b11f5a528c69cd"
+  },
+  "not_run": [
+    "role simulated annealing (P3.3)",
+    "control/deployment integration (P4)",
+    "VM or cluster experiment/calibration",
+    "git commit/push/merge"
+  ],
+  "semantic_correction": "Unknown expected submission counts keep workload unknown; only known positive demand establishes required roles used in infeasibility proof."
+}

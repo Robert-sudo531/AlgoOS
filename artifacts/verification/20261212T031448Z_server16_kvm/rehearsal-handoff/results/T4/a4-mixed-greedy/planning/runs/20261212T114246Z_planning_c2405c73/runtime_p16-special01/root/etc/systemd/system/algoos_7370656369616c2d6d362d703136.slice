@@ -1,0 +1,10 @@
+[Unit]
+Description=AlgoOS shared Agent/Worker budget for special-m6-p16
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+CPUQuota=25%
+CPUQuotaPeriodSec=1s
+MemoryMax=167772160
+MemorySwapMax=0

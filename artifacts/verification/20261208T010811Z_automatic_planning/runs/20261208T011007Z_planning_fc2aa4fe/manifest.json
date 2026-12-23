@@ -1,0 +1,12 @@
+{
+  "deployment": "applied",
+  "deployment_executed": true,
+  "elapsed_seconds": 30.183361,
+  "kind": "automatic_planning_workflow",
+  "output": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011007Z_planning_fc2aa4fe",
+  "planning_report": "planning_report.json",
+  "planning_status": "ready",
+  "report": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/artifacts/verification/20261208T010811Z_automatic_planning/runs/20261208T011007Z_planning_fc2aa4fe/planning_report.md",
+  "status": "ready",
+  "version": 1
+}

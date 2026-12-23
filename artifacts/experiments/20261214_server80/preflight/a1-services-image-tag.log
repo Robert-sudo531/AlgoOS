@@ -1,0 +1,10 @@
+algoos-data.tar: OK
+/dev/vdb: LABEL="algoos-data" UUID="db54c3b0-b0d1-4af7-b9f0-ebfc5c936a7d" BLOCK_SIZE="4096" TYPE="ext4"
+Loaded image: postgres:17-alpine
+Loaded image: redis:7.4-alpine
+Loaded image: nats:2.11-alpine
+Loaded image ID: sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c
+Loaded image ID: sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0
+Loaded image ID: sha256:b2c7ef2d2b735068633f2dc9012ce5189e5f006096b6dad5ecff36dd3c6eb9b6
+Loaded image ID: sha256:946e5066864985749a8b3e478e354194c22cadecab5dce241fd2792b4d3f7bd4
+Error response from daemon: No such image: sha256:9158c67aa441627c366442e84656f689e16bec4809851ec64318561a365b69e4

@@ -1,0 +1,41 @@
+name: dj-baseline
+services:
+  mariadb:
+    image: mariadb:11.4
+    pull_policy: never
+    restart: unless-stopped
+    command: ["--max-allowed-packet=512M"]
+    environment:
+      MARIADB_DATABASE: domjudge
+      MARIADB_USER: domjudge
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:?private env required}
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?private env required}
+      MARIADB_ROOT_HOST: "%"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  domserver:
+    image: domjudge/domserver:9.0.1
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      CONTAINER_TIMEZONE: UTC
+      MYSQL_HOST: mariadb
+      MYSQL_DATABASE: domjudge
+      MYSQL_USER: domjudge
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?private env required}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?private env required}
+    ports:
+      - "${DJ_CONTROL_IP:-127.0.0.1}:12345:80"
+    volumes:
+      - domserver-config:/opt/domjudge/domserver/etc
+volumes:
+  mariadb-data:
+  domserver-config:

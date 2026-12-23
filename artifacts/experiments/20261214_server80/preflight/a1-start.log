@@ -1,0 +1,35 @@
+{"domain": "a80-control", "cpus": [6, 7, 46, 47], "memory_gib": 12, "address": 10}
+{"domain": "a80-data", "cpus": [8, 9, 10, 11, 48, 49, 50, 51], "memory_gib": 28, "address": 20}
+{"domain": "a80-load", "cpus": [4, 5, 44, 45], "memory_gib": 8, "address": 30}
+{"domain": "a80-exec", "cpus": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79], "memory_gib": 128, "address": 51}
+Domain 'a80-control' started
+
+Domain 'a80-data' started
+
+Domain 'a80-load' started
+
+Domain 'a80-exec' started
+
+ssh: connect to host 10.77.0.10 port 22: No route to host
+ssh: connect to host 10.77.0.10 port 22: No route to host
+Warning: Permanently added '10.77.0.10' (ED25519) to the list of known hosts.
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.0.10 
+6.12.117+deb13-amd64
+4
+MemTotal:       12183188 kB
+Warning: Permanently added '10.77.0.20' (ED25519) to the list of known hosts.
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.0.20 
+6.12.117+deb13-amd64
+8
+MemTotal:       28672576 kB
+Warning: Permanently added '10.77.0.30' (ED25519) to the list of known hosts.
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.0.30 
+6.12.117+deb13-amd64
+4
+MemTotal:        8066700 kB
+ssh: connect to host 10.77.0.51 port 22: Connection refused
+Warning: Permanently added '10.77.0.51' (ED25519) to the list of known hosts.
+10.77.0.0/16 dev lab0 proto kernel scope link src 10.77.0.51 
+6.12.117+deb13-amd64
+56
+MemTotal:       131827192 kB

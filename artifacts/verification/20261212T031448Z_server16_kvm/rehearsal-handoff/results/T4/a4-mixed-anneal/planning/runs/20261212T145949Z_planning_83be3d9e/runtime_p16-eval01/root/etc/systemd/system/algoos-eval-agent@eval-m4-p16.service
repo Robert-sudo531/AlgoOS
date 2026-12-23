@@ -1,0 +1,21 @@
+[Unit]
+Description=AlgoOS eval agent eval-m4-p16
+After=algoos-eval-worker@eval-m4-p16.service
+Requires=algoos-eval-worker@eval-m4-p16.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/algoos
+Slice=algoos_6576616c2d6d342d703136.slice
+EnvironmentFile=-/etc/algoos/algoos.env
+EnvironmentFile=/etc/algoos/instances/eval-m4-p16.env
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+ExecStartPre=/opt/algoos/.venv/bin/python /opt/algoos/deploy/scripts/run_role_worker.py --role eval --node-id eval-m4-p16 --config /etc/algoos/nodes/eval-m4-p16.json --wait-ready
+ExecStart=/opt/algoos/.venv/bin/algoos eval-agent --config /etc/algoos/nodes/eval-m4-p16.json
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,45 @@
+{
+  "kind": "server16_ebs_handoff",
+  "data_source": "ssh_remote_preflight",
+  "recorded_at_utc": "2026-12-12T03:03:40Z",
+  "repository_commit": "6170d7af7df1",
+  "remote": {
+    "login_verified": true,
+    "instance_type": "c5ad.4xlarge",
+    "availability_zone": "ap-southeast-2a",
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1021-aws",
+    "vcpu": 16,
+    "mem_total_kib": 32475716,
+    "dev_kvm_present": false,
+    "cpu_virtualization_extensions_visible": false,
+    "pilot_status": "blocked_on_nested_virtualization",
+    "virtual_machines_started": 0
+  },
+  "storage": {
+    "device_at_inspection": "/dev/nvme1n1",
+    "volume_bytes": 107374182400,
+    "blank_device_confirmed_by": ["wipefs --no-act", "blkid -p", "file -s"],
+    "filesystem": "ext4",
+    "label": "algoos-pilot",
+    "uuid": "d0601888-cae4-4ab9-9654-8b0dd534fb0b",
+    "mountpoint": "/srv/algoos-pilot",
+    "available_after_staging_df": "94G",
+    "instance_store_devices": [
+      {"device_at_inspection": "/dev/nvme2n1", "bytes": 300000000000, "mountpoint": null},
+      {"device_at_inspection": "/dev/nvme3n1", "bytes": 300000000000, "mountpoint": null}
+    ]
+  },
+  "staging": {
+    "suite_directory": "/srv/algoos-pilot/staging/prep-6170d7af7df1.ITJGigCj",
+    "manifest_sha256": "bcfb83afe5b8e609e1ca0370f11cef0838d08c480b4689c98a878528d0669d4f",
+    "verified_entries": 1153,
+    "iso": {
+      "path": "/srv/algoos-pilot/media/debian-13.8.0-amd64-DVD-1.iso",
+      "bytes": 3964551168,
+      "sha256": "971a58f2dc7468bbefda667074d18703f7437e92ac375e5f2047d2fbed1c41a0",
+      "source": "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.8.0-amd64-DVD-1.iso",
+      "verified": true
+    }
+  }
+}

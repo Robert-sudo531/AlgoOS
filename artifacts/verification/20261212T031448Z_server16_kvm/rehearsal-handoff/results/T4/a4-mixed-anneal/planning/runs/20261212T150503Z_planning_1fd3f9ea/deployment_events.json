@@ -1,0 +1,298 @@
+[
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "prepared"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "prepared"
+  },
+  {
+    "detail": {
+      "elapsed_seconds": 0.054590977000003704,
+      "samples": [
+        {
+          "busy_nodes": 0,
+          "cases": 0,
+          "inflight_submissions": 0,
+          "jobs": 0,
+          "unpublished": 0
+        }
+      ]
+    },
+    "machine_id": "control",
+    "phase": "drained"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "stopped"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "files_applied"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-compile01",
+    "phase": "started"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval01",
+    "phase": "started"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-eval02",
+    "phase": "started"
+  },
+  {
+    "detail": null,
+    "machine_id": "p16-special01",
+    "phase": "started"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "started"
+  },
+  {
+    "detail": {
+      "control": {
+        "health": {
+          "deployment_pause_supported": true,
+          "deployment_paused": true,
+          "node": "control-01",
+          "planning_mode": "roles",
+          "role_roster_sha256": "sha256:1c5e31a128c0d3fecc0c9a733b7a9a67ee35d33cfa80dbea271758b738ee03fa",
+          "status": "ok",
+          "submission_inflight": 0
+        },
+        "nodes": [
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 0,
+            "last_heartbeat": "2026-12-12T15:06:18.595065+00:00",
+            "load_score": 0.0,
+            "machine_id": "p16-compile01",
+            "node_id": "compile-m3-p16",
+            "resource_profile_sha256": "sha256:3d4a084dede9b1be63ea3ae8fe5baa11529a6257c17cb425bf53acdfb3e1b1fa",
+            "role": "compile",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 3750000,
+            "runtime_memory_max_bytes": 1476395008,
+            "slots_total": 5,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          },
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 0,
+            "last_heartbeat": "2026-12-12T15:06:19.675564+00:00",
+            "load_score": 0.0,
+            "machine_id": "p16-eval02",
+            "node_id": "compile-m5-p16",
+            "resource_profile_sha256": "sha256:ba81a4e010e7b9076f5ba3ec209ca5cdb03f053966fa9363bdb8d891e25e511d",
+            "role": "compile",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 750000,
+            "runtime_memory_max_bytes": 402653184,
+            "slots_total": 1,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          },
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 0,
+            "last_heartbeat": "2026-12-12T15:06:18.500779+00:00",
+            "load_score": 0.0,
+            "machine_id": "p16-special01",
+            "node_id": "compile-m6-p16",
+            "resource_profile_sha256": "sha256:23936877030d0daf4963c1a27f06fb4a3c31f5657b24adbef131bd1ce764534c",
+            "role": "compile",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 750000,
+            "runtime_memory_max_bytes": 671088640,
+            "slots_total": 2,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          },
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 0,
+            "last_heartbeat": "2026-12-12T15:06:19.254357+00:00",
+            "load_score": 0.0,
+            "machine_id": "p16-eval01",
+            "node_id": "eval-m4-p16",
+            "resource_profile_sha256": "sha256:f086449d740e49ebffd7fca11dd3deadf96b1b524666165a756a749f6247fe72",
+            "role": "eval",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 1656200,
+            "runtime_memory_max_bytes": 268435456,
+            "slots_total": 2,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          },
+          {
+            "admission_error": null,
+            "admitted": true,
+            "cached_hashes": 0,
+            "last_heartbeat": "2026-12-12T15:06:18.420377+00:00",
+            "load_score": 0.0,
+            "machine_id": "p16-eval01",
+            "node_id": "special-m4-p16",
+            "resource_profile_sha256": "sha256:d5d9f22d10dde42044e09b5ae4dc7d2155f24d0f4b4c40ccd8ae19038b194fdc",
+            "role": "special",
+            "runtime_api": 1,
+            "runtime_cpu_period_us": 1000000,
+            "runtime_cpu_quota_us": 54600,
+            "runtime_memory_max_bytes": 167772160,
+            "slots_total": 1,
+            "slots_used": 0,
+            "status": "ALIVE",
+            "version": "1.0.0"
+          }
+        ]
+      },
+      "p16-compile01": {
+        "resources": [
+          {
+            "cpu_max": [
+              3750000,
+              1000000
+            ],
+            "memory_max": 1476395008,
+            "node_id": "compile-m3-p16"
+          }
+        ]
+      },
+      "p16-eval01": {
+        "resources": [
+          {
+            "cpu_max": [
+              1656200,
+              1000000
+            ],
+            "memory_max": 268435456,
+            "node_id": "eval-m4-p16"
+          },
+          {
+            "cpu_max": [
+              54600,
+              1000000
+            ],
+            "memory_max": 167772160,
+            "node_id": "special-m4-p16"
+          }
+        ]
+      },
+      "p16-eval02": {
+        "resources": [
+          {
+            "cpu_max": [
+              750000,
+              1000000
+            ],
+            "memory_max": 402653184,
+            "node_id": "compile-m5-p16"
+          }
+        ]
+      },
+      "p16-special01": {
+        "resources": [
+          {
+            "cpu_max": [
+              750000,
+              1000000
+            ],
+            "memory_max": 671088640,
+            "node_id": "compile-m6-p16"
+          }
+        ]
+      }
+    },
+    "machine_id": null,
+    "phase": "ready"
+  },
+  {
+    "detail": null,
+    "machine_id": "control",
+    "phase": "commit_decided"
+  },
+  {
+    "detail": null,
+    "machine_id": null,
+    "phase": "applied"
+  }
+]

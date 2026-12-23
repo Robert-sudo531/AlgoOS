@@ -1,0 +1,72 @@
+{
+  "configuration_sha256": "sha256:3ee3e1864fb675d4661d25c3774ca3146fc806ccb4f4bc626559af8e479a3540",
+  "control_node_id": "control-80",
+  "example_only": false,
+  "input_sha256": "sha256:799c971c5eda38e5f523c830af75fad3ddafb589856bb63cdf14bc79e3ef1dfc",
+  "kind": "control_role_roster",
+  "nodes": [
+    {
+      "cache_bytes": 2147483648,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 12000000,
+      "machine_id": "exec01",
+      "memory_max_bytes": 26038239232,
+      "node_id": "compile-80-a4-01",
+      "profile_sha256": "sha256:c5ba790c8e7779751cd4eb08b91376dcee940d5d8d207f6f47f497808335e546",
+      "role": "compile",
+      "runtime_api": 1,
+      "slots_total": 12
+    },
+    {
+      "cache_bytes": 3436183552,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 12000000,
+      "machine_id": "exec02",
+      "memory_max_bytes": 28185722880,
+      "node_id": "eval-80-a4-01",
+      "profile_sha256": "sha256:f988e1130e19060e4c46cc8fe53263f0613637eb50e84c8efec97a769e2d235b",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 12
+    },
+    {
+      "cache_bytes": 3436183552,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 12000000,
+      "machine_id": "exec03",
+      "memory_max_bytes": 28185722880,
+      "node_id": "eval-80-a4-02",
+      "profile_sha256": "sha256:43751040f33e4a406b38e1225134c29986a086e3df4b6ea3efa5ab8752f3dcf5",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 12
+    },
+    {
+      "cache_bytes": 1717567488,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 6000000,
+      "machine_id": "exec04",
+      "memory_max_bytes": 15300820992,
+      "node_id": "eval-80-a4-03",
+      "profile_sha256": "sha256:9f85d241387603bd9be72c0f0975cdf77b433441542c5441d234605f2daa3bee",
+      "role": "eval",
+      "runtime_api": 1,
+      "slots_total": 6
+    },
+    {
+      "cache_bytes": 2147483648,
+      "cpu_period_us": 1000000,
+      "cpu_quota_us": 6000000,
+      "machine_id": "exec04",
+      "memory_max_bytes": 13153337344,
+      "node_id": "special-80-a4-01",
+      "profile_sha256": "sha256:1497f99672f143ac0198fe8f6e14c177e9ecb5e1d5441a7b60ae61601594d82e",
+      "role": "special",
+      "runtime_api": 1,
+      "slots_total": 6
+    }
+  ],
+  "plan_sha256": "sha256:bd8230c3f61a0ba26b4f90f797f94fe159d72c7b7808a7c7014ae7832338f4d8",
+  "runtime_policy": "cache_aware",
+  "version": 1
+}

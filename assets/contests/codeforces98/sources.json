@@ -1,0 +1,54 @@
+{
+  "dataset": "open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "contest": {
+    "id": 98,
+    "name": "Codeforces Beta Round 78 (Div. 1 Only)",
+    "type": "CF",
+    "phase": "FINISHED",
+    "frozen": false,
+    "durationSeconds": 7200,
+    "startTimeSeconds": 1311346800,
+    "relativeTimeSeconds": 484943277
+  },
+  "default_shards_checked": 36,
+  "counts": {
+    "same_contest": 318,
+    "same_contest_in_time_window": 183
+  },
+  "languages": {
+    "GNU C++": 246,
+    "MS C++": 47,
+    "GNU C++0x": 8,
+    "GNU C": 1,
+    "GNU C++11": 12,
+    "C++17 (GCC 7-32)": 4
+  },
+  "verdicts": {
+    "OK": 318
+  },
+  "by_problem": {
+    "A": {
+      "same_contest": 190
+    },
+    "C": {
+      "same_contest": 16
+    },
+    "D": {
+      "same_contest": 59
+    },
+    "E": {
+      "same_contest": 45
+    },
+    "B": {
+      "same_contest": 8
+    }
+  },
+  "source_filter": {
+    "families": [
+      "c",
+      "cpp"
+    ],
+    "unknown_standard": null
+  }
+}

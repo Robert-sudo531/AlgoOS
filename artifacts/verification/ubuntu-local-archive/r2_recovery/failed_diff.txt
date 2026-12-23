@@ -1,0 +1,45 @@
+--- /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/deploy/scripts/role_deployment.py
++++ /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/r2_recovery/stage/deploy/scripts/role_deployment.py
+@@ -26,6 +26,6 @@
+ 
+-from algoos_nodes.native_client import NativeClient
+-from algoos_nodes.resource_runtime import worker_capabilities
++from algoos_nodes.native_client import NativeClient  # noqa: E402
++from algoos_nodes.resource_runtime import worker_capabilities  # noqa: E402
+ 
+-from deploy.scripts.install_role_runtime import load_package
++from deploy.scripts.install_role_runtime import load_package  # noqa: E402
+ 
+@@ -77,2 +77,3 @@
+         "hostname": socket.gethostname(),
++        'physical_instance_sha256':sha(Path('/proc/sys/kernel/random/boot_id').read_bytes()),
+     }
+@@ -171,4 +172,6 @@
+     def unit_state(self, name):
+-        result = self.ctl("show", name, "--property=ActiveState,UnitFileState,ControlGroup")
+-        return dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
++        result = self.ctl('show',name,'--property=LoadState,ActiveState,UnitFileState,ControlGroup',check=False)
++        value=dict(line.split('=',1) for line in result.stdout.splitlines() if '=' in line)
++        require(result.returncode==0 or value.get('LoadState')=='not-found','cannot inspect systemd unit: '+result.stderr[-500:])
++        return value
+ 
+@@ -321,3 +324,3 @@
+                 "ALGOOS_PLANNING_MODE=roles\nALGOOS_SCHEDULING_STRATEGY=cache_aware\nALGOOS_PLACEMENT_PLAN=\n"
+-                f"ALGOOS_ROLE_MANIFEST={self.root}/etc/algoos/role_roster.json\n"
++                    f"ALGOOS_ROLE_MANIFEST={self.root / 'etc/algoos/role_roster.json'}\n"
+                 f"ALGOOS_CONTROL_NODE_ID={self.cfg['control_node_id']}\n"
+@@ -587,12 +590,6 @@
+     def ready(self, payload):
+-        record, _folder, _before, desired = self.transaction(payload["transaction_id"])
++        _record, _folder, _before, desired = self.transaction(payload["transaction_id"])
+         self.check_runtime(desired)
+         if self.cfg["control"]:
+-            # Temporarily query the desired roster through the normal health implementation.
+-            prior = self.current()
+-            try:
+-                document(self.state / "readiness-nodes.json", {"nodes": desired["nodes"]})
+-                return self.control_ready()
+-            finally:
+-                (self.state / "readiness-nodes.json").unlink(missing_ok=True)
++            return self.control_ready()
+         return self.check_runtime(desired)

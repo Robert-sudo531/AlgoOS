@@ -1,0 +1,80 @@
+[Dec 13 21:37:40.844] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.001s (CPU: 0.002s), result: correct
+[Dec 13 21:37:40.844] judgedaemon[41]:   🏃 Running testcase 157...
+[Dec 13 21:37:41.132] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.027s (CPU: 0.002s), result: correct
+[Dec 13 21:37:41.163] judgedaemon[41]:   🔓 Executing chroot script: 'chroot-startstop.sh stop'
+[Dec 13 21:37:41.219] judgedaemon[41]: No submissions in queue (for endpoint default), waiting...
+[Dec 13 21:37:44.507] judgedaemon[41]: ⇝ Received 5 'judging_run' judge tasks (endpoint default)
+[Dec 13 21:37:44.507] judgedaemon[41]:   Working directory: /opt/domjudge/judgehost/judgings/a80-d8-judge05-3/endpoint-default/982/982
+[Dec 13 21:37:44.509] judgedaemon[41]:   🔒 Executing chroot script: 'chroot-startstop.sh start'
+[Dec 13 21:37:46.097] judgedaemon[41]:   💻 Compilation: (cf991_39569626.cpp) 'correct'
+[Dec 13 21:37:46.122] judgedaemon[41]:   🏃 Running testcase 237...
+rm: cannot remove '/opt/domjudge/judgehost/judgings/a80-d8-judge05-3/endpoint-default/executable/compare/46/a54a5eeae161451393c1dadf91d69c68/build/algoos/runner/comparator.hpp': Permission denied
+rm: cannot remove '/opt/domjudge/judgehost/judgings/a80-d8-judge05-3/endpoint-default/executable/compare/46/a54a5eeae161451393c1dadf91d69c68/build/algoos/runner/comparator.hpp': Permission denied
+[Dec 13 21:37:46.152] judgedaemon[41]: warning: Error while executing curl POST to url http://10.77.0.21:12345/api/v4/judgehosts/internal-error: http status code: 500, request size = 3293, response: array (
+  'code' => 500,
+  'message' => 'Internal Server Error',
+) This request will be retried after about 1.0566762021075sec... (1/3)
+[Dec 13 21:37:47.235] judgedaemon[41]: warning: Error while executing curl POST to url http://10.77.0.21:12345/api/v4/judgehosts/internal-error: http status code: 500, request size = 3293, response: array (
+  'code' => 500,
+  'message' => 'Internal Server Error',
+) This request will be retried after about 2.0574347058579sec... (2/3)
+[Dec 13 21:37:49.359] judgedaemon[41]: error: Error while executing curl POST to url http://10.77.0.21:12345/api/v4/judgehosts/internal-error: http status code: 500, request size = 3293, response: array (
+  'code' => 500,
+  'message' => 'Internal Server Error',
+) Retry limit reached.
+[..] Setting timezone
+
+Current default time zone: 'Etc/UTC'
+Local time is now:      Sun Dec 13 21:37:50 UTC 2026.
+Universal Time is now:  Sun Dec 13 21:37:50 UTC 2026.
+
+[ok] Container timezone set to: UTC
+
+[..] Setting up restapi file
+[ok] Restapi file set up
+
+[..] Setting up cgroups
+[ok] cgroups set up
+
+[..] Copying resolv.conf to chroot
+[ok] resolv.conf copied
+
+[Dec 13 21:37:50.193] judgedaemon[41]: Judge started on a80-d8-judge05-3 [DOMjudge/9.0.1]
+[Dec 13 21:37:50.194] judgedaemon[41]: 🔏 Executing chroot script: 'chroot-startstop.sh check'
+[Dec 13 21:37:50.209] judgedaemon[41]: Registering judgehost on endpoint default: http://10.77.0.21:12345/api/v4
+[Dec 13 21:37:50.711] judgedaemon[41]: ⇝ Received 6 'judging_run' judge tasks (endpoint default)
+[Dec 13 21:37:50.711] judgedaemon[41]:   Working directory: /opt/domjudge/judgehost/judgings/a80-d8-judge05-3/endpoint-default/989/989
+[Dec 13 21:37:50.713] judgedaemon[41]:   🔒 Executing chroot script: 'chroot-startstop.sh start'
+[Dec 13 21:37:51.558] judgedaemon[41]:   💻 Compilation: (cf991_39569646.cpp) 'correct'
+[Dec 13 21:37:51.622] judgedaemon[41]:   🏃 Running testcase 107...
+[Dec 13 21:37:51.859] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.035s (CPU: 0.002s), result: correct
+[Dec 13 21:37:51.860] judgedaemon[41]:   🏃 Running testcase 108...
+[Dec 13 21:37:52.063] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 21:37:52.064] judgedaemon[41]:   🏃 Running testcase 109...
+[Dec 13 21:37:52.259] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 21:37:52.260] judgedaemon[41]:   🏃 Running testcase 110...
+[Dec 13 21:37:52.483] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 21:37:52.484] judgedaemon[41]:   🏃 Running testcase 111...
+[Dec 13 21:37:52.732] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 21:37:52.732] judgedaemon[41]:   🏃 Running testcase 112...
+[Dec 13 21:37:52.970] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.028s (CPU: 0.002s), result: correct
+[Dec 13 21:37:53.004] judgedaemon[41]:   🔓 Executing chroot script: 'chroot-startstop.sh stop'
+[Dec 13 21:37:53.047] judgedaemon[41]: No submissions in queue (for endpoint default), waiting...
+[Dec 13 21:37:59.583] judgedaemon[41]: ⇝ Received 6 'judging_run' judge tasks (endpoint default)
+[Dec 13 21:37:59.584] judgedaemon[41]:   Working directory: /opt/domjudge/judgehost/judgings/a80-d8-judge05-3/endpoint-default/998/998
+[Dec 13 21:37:59.586] judgedaemon[41]:   🔒 Executing chroot script: 'chroot-startstop.sh start'
+[Dec 13 21:38:01.897] judgedaemon[41]:   💻 Compilation: (cf991_39569677.cpp) 'correct'
+[Dec 13 21:38:01.940] judgedaemon[41]:   🏃 Running testcase 294...
+[Dec 13 21:38:02.160] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 21:38:02.160] judgedaemon[41]:   🏃 Running testcase 295...
+[Dec 13 21:38:02.407] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.006s (CPU: 0.002s), result: correct
+[Dec 13 21:38:02.408] judgedaemon[41]:   🏃 Running testcase 296...
+[Dec 13 21:38:02.676] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.003s (CPU: 0.002s), result: correct
+[Dec 13 21:38:02.676] judgedaemon[41]:   🏃 Running testcase 297...
+[Dec 13 21:38:02.935] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.029s (CPU: 0.002s), result: correct
+[Dec 13 21:38:02.936] judgedaemon[41]:   🏃 Running testcase 298...
+[Dec 13 21:38:03.192] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 21:38:03.192] judgedaemon[41]:   🏃 Running testcase 299...
+[Dec 13 21:38:03.412] judgedaemon[41]:   [0;32m✔[0m  ...done in 0.002s (CPU: 0.002s), result: correct
+[Dec 13 21:38:03.439] judgedaemon[41]:   🔓 Executing chroot script: 'chroot-startstop.sh stop'
+[Dec 13 21:38:03.485] judgedaemon[41]: No submissions in queue (for endpoint default), waiting...
