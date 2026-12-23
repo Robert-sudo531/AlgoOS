@@ -356,7 +356,7 @@ class Coordinator:
             for machine in order:
                 clients[machine].call("stop", {"transaction_id": tx})
                 self.event("stopped", machine)
-            for machine in order:
+             for machine in order:
                 clients[machine].call("apply", {"transaction_id": tx})
                 self.event("files_applied", machine)
             # Workers first; the controller sees ready heartbeats from the new generation.
