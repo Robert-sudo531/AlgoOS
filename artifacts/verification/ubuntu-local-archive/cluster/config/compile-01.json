@@ -1,0 +1,9 @@
+{
+  "node_id": "compile-01",
+  "role": "compile",
+  "native_socket": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/cluster/run/compile-01.sock",
+  "work_root": "/tmp/algoos/compile-01-agent",
+  "cache_root": "/tmp/algoos-cache/compile-01",
+  "cache_max_bytes": 2147483648,
+  "max_parallel": 2
+}

@@ -6,3 +6,9 @@
 *.docx binary
 *.pptx binary
 *.zip binary
+# Preserve recorded experiment bytes, including CRLF inputs and raw traces.
+work/server80/inputs/** -text !eol
+artifacts/verification/ubuntu-local-archive/** -text !eol
+artifacts/verification/20261124T*report_lhy/** -text !eol
+artifacts/experiments/20261214_server80/rounds/**/events.jsonl -text !eol
+artifacts/experiments/20261214_server80/rounds/**/telemetry.jsonl -text !eol

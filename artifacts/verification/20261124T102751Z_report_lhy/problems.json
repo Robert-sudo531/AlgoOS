@@ -1,0 +1,137 @@
+{
+  "ver": 1,
+  "items": [
+    {
+      "problem_id": "a_plus_b",
+      "title": "A+B",
+      "time_limit_ms": 1000,
+      "memory_limit_mib": 256,
+      "judge_mode": "normal",
+      "compare_mode": "common",
+      "tests": [
+        {
+          "case_id": "01",
+          "out_bytes": 1
+        },
+        {
+          "case_id": "02",
+          "out_bytes": 2
+        }
+      ],
+      "bundle_hash": "sha256:4a8b5961851d81f0bb47c75f34791adf8812328b7e2e68d9414053fba0ba8fdb"
+    },
+    {
+      "problem_id": "lazy_gold",
+      "title": "Lazy Gold",
+      "time_limit_ms": 1000,
+      "memory_limit_mib": 256,
+      "judge_mode": "normal",
+      "compare_mode": "common",
+      "tests": [
+        {
+          "case_id": "01",
+          "out_bytes": 1
+        },
+        {
+          "case_id": "02",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "03",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "04",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "05",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "06",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "07",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "08",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "09",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "10",
+          "out_bytes": 9
+        },
+        {
+          "case_id": "11",
+          "out_bytes": 9
+        }
+      ],
+      "bundle_hash": "sha256:79596016c7b66a95cb84ed2648648522b925005fab6413978e3400ecebbe4ce8"
+    },
+    {
+      "problem_id": "short_circuit_probe",
+      "title": "有序短路探针",
+      "time_limit_ms": 4000,
+      "memory_limit_mib": 256,
+      "judge_mode": "normal",
+      "compare_mode": "common",
+      "tests": [
+        {
+          "case_id": "01",
+          "out_bytes": 2
+        },
+        {
+          "case_id": "02",
+          "out_bytes": 2
+        },
+        {
+          "case_id": "03",
+          "out_bytes": 2
+        },
+        {
+          "case_id": "04",
+          "out_bytes": 2
+        },
+        {
+          "case_id": "05",
+          "out_bytes": 2
+        },
+        {
+          "case_id": "06",
+          "out_bytes": 2
+        }
+      ],
+      "bundle_hash": "sha256:f6536b3aebd58a09e443eb574b309ae36041238fc39ee8a6e9240ffe26f2dc0d"
+    },
+    {
+      "problem_id": "special_pair",
+      "title": "任意非负整数对（特判）",
+      "time_limit_ms": 3000,
+      "memory_limit_mib": 256,
+      "judge_mode": "special",
+      "compare_mode": "special",
+      "tests": [
+        {
+          "case_id": "01",
+          "out_bytes": 3
+        },
+        {
+          "case_id": "02",
+          "out_bytes": 12
+        },
+        {
+          "case_id": "03",
+          "out_bytes": 3
+        }
+      ],
+      "bundle_hash": "sha256:295f68711e45a0abfac24bc96da638b7741a9cf8809782d5e82e077bf97c6df1"
+    }
+  ]
+}

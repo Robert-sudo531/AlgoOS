@@ -1,0 +1,6 @@
+{'mode': 'all', 'seconds': 9.544207, 'points': 456, 'calls': 898, 'empty': 471}
+{'mode': 'filtered', 'seconds': 9.195947, 'points': 456, 'calls': 626, 'empty': 184}
+{'mode': 'filtered', 'seconds': 9.000663, 'points': 456, 'calls': 623, 'empty': 182}
+{'mode': 'all', 'seconds': 8.944865, 'points': 456, 'calls': 874, 'empty': 448}
+{'mode': 'all', 'seconds': 8.794982, 'points': 456, 'calls': 855, 'empty': 421}
+{'mode': 'filtered', 'seconds': 8.579663, 'points': 456, 'calls': 630, 'empty': 194}

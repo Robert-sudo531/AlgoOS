@@ -1,0 +1,1121 @@
+{
+  "problem_id": "cf991F",
+  "title": "Concise and clear",
+  "time_limit_ms": 2000,
+  "memory_limit_mib": 256,
+  "compare_mode": "special",
+  "judge_mode": "special",
+  "tests": [
+    {
+      "case_id": "001",
+      "input": "tests/001.in",
+      "output": "tests/001.ans"
+    },
+    {
+      "case_id": "002",
+      "input": "tests/002.in",
+      "output": "tests/002.ans"
+    },
+    {
+      "case_id": "003",
+      "input": "tests/003.in",
+      "output": "tests/003.ans"
+    },
+    {
+      "case_id": "004",
+      "input": "tests/004.in",
+      "output": "tests/004.ans"
+    },
+    {
+      "case_id": "005",
+      "input": "tests/005.in",
+      "output": "tests/005.ans"
+    },
+    {
+      "case_id": "006",
+      "input": "tests/006.in",
+      "output": "tests/006.ans"
+    },
+    {
+      "case_id": "007",
+      "input": "tests/007.in",
+      "output": "tests/007.ans"
+    },
+    {
+      "case_id": "008",
+      "input": "tests/008.in",
+      "output": "tests/008.ans"
+    },
+    {
+      "case_id": "009",
+      "input": "tests/009.in",
+      "output": "tests/009.ans"
+    },
+    {
+      "case_id": "010",
+      "input": "tests/010.in",
+      "output": "tests/010.ans"
+    },
+    {
+      "case_id": "011",
+      "input": "tests/011.in",
+      "output": "tests/011.ans"
+    },
+    {
+      "case_id": "012",
+      "input": "tests/012.in",
+      "output": "tests/012.ans"
+    },
+    {
+      "case_id": "013",
+      "input": "tests/013.in",
+      "output": "tests/013.ans"
+    },
+    {
+      "case_id": "014",
+      "input": "tests/014.in",
+      "output": "tests/014.ans"
+    },
+    {
+      "case_id": "015",
+      "input": "tests/015.in",
+      "output": "tests/015.ans"
+    },
+    {
+      "case_id": "016",
+      "input": "tests/016.in",
+      "output": "tests/016.ans"
+    },
+    {
+      "case_id": "017",
+      "input": "tests/017.in",
+      "output": "tests/017.ans"
+    },
+    {
+      "case_id": "018",
+      "input": "tests/018.in",
+      "output": "tests/018.ans"
+    },
+    {
+      "case_id": "019",
+      "input": "tests/019.in",
+      "output": "tests/019.ans"
+    },
+    {
+      "case_id": "020",
+      "input": "tests/020.in",
+      "output": "tests/020.ans"
+    },
+    {
+      "case_id": "021",
+      "input": "tests/021.in",
+      "output": "tests/021.ans"
+    },
+    {
+      "case_id": "022",
+      "input": "tests/022.in",
+      "output": "tests/022.ans"
+    },
+    {
+      "case_id": "023",
+      "input": "tests/023.in",
+      "output": "tests/023.ans"
+    },
+    {
+      "case_id": "024",
+      "input": "tests/024.in",
+      "output": "tests/024.ans"
+    },
+    {
+      "case_id": "025",
+      "input": "tests/025.in",
+      "output": "tests/025.ans"
+    },
+    {
+      "case_id": "026",
+      "input": "tests/026.in",
+      "output": "tests/026.ans"
+    },
+    {
+      "case_id": "027",
+      "input": "tests/027.in",
+      "output": "tests/027.ans"
+    },
+    {
+      "case_id": "028",
+      "input": "tests/028.in",
+      "output": "tests/028.ans"
+    },
+    {
+      "case_id": "029",
+      "input": "tests/029.in",
+      "output": "tests/029.ans"
+    },
+    {
+      "case_id": "030",
+      "input": "tests/030.in",
+      "output": "tests/030.ans"
+    },
+    {
+      "case_id": "031",
+      "input": "tests/031.in",
+      "output": "tests/031.ans"
+    },
+    {
+      "case_id": "032",
+      "input": "tests/032.in",
+      "output": "tests/032.ans"
+    },
+    {
+      "case_id": "033",
+      "input": "tests/033.in",
+      "output": "tests/033.ans"
+    },
+    {
+      "case_id": "034",
+      "input": "tests/034.in",
+      "output": "tests/034.ans"
+    },
+    {
+      "case_id": "035",
+      "input": "tests/035.in",
+      "output": "tests/035.ans"
+    },
+    {
+      "case_id": "036",
+      "input": "tests/036.in",
+      "output": "tests/036.ans"
+    },
+    {
+      "case_id": "037",
+      "input": "tests/037.in",
+      "output": "tests/037.ans"
+    },
+    {
+      "case_id": "038",
+      "input": "tests/038.in",
+      "output": "tests/038.ans"
+    },
+    {
+      "case_id": "039",
+      "input": "tests/039.in",
+      "output": "tests/039.ans"
+    },
+    {
+      "case_id": "040",
+      "input": "tests/040.in",
+      "output": "tests/040.ans"
+    },
+    {
+      "case_id": "041",
+      "input": "tests/041.in",
+      "output": "tests/041.ans"
+    },
+    {
+      "case_id": "042",
+      "input": "tests/042.in",
+      "output": "tests/042.ans"
+    },
+    {
+      "case_id": "043",
+      "input": "tests/043.in",
+      "output": "tests/043.ans"
+    },
+    {
+      "case_id": "044",
+      "input": "tests/044.in",
+      "output": "tests/044.ans"
+    },
+    {
+      "case_id": "045",
+      "input": "tests/045.in",
+      "output": "tests/045.ans"
+    },
+    {
+      "case_id": "046",
+      "input": "tests/046.in",
+      "output": "tests/046.ans"
+    },
+    {
+      "case_id": "047",
+      "input": "tests/047.in",
+      "output": "tests/047.ans"
+    },
+    {
+      "case_id": "048",
+      "input": "tests/048.in",
+      "output": "tests/048.ans"
+    },
+    {
+      "case_id": "049",
+      "input": "tests/049.in",
+      "output": "tests/049.ans"
+    },
+    {
+      "case_id": "050",
+      "input": "tests/050.in",
+      "output": "tests/050.ans"
+    },
+    {
+      "case_id": "051",
+      "input": "tests/051.in",
+      "output": "tests/051.ans"
+    },
+    {
+      "case_id": "052",
+      "input": "tests/052.in",
+      "output": "tests/052.ans"
+    },
+    {
+      "case_id": "053",
+      "input": "tests/053.in",
+      "output": "tests/053.ans"
+    },
+    {
+      "case_id": "054",
+      "input": "tests/054.in",
+      "output": "tests/054.ans"
+    },
+    {
+      "case_id": "055",
+      "input": "tests/055.in",
+      "output": "tests/055.ans"
+    },
+    {
+      "case_id": "056",
+      "input": "tests/056.in",
+      "output": "tests/056.ans"
+    },
+    {
+      "case_id": "057",
+      "input": "tests/057.in",
+      "output": "tests/057.ans"
+    },
+    {
+      "case_id": "058",
+      "input": "tests/058.in",
+      "output": "tests/058.ans"
+    },
+    {
+      "case_id": "059",
+      "input": "tests/059.in",
+      "output": "tests/059.ans"
+    },
+    {
+      "case_id": "060",
+      "input": "tests/060.in",
+      "output": "tests/060.ans"
+    },
+    {
+      "case_id": "061",
+      "input": "tests/061.in",
+      "output": "tests/061.ans"
+    },
+    {
+      "case_id": "062",
+      "input": "tests/062.in",
+      "output": "tests/062.ans"
+    },
+    {
+      "case_id": "063",
+      "input": "tests/063.in",
+      "output": "tests/063.ans"
+    },
+    {
+      "case_id": "064",
+      "input": "tests/064.in",
+      "output": "tests/064.ans"
+    },
+    {
+      "case_id": "065",
+      "input": "tests/065.in",
+      "output": "tests/065.ans"
+    },
+    {
+      "case_id": "066",
+      "input": "tests/066.in",
+      "output": "tests/066.ans"
+    },
+    {
+      "case_id": "067",
+      "input": "tests/067.in",
+      "output": "tests/067.ans"
+    },
+    {
+      "case_id": "068",
+      "input": "tests/068.in",
+      "output": "tests/068.ans"
+    },
+    {
+      "case_id": "069",
+      "input": "tests/069.in",
+      "output": "tests/069.ans"
+    },
+    {
+      "case_id": "070",
+      "input": "tests/070.in",
+      "output": "tests/070.ans"
+    },
+    {
+      "case_id": "071",
+      "input": "tests/071.in",
+      "output": "tests/071.ans"
+    },
+    {
+      "case_id": "072",
+      "input": "tests/072.in",
+      "output": "tests/072.ans"
+    },
+    {
+      "case_id": "073",
+      "input": "tests/073.in",
+      "output": "tests/073.ans"
+    },
+    {
+      "case_id": "074",
+      "input": "tests/074.in",
+      "output": "tests/074.ans"
+    },
+    {
+      "case_id": "075",
+      "input": "tests/075.in",
+      "output": "tests/075.ans"
+    },
+    {
+      "case_id": "076",
+      "input": "tests/076.in",
+      "output": "tests/076.ans"
+    },
+    {
+      "case_id": "077",
+      "input": "tests/077.in",
+      "output": "tests/077.ans"
+    },
+    {
+      "case_id": "078",
+      "input": "tests/078.in",
+      "output": "tests/078.ans"
+    },
+    {
+      "case_id": "079",
+      "input": "tests/079.in",
+      "output": "tests/079.ans"
+    },
+    {
+      "case_id": "080",
+      "input": "tests/080.in",
+      "output": "tests/080.ans"
+    },
+    {
+      "case_id": "081",
+      "input": "tests/081.in",
+      "output": "tests/081.ans"
+    },
+    {
+      "case_id": "082",
+      "input": "tests/082.in",
+      "output": "tests/082.ans"
+    },
+    {
+      "case_id": "083",
+      "input": "tests/083.in",
+      "output": "tests/083.ans"
+    },
+    {
+      "case_id": "084",
+      "input": "tests/084.in",
+      "output": "tests/084.ans"
+    },
+    {
+      "case_id": "085",
+      "input": "tests/085.in",
+      "output": "tests/085.ans"
+    },
+    {
+      "case_id": "086",
+      "input": "tests/086.in",
+      "output": "tests/086.ans"
+    },
+    {
+      "case_id": "087",
+      "input": "tests/087.in",
+      "output": "tests/087.ans"
+    },
+    {
+      "case_id": "088",
+      "input": "tests/088.in",
+      "output": "tests/088.ans"
+    },
+    {
+      "case_id": "089",
+      "input": "tests/089.in",
+      "output": "tests/089.ans"
+    },
+    {
+      "case_id": "090",
+      "input": "tests/090.in",
+      "output": "tests/090.ans"
+    },
+    {
+      "case_id": "091",
+      "input": "tests/091.in",
+      "output": "tests/091.ans"
+    },
+    {
+      "case_id": "092",
+      "input": "tests/092.in",
+      "output": "tests/092.ans"
+    },
+    {
+      "case_id": "093",
+      "input": "tests/093.in",
+      "output": "tests/093.ans"
+    },
+    {
+      "case_id": "094",
+      "input": "tests/094.in",
+      "output": "tests/094.ans"
+    },
+    {
+      "case_id": "095",
+      "input": "tests/095.in",
+      "output": "tests/095.ans"
+    },
+    {
+      "case_id": "096",
+      "input": "tests/096.in",
+      "output": "tests/096.ans"
+    },
+    {
+      "case_id": "097",
+      "input": "tests/097.in",
+      "output": "tests/097.ans"
+    },
+    {
+      "case_id": "098",
+      "input": "tests/098.in",
+      "output": "tests/098.ans"
+    },
+    {
+      "case_id": "099",
+      "input": "tests/099.in",
+      "output": "tests/099.ans"
+    },
+    {
+      "case_id": "100",
+      "input": "tests/100.in",
+      "output": "tests/100.ans"
+    },
+    {
+      "case_id": "101",
+      "input": "tests/101.in",
+      "output": "tests/101.ans"
+    },
+    {
+      "case_id": "102",
+      "input": "tests/102.in",
+      "output": "tests/102.ans"
+    },
+    {
+      "case_id": "103",
+      "input": "tests/103.in",
+      "output": "tests/103.ans"
+    },
+    {
+      "case_id": "104",
+      "input": "tests/104.in",
+      "output": "tests/104.ans"
+    },
+    {
+      "case_id": "105",
+      "input": "tests/105.in",
+      "output": "tests/105.ans"
+    },
+    {
+      "case_id": "106",
+      "input": "tests/106.in",
+      "output": "tests/106.ans"
+    },
+    {
+      "case_id": "107",
+      "input": "tests/107.in",
+      "output": "tests/107.ans"
+    },
+    {
+      "case_id": "108",
+      "input": "tests/108.in",
+      "output": "tests/108.ans"
+    },
+    {
+      "case_id": "109",
+      "input": "tests/109.in",
+      "output": "tests/109.ans"
+    },
+    {
+      "case_id": "110",
+      "input": "tests/110.in",
+      "output": "tests/110.ans"
+    },
+    {
+      "case_id": "111",
+      "input": "tests/111.in",
+      "output": "tests/111.ans"
+    },
+    {
+      "case_id": "112",
+      "input": "tests/112.in",
+      "output": "tests/112.ans"
+    },
+    {
+      "case_id": "113",
+      "input": "tests/113.in",
+      "output": "tests/113.ans"
+    },
+    {
+      "case_id": "114",
+      "input": "tests/114.in",
+      "output": "tests/114.ans"
+    },
+    {
+      "case_id": "115",
+      "input": "tests/115.in",
+      "output": "tests/115.ans"
+    },
+    {
+      "case_id": "116",
+      "input": "tests/116.in",
+      "output": "tests/116.ans"
+    },
+    {
+      "case_id": "117",
+      "input": "tests/117.in",
+      "output": "tests/117.ans"
+    },
+    {
+      "case_id": "118",
+      "input": "tests/118.in",
+      "output": "tests/118.ans"
+    },
+    {
+      "case_id": "119",
+      "input": "tests/119.in",
+      "output": "tests/119.ans"
+    },
+    {
+      "case_id": "120",
+      "input": "tests/120.in",
+      "output": "tests/120.ans"
+    },
+    {
+      "case_id": "121",
+      "input": "tests/121.in",
+      "output": "tests/121.ans"
+    },
+    {
+      "case_id": "122",
+      "input": "tests/122.in",
+      "output": "tests/122.ans"
+    },
+    {
+      "case_id": "123",
+      "input": "tests/123.in",
+      "output": "tests/123.ans"
+    },
+    {
+      "case_id": "124",
+      "input": "tests/124.in",
+      "output": "tests/124.ans"
+    },
+    {
+      "case_id": "125",
+      "input": "tests/125.in",
+      "output": "tests/125.ans"
+    },
+    {
+      "case_id": "126",
+      "input": "tests/126.in",
+      "output": "tests/126.ans"
+    },
+    {
+      "case_id": "127",
+      "input": "tests/127.in",
+      "output": "tests/127.ans"
+    },
+    {
+      "case_id": "128",
+      "input": "tests/128.in",
+      "output": "tests/128.ans"
+    },
+    {
+      "case_id": "129",
+      "input": "tests/129.in",
+      "output": "tests/129.ans"
+    },
+    {
+      "case_id": "130",
+      "input": "tests/130.in",
+      "output": "tests/130.ans"
+    },
+    {
+      "case_id": "131",
+      "input": "tests/131.in",
+      "output": "tests/131.ans"
+    },
+    {
+      "case_id": "132",
+      "input": "tests/132.in",
+      "output": "tests/132.ans"
+    },
+    {
+      "case_id": "133",
+      "input": "tests/133.in",
+      "output": "tests/133.ans"
+    },
+    {
+      "case_id": "134",
+      "input": "tests/134.in",
+      "output": "tests/134.ans"
+    },
+    {
+      "case_id": "135",
+      "input": "tests/135.in",
+      "output": "tests/135.ans"
+    },
+    {
+      "case_id": "136",
+      "input": "tests/136.in",
+      "output": "tests/136.ans"
+    },
+    {
+      "case_id": "137",
+      "input": "tests/137.in",
+      "output": "tests/137.ans"
+    },
+    {
+      "case_id": "138",
+      "input": "tests/138.in",
+      "output": "tests/138.ans"
+    },
+    {
+      "case_id": "139",
+      "input": "tests/139.in",
+      "output": "tests/139.ans"
+    },
+    {
+      "case_id": "140",
+      "input": "tests/140.in",
+      "output": "tests/140.ans"
+    },
+    {
+      "case_id": "141",
+      "input": "tests/141.in",
+      "output": "tests/141.ans"
+    },
+    {
+      "case_id": "142",
+      "input": "tests/142.in",
+      "output": "tests/142.ans"
+    },
+    {
+      "case_id": "143",
+      "input": "tests/143.in",
+      "output": "tests/143.ans"
+    },
+    {
+      "case_id": "144",
+      "input": "tests/144.in",
+      "output": "tests/144.ans"
+    },
+    {
+      "case_id": "145",
+      "input": "tests/145.in",
+      "output": "tests/145.ans"
+    },
+    {
+      "case_id": "146",
+      "input": "tests/146.in",
+      "output": "tests/146.ans"
+    },
+    {
+      "case_id": "147",
+      "input": "tests/147.in",
+      "output": "tests/147.ans"
+    },
+    {
+      "case_id": "148",
+      "input": "tests/148.in",
+      "output": "tests/148.ans"
+    },
+    {
+      "case_id": "149",
+      "input": "tests/149.in",
+      "output": "tests/149.ans"
+    },
+    {
+      "case_id": "150",
+      "input": "tests/150.in",
+      "output": "tests/150.ans"
+    },
+    {
+      "case_id": "151",
+      "input": "tests/151.in",
+      "output": "tests/151.ans"
+    },
+    {
+      "case_id": "152",
+      "input": "tests/152.in",
+      "output": "tests/152.ans"
+    },
+    {
+      "case_id": "153",
+      "input": "tests/153.in",
+      "output": "tests/153.ans"
+    },
+    {
+      "case_id": "154",
+      "input": "tests/154.in",
+      "output": "tests/154.ans"
+    },
+    {
+      "case_id": "155",
+      "input": "tests/155.in",
+      "output": "tests/155.ans"
+    },
+    {
+      "case_id": "156",
+      "input": "tests/156.in",
+      "output": "tests/156.ans"
+    },
+    {
+      "case_id": "157",
+      "input": "tests/157.in",
+      "output": "tests/157.ans"
+    },
+    {
+      "case_id": "158",
+      "input": "tests/158.in",
+      "output": "tests/158.ans"
+    },
+    {
+      "case_id": "159",
+      "input": "tests/159.in",
+      "output": "tests/159.ans"
+    },
+    {
+      "case_id": "160",
+      "input": "tests/160.in",
+      "output": "tests/160.ans"
+    },
+    {
+      "case_id": "161",
+      "input": "tests/161.in",
+      "output": "tests/161.ans"
+    },
+    {
+      "case_id": "162",
+      "input": "tests/162.in",
+      "output": "tests/162.ans"
+    },
+    {
+      "case_id": "163",
+      "input": "tests/163.in",
+      "output": "tests/163.ans"
+    },
+    {
+      "case_id": "164",
+      "input": "tests/164.in",
+      "output": "tests/164.ans"
+    },
+    {
+      "case_id": "165",
+      "input": "tests/165.in",
+      "output": "tests/165.ans"
+    },
+    {
+      "case_id": "166",
+      "input": "tests/166.in",
+      "output": "tests/166.ans"
+    },
+    {
+      "case_id": "167",
+      "input": "tests/167.in",
+      "output": "tests/167.ans"
+    },
+    {
+      "case_id": "168",
+      "input": "tests/168.in",
+      "output": "tests/168.ans"
+    },
+    {
+      "case_id": "169",
+      "input": "tests/169.in",
+      "output": "tests/169.ans"
+    },
+    {
+      "case_id": "170",
+      "input": "tests/170.in",
+      "output": "tests/170.ans"
+    },
+    {
+      "case_id": "171",
+      "input": "tests/171.in",
+      "output": "tests/171.ans"
+    },
+    {
+      "case_id": "172",
+      "input": "tests/172.in",
+      "output": "tests/172.ans"
+    },
+    {
+      "case_id": "173",
+      "input": "tests/173.in",
+      "output": "tests/173.ans"
+    },
+    {
+      "case_id": "174",
+      "input": "tests/174.in",
+      "output": "tests/174.ans"
+    },
+    {
+      "case_id": "175",
+      "input": "tests/175.in",
+      "output": "tests/175.ans"
+    },
+    {
+      "case_id": "176",
+      "input": "tests/176.in",
+      "output": "tests/176.ans"
+    },
+    {
+      "case_id": "177",
+      "input": "tests/177.in",
+      "output": "tests/177.ans"
+    },
+    {
+      "case_id": "178",
+      "input": "tests/178.in",
+      "output": "tests/178.ans"
+    },
+    {
+      "case_id": "179",
+      "input": "tests/179.in",
+      "output": "tests/179.ans"
+    },
+    {
+      "case_id": "180",
+      "input": "tests/180.in",
+      "output": "tests/180.ans"
+    },
+    {
+      "case_id": "181",
+      "input": "tests/181.in",
+      "output": "tests/181.ans"
+    },
+    {
+      "case_id": "182",
+      "input": "tests/182.in",
+      "output": "tests/182.ans"
+    },
+    {
+      "case_id": "183",
+      "input": "tests/183.in",
+      "output": "tests/183.ans"
+    },
+    {
+      "case_id": "184",
+      "input": "tests/184.in",
+      "output": "tests/184.ans"
+    },
+    {
+      "case_id": "185",
+      "input": "tests/185.in",
+      "output": "tests/185.ans"
+    },
+    {
+      "case_id": "186",
+      "input": "tests/186.in",
+      "output": "tests/186.ans"
+    },
+    {
+      "case_id": "187",
+      "input": "tests/187.in",
+      "output": "tests/187.ans"
+    },
+    {
+      "case_id": "188",
+      "input": "tests/188.in",
+      "output": "tests/188.ans"
+    },
+    {
+      "case_id": "189",
+      "input": "tests/189.in",
+      "output": "tests/189.ans"
+    },
+    {
+      "case_id": "190",
+      "input": "tests/190.in",
+      "output": "tests/190.ans"
+    },
+    {
+      "case_id": "191",
+      "input": "tests/191.in",
+      "output": "tests/191.ans"
+    },
+    {
+      "case_id": "192",
+      "input": "tests/192.in",
+      "output": "tests/192.ans"
+    },
+    {
+      "case_id": "193",
+      "input": "tests/193.in",
+      "output": "tests/193.ans"
+    },
+    {
+      "case_id": "194",
+      "input": "tests/194.in",
+      "output": "tests/194.ans"
+    },
+    {
+      "case_id": "195",
+      "input": "tests/195.in",
+      "output": "tests/195.ans"
+    },
+    {
+      "case_id": "196",
+      "input": "tests/196.in",
+      "output": "tests/196.ans"
+    },
+    {
+      "case_id": "197",
+      "input": "tests/197.in",
+      "output": "tests/197.ans"
+    },
+    {
+      "case_id": "198",
+      "input": "tests/198.in",
+      "output": "tests/198.ans"
+    },
+    {
+      "case_id": "199",
+      "input": "tests/199.in",
+      "output": "tests/199.ans"
+    },
+    {
+      "case_id": "200",
+      "input": "tests/200.in",
+      "output": "tests/200.ans"
+    },
+    {
+      "case_id": "201",
+      "input": "tests/201.in",
+      "output": "tests/201.ans"
+    },
+    {
+      "case_id": "202",
+      "input": "tests/202.in",
+      "output": "tests/202.ans"
+    },
+    {
+      "case_id": "203",
+      "input": "tests/203.in",
+      "output": "tests/203.ans"
+    },
+    {
+      "case_id": "204",
+      "input": "tests/204.in",
+      "output": "tests/204.ans"
+    },
+    {
+      "case_id": "205",
+      "input": "tests/205.in",
+      "output": "tests/205.ans"
+    },
+    {
+      "case_id": "206",
+      "input": "tests/206.in",
+      "output": "tests/206.ans"
+    },
+    {
+      "case_id": "207",
+      "input": "tests/207.in",
+      "output": "tests/207.ans"
+    },
+    {
+      "case_id": "208",
+      "input": "tests/208.in",
+      "output": "tests/208.ans"
+    },
+    {
+      "case_id": "209",
+      "input": "tests/209.in",
+      "output": "tests/209.ans"
+    },
+    {
+      "case_id": "210",
+      "input": "tests/210.in",
+      "output": "tests/210.ans"
+    },
+    {
+      "case_id": "211",
+      "input": "tests/211.in",
+      "output": "tests/211.ans"
+    },
+    {
+      "case_id": "212",
+      "input": "tests/212.in",
+      "output": "tests/212.ans"
+    },
+    {
+      "case_id": "213",
+      "input": "tests/213.in",
+      "output": "tests/213.ans"
+    },
+    {
+      "case_id": "214",
+      "input": "tests/214.in",
+      "output": "tests/214.ans"
+    },
+    {
+      "case_id": "215",
+      "input": "tests/215.in",
+      "output": "tests/215.ans"
+    },
+    {
+      "case_id": "216",
+      "input": "tests/216.in",
+      "output": "tests/216.ans"
+    },
+    {
+      "case_id": "217",
+      "input": "tests/217.in",
+      "output": "tests/217.ans"
+    },
+    {
+      "case_id": "218",
+      "input": "tests/218.in",
+      "output": "tests/218.ans"
+    },
+    {
+      "case_id": "219",
+      "input": "tests/219.in",
+      "output": "tests/219.ans"
+    },
+    {
+      "case_id": "220",
+      "input": "tests/220.in",
+      "output": "tests/220.ans"
+    },
+    {
+      "case_id": "221",
+      "input": "tests/221.in",
+      "output": "tests/221.ans"
+    },
+    {
+      "case_id": "222",
+      "input": "tests/222.in",
+      "output": "tests/222.ans"
+    }
+  ],
+  "checker": "checker.cpp"
+}

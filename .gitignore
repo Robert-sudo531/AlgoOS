@@ -17,27 +17,32 @@ deploy/compose/.env
 
 # Build and runtime work
 /build/
-/work/
+/work/*
+!/work/server80/
+/work/server80/*
+!/work/server80/inputs/
 *.o
 *.obj
 *.exe
 *.dll
 
-# Ignore generated archives and VM images. Keep competition ZIPs under assets.
-*.zip
-!/assets/**/*.zip
-*.tar
-*.tar.gz
-*.tgz
+# Downloadable and generated installation media
+algoos-data.tar
+domjudge-data.tar
 *.iso
 *.qcow2
 *.img
+
+# Keep the extracted experiment records. The single transport archive exceeds 100 MiB.
+/artifacts/experiments/20261214_server80/server80_raw_complete_20261214.tar.gz
 
 # Editor/OS noise
 .DS_Store
 Thumbs.db
 Desktop.ini
 ~$*
+.~*.docx
+.~*.pptx
 .idea/
 .vscode/
 .codex/
@@ -49,3 +54,7 @@ Desktop.ini
 
 # Server Key
 *.pem
+*.key
+*.p12
+.aws/
+.ssh/

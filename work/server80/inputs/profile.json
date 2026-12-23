@@ -1,0 +1,234 @@
+{
+  "sha256": {
+    "assets/contests/codeforces991/sources.zip": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a",
+    "assets/contests/codeforces991/problems.zip": "11a87e01f33eea9bf6c5a4f3e82d8f9fffcd1f72d8e1f75fc52f867930fdc82c",
+    "experiments/profiles/cf991_dialects.json": "6a732725367f56c264e8c6f7519daea43b64784f7526ffbd476d11807d55d3a7",
+    "protocol/policy_v1.json": "d442ed78c58f98b36ec5fd847cd11b71d6457f4ac8afbe03e9744bf961fcc5f4"
+  },
+  "exclude_gnuc11": [
+    "39548682",
+    "39555672",
+    "39557196",
+    "39558188",
+    "39562968",
+    "39564674",
+    "39570820",
+    "39574483"
+  ],
+  "windows": {
+    "5000": {
+      "offset": 5574,
+      "filtered": true,
+      "id_sha256": "856dba5a0270b688851b17ecaf71d06733fef54e9ac285c4aba33de0d053577b"
+    },
+    "10000": {
+      "offset": 574,
+      "filtered": true,
+      "id_sha256": "6bbc35e6e6543a49e131810777d539b1c595886811c4b306fdf750afe49d29e3"
+    },
+    "1000": {
+      "offset": 7800,
+      "filtered": false,
+      "id_sha256": "165f2cb480a1c11dbfea0ed5bc409f9072a2916a094aea4e254941f921684461"
+    },
+    "300": {
+      "offset": 5141,
+      "filtered": false,
+      "id_sha256": "4ac6bc6919b255497b0ac76bcd99117e38b3fee06f88b3ee7bcf3397a7ef99cf"
+    }
+  },
+  "speed": 1,
+  "post_concurrency": 8,
+  "drain_timeout_s": 21600,
+  "main_order": [
+    [
+      "A1",
+      "D1",
+      "A2",
+      "D4",
+      "A4",
+      "A8",
+      "D8"
+    ],
+    [
+      "D8",
+      "A8",
+      "A4",
+      "D4",
+      "A2",
+      "D1",
+      "A1"
+    ],
+    [
+      "A4",
+      "D4",
+      "D8",
+      "A8",
+      "D1",
+      "A1",
+      "A2"
+    ],
+    [
+      "A2",
+      "A1",
+      "D1",
+      "A8",
+      "D8",
+      "D4",
+      "A4"
+    ],
+    [
+      "D4",
+      "A4",
+      "D1",
+      "A1",
+      "A2",
+      "A8",
+      "D8"
+    ]
+  ],
+  "series": [
+    {
+      "name": "long",
+      "count": 10000,
+      "blocks": 1,
+      "arms": [
+        "D1",
+        "A1",
+        "A8",
+        "D8",
+        "H8"
+      ]
+    },
+    {
+      "name": "layout",
+      "count": 5000,
+      "blocks": 3,
+      "arms": [
+        "A8",
+        "D8",
+        "H8",
+        "DH8",
+        "M8",
+        "A8-greedy",
+        "A8-anneal",
+        "H8-greedy",
+        "H8-anneal"
+      ]
+    },
+    {
+      "name": "scale",
+      "count": 5000,
+      "blocks": 3,
+      "arms": [
+        "X8",
+        "X16",
+        "X32",
+        "X56"
+      ]
+    },
+    {
+      "name": "fixed",
+      "count": 1000,
+      "blocks": 3,
+      "arms": [
+        "X8-one",
+        "X16-one",
+        "X32-one",
+        "X56-one"
+      ]
+    },
+    {
+      "name": "place",
+      "count": 1000,
+      "blocks": 3,
+      "arms": [
+        "H8",
+        "H8-alt"
+      ]
+    },
+    {
+      "name": "factor",
+      "count": 1000,
+      "blocks": 3,
+      "arms": [
+        "A8",
+        "D8",
+        "A8-slow",
+        "D8-slow",
+        "A8-even",
+        "D8-even",
+        "A8-bw",
+        "D8-bw",
+        "A8-rtt",
+        "D8-rtt",
+        "A8-slow-greedy",
+        "A8-slow-anneal",
+        "A8-bw-greedy",
+        "A8-bw-anneal"
+      ]
+    },
+    {
+      "name": "combined",
+      "count": 5000,
+      "blocks": 1,
+      "arms": [
+        "A8-slow-bw",
+        "D8-slow-bw",
+        "A8-slow-bw-greedy",
+        "A8-slow-bw-anneal"
+      ]
+    },
+    {
+      "name": "pipeline",
+      "count": 1000,
+      "blocks": 3,
+      "arms": [
+        "A8",
+        "A8-static",
+        "A8-no-prefetch",
+        "A8-sync",
+        "A8-two-writers"
+      ]
+    },
+    {
+      "name": "capacity",
+      "count": 300,
+      "blocks": 3,
+      "arms": [
+        "A8",
+        "D8",
+        "D1",
+        "A8-half",
+        "D8-half",
+        "D1-half",
+        "A8-one",
+        "D8-one",
+        "D1-one"
+      ]
+    },
+    {
+      "name": "cache",
+      "count": 300,
+      "blocks": 3,
+      "arms": [
+        "A8",
+        "D8",
+        "D1"
+      ]
+    },
+    {
+      "name": "legacy",
+      "count": 1000,
+      "blocks": 3,
+      "arms": [
+        "A8-fcfs",
+        "A8-sjf",
+        "A8-aging_sjf",
+        "A8-earliest_finish",
+        "A8-cache_aware"
+      ],
+      "optional": true
+    }
+  ]
+}

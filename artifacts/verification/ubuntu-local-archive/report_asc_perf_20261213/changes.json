@@ -1,0 +1,14 @@
+{
+  "docs/archive/coursework/tasks/system/report/system_report_writing_guide.md": {
+    "before_sha256": "0213565f8fe9ca059ce7cb6caaf4047f63e2f5e3d1afc8f000e22eede1df53b2",
+    "after_sha256": "dcfefc7f757f04c7e1fde1fa172a870a14b8b04afcea9fcaccf6c5a0e3e0c40a"
+  },
+  "docs/archive/coursework/tasks/system/report/报告提纲lhy.md": {
+    "before_sha256": "d8dc780372e15ef9862d1e2eaf100140acefcae0048cdc0085f5be707897824f",
+    "after_sha256": "c703339637e3a1625df0e9aad8b3c0562da85388e8aa9050b514bc07724b33af"
+  },
+  "docs/operations/server_pilot_16vcpu_retrospective.md": {
+    "before_sha256": "8639791eea11dd9dc46a87c59a6ba445e70c895ba05c55233e5e864250ed8ab0",
+    "after_sha256": "e3ab008e6043f6ad69241a72847e830890da94f7665a0b473c6d6b6149dd9f1e"
+  }
+}

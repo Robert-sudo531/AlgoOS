@@ -1,0 +1,9 @@
+{
+  "node_id": "eval-02",
+  "role": "eval",
+  "native_socket": "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/cluster/run/eval-02.sock",
+  "work_root": "/tmp/algoos/eval-02-agent",
+  "cache_root": "/tmp/algoos-cache/eval-02",
+  "cache_max_bytes": 2147483648,
+  "max_parallel": 2
+}

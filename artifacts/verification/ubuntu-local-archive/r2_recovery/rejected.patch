@@ -1,0 +1,12 @@
+--- role_deployment.py
++++ role_deployment.py
+@@ -26,6 +26,6 @@
+ 
+-from algoos_nodes.native_client import NativeClient
+-from algoos_nodes.resource_runtime import worker_capabilities
++from algoos_nodes.native_client import NativeClient  # noqa: E402
++from algoos_nodes.resource_runtime import worker_capabilities  # noqa: E402
+ 
+-from deploy.scripts.install_role_runtime import load_package
++from deploy.scripts.install_role_runtime import load_package  # noqa: E402
+ 

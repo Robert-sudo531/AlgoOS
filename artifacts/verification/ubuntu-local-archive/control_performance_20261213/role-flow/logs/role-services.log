@@ -1,0 +1,109 @@
+Dec 13 13:05:56 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:05:57 robert-OMEN-Gaming-Laptop-16-am0xxx python[66039]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:05:57 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:05:57 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:05:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 1.
+Dec 13 13:05:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:05:59 robert-OMEN-Gaming-Laptop-16-am0xxx python[66286]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:05:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:05:59 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 2.
+Dec 13 13:06:01 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:02 robert-OMEN-Gaming-Laptop-16-am0xxx python[66775]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:02 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 3.
+Dec 13 13:06:04 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:05 robert-OMEN-Gaming-Laptop-16-am0xxx python[66860]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:05 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:07 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 4.
+Dec 13 13:06:07 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:08 robert-OMEN-Gaming-Laptop-16-am0xxx python[66906]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:08 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 5.
+Dec 13 13:06:10 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:11 robert-OMEN-Gaming-Laptop-16-am0xxx python[66918]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:11 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:11 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:13 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 6.
+Dec 13 13:06:13 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:14 robert-OMEN-Gaming-Laptop-16-am0xxx python[66964]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:14 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:14 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:16 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 7.
+Dec 13 13:06:16 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:16 robert-OMEN-Gaming-Laptop-16-am0xxx python[67061]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:16 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:16 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 8.
+Dec 13 13:06:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:19 robert-OMEN-Gaming-Laptop-16-am0xxx python[67073]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:19 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 9.
+Dec 13 13:06:21 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:22 robert-OMEN-Gaming-Laptop-16-am0xxx python[67084]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:22 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:22 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:24 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 10.
+Dec 13 13:06:24 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:25 robert-OMEN-Gaming-Laptop-16-am0xxx python[67327]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:25 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:25 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 11.
+Dec 13 13:06:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:27 robert-OMEN-Gaming-Laptop-16-am0xxx python[67357]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:27 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 12.
+Dec 13 13:06:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:30 robert-OMEN-Gaming-Laptop-16-am0xxx python[67361]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:30 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 13.
+Dec 13 13:06:32 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:33 robert-OMEN-Gaming-Laptop-16-am0xxx python[67364]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:33 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:33 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 14.
+Dec 13 13:06:35 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:36 robert-OMEN-Gaming-Laptop-16-am0xxx python[67379]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:36 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:36 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:38 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 15.
+Dec 13 13:06:38 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:38 robert-OMEN-Gaming-Laptop-16-am0xxx python[67382]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:38 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:38 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 16.
+Dec 13 13:06:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:41 robert-OMEN-Gaming-Laptop-16-am0xxx python[67385]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:41 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:43 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 17.
+Dec 13 13:06:43 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:44 robert-OMEN-Gaming-Laptop-16-am0xxx python[67405]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:44 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:46 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 18.
+Dec 13 13:06:46 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:47 robert-OMEN-Gaming-Laptop-16-am0xxx python[67494]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:47 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:47 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 19.
+Dec 13 13:06:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:49 robert-OMEN-Gaming-Laptop-16-am0xxx python[67497]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:49 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 20.
+Dec 13 13:06:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:52 robert-OMEN-Gaming-Laptop-16-am0xxx python[67500]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:52 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.
+Dec 13 13:06:54 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Scheduled restart job, restart counter is at 21.
+Dec 13 13:06:54 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: Started algoos-compile-worker@compile-m3-d5dcdb07.service - AlgoOS native compile worker compile-m3-d5dcdb07.
+Dec 13 13:06:55 robert-OMEN-Gaming-Laptop-16-am0xxx python[67514]: role Worker launch rejected: [Errno 2] No such file or directory: '/tmp/algoos-e2e-d8wfetmj/release/build/cpp/algoos-compile'
+Dec 13 13:06:55 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 13:06:55 robert-OMEN-Gaming-Laptop-16-am0xxx systemd[9591]: algoos-compile-worker@compile-m3-d5dcdb07.service: Failed with result 'exit-code'.

@@ -1,0 +1,9 @@
+{
+  "cache_max_bytes": 536870912,
+  "cache_root": "/var/cache/algoos/special-pair",
+  "max_parallel": 1,
+  "native_socket": "/run/algoos/special-pair.sock",
+  "node_id": "special-pair",
+  "role": "special",
+  "work_root": "/var/lib/algoos/special/special-pair"
+}

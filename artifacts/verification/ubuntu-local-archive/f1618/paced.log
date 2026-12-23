@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/scenarios/measure_prefetch.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/scenarios/measure_prefetch.py", line 104, in main
+    result = measure_mixed(cluster, offsets)
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/scenarios/measure_prefetch.py", line 36, in measure_mixed
+    time.sleep(max(0, start + due - time.monotonic()))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

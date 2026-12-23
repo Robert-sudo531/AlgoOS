@@ -1,0 +1,35 @@
+ok: sha256 abc
+ok: sha256 empty
+ok: hash wire format
+ok: json int
+ok: json utf-8
+ok: duplicate keys rejected
+ok: overflowing integer rejected
+ok: NaN rejected
+ok: normalize crlf + trailing blanks
+ok: preserve leading space
+ok: read bounded exact
+ok: read bounded truncated
+ok: cancel attach lower sequence
+ok: cancel attach higher sequence
+ok: cancel registry tracks two active cases
+ok: short circuit keeps lower sequence
+ok: short circuit cancels higher sequence
+ok: short circuit kills only higher sequence
+ok: short circuit reason
+ok: submission cancel covers lower sequence
+ok: submission cancel reason
+ok: submission cancel kills every active case
+ok: narrowed boundary keeps seq 2
+ok: narrowed boundary still cancels seq 4
+ok: healthy needs compare
+ok: OOM takes priority
+ok: wall timeout
+ok: crash signal
+ok: non-zero exit
+ok: memory peak
+ok: cpu time over
+ok: output size over
+ok: verdict name
+skip: sandbox test requires root
+all unit tests passed

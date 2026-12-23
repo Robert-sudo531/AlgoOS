@@ -1,0 +1,14 @@
+{
+  "scope": "report_cli_ac_ce_only",
+  "data_source": "cluster",
+  "executed_by": "lhy",
+  "recorded_at": "2026-11-24T11:17:30.994844+00:00",
+  "git_commit": "a58bd266802262815e51ffb3c7706dd87486cc0b",
+  "checks": {
+    "ac_two_points": true,
+    "ce_without_eval": true
+  },
+  "status": "PASSED",
+  "browser_verification": "待人工补充",
+  "screenshots": "待人工补充"
+}

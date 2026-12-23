@@ -1,0 +1,119 @@
+{
+  "5000": {
+    "offset": 5574,
+    "filtered": true,
+    "id_sha256": "856dba5a0270b688851b17ecaf71d06733fef54e9ac285c4aba33de0d053577b",
+    "count": 5000,
+    "archive_sha256": "69e02b84f2f7bb33e1ec77302fd23fbdc386a30113177bb388217ffb4f9862dd",
+    "trace_sha256": "0713f93743f4a54fe83765fab6de95a025d2c47560dc3c7d249e317f426a1d13",
+    "first_id": "39559494",
+    "last_id": "39577948",
+    "unique_sources": 4999,
+    "languages": {
+      "gnucpp17": 870,
+      "gnucpp98": 399,
+      "gnucpp11": 1202,
+      "gnucpp14": 2442,
+      "cpp17": 38,
+      "gnuc99": 49
+    },
+    "problems": {
+      "D": 1440,
+      "B": 1012,
+      "A": 720,
+      "C": 1178,
+      "E": 649,
+      "F": 1
+    },
+    "max_points": 341225,
+    "span_s": 5257,
+    "peak_submissions_per_60s": 133
+  },
+  "10000": {
+    "offset": 574,
+    "filtered": true,
+    "id_sha256": "6bbc35e6e6543a49e131810777d539b1c595886811c4b306fdf750afe49d29e3",
+    "count": 10000,
+    "archive_sha256": "69e02b84f2f7bb33e1ec77302fd23fbdc386a30113177bb388217ffb4f9862dd",
+    "trace_sha256": "3f21e9717d24959e07221d382ddfdd58640e89163846353151daac9283822d83",
+    "first_id": "39547395",
+    "last_id": "39577948",
+    "unique_sources": 9998,
+    "languages": {
+      "gnucpp14": 4954,
+      "gnucpp11": 2400,
+      "gnucpp17": 1745,
+      "gnucpp98": 760,
+      "cpp17": 70,
+      "gnuc99": 71
+    },
+    "problems": {
+      "A": 2782,
+      "B": 3297,
+      "C": 1718,
+      "D": 1546,
+      "E": 656,
+      "F": 1
+    },
+    "max_points": 682641,
+    "span_s": 6819,
+    "peak_submissions_per_60s": 275
+  },
+  "1000": {
+    "offset": 7800,
+    "filtered": false,
+    "id_sha256": "165f2cb480a1c11dbfea0ed5bc409f9072a2916a094aea4e254941f921684461",
+    "count": 1000,
+    "archive_sha256": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a",
+    "trace_sha256": "a52b4a2459b72124b02ee9bbb0665e6e03ae10d7e5ebca814791b5a48c0c3ba4",
+    "first_id": "39566039",
+    "last_id": "39569686",
+    "unique_sources": 1000,
+    "languages": {
+      "gnucpp14": 476,
+      "gnucpp17": 173,
+      "gnucpp11": 250,
+      "gnucpp98": 79,
+      "cpp17": 11,
+      "gnuc99": 11
+    },
+    "problems": {
+      "D": 346,
+      "E": 145,
+      "B": 142,
+      "C": 225,
+      "A": 142
+    },
+    "max_points": 68736,
+    "span_s": 1047,
+    "peak_submissions_per_60s": 72
+  },
+  "300": {
+    "offset": 5141,
+    "filtered": false,
+    "id_sha256": "4ac6bc6919b255497b0ac76bcd99117e38b3fee06f88b3ee7bcf3397a7ef99cf",
+    "count": 300,
+    "archive_sha256": "fa2465cb9bf5a2ce942a3e2ea4a232866e438288193e7839170a554015483d8a",
+    "trace_sha256": "68a1d9ca894a669566376c0947ab160f76e398c44abc3a3ce3fa52c461dc3436",
+    "first_id": "39558398",
+    "last_id": "39559137",
+    "unique_sources": 300,
+    "languages": {
+      "gnucpp98": 18,
+      "gnucpp17": 49,
+      "gnucpp11": 72,
+      "gnucpp14": 154,
+      "cpp17": 4,
+      "gnuc99": 3
+    },
+    "problems": {
+      "B": 150,
+      "C": 76,
+      "A": 56,
+      "D": 18
+    },
+    "max_points": 19946,
+    "span_s": 131,
+    "peak_submissions_per_60s": 160
+  }
+}

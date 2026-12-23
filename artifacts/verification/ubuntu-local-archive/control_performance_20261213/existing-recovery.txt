@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests/python/integration/test_verification_flows.py::test_verification_flow[tests/scenarios/verify_special_flow.py] PASSED [ 50%]
+tests/python/integration/test_verification_flows.py::test_verification_flow[tests/scenarios/verify_reliability_flow.py] FAILED [100%]
+
+=================================== FAILURES ===================================
+______ test_verification_flow[tests/scenarios/verify_reliability_flow.py] ______
+tests/python/integration/test_verification_flows.py:37: in test_verification_flow
+    assert result.returncode == 0, result.stdout[-4000:] + result.stderr[-4000:]
+E   AssertionError: [失败] submission rejected: 400 {"detail":"unsupported scheduling strategy"}
+E     运行证据: artifacts/verification/20261213T050559Z_reliability_flow
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python', '/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/scenarios/verify_reliability_flow.py', '--actor', 'pytest'], returncode=1, stdout='[\u5931\u8d25] submission rejected: 400 {"detail":"unsupported scheduling strategy"}\n\u8fd0\u884c\u8bc1\u636e: artifacts/verification/20261213T050559Z_reliability_flow\n', stderr='').returncode
+=========================== short test summary info ============================
+FAILED tests/python/integration/test_verification_flows.py::test_verification_flow[tests/scenarios/verify_reliability_flow.py] - AssertionError: [失败] submission rejected: 400 {"detail":"unsupported scheduling strategy"}
+  运行证据: artifacts/verification/20261213T050559Z_reliability_flow
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/.venv/bin/python', '/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/control_performance_20261213/project/tests/scenarios/verify_reliability_flow.py', '--actor', 'pytest'], returncode=1, stdout='[\u5931\u8d25] submission rejected: 400 {"detail":"unsupported scheduling strategy"}\n\u8fd0\u884c\u8bc1\u636e: artifacts/verification/20261213T050559Z_reliability_flow\n', stderr='').returncode
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+==================== 1 failed, 1 passed in 62.23s (0:01:02) ====================

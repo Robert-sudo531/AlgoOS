@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/scenarios/measure_worker.py", line 272, in <module>
+    main()
+    ~~~~^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/scenarios/measure_worker.py", line 258, in main
+    with cluster_type(
+         ~~~~~~~~~~~~^
+        planner=args.planner,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        eval_slots_per_node=args.slots // 2 if args.slots else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as cluster:
+    ^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/support/algoos_testing/local_cluster.py", line 163, in __enter__
+    self.start()
+    ~~~~~~~~~~^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/support/algoos_testing/local_cluster.py", line 178, in start
+    self._start_workers()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/support/algoos_testing/role_cluster.py", line 180, in _start_workers
+    self._wait_socket(Path(json.loads(self.node_configs[node].read_text())["native_socket"]), node)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/support/algoos_testing/local_cluster.py", line 386, in _wait_socket
+    _wait_until(probe, self.startup_timeout, label)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/robert/WindowsD/active/2026-27_autumn_courses/innovation_training/work/f1618/project/tests/support/algoos_testing/local_cluster.py", line 65, in _wait_until
+    raise TimeoutError(f"{label} did not become ready within {timeout:.0f}s{detail}")
+TimeoutError: eval-m3-c246c32d did not become ready within 45s ([Errno 2] No such file or directory)

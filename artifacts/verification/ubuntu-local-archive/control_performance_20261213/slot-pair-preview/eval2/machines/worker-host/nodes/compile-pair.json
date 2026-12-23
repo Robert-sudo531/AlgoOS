@@ -1,0 +1,9 @@
+{
+  "cache_max_bytes": 536870912,
+  "cache_root": "/var/cache/algoos/compile-pair",
+  "max_parallel": 1,
+  "native_socket": "/run/algoos/compile-pair.sock",
+  "node_id": "compile-pair",
+  "role": "compile",
+  "work_root": "/var/lib/algoos/compile/compile-pair"
+}

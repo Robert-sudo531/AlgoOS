@@ -1,0 +1,4 @@
+[control] migrations: []
+[control] problems ready: a_plus_b, cf991A, cf991B, cf991C, cf991D, cf991E, special_pair
+[control] connected to nats://127.0.0.1:32886
+[control] stopped

@@ -1,0 +1,1 @@
+algoos-eval ready node=eval-01 socket=/tmp/algoos-e2e-4nbnpzhg/native/eval-01.sock workers=2
